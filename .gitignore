@@ -1,0 +1,24 @@
+# 构建产物与本地数据
+bin/
+obj/
+*.zip
+
+# 第三方只读副本与备份
+refs/
+_backup/
+
+# 大型导出数据（用 tools/gamesheet-dumper 重新生成）
+tools/gamesheet-dumper/fate.txt
+tools/gamesheet-dumper/bin/
+tools/gamesheet-dumper/obj/
+tools/gamesheet-dumper/refl/bin/
+tools/gamesheet-dumper/refl/obj/
+tools/gamesheet-dumper/mlc/bin/
+tools/gamesheet-dumper/mlc/obj/
+
+# macOS
+.DS_Store
+patches/iinact-mobdata/dist/*.dll
+patches/iinact-mobdata/dist/*.zip
+patches/iinact-mobdata/dist/**/*.dll
+patches/iinact-mobdata/dist/**/*.zip

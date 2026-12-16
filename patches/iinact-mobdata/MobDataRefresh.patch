@@ -1,0 +1,139 @@
+diff --git a/IINACT/FfxivActPluginWrapper.cs b/IINACT/FfxivActPluginWrapper.cs
+index f9af573..bbe31dd 100644
+--- a/IINACT/FfxivActPluginWrapper.cs
++++ b/IINACT/FfxivActPluginWrapper.cs
+@@ -47,7 +47,12 @@ public partial class FfxivActPluginWrapper : IDisposable
+     private readonly int combatantBufferSize;
+     private readonly nint mobData;
+     private readonly nint[] mobDataOffsets;
++    // 主线程写、scanThread 读的 actor 指针快照。主线程只拷这 200 个指针（1600 字节），
++    // 真正的 combatant 读取在扫描线程上做。
++    private readonly nint[] mobPointerSnapshot;
+     private readonly SemaphoreSlim refreshSemaphore = new(0);
++    private int refreshPending;
++    private int mobSnapshotDirty;
+     private byte mobDataAge = byte.MaxValue;
+ 
+     private readonly Thread scanThread;
+@@ -127,6 +132,7 @@ public partial class FfxivActPluginWrapper : IDisposable
+         combatantSize = sizeof(CombatantStruct);
+         mobData = Marshal.AllocHGlobal((mobArraySize * combatantSize) + (combatantBufferSize - combatantSize));
+         mobDataOffsets = new nint[mobArraySize];
++        mobPointerSnapshot = new nint[mobArraySize];
+         for (var i = 0; i < mobArraySize; i++)
+             mobDataOffsets[i] = mobData + (i * combatantSize);
+ 
+@@ -265,6 +271,18 @@ public partial class FfxivActPluginWrapper : IDisposable
+     [LibraryImport("SafeMemoryReader.dll")]
+     private static partial int ReadMemory(nint dest, nint src, int size);
+ 
++    private bool TryBeginScan() => Interlocked.CompareExchange(ref refreshPending, 1, 0) == 0;
++
++    private void RequestScan()
++    {
++        if (TryBeginScan())
++            refreshSemaphore.Release();
++    }
++
++    // 注意：这个方法在游戏主线程上跑。它以前对 mob 数组里 200 个 actor 各调用一次
++    // SafeMemoryReader.ReadMemory（每个 ~10 KB），在 Wine/Rosetta 下一次刷新要 5.9~18.4 秒，
++    // 主线程整段卡死，游戏画面就是在这时候停住的。现在主线程只做一次 1600 字节的指针快照，
++    // 逐 actor 的读取全部交给 ScanMemory 所在的 scanThread。
+     private unsafe void MobDataRefresh(IFramework _)
+     {
+         if (settingsMediator.DataCollectionSettings == null)
+@@ -276,35 +294,65 @@ public partial class FfxivActPluginWrapper : IDisposable
+             if (mobArrayProcessor.PrimaryPlayerPointer == nint.Zero)
+                 return;
+ 
+-            refreshSemaphore.Release();
++            RequestScan();
+             return;
+         }
+ 
+         mobDataAge = 0;
++
+         var mobArrayAddress = (ulong*)mobArrayProcessor._readMobArray.Read64();
++        if (mobArrayAddress == null || mobArraySize == 0)
++            return;
++
++        // 上一轮扫描还没跑完就不要覆盖快照（它正在被扫描线程读），也不要让信号量堆积。
++        if (!TryBeginScan())
++            return;
++
++        for (var i = 0; i < mobArraySize; i++)
++            mobPointerSnapshot[i] = (nint)(void*)mobArrayAddress[i];
++
++        Volatile.Write(ref mobSnapshotDirty, 1);
++        refreshSemaphore.Release();
++    }
++
++    // 只在 scanThread 上调用：把快照里的每个 actor 拷进本地缓冲，再把缓冲交给 CombatantManager。
++    private unsafe void ScanMobArray()
++    {
++        // 快速路径（每帧那次）只是让 CombatantManager 拿旧指针重算，不需要重新读内存，
++        // 否则后台线程的读取量会比原来多出一个数量级。
++        if (Volatile.Read(ref mobSnapshotDirty) == 0)
++            return;
++
++        Volatile.Write(ref mobSnapshotDirty, 0);
++
++        if (mobArraySize == 0)
++            return;
++
+         var mobArray = mobArrayProcessor._internalMmobArray;
++        if (mobArray.Length < mobArraySize)
++            return;
+ 
+-        if (*mobArrayAddress == 0)
++        if (mobPointerSnapshot[0] == nint.Zero)
+         {
+             Array.Clear(mobArray);
+             return;
+         }
+ 
+-        ReadMemory(mobDataOffsets[0], (nint)(void*)*mobArrayAddress, combatantSize);
+-        mobArray[0] = mobDataOffsets[0];
+-
+-        for (var i = 1; i < mobArraySize; i++)
++        for (var i = 0; i < mobArraySize; i++)
+         {
+-            if (*(mobArrayAddress + i) == 0)
++            var source = mobPointerSnapshot[i];
++            if (source == nint.Zero)
+             {
+                 mobArray[i] = nint.Zero;
+                 continue;
+             }
+-            ReadMemory(mobDataOffsets[i], (nint)(void*)*(mobArrayAddress + i), combatantSize);
+-            mobArray[i] = mobDataOffsets[i];
+-        }
+ 
+-        refreshSemaphore.Release();
++            // SafeMemoryReader 读取失败会返回非 0（地址已失效：actor 已释放、正在过图）。
++            // 原版忽略返回值，失败时会把上一次遗留的缓冲当成新数据交出去；这里当作该 actor 不存在。
++            mobArray[i] = ReadMemory(mobDataOffsets[i], source, combatantSize) == 0
++                ? mobDataOffsets[i]
++                : nint.Zero;
++        }
+     }
+ 
+     private void ScanMemory(CancellationToken token)
+@@ -314,6 +362,17 @@ public partial class FfxivActPluginWrapper : IDisposable
+             try
+             {
+                 refreshSemaphore.Wait(token);
++
++                try
++                {
++                    ScanMobArray();
++                }
++                finally
++                {
++                    // 快照读完才放行主线程发布下一份，否则主线程会在读取途中把它覆盖掉。
++                    Volatile.Write(ref refreshPending, 0);
++                }
++
+                 serverTimeProcessor.ServerTime = GameServerTime.CurrentServerTime;
+ 
+                 var zoneId = zoneMapProcessor.ZoneID;

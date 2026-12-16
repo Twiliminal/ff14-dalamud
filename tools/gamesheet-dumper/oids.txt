@@ -1,0 +1,33 @@
+2012985  6
+2012985 agave plant 37
+2012985 bluish rock 25
+2012985 composite rock 21
+2012985 coral formation 20
+2012985 cotton plant 22
+2012985 crystal-banded rock 19
+2012985 glowing fungus 19
+2012985 island apple tree 18
+2012985 island crystal cluster 8
+2012985 large shell 16
+2012985 lightly gnawed pumpkin 20
+2012985 mahogany tree 40
+2012985 mound of dirt 32
+2012985 multicolored isleblooms 8
+2012985 palm tree 21
+2012985 partially consumed cabbage 12
+2012985 quartz formation 31
+2012985 rough black rock 33
+2012985 seaweed tangle 35
+2012985 smooth white rock 39
+2012985 speckled rock 24
+2012985 stalagmite 40
+2012985 submerged sand 32
+2012985 sugarcane 54
+2012985 tualong tree 27
+2012985 wild parsnip 20
+2012985 wild popoto 14
+2012985 yellowish rock 14
+2013159 fraises exotiques 5
+2013159 parcelle 5
+2013159 épis de blé exotique 5
+2013159 épis de maïs exotique 5

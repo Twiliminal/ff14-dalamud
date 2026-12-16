@@ -1,0 +1,764 @@
+## MJIItemPouch
+0: {Item=#37551 Category=#1 Crop=#0 Unknown0=1}
+1: {Item=#37552 Category=#1 Crop=#0 Unknown0=11}
+2: {Item=#37553 Category=#1 Crop=#0 Unknown0=2}
+3: {Item=#37554 Category=#1 Crop=#0 Unknown0=3}
+4: {Item=#37555 Category=#1 Crop=#0 Unknown0=4}
+5: {Item=#37556 Category=#1 Crop=#0 Unknown0=5}
+6: {Item=#37557 Category=#1 Crop=#0 Unknown0=6}
+7: {Item=#37558 Category=#1 Crop=#0 Unknown0=7}
+8: {Item=#37559 Category=#1 Crop=#0 Unknown0=8}
+9: {Item=#37560 Category=#1 Crop=#0 Unknown0=12}
+10: {Item=#37561 Category=#1 Crop=#0 Unknown0=13}
+11: {Item=#37562 Category=#1 Crop=#0 Unknown0=9}
+12: {Item=#37563 Category=#1 Crop=#0 Unknown0=10}
+13: {Item=#37564 Category=#1 Crop=#0 Unknown0=14}
+14: {Item=#37565 Category=#1 Crop=#0 Unknown0=15}
+15: {Item=#37566 Category=#1 Crop=#0 Unknown0=16}
+16: {Item=#37567 Category=#1 Crop=#0 Unknown0=19}
+17: {Item=#37568 Category=#1 Crop=#0 Unknown0=20}
+18: {Item=#37569 Category=#1 Crop=#0 Unknown0=21}
+19: {Item=#37570 Category=#1 Crop=#0 Unknown0=17}
+20: {Item=#37571 Category=#1 Crop=#0 Unknown0=18}
+21: {Item=#37572 Category=#1 Crop=#0 Unknown0=25}
+22: {Item=#37573 Category=#1 Crop=#0 Unknown0=26}
+23: {Item=#37574 Category=#1 Crop=#0 Unknown0=27}
+24: {Item=#37575 Category=#1 Crop=#0 Unknown0=22}
+25: {Item=#37576 Category=#1 Crop=#0 Unknown0=23}
+26: {Item=#37577 Category=#1 Crop=#0 Unknown0=24}
+27: {Item=#37578 Category=#1 Crop=#0 Unknown0=100}
+28: {Item=#37579 Category=#1 Crop=#0 Unknown0=101}
+29: {Item=#37580 Category=#1 Crop=#0 Unknown0=102}
+30: {Item=#37581 Category=#1 Crop=#0 Unknown0=103}
+31: {Item=#37582 Category=#1 Crop=#0 Unknown0=104}
+32: {Item=#37583 Category=#3 Crop=#1 Unknown0=120}
+33: {Item=#37584 Category=#3 Crop=#2 Unknown0=121}
+34: {Item=#37585 Category=#3 Crop=#3 Unknown0=122}
+35: {Item=#37586 Category=#3 Crop=#4 Unknown0=123}
+36: {Item=#37587 Category=#3 Crop=#5 Unknown0=124}
+37: {Item=#37588 Category=#3 Crop=#6 Unknown0=125}
+38: {Item=#37589 Category=#3 Crop=#7 Unknown0=126}
+39: {Item=#37590 Category=#3 Crop=#8 Unknown0=127}
+40: {Item=#37591 Category=#3 Crop=#9 Unknown0=128}
+41: {Item=#37592 Category=#3 Crop=#10 Unknown0=129}
+42: {Item=#37593 Category=#4 Crop=#0 Unknown0=150}
+43: {Item=#37594 Category=#4 Crop=#0 Unknown0=151}
+44: {Item=#37595 Category=#4 Crop=#0 Unknown0=152}
+45: {Item=#37596 Category=#4 Crop=#0 Unknown0=153}
+46: {Item=#37597 Category=#4 Crop=#0 Unknown0=154}
+47: {Item=#37598 Category=#4 Crop=#0 Unknown0=155}
+48: {Item=#37599 Category=#4 Crop=#0 Unknown0=156}
+49: {Item=#37600 Category=#4 Crop=#0 Unknown0=157}
+50: {Item=#37601 Category=#4 Crop=#0 Unknown0=158}
+51: {Item=#37602 Category=#4 Crop=#0 Unknown0=159}
+52: {Item=#37603 Category=#5 Crop=#0 Unknown0=200}
+53: {Item=#37604 Category=#5 Crop=#0 Unknown0=201}
+54: {Item=#37605 Category=#5 Crop=#0 Unknown0=202}
+55: {Item=#37606 Category=#5 Crop=#0 Unknown0=203}
+56: {Item=#37607 Category=#5 Crop=#0 Unknown0=204}
+57: {Item=#37608 Category=#5 Crop=#0 Unknown0=205}
+58: {Item=#37609 Category=#5 Crop=#0 Unknown0=206}
+59: {Item=#37610 Category=#5 Crop=#0 Unknown0=207}
+60: {Item=#37611 Category=#5 Crop=#0 Unknown0=208}
+61: {Item=#37612 Category=#6 Crop=#0 Unknown0=209}
+62: {Item=#37613 Category=#6 Crop=#0 Unknown0=210}
+63: {Item=#37614 Category=#6 Crop=#0 Unknown0=211}
+64: {Item=#37615 Category=#7 Crop=#0 Unknown0=212}
+65: {Item=#37616 Category=#7 Crop=#0 Unknown0=213}
+66: {Item=#37617 Category=#7 Crop=#0 Unknown0=214}
+67: {Item=#39224 Category=#1 Crop=#0 Unknown0=29}
+68: {Item=#39225 Category=#1 Crop=#0 Unknown0=30}
+69: {Item=#39226 Category=#1 Crop=#0 Unknown0=31}
+70: {Item=#39227 Category=#1 Crop=#0 Unknown0=32}
+71: {Item=#39228 Category=#1 Crop=#0 Unknown0=28}
+72: {Item=#39229 Category=#3 Crop=#11 Unknown0=130}
+73: {Item=#39230 Category=#3 Crop=#12 Unknown0=131}
+74: {Item=#39231 Category=#4 Crop=#0 Unknown0=160}
+75: {Item=#39232 Category=#4 Crop=#0 Unknown0=161}
+76: {Item=#39887 Category=#1 Crop=#0 Unknown0=33}
+77: {Item=#39888 Category=#1 Crop=#0 Unknown0=36}
+78: {Item=#39889 Category=#1 Crop=#0 Unknown0=34}
+79: {Item=#39890 Category=#1 Crop=#0 Unknown0=37}
+80: {Item=#39891 Category=#1 Crop=#0 Unknown0=38}
+81: {Item=#39892 Category=#1 Crop=#0 Unknown0=35}
+82: {Item=#39893 Category=#1 Crop=#0 Unknown0=39}
+83: {Item=#39894 Category=#1 Crop=#0 Unknown0=105}
+84: {Item=#39895 Category=#3 Crop=#13 Unknown0=132}
+85: {Item=#39896 Category=#3 Crop=#14 Unknown0=133}
+86: {Item=#39897 Category=#3 Crop=#15 Unknown0=134}
+87: {Item=#39898 Category=#3 Crop=#16 Unknown0=135}
+88: {Item=#39899 Category=#4 Crop=#0 Unknown0=162}
+89: {Item=#39900 Category=#4 Crop=#0 Unknown0=163}
+90: {Item=#39901 Category=#4 Crop=#0 Unknown0=164}
+91: {Item=#39902 Category=#4 Crop=#0 Unknown0=165}
+92: {Item=#41630 Category=#1 Crop=#0 Unknown0=40}
+93: {Item=#41631 Category=#1 Crop=#0 Unknown0=41}
+94: {Item=#41632 Category=#1 Crop=#0 Unknown0=42}
+95: {Item=#41633 Category=#1 Crop=#0 Unknown0=43}
+96: {Item=#41634 Category=#1 Crop=#0 Unknown0=44}
+97: {Item=#41639 Category=#3 Crop=#17 Unknown0=136}
+98: {Item=#41640 Category=#3 Crop=#18 Unknown0=137}
+99: {Item=#41641 Category=#3 Crop=#19 Unknown0=138}
+100: {Item=#41642 Category=#3 Crop=#20 Unknown0=139}
+101: {Item=#41635 Category=#4 Crop=#0 Unknown0=166}
+102: {Item=#41636 Category=#4 Crop=#0 Unknown0=167}
+103: {Item=#41637 Category=#4 Crop=#0 Unknown0=168}
+104: {Item=#41638 Category=#4 Crop=#0 Unknown0=169}
+105: {Item=#41643 Category=#7 Crop=#0 Unknown0=215}
+106: {Item=#41644 Category=#7 Crop=#0 Unknown0=216}
+107: {Item=#41645 Category=#7 Crop=#0 Unknown0=217}
+108: {Item=#41668 Category=#10 Crop=#0 Unknown0=255}
+## MJIGatheringItem
+0: {Radius=0 X=0 Y=0 Unknown0=0 Unknown1=0 Item=#0 Sort=0}
+1: {Radius=100 X=20 Y=0 Unknown0=0 Unknown1=0 Item=#37551 Sort=0}
+2: {Radius=100 X=194 Y=72 Unknown0=1 Unknown1=0 Item=#37552 Sort=21}
+3: {Radius=100 X=215 Y=82 Unknown0=0 Unknown1=0 Item=#37553 Sort=6}
+4: {Radius=80 X=-22 Y=-46 Unknown0=0 Unknown1=0 Item=#37554 Sort=8}
+5: {Radius=150 X=-58 Y=-694 Unknown0=0 Unknown1=0 Item=#37555 Sort=9}
+6: {Radius=100 X=765 Y=16 Unknown0=0 Unknown1=0 Item=#37556 Sort=10}
+7: {Radius=100 X=765 Y=16 Unknown0=0 Unknown1=0 Item=#37557 Sort=11}
+8: {Radius=100 X=-248 Y=-592 Unknown0=0 Unknown1=0 Item=#37558 Sort=2}
+9: {Radius=75 X=236 Y=88 Unknown0=0 Unknown1=0 Item=#37559 Sort=5}
+10: {Radius=100 X=215 Y=82 Unknown0=1 Unknown1=0 Item=#37560 Sort=23}
+11: {Radius=100 X=20 Y=0 Unknown0=1 Unknown1=0 Item=#37561 Sort=24}
+12: {Radius=100 X=194 Y=72 Unknown0=0 Unknown1=0 Item=#37562 Sort=1}
+13: {Radius=100 X=144 Y=11 Unknown0=0 Unknown1=0 Item=#37563 Sort=7}
+14: {Radius=80 X=619 Y=213 Unknown0=2 Unknown1=0 Item=#37564 Sort=42}
+15: {Radius=80 X=-22 Y=-46 Unknown0=2 Unknown1=0 Item=#37565 Sort=41}
+16: {Radius=75 X=685 Y=-156 Unknown0=2 Unknown1=0 Item=#37566 Sort=43}
+17: {Radius=75 X=-9 Y=-344 Unknown0=4 Unknown1=0 Item=#37567 Sort=81}
+18: {Radius=75 X=476 Y=246 Unknown0=4 Unknown1=0 Item=#37568 Sort=82}
+19: {Radius=100 X=556 Y=-11 Unknown0=4 Unknown1=0 Item=#37569 Sort=83}
+20: {Radius=75 X=236 Y=89 Unknown0=3 Unknown1=0 Item=#37570 Sort=61}
+21: {Radius=75 X=12 Y=-140 Unknown0=3 Unknown1=0 Item=#37571 Sort=62}
+22: {Radius=100 X=489 Y=-249 Unknown0=6 Unknown1=0 Item=#37572 Sort=121}
+23: {Radius=200 X=392 Y=-360 Unknown0=6 Unknown1=0 Item=#37573 Sort=123}
+24: {Radius=125 X=603 Y=-667 Unknown0=6 Unknown1=0 Item=#37574 Sort=122}
+25: {Radius=150 X=-58 Y=-694 Unknown0=5 Unknown1=0 Item=#37575 Sort=101}
+26: {Radius=100 X=765 Y=16 Unknown0=5 Unknown1=0 Item=#37576 Sort=102}
+27: {Radius=100 X=765 Y=16 Unknown0=5 Unknown1=0 Item=#37577 Sort=103}
+28: {Radius=100 X=-248 Y=-592 Unknown0=3 Unknown1=0 Item=#37583 Sort=63}
+29: {Radius=75 X=-25 Y=-198 Unknown0=0 Unknown1=0 Item=#37584 Sort=3}
+30: {Radius=100 X=-224 Y=-460 Unknown0=3 Unknown1=0 Item=#37591 Sort=64}
+31: {Radius=75 X=35 Y=110 Unknown0=0 Unknown1=0 Item=#37586 Sort=4}
+32: {Radius=100 X=215 Y=82 Unknown0=7 Unknown1=0 Item=#39224 Sort=140}
+33: {Radius=100 X=20 Y=0 Unknown0=7 Unknown1=0 Item=#39225 Sort=141}
+34: {Radius=100 X=194 Y=72 Unknown0=7 Unknown1=0 Item=#39226 Sort=142}
+35: {Radius=100 X=144 Y=11 Unknown0=7 Unknown1=0 Item=#39227 Sort=143}
+36: {Radius=75 X=194 Y=-384 Unknown0=0 Unknown1=0 Item=#39228 Sort=130}
+37: {Radius=80 X=405 Y=-238 Unknown0=2 Unknown1=1 Item=#39887 Sort=151}
+38: {Radius=80 X=405 Y=-238 Unknown0=8 Unknown1=1 Item=#39888 Sort=155}
+39: {Radius=80 X=458 Y=-370 Unknown0=0 Unknown1=1 Item=#39889 Sort=150}
+40: {Radius=80 X=-22 Y=-46 Unknown0=8 Unknown1=0 Item=#39890 Sort=153}
+41: {Radius=80 X=619 Y=213 Unknown0=8 Unknown1=0 Item=#39891 Sort=154}
+42: {Radius=80 X=304 Y=-269 Unknown0=2 Unknown1=1 Item=#39892 Sort=152}
+43: {Radius=80 X=304 Y=-269 Unknown0=8 Unknown1=1 Item=#39893 Sort=156}
+44: {Radius=100 X=489 Y=-249 Unknown0=9 Unknown1=0 Item=#41630 Sort=161}
+45: {Radius=75 X=276 Y=-133 Unknown0=6 Unknown1=1 Item=#41631 Sort=160}
+46: {Radius=75 X=276 Y=-133 Unknown0=9 Unknown1=1 Item=#41632 Sort=162}
+47: {Radius=75 X=276 Y=-133 Unknown0=0 Unknown1=1 Item=#41633 Sort=163}
+48: {Radius=75 X=276 Y=-133 Unknown0=10 Unknown1=1 Item=#41634 Sort=164}
+## MJIGatheringObject
+0: {MapIcon=0 Unknown0=0 Name=#0 SGB=#25422 Unknown1=0}
+1: {MapIcon=63963 Unknown0=2 Name=#2013171 SGB=#30825 Unknown1=0}
+2: {MapIcon=63963 Unknown0=2 Name=#2013172 SGB=#30826 Unknown1=0}
+3: {MapIcon=63964 Unknown0=1 Name=#2013173 SGB=#30164 Unknown1=0}
+4: {MapIcon=63964 Unknown0=1 Name=#2013174 SGB=#30165 Unknown1=0}
+5: {MapIcon=63964 Unknown0=1 Name=#2013175 SGB=#30167 Unknown1=0}
+6: {MapIcon=63964 Unknown0=1 Name=#2013176 SGB=#30166 Unknown1=0}
+7: {MapIcon=63965 Unknown0=8 Name=#2013177 SGB=#30933 Unknown1=0}
+8: {MapIcon=63965 Unknown0=8 Name=#2013178 SGB=#30934 Unknown1=0}
+9: {MapIcon=63965 Unknown0=8 Name=#2013179 SGB=#30935 Unknown1=0}
+10: {MapIcon=63966 Unknown0=4 Name=#2013180 SGB=#30936 Unknown1=0}
+11: {MapIcon=63963 Unknown0=2 Name=#2013181 SGB=#30937 Unknown1=0}
+12: {MapIcon=63963 Unknown0=2 Name=#2013182 SGB=#30938 Unknown1=0}
+13: {MapIcon=63966 Unknown0=4 Name=#2013183 SGB=#30939 Unknown1=0}
+14: {MapIcon=63963 Unknown0=2 Name=#2013184 SGB=#31139 Unknown1=0}
+15: {MapIcon=63963 Unknown0=2 Name=#2013185 SGB=#31181 Unknown1=0}
+16: {MapIcon=63963 Unknown0=2 Name=#2013186 SGB=#31165 Unknown1=0}
+17: {MapIcon=63967 Unknown0=16 Name=#2013187 SGB=#30168 Unknown1=0}
+18: {MapIcon=63967 Unknown0=16 Name=#2013188 SGB=#30848 Unknown1=0}
+19: {MapIcon=63967 Unknown0=16 Name=#2013189 SGB=#30849 Unknown1=0}
+20: {MapIcon=63965 Unknown0=8 Name=#2013190 SGB=#31232 Unknown1=0}
+21: {MapIcon=63965 Unknown0=8 Name=#2013191 SGB=#31230 Unknown1=0}
+22: {MapIcon=63965 Unknown0=8 Name=#2013192 SGB=#31231 Unknown1=0}
+23: {MapIcon=63963 Unknown0=2 Name=#2013300 SGB=#32347 Unknown1=0}
+24: {MapIcon=63963 Unknown0=2 Name=#2013375 SGB=#33270 Unknown1=35}
+25: {MapIcon=63965 Unknown0=8 Name=#2013376 SGB=#33271 Unknown1=35}
+26: {MapIcon=63965 Unknown0=8 Name=#2013377 SGB=#33273 Unknown1=35}
+27: {MapIcon=63965 Unknown0=8 Name=#2013523 SGB=#35296 Unknown1=42}
+28: {MapIcon=63965 Unknown0=8 Name=#2013524 SGB=#35298 Unknown1=42}
+## MJIGathering
+0: {GatheringObject=#4}
+1: {GatheringObject=#4}
+2: {GatheringObject=#4}
+3: {GatheringObject=#4}
+4: {GatheringObject=#4}
+5: {GatheringObject=#4}
+6: {GatheringObject=#4}
+7: {GatheringObject=#4}
+8: {GatheringObject=#4}
+9: {GatheringObject=#4}
+10: {GatheringObject=#4}
+11: {GatheringObject=#4}
+12: {GatheringObject=#4}
+13: {GatheringObject=#4}
+14: {GatheringObject=#4}
+15: {GatheringObject=#4}
+16: {GatheringObject=#4}
+17: {GatheringObject=#4}
+18: {GatheringObject=#4}
+19: {GatheringObject=#4}
+20: {GatheringObject=#3}
+21: {GatheringObject=#3}
+22: {GatheringObject=#3}
+23: {GatheringObject=#3}
+24: {GatheringObject=#3}
+25: {GatheringObject=#3}
+26: {GatheringObject=#3}
+27: {GatheringObject=#3}
+28: {GatheringObject=#3}
+29: {GatheringObject=#3}
+30: {GatheringObject=#3}
+31: {GatheringObject=#3}
+32: {GatheringObject=#3}
+33: {GatheringObject=#3}
+34: {GatheringObject=#3}
+35: {GatheringObject=#3}
+36: {GatheringObject=#3}
+37: {GatheringObject=#3}
+38: {GatheringObject=#3}
+39: {GatheringObject=#3}
+40: {GatheringObject=#5}
+41: {GatheringObject=#5}
+42: {GatheringObject=#5}
+43: {GatheringObject=#5}
+44: {GatheringObject=#5}
+45: {GatheringObject=#5}
+46: {GatheringObject=#5}
+47: {GatheringObject=#5}
+48: {GatheringObject=#5}
+49: {GatheringObject=#5}
+50: {GatheringObject=#5}
+51: {GatheringObject=#5}
+52: {GatheringObject=#5}
+53: {GatheringObject=#5}
+54: {GatheringObject=#5}
+55: {GatheringObject=#5}
+56: {GatheringObject=#5}
+57: {GatheringObject=#5}
+58: {GatheringObject=#5}
+59: {GatheringObject=#5}
+60: {GatheringObject=#6}
+61: {GatheringObject=#6}
+62: {GatheringObject=#6}
+63: {GatheringObject=#6}
+64: {GatheringObject=#6}
+65: {GatheringObject=#6}
+66: {GatheringObject=#6}
+67: {GatheringObject=#6}
+68: {GatheringObject=#6}
+69: {GatheringObject=#6}
+70: {GatheringObject=#6}
+71: {GatheringObject=#6}
+72: {GatheringObject=#6}
+73: {GatheringObject=#6}
+74: {GatheringObject=#6}
+75: {GatheringObject=#6}
+76: {GatheringObject=#6}
+77: {GatheringObject=#6}
+78: {GatheringObject=#6}
+79: {GatheringObject=#6}
+80: {GatheringObject=#1}
+81: {GatheringObject=#1}
+82: {GatheringObject=#1}
+83: {GatheringObject=#1}
+84: {GatheringObject=#1}
+85: {GatheringObject=#1}
+86: {GatheringObject=#1}
+87: {GatheringObject=#1}
+88: {GatheringObject=#1}
+89: {GatheringObject=#1}
+90: {GatheringObject=#7}
+91: {GatheringObject=#7}
+92: {GatheringObject=#7}
+93: {GatheringObject=#7}
+94: {GatheringObject=#7}
+95: {GatheringObject=#7}
+96: {GatheringObject=#7}
+97: {GatheringObject=#7}
+98: {GatheringObject=#7}
+99: {GatheringObject=#7}
+100: {GatheringObject=#7}
+101: {GatheringObject=#7}
+102: {GatheringObject=#7}
+103: {GatheringObject=#7}
+104: {GatheringObject=#7}
+105: {GatheringObject=#7}
+106: {GatheringObject=#7}
+107: {GatheringObject=#7}
+108: {GatheringObject=#7}
+109: {GatheringObject=#7}
+110: {GatheringObject=#8}
+111: {GatheringObject=#8}
+112: {GatheringObject=#8}
+113: {GatheringObject=#8}
+114: {GatheringObject=#8}
+115: {GatheringObject=#8}
+116: {GatheringObject=#8}
+117: {GatheringObject=#8}
+118: {GatheringObject=#8}
+119: {GatheringObject=#8}
+120: {GatheringObject=#8}
+121: {GatheringObject=#8}
+122: {GatheringObject=#8}
+123: {GatheringObject=#8}
+124: {GatheringObject=#8}
+125: {GatheringObject=#8}
+126: {GatheringObject=#8}
+127: {GatheringObject=#8}
+128: {GatheringObject=#8}
+129: {GatheringObject=#8}
+130: {GatheringObject=#9}
+131: {GatheringObject=#9}
+132: {GatheringObject=#9}
+133: {GatheringObject=#9}
+134: {GatheringObject=#9}
+135: {GatheringObject=#9}
+136: {GatheringObject=#9}
+137: {GatheringObject=#9}
+138: {GatheringObject=#9}
+139: {GatheringObject=#9}
+140: {GatheringObject=#11}
+141: {GatheringObject=#11}
+142: {GatheringObject=#11}
+143: {GatheringObject=#11}
+144: {GatheringObject=#11}
+145: {GatheringObject=#11}
+146: {GatheringObject=#11}
+147: {GatheringObject=#11}
+148: {GatheringObject=#11}
+149: {GatheringObject=#11}
+150: {GatheringObject=#11}
+151: {GatheringObject=#11}
+152: {GatheringObject=#11}
+153: {GatheringObject=#11}
+154: {GatheringObject=#11}
+155: {GatheringObject=#11}
+156: {GatheringObject=#11}
+157: {GatheringObject=#11}
+158: {GatheringObject=#11}
+159: {GatheringObject=#11}
+160: {GatheringObject=#12}
+161: {GatheringObject=#12}
+162: {GatheringObject=#12}
+163: {GatheringObject=#12}
+164: {GatheringObject=#12}
+165: {GatheringObject=#12}
+166: {GatheringObject=#12}
+167: {GatheringObject=#12}
+168: {GatheringObject=#12}
+169: {GatheringObject=#12}
+170: {GatheringObject=#12}
+171: {GatheringObject=#12}
+172: {GatheringObject=#12}
+173: {GatheringObject=#12}
+174: {GatheringObject=#12}
+175: {GatheringObject=#12}
+176: {GatheringObject=#12}
+177: {GatheringObject=#12}
+178: {GatheringObject=#12}
+179: {GatheringObject=#12}
+180: {GatheringObject=#15}
+181: {GatheringObject=#15}
+182: {GatheringObject=#15}
+183: {GatheringObject=#15}
+184: {GatheringObject=#15}
+185: {GatheringObject=#15}
+186: {GatheringObject=#15}
+187: {GatheringObject=#15}
+188: {GatheringObject=#15}
+189: {GatheringObject=#15}
+190: {GatheringObject=#15}
+191: {GatheringObject=#15}
+192: {GatheringObject=#15}
+193: {GatheringObject=#15}
+194: {GatheringObject=#15}
+195: {GatheringObject=#15}
+196: {GatheringObject=#15}
+197: {GatheringObject=#15}
+198: {GatheringObject=#15}
+199: {GatheringObject=#15}
+200: {GatheringObject=#13}
+201: {GatheringObject=#13}
+202: {GatheringObject=#13}
+203: {GatheringObject=#13}
+204: {GatheringObject=#13}
+205: {GatheringObject=#13}
+206: {GatheringObject=#13}
+207: {GatheringObject=#13}
+208: {GatheringObject=#13}
+209: {GatheringObject=#13}
+210: {GatheringObject=#13}
+211: {GatheringObject=#13}
+212: {GatheringObject=#13}
+213: {GatheringObject=#14}
+214: {GatheringObject=#14}
+215: {GatheringObject=#14}
+216: {GatheringObject=#14}
+217: {GatheringObject=#14}
+218: {GatheringObject=#14}
+219: {GatheringObject=#14}
+220: {GatheringObject=#14}
+221: {GatheringObject=#14}
+222: {GatheringObject=#14}
+223: {GatheringObject=#14}
+224: {GatheringObject=#14}
+225: {GatheringObject=#14}
+226: {GatheringObject=#14}
+227: {GatheringObject=#17}
+228: {GatheringObject=#17}
+229: {GatheringObject=#17}
+230: {GatheringObject=#17}
+231: {GatheringObject=#17}
+232: {GatheringObject=#17}
+233: {GatheringObject=#17}
+234: {GatheringObject=#17}
+235: {GatheringObject=#18}
+236: {GatheringObject=#18}
+237: {GatheringObject=#18}
+238: {GatheringObject=#18}
+239: {GatheringObject=#18}
+240: {GatheringObject=#18}
+241: {GatheringObject=#18}
+242: {GatheringObject=#18}
+243: {GatheringObject=#18}
+244: {GatheringObject=#18}
+245: {GatheringObject=#18}
+246: {GatheringObject=#18}
+247: {GatheringObject=#18}
+248: {GatheringObject=#18}
+249: {GatheringObject=#18}
+250: {GatheringObject=#19}
+251: {GatheringObject=#19}
+252: {GatheringObject=#19}
+253: {GatheringObject=#19}
+254: {GatheringObject=#19}
+255: {GatheringObject=#19}
+256: {GatheringObject=#19}
+257: {GatheringObject=#19}
+258: {GatheringObject=#20}
+259: {GatheringObject=#20}
+260: {GatheringObject=#20}
+261: {GatheringObject=#20}
+262: {GatheringObject=#20}
+263: {GatheringObject=#20}
+264: {GatheringObject=#20}
+265: {GatheringObject=#20}
+266: {GatheringObject=#20}
+267: {GatheringObject=#20}
+268: {GatheringObject=#20}
+269: {GatheringObject=#20}
+270: {GatheringObject=#20}
+271: {GatheringObject=#20}
+272: {GatheringObject=#21}
+273: {GatheringObject=#21}
+274: {GatheringObject=#21}
+275: {GatheringObject=#21}
+276: {GatheringObject=#21}
+277: {GatheringObject=#21}
+278: {GatheringObject=#21}
+279: {GatheringObject=#21}
+280: {GatheringObject=#21}
+281: {GatheringObject=#21}
+282: {GatheringObject=#21}
+283: {GatheringObject=#21}
+284: {GatheringObject=#21}
+285: {GatheringObject=#21}
+286: {GatheringObject=#22}
+287: {GatheringObject=#22}
+288: {GatheringObject=#22}
+289: {GatheringObject=#22}
+290: {GatheringObject=#22}
+291: {GatheringObject=#22}
+292: {GatheringObject=#22}
+293: {GatheringObject=#22}
+294: {GatheringObject=#22}
+295: {GatheringObject=#22}
+296: {GatheringObject=#22}
+297: {GatheringObject=#22}
+298: {GatheringObject=#10}
+299: {GatheringObject=#10}
+300: {GatheringObject=#10}
+301: {GatheringObject=#10}
+302: {GatheringObject=#10}
+303: {GatheringObject=#10}
+304: {GatheringObject=#10}
+305: {GatheringObject=#10}
+306: {GatheringObject=#10}
+307: {GatheringObject=#10}
+308: {GatheringObject=#10}
+309: {GatheringObject=#10}
+310: {GatheringObject=#10}
+311: {GatheringObject=#10}
+312: {GatheringObject=#10}
+313: {GatheringObject=#16}
+314: {GatheringObject=#16}
+315: {GatheringObject=#16}
+316: {GatheringObject=#16}
+317: {GatheringObject=#16}
+318: {GatheringObject=#16}
+319: {GatheringObject=#16}
+320: {GatheringObject=#16}
+321: {GatheringObject=#16}
+322: {GatheringObject=#16}
+323: {GatheringObject=#16}
+324: {GatheringObject=#16}
+325: {GatheringObject=#16}
+326: {GatheringObject=#16}
+327: {GatheringObject=#16}
+328: {GatheringObject=#16}
+329: {GatheringObject=#16}
+330: {GatheringObject=#16}
+331: {GatheringObject=#16}
+332: {GatheringObject=#16}
+333: {GatheringObject=#2}
+334: {GatheringObject=#2}
+335: {GatheringObject=#2}
+336: {GatheringObject=#2}
+337: {GatheringObject=#2}
+338: {GatheringObject=#2}
+339: {GatheringObject=#8}
+340: {GatheringObject=#8}
+341: {GatheringObject=#8}
+342: {GatheringObject=#8}
+343: {GatheringObject=#8}
+344: {GatheringObject=#8}
+345: {GatheringObject=#8}
+346: {GatheringObject=#8}
+347: {GatheringObject=#8}
+348: {GatheringObject=#22}
+349: {GatheringObject=#22}
+350: {GatheringObject=#22}
+351: {GatheringObject=#22}
+352: {GatheringObject=#22}
+353: {GatheringObject=#22}
+354: {GatheringObject=#22}
+355: {GatheringObject=#20}
+356: {GatheringObject=#20}
+357: {GatheringObject=#20}
+358: {GatheringObject=#20}
+359: {GatheringObject=#20}
+360: {GatheringObject=#15}
+361: {GatheringObject=#15}
+362: {GatheringObject=#15}
+363: {GatheringObject=#15}
+364: {GatheringObject=#15}
+365: {GatheringObject=#15}
+366: {GatheringObject=#15}
+367: {GatheringObject=#15}
+368: {GatheringObject=#15}
+369: {GatheringObject=#15}
+370: {GatheringObject=#3}
+371: {GatheringObject=#3}
+372: {GatheringObject=#3}
+373: {GatheringObject=#3}
+374: {GatheringObject=#3}
+375: {GatheringObject=#3}
+376: {GatheringObject=#3}
+377: {GatheringObject=#3}
+378: {GatheringObject=#3}
+379: {GatheringObject=#3}
+380: {GatheringObject=#3}
+381: {GatheringObject=#3}
+382: {GatheringObject=#3}
+383: {GatheringObject=#3}
+384: {GatheringObject=#3}
+385: {GatheringObject=#14}
+386: {GatheringObject=#14}
+387: {GatheringObject=#14}
+388: {GatheringObject=#16}
+389: {GatheringObject=#16}
+390: {GatheringObject=#16}
+391: {GatheringObject=#16}
+392: {GatheringObject=#16}
+393: {GatheringObject=#16}
+394: {GatheringObject=#16}
+395: {GatheringObject=#16}
+396: {GatheringObject=#16}
+397: {GatheringObject=#16}
+398: {GatheringObject=#16}
+399: {GatheringObject=#16}
+400: {GatheringObject=#16}
+401: {GatheringObject=#16}
+402: {GatheringObject=#12}
+403: {GatheringObject=#12}
+404: {GatheringObject=#12}
+405: {GatheringObject=#12}
+406: {GatheringObject=#12}
+407: {GatheringObject=#4}
+408: {GatheringObject=#4}
+409: {GatheringObject=#4}
+410: {GatheringObject=#4}
+411: {GatheringObject=#4}
+412: {GatheringObject=#6}
+413: {GatheringObject=#10}
+414: {GatheringObject=#10}
+415: {GatheringObject=#13}
+416: {GatheringObject=#13}
+417: {GatheringObject=#13}
+418: {GatheringObject=#13}
+419: {GatheringObject=#23}
+420: {GatheringObject=#23}
+421: {GatheringObject=#23}
+422: {GatheringObject=#23}
+423: {GatheringObject=#23}
+424: {GatheringObject=#23}
+425: {GatheringObject=#23}
+426: {GatheringObject=#23}
+427: {GatheringObject=#23}
+428: {GatheringObject=#23}
+429: {GatheringObject=#23}
+430: {GatheringObject=#24}
+431: {GatheringObject=#24}
+432: {GatheringObject=#24}
+433: {GatheringObject=#24}
+434: {GatheringObject=#24}
+435: {GatheringObject=#24}
+436: {GatheringObject=#24}
+437: {GatheringObject=#24}
+438: {GatheringObject=#24}
+439: {GatheringObject=#24}
+440: {GatheringObject=#24}
+441: {GatheringObject=#24}
+442: {GatheringObject=#25}
+443: {GatheringObject=#25}
+444: {GatheringObject=#25}
+445: {GatheringObject=#25}
+446: {GatheringObject=#25}
+447: {GatheringObject=#25}
+448: {GatheringObject=#25}
+449: {GatheringObject=#26}
+450: {GatheringObject=#26}
+451: {GatheringObject=#26}
+452: {GatheringObject=#26}
+453: {GatheringObject=#26}
+454: {GatheringObject=#26}
+455: {GatheringObject=#26}
+456: {GatheringObject=#26}
+457: {GatheringObject=#26}
+458: {GatheringObject=#26}
+459: {GatheringObject=#25}
+460: {GatheringObject=#25}
+461: {GatheringObject=#25}
+462: {GatheringObject=#24}
+463: {GatheringObject=#24}
+464: {GatheringObject=#24}
+465: {GatheringObject=#24}
+466: {GatheringObject=#25}
+467: {GatheringObject=#25}
+468: {GatheringObject=#25}
+469: {GatheringObject=#25}
+470: {GatheringObject=#25}
+471: {GatheringObject=#25}
+472: {GatheringObject=#25}
+473: {GatheringObject=#27}
+474: {GatheringObject=#27}
+475: {GatheringObject=#27}
+476: {GatheringObject=#27}
+477: {GatheringObject=#27}
+478: {GatheringObject=#27}
+479: {GatheringObject=#28}
+480: {GatheringObject=#28}
+481: {GatheringObject=#28}
+482: {GatheringObject=#28}
+483: {GatheringObject=#27}
+## MJIRecipe
+0: {LogMessage=#9904 KeyItem=#1 ItemPouch=#0 Yield=1 Material=[#3,#4,#21,#0,#0] Amount=[2,2,3,0,0] Order=20}
+1: {LogMessage=#9905 KeyItem=#2 ItemPouch=#0 Yield=1 Material=[#4,#7,#9,#0,#0] Amount=[3,2,4,0,0] Order=21}
+2: {LogMessage=#9906 KeyItem=#3 ItemPouch=#0 Yield=1 Material=[#7,#9,#11,#0,#0] Amount=[3,3,4,0,0] Order=22}
+3: {LogMessage=#9907 KeyItem=#4 ItemPouch=#0 Yield=1 Material=[#7,#16,#11,#0,#0] Amount=[3,3,4,0,0] Order=23}
+4: {LogMessage=#9908 KeyItem=#5 ItemPouch=#0 Yield=1 Material=[#7,#11,#12,#13,#0] Amount=[3,3,3,3,0] Order=24}
+5: {LogMessage=#9909 KeyItem=#6 ItemPouch=#0 Yield=1 Material=[#7,#11,#12,#17,#0] Amount=[3,4,4,3,0] Order=25}
+6: {LogMessage=#9910 KeyItem=#7 ItemPouch=#0 Yield=1 Material=[#8,#11,#12,#13,#0] Amount=[6,6,6,6,0] Order=40}
+7: {LogMessage=#9911 KeyItem=#8 ItemPouch=#0 Yield=1 Material=[#7,#11,#12,#21,#0] Amount=[6,6,6,6,0] Order=41}
+8: {LogMessage=#9912 KeyItem=#0 ItemPouch=#61 Yield=3 Material=[#2,#0,#0,#0,#0] Amount=[3,0,0,0,0] Order=1}
+9: {LogMessage=#9913 KeyItem=#0 ItemPouch=#62 Yield=3 Material=[#1,#0,#0,#0,#0] Amount=[2,0,0,0,0] Order=2}
+10: {LogMessage=#9914 KeyItem=#0 ItemPouch=#63 Yield=3 Material=[#1,#1,#0,#0,#0] Amount=[2,2,0,0,0] Order=3}
+11: {LogMessage=#9915 KeyItem=#0 ItemPouch=#64 Yield=1 Material=[#3,#9,#0,#0,#0] Amount=[1,2,0,0,0] Order=10}
+12: {LogMessage=#9916 KeyItem=#0 ItemPouch=#65 Yield=1 Material=[#13,#11,#0,#0,#0] Amount=[3,1,0,0,0] Order=11}
+13: {LogMessage=#9917 KeyItem=#0 ItemPouch=#66 Yield=1 Material=[#5,#10,#14,#0,#0] Amount=[2,1,2,0,0] Order=12}
+14: {LogMessage=#9947 KeyItem=#9 ItemPouch=#0 Yield=1 Material=[#8,#9,#11,#15,#0] Amount=[10,10,10,10,0] Order=26}
+15: {LogMessage=#9947 KeyItem=#10 ItemPouch=#0 Yield=1 Material=[#16,#12,#8,#11,#15] Amount=[10,10,10,10,10] Order=50}
+16: {LogMessage=#9947 KeyItem=#11 ItemPouch=#0 Yield=1 Material=[#17,#13,#16,#12,#7] Amount=[10,10,10,10,10] Order=51}
+17: {LogMessage=#9947 KeyItem=#12 ItemPouch=#0 Yield=1 Material=[#18,#19,#20,#13,#16] Amount=[10,10,10,10,10] Order=52}
+18: {LogMessage=#10205 KeyItem=#13 ItemPouch=#0 Yield=1 Material=[#7,#18,#19,#0,#0] Amount=[3,2,3,0,0] Order=26}
+19: {LogMessage=#10212 KeyItem=#15 ItemPouch=#0 Yield=1 Material=[#8,#18,#19,#22,#23] Amount=[10,10,10,10,10] Order=42}
+20: {LogMessage=#10211 KeyItem=#14 ItemPouch=#0 Yield=1 Material=[#7,#18,#23,#24,#0] Amount=[3,3,3,4,0] Order=27}
+21: {LogMessage=#9947 KeyItem=#16 ItemPouch=#0 Yield=1 Material=[#7,#24,#26,#25,#27] Amount=[10,10,10,10,10] Order=53}
+22: {LogMessage=#10212 KeyItem=#19 ItemPouch=#0 Yield=1 Material=[#8,#22,#23,#26,#25] Amount=[10,10,10,10,10] Order=43}
+23: {LogMessage=#10231 KeyItem=#17 ItemPouch=#0 Yield=1 Material=[#18,#22,#25,#37,#0] Amount=[3,3,4,3,0] Order=28}
+24: {LogMessage=#10232 KeyItem=#18 ItemPouch=#0 Yield=1 Material=[#24,#34,#36,#37,#0] Amount=[3,3,4,3,0] Order=29}
+25: {LogMessage=#10233 KeyItem=#0 ItemPouch=#105 Yield=1 Material=[#18,#34,#29,#30,#32] Amount=[25,25,25,25,25] Order=13}
+26: {LogMessage=#10234 KeyItem=#0 ItemPouch=#106 Yield=1 Material=[#13,#35,#28,#30,#32] Amount=[25,25,25,25,25] Order=14}
+27: {LogMessage=#10235 KeyItem=#0 ItemPouch=#107 Yield=1 Material=[#14,#37,#28,#31,#33] Amount=[25,25,25,25,25] Order=15}
+## MJIRecipeMaterial
+0: {ItemPouch=#0 Unknown0=0}
+1: {ItemPouch=#0 Unknown0=4}
+2: {ItemPouch=#1 Unknown0=0}
+3: {ItemPouch=#2 Unknown0=0}
+4: {ItemPouch=#3 Unknown0=0}
+5: {ItemPouch=#5 Unknown0=0}
+6: {ItemPouch=#7 Unknown0=0}
+7: {ItemPouch=#9 Unknown0=0}
+8: {ItemPouch=#10 Unknown0=0}
+9: {ItemPouch=#11 Unknown0=0}
+10: {ItemPouch=#12 Unknown0=0}
+11: {ItemPouch=#13 Unknown0=0}
+12: {ItemPouch=#20 Unknown0=0}
+13: {ItemPouch=#18 Unknown0=0}
+14: {ItemPouch=#26 Unknown0=0}
+15: {ItemPouch=#14 Unknown0=0}
+16: {ItemPouch=#19 Unknown0=0}
+17: {ItemPouch=#17 Unknown0=0}
+18: {ItemPouch=#21 Unknown0=0}
+19: {ItemPouch=#22 Unknown0=0}
+20: {ItemPouch=#23 Unknown0=0}
+21: {ItemPouch=#0 Unknown0=0}
+22: {ItemPouch=#67 Unknown0=0}
+23: {ItemPouch=#70 Unknown0=0}
+24: {ItemPouch=#76 Unknown0=0}
+25: {ItemPouch=#80 Unknown0=0}
+26: {ItemPouch=#79 Unknown0=0}
+27: {ItemPouch=#82 Unknown0=0}
+28: {ItemPouch=#27 Unknown0=0}
+29: {ItemPouch=#28 Unknown0=0}
+30: {ItemPouch=#29 Unknown0=0}
+31: {ItemPouch=#30 Unknown0=0}
+32: {ItemPouch=#31 Unknown0=0}
+33: {ItemPouch=#83 Unknown0=0}
+34: {ItemPouch=#92 Unknown0=0}
+35: {ItemPouch=#93 Unknown0=0}
+36: {ItemPouch=#94 Unknown0=0}
+37: {ItemPouch=#95 Unknown0=0}
+## MJIKeyItem
+0: {Item=#0 Unknown0=0}
+1: {Item=#37679 Unknown0=1}
+2: {Item=#37680 Unknown0=2}
+3: {Item=#37681 Unknown0=3}
+4: {Item=#37682 Unknown0=4}
+5: {Item=#37683 Unknown0=5}
+6: {Item=#37684 Unknown0=6}
+7: {Item=#37685 Unknown0=20}
+8: {Item=#37686 Unknown0=21}
+9: {Item=#37687 Unknown0=22}
+10: {Item=#37688 Unknown0=23}
+11: {Item=#37689 Unknown0=24}
+12: {Item=#37690 Unknown0=25}
+13: {Item=#39233 Unknown0=7}
+14: {Item=#39903 Unknown0=8}
+15: {Item=#39904 Unknown0=26}
+16: {Item=#39905 Unknown0=27}
+17: {Item=#41646 Unknown0=9}
+18: {Item=#41647 Unknown0=10}
+19: {Item=#41648 Unknown0=28}
