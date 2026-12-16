@@ -3,6 +3,12 @@
 格式：日期 · 插件 版本 · 改了什么 · 验证程度。
 tag 与版本对应：`visland-v<版本>`、`autocollect-v<版本>`。
 
+## 2026-12-16 · 发布 IINACT 修复 Release
+
+- 新增 Release `iinact-v2.10.4.3-mobdatafix`：修复后的 `IINACT.dll` + 对应源码包 + 补丁 + 安装/回滚脚本 + 校验值。
+- 源码包为上游 `MeowZWR/IINACT` tag `v2.10.4.3` 应用 `MobDataRefresh.patch`，含子模块，已在本机编译验证（0 错误）。
+- 按上游 GPL-3.0 同时提供修改后的完整源码；仓库树内仍只放补丁与脚本。
+
 ## 2026-12-16 · 归档 Codex 时代工作
 
 - 新增 `archive/codex-era/`：从「魔光键影」(KeyboundAuto，2026-10-28) 起的自研成果，共 1819 个文件、约 13 MB。

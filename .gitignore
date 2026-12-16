@@ -22,3 +22,6 @@ patches/iinact-mobdata/dist/*.dll
 patches/iinact-mobdata/dist/*.zip
 patches/iinact-mobdata/dist/**/*.dll
 patches/iinact-mobdata/dist/**/*.zip
+
+# 临时构建目录
+_build/

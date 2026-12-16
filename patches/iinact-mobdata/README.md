@@ -91,9 +91,19 @@ git apply ~/ff14-dev/IINACT-patched/MobDataRefresh.patch
 
 产物在 `IINACT/bin/Release/win-x64/IINACT.dll`。
 
-## 仓库里为什么没有预编译 dll
+## 下载（含 dll 与对应源码）
 
-`dist/` 下的 `IINACT.dll` 与 zip 是构建产物，不入库（`.gitignore` 已排除）。
-IINACT 上游为 **GPL-3.0**，转发布修改后的二进制需要同时提供对应源码；本仓库只放补丁（`MobDataRefresh.patch`）与安装/回滚脚本，二进制请自行编译，或保留在本机 `dist/` 里自用。
+**https://github.com/Twiliminal/ff14-dalamud/releases/tag/iinact-v2.10.4.3-mobdatafix**
 
-重建：把补丁打到对应版本的 IINACT 源码，按上面的命令编译即可。
+附件含：
+
+| 文件 | 说明 |
+|---|---|
+| `IINACT.dll` | 修复后的插件本体（2.10.4.3，装机实测过的构建） |
+| `iinact-2.10.4.3+mobdatafix-source.tar.gz` | 对应源码：上游 `v2.10.4.3` + 本目录补丁，含子模块 |
+| `MobDataRefresh.patch` | 补丁本身 |
+| `install/restore.{sh,ps1}` | 安装与回滚 |
+| `SHA256SUMS` | 校验值 |
+
+为什么二进制不放仓库树里：IINACT 上游是 **GPL-3.0**，发布修改后的 dll 必须同时提供对应源码。
+放在同一个 Release 下，dll 与源码永远成对，也避免仓库里存二进制。需要自己编译时用上面的源码包，注意 EdgeTTS 子模块要加 `<EnableWindowsTargeting>true</EnableWindowsTargeting>`。
