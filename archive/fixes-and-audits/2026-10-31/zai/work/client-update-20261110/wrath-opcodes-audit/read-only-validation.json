@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "script_sha256": "8ad02e5042bccb6c21f138587fd94968f2218d1ea4e359431139386108d03996",
+  "checks": {
+    "pinned_author_hashes_and_exact_game_retail_mapping": true,
+    "actual_installed_wrath_types_x64_deserialization": true,
+    "only_two_top_level_cache_values_changed": true,
+    "outside_cache_values_byte_identical": true,
+    "all_unrelated_job_configuration_and_switches_semantically_equal": true,
+    "cache_only_contains_cn_region": true,
+    "live_config_original_bytes_unchanged": true,
+    "temporary_root_commit_backup_and_cas_refusal_smoke": true
+  },
+  "actual_schema_assertions": 375,
+  "actual_schema_runtime": "X64",
+  "cn_packet_comparison": [
+    {
+      "name": "UpdateHpMpTp",
+      "old_cn": 951,
+      "new_cn": 940
+    },
+    {
+      "name": "EffectResult",
+      "old_cn": 242,
+      "new_cn": 659
+    },
+    {
+      "name": "EffectResultBasic",
+      "old_cn": 549,
+      "new_cn": 586
+    },
+    {
+      "name": "Effect",
+      "old_cn": 189,
+      "new_cn": 400
+    }
+  ],
+  "same_version_cn_author_package_also_uses_stale_cdn_and_global_first": true,
+  "dll_replacement_needed": false,
+  "live_written": false,
+  "private_original_config_exported": false
+}

@@ -1,0 +1,34 @@
+PASS GetRandomizedInterval
+PASS HandleAutoDuty
+PASS IsPartyLeaderOrSolo
+PASS ClickButton
+PASS AddonContainsText
+PASS ClickButtonByText
+PASS ClickButtonByTextInUld
+PASS SetInputText
+PASS GetAddonByName
+PASS GetVisibleWords
+PASS CollectFromUld
+PASS SafeReadText
+PASS StripColorCodes
+PASS SendKey
+PASS OnFrameworkUpdate
+Gameplay source verification: 15/15 matched pinned 0.2.2 bodies after authorized normalization.
+Authorized differences: one HandleAutoDuty configured confirmation-key call; one IsCapturingKey guard immediately after the existing coexistence guard.
+Scope: static source verification only; no plugin/game code or native input executed.
+[
+  {
+    "File": "KeyboundAuto-v0.2.4-安装包.zip",
+    "Sha256": "45e9125fd86c20404b2275e115ce32fecd3d64df13d1992d9da4d51857f61909",
+    "Entries": 9,
+    "PluginSha256": "34ba1af13af1d67b04a7e565cc8c2f0b670b822224dc2673bc0a43265fefad23",
+    "ManifestOnlyEnglishDescription": false
+  },
+  {
+    "File": "KeyboundAuto-v0.2.4-English-description.zip",
+    "Sha256": "ba18ebbda7c819cc47c9fcaca4a824c9e7da2193469b0acdb979ac6db8a25339",
+    "Entries": 9,
+    "PluginSha256": "34ba1af13af1d67b04a7e565cc8c2f0b670b822224dc2673bc0a43265fefad23",
+    "ManifestOnlyEnglishDescription": true
+  }
+]

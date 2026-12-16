@@ -1,0 +1,32 @@
+{
+  "actual_bossmod_core": true,
+  "bossmod_version": "7.5.7.5",
+  "six_new_autoduty395_setting_contracts": [
+    {
+      "configuration": "ActionTweaksConfig PreventMovingWhileCasting",
+      "query_set_readback_restore_passed": true
+    },
+    {
+      "configuration": "ActionTweaksConfig GTMode",
+      "query_set_readback_restore_passed": true
+    },
+    {
+      "configuration": "ActionTweaksConfig DashSafety",
+      "query_set_readback_restore_passed": true
+    },
+    {
+      "configuration": "ActionTweaksConfig DashSafetyExtra",
+      "query_set_readback_restore_passed": true
+    },
+    {
+      "configuration": "BossmoduleConfig AllowAutomaticActions",
+      "query_set_readback_restore_passed": true
+    },
+    {
+      "configuration": "BossmoduleConfig AllowAutomaticInteract",
+      "query_set_readback_restore_passed": true
+    }
+  ],
+  "live_configuration_read_or_written": false,
+  "native_game_calls": false
+}

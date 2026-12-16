@@ -1,0 +1,22 @@
+[
+  {
+    "repo": "karashiiro/FFXIVOpcodes",
+    "branch": "master",
+    "commit": "e57eacf21496479aa7e051fb69969a3a3b20569b",
+    "path": "opcodes.json",
+    "url": "https://raw.githubusercontent.com/karashiiro/FFXIVOpcodes/e57eacf21496479aa7e051fb69969a3a3b20569b/opcodes.json",
+    "sha256": "4a74c942b36670ca0bcc9e5c8cceead6384a1e6f4a713e9e5081f9fd8f76b271",
+    "file": "pinned-opcodes.json",
+    "bytes": 57033
+  },
+  {
+    "repo": "xivdev/opcodediff",
+    "branch": "main",
+    "commit": "be5577502f0c65490a2bbb0c26f6b6927ef287b3",
+    "path": "automation/ffxiv_versions_global.json",
+    "url": "https://raw.githubusercontent.com/xivdev/opcodediff/be5577502f0c65490a2bbb0c26f6b6927ef287b3/automation/ffxiv_versions_global.json",
+    "sha256": "bfd1d7193782a85c3239ae46d9b901b1fb6adb306c10d6b3d1d54b10189d7e90",
+    "file": "pinned-versions.json",
+    "bytes": 4065
+  }
+]

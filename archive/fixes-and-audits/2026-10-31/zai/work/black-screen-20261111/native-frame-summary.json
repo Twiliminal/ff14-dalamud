@@ -1,0 +1,2071 @@
+{
+  "game": {
+    "thread_count": 114,
+    "threads": [
+      {
+        "thread": "Thread_15023496",
+        "sample_count": 200,
+        "name": "DispatchQueue_1: com.apple.main-thread (serial)",
+        "frames": [
+          "start  (in dyld)",
+          "???  (in wine64)  load address 0x200000000 + 0x1771 ",
+          "__wine_main  (in ntdll.so)",
+          "CFRunLoopRun  (in CoreFoundation)",
+          "_CFRunLoopRunSpecificWithOptions  (in CoreFoundation)",
+          "__CFRunLoopRun  (in CoreFoundation)",
+          "__CFRunLoopDoSources0  (in CoreFoundation)",
+          "__CFRunLoopDoSource0  (in CoreFoundation)",
+          "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__  (in CoreFoundation)",
+          "run_cocoa_app  (in winemac.so)",
+          "-[NSApplication run]  (in AppKit)",
+          "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]  (in AppKit)",
+          "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]  (in AppKit)",
+          "_DPSNextEvent  (in AppKit)",
+          "_DPSBlockUntilNextEventMatchingListInMode  (in AppKit)",
+          "_BlockUntilNextEventMatchingListInMode  (in HIToolbox)",
+          "ReceiveNextEventCommon  (in HIToolbox)",
+          "RunCurrentEventLoopInMode  (in HIToolbox)",
+          "__CFRunLoopServiceMachPort  (in CoreFoundation)",
+          "mach_msg  (in libsystem_kernel.dylib)",
+          "mach_msg_overwrite  (in libsystem_kernel.dylib)",
+          "mach_msg2_internal  (in libsystem_kernel.dylib)",
+          "???  (in <unknown binary>) ",
+          "PerformRequest  (in winemac.so)",
+          "__OnMainThread_block_invoke  (in winemac.so)",
+          "__macdrv_get_cursor_position_block_invoke  (in winemac.so)",
+          "[NSEvent mouseLocation]  (in AppKit)",
+          "???  (in AppKit)  load address 0x7ff81fa04000 + 0x554d11 ",
+          "-[NSApplication _handleEvent:]  (in AppKit)",
+          "-[WineApplication sendEvent:]  (in winemac.so)",
+          "-[NSApplication(NSEventRouting) sendEvent:]  (in AppKit)",
+          "_NSSendEventToObservers  (in AppKit)",
+          "__43-[NSRemoteView maintainWindowEventMonitor:]_block_invoke  (in ViewBridge)",
+          "_CF_forwarding_prep_0  (in CoreFoundation)",
+          "___forwarding___  (in CoreFoundation)",
+          "-[NSVB_TargetedProxy methodSignatureForSelector:]  (in ViewBridge)",
+          "[NSObject(NSObject) instanceMethodSignatureForSelector:]  (in CoreFoundation)",
+          "__methodDescriptionForSelector  (in CoreFoundation)",
+          "class_getInstanceMethod  (in libobjc.A.dylib)",
+          "lookUpImpOrForward  (in libobjc.A.dylib)",
+          "[_NSTrackingAreaManager routeEnterExitEvent:]  (in AppKit)",
+          "[_NSTrackingAreaAKManager routeEnterExitEvent:]  (in AppKit)",
+          "-[WineWindow sendEvent:]  (in winemac.so)",
+          "-[NSWindow(NSEventRouting) sendEvent:]  (in AppKit)",
+          "-[NSWindow(NSEventRouting) _reallySendEvent:isDelayedEvent:]  (in AppKit)",
+          "-[_NSTrackingAreaAKManager routeEnterExitEvent:]  (in AppKit)",
+          "-[_NSTrackingAreaAKManager _routeEnterExitEvent:]  (in AppKit)",
+          "-[NSTrackingArea _dispatchMouseEntered:]  (in AppKit)",
+          "-[NSThemeFrame _setMouseEnteredGroup:entered:]  (in AppKit)",
+          "-[_NSThemeWidget mouseEnteredOrExited]  (in AppKit)",
+          "-[NSButtonCell invalidateBezelConfigurationForDisplayOrLayout:]  (in AppKit)",
+          "???  (in AppKit)  load address 0x7ff81fa04000 + 0x418ccf ",
+          "???  (in AppKit)  load address 0x7ff81fa04000 + 0x418b98 ",
+          "???  (in AppKit)  load address 0x7ff81fa04000 + 0x418a44 "
+        ]
+      },
+      {
+        "thread": "Thread_15023497:",
+        "sample_count": 200,
+        "name": "com.apple.rosetta.exceptionserver",
+        "frames": [
+          "???  (in Rosetta Runtime Routines) "
+        ]
+      },
+      {
+        "thread": "Thread_15023498",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "msync_set_event  (in ntdll.so)",
+          "signal_all  (in ntdll.so)",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address_with_timeout  (in libsystem_platform.dylib)",
+          "NtUserGetProp  (in win32u.so)",
+          "wine_server_call  (in ntdll.so)",
+          "server_call_unlocked  (in ntdll.so)",
+          "NtUserCallOneParam  (in win32u.so)",
+          "get_cursor_pos  (in win32u.so)",
+          "macdrv_GetCursorPos  (in winemac.so)",
+          "macdrv_get_cursor_position  (in winemac.so)",
+          "OnMainThread  (in winemac.so)",
+          "OnMainThreadAsync  (in winemac.so)",
+          "_Block_copy  (in libsystem_blocks.dylib)",
+          "???  (in Rosetta JIT) ",
+          "NtUserGetRawInputDeviceList  (in win32u.so)",
+          "rawinput_update_device_list  (in win32u.so)",
+          "enumerate_devices  (in win32u.so)",
+          "reg_open_key  (in win32u.so)",
+          "NtOpenKeyEx  (in ntdll.so)",
+          "CFRunLoopWakeUp  (in CoreFoundation)",
+          "mach_msg  (in libsystem_kernel.dylib)",
+          "mach_msg_overwrite  (in libsystem_kernel.dylib)",
+          "mach_msg2_internal  (in libsystem_kernel.dylib)",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff40494d4c ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff4021b392 ",
+          "__wine_top_down  (in wine64)",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff4005bcc5 ",
+          "???  (in Rosetta Runtime Routines) ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff401e480a ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff400c2fa9 ",
+          "__wine_unix_call_dispatcher  (in ntdll.so)",
+          "_MTLBuffer_updateContents  (in winemetal.so)",
+          "_WMTQueryDisplaySettingForLayer  (in winemetal.so)",
+          "-[NSView window]  (in AppKit)",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff42087413 ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff400cf450 ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff4077e087 ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff400d21f5 ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff401fd8aa ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff40347478 ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff4038a3f7 ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff41dc246f "
+        ]
+      },
+      {
+        "thread": "Thread_15023538:",
+        "sample_count": 200,
+        "name": "com.apple.NSEventThread",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "_NSEventThread  (in AppKit)",
+          "_CFRunLoopRunSpecificWithOptions  (in CoreFoundation)",
+          "__CFRunLoopRun  (in CoreFoundation)",
+          "__CFRunLoopServiceMachPort  (in CoreFoundation)",
+          "mach_msg  (in libsystem_kernel.dylib)",
+          "mach_msg_overwrite  (in libsystem_kernel.dylib)",
+          "mach_msg2_internal  (in libsystem_kernel.dylib)",
+          "???  (in <unknown binary>) ",
+          "__CFRunLoopDoSource1  (in CoreFoundation)",
+          "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__  (in CoreFoundation)",
+          "__CFMachPortPerform  (in CoreFoundation)",
+          "MessageHandler(__CFMachPort*, void*, long, void*)  (in HIToolbox)",
+          "PullEventsFromWindowServerOnConnection(unsigned int, unsigned char, __CFMachPortBoost*)  (in HIToolbox)",
+          "SLEventCreateNextEvent  (in SkyLight)",
+          "SLSGetNextEventRecordInternal  (in SkyLight)",
+          "CGSSnarfAndDispatchDatagrams  (in SkyLight)",
+          "PushToCGEventQueue(__CGEvent*, unsigned int, unsigned char, __CFMachPortBoost*)  (in HIToolbox)"
+        ]
+      },
+      {
+        "thread": "Thread_15023551:",
+        "sample_count": 200,
+        "name": ".NET EventPipe",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023552:",
+        "sample_count": 200,
+        "name": ".NET Debugger",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023553",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023561",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "NtDelayExecution  (in ntdll.so)",
+          "???  (in Rosetta JIT) ",
+          "???  (in wine64)  load address 0x200000000 + 0xfffffffeb56a5849 "
+        ]
+      },
+      {
+        "thread": "Thread_15023587",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023622",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "NtSetIoCompletion  (in ntdll.so)",
+          "wine_server_call  (in ntdll.so)",
+          "server_call_unlocked  (in ntdll.so)"
+        ]
+      },
+      {
+        "thread": "Thread_15023623",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023646",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023827",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023828",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023829",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "server_call_unlocked  (in ntdll.so)",
+          "???  (in Rosetta JIT) ",
+          "???  (in wine64)  load address 0x200000000 + 0xfffffffe6180fde0 ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff803c40db ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff803e6567 ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff037de0e9 ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff037ddc86 "
+        ]
+      },
+      {
+        "thread": "Thread_15023830",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta JIT) "
+        ]
+      },
+      {
+        "thread": "Thread_15023831",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023832",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023833",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "server_call_unlocked  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "cthread_yield  (in libsystem_pthread.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15023834",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023835",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023838",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023868",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtUserGetMessage  (in win32u.so)",
+          "wait_message  (in win32u.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023889",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletionEx  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023890",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletionEx  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023891",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023892",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023894",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023897",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023898",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023899",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023900",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023901",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023902",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023903",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023904",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023905",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023906",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023907",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023908",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023909",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023910",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023911",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023912",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023913",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023914",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023915",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023957",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023958:",
+        "sample_count": 200,
+        "name": "dxmt-encode-thr",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "__wine_unix_call_dispatcher  (in ntdll.so)",
+          "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so)",
+          "-[AGXG16XFamilyCommandBuffer renderCommandEncoderWithDescriptor:]  (in AGXMetalG16X)",
+          "-[AGXG16XFamilyRenderContext initWithCommandBuffer:descriptor:subEncoderIndex:framebuffer:]  (in AGXMetalG16X)",
+          "-[AGXG16XFamilyRenderContext deferredEndEncoding:]  (in AGXMetalG16X)",
+          "???  (in Rosetta Runtime Routines) ",
+          "_MTLCommandBuffer_blitCommandEncoder  (in winemetal.so)",
+          "-[AGXG16XFamilyCommandBuffer blitCommandEncoderCommon:]  (in AGXMetalG16X)",
+          "-[AGXG16XFamilyBlitContext initWithCommandBuffer:descriptor:]  (in AGXMetalG16X)",
+          "_MTLRenderCommandEncoder_encodeCommands  (in winemetal.so)",
+          "-[AGXG16XFamilyRenderContext drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:]  (in AGXMetalG16X)",
+          "AGX::RenderContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::CommandEncoding>::encodeAndEmitRenderState(AGX::HAL200::VertexProgramVariant const*, AGX::HAL200::FragmentProgramVariant const*, AGX::HAL200::FixedLayoutUserArgumentTable*, AGX::HAL200::FixedLayoutUserArgumentTable*, AGX::RenderDirtyBits<AGX::HAL200::Classes>&, bool)  (in AGXMetalG16X)",
+          "-[IOGPUMetalCommandEncoder initWithCommandBuffer:]  (in IOGPU)",
+          "AGX::RenderContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::CommandEncoding>::beginRenderPass()  (in AGXMetalG16X)",
+          "-[MTLRenderPassDescriptorInternal dealloc]  (in Metal)",
+          "-[MTLRenderPassColorAttachmentDescriptorArrayInternal dealloc]  (in Metal)",
+          "-[MTLRenderPassColorAttachmentDescriptorInternal dealloc]  (in Metal)",
+          "AGX::ContextCommon<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::DataBufferAllocator>::newCommand(unsigned long, bool)  (in AGXMetalG16X)",
+          "AGX::RenderUSCStateLoader<AGX::HAL200::Encoders, AGX::HAL200::Classes>::setupRenderCommand(AGXRenderCommandRec*, IOGPUResourceList*, AGX::HAL200::DataBufferAllocator&, AGX::HAL200::Framebuffer const&, bool)  (in AGXMetalG16X)",
+          "AGX::RenderContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::CommandEncoding>::endRenderPassCommon(bool, bool, bool, bool)  (in AGXMetalG16X)",
+          "AGX::ContextCommon<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::DataBufferAllocator>::endCommand()  (in AGXMetalG16X)",
+          "_MTLBlitCommandEncoder_encodeCommands  (in winemetal.so)",
+          "-[AGXG16XFamilyBlitContext copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:]  (in AGXMetalG16X)",
+          "std::__function::__func<-[AGXG16XFamilyBlitContext copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:]::$_6, void (AGX::LegacyBlitContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>*&)>::operator()(AGX::LegacyBlitContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>*&)  (in AGXMetalG16X)",
+          "AGX::LegacyBlitContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::copyTextureToTextureImpl(AGXG16XFamilyTexture*, unsigned int, unsigned int, unsigned int, MTLOrigin, AGXG16XFamilyTexture*, unsigned int, unsigned int, unsigned int, MTLOrigin, MTLSize)  (in AGXMetalG16X)",
+          "AGX::TextureGen4<(AGXTextureMemoryLayout)3, AGX::HAL200::Encoders, AGX::HAL200::Classes>::~TextureGen4()  (in AGXMetalG16X)",
+          "_nanov2_free  (in libsystem_malloc.dylib)",
+          "AGX::FramebufferGen3_3<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::FramebufferGen3_3(AGXG16XFamilyDevice*, AGX::HAL200::CommandBuffer*, AGX::HAL200::FramebufferDriverConfig const&, unsigned int, unsigned int, bool)  (in AGXMetalG16X)",
+          "AGX::Framebuffer<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::Framebuffer(AGXG16XFamilyDevice*, AGX::HAL200::CommandBuffer*, AGX::HAL200::FramebufferDriverConfig const&, unsigned int, unsigned int, bool)  (in AGXMetalG16X)",
+          "AGX::Framebuffer<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::configurePBE(AGX::HAL200::Texture*, unsigned int, unsigned int, unsigned int, _AGCDrawBufferState const&, AGCDrawBuffer const&, unsigned int, unsigned int, bool, bool, bool, bool)  (in AGXMetalG16X)",
+          "AGX::Texture<(AGXTextureMemoryLayout)3, AGX::HAL200::Encoders, AGX::HAL200::Classes>::getGPUVirtualAddress(unsigned int, unsigned int, unsigned int, unsigned int) const  (in AGXMetalG16X)",
+          "AGX::ContextSwitcherGen3<AGX::HAL200::Encoders, AGX::HAL200::Classes>::setupRenderCommand(AGXRenderCommandRec*, IOGPUResourceList*, AGX::HAL200::DataBufferAllocator&)  (in AGXMetalG16X)",
+          "AGX::DataBufferAllocator<44ul>::grow(unsigned int, bool)  (in AGXMetalG16X)",
+          "IOGPUMetalCommandBufferStorageAllocResourceAtIndex  (in IOGPU)",
+          "malloc_type_realloc  (in libsystem_malloc.dylib)",
+          "AGX::BlitDispatchContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::blitCDM(IOGPUMetalResource const* const*, AGX::HAL200::Texture*, unsigned long long, IOGPUMetalResource const* const*, AGX::HAL200::Texture*, unsigned long long, AGX::FlagsConfiguration<eAGXBlitFlags> const&, unsigned int, AGX::BlitRegion const*, _AGCBlitTextureFormat, unsigned long, unsigned long, void const*, AGX::BlitDispatchContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::BarrierMode)  (in AGXMetalG16X)",
+          "AGX::BlitDispatchContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::beginComputePass(AGXStreamHardwareCommandRec**)  (in AGXMetalG16X)",
+          "AGX::ContextSwitcherGen3<AGX::HAL200::Encoders, AGX::HAL200::Classes>::setupComputeCommand(AGXComputeCommandRec*, IOGPUResourceList*, AGX::HAL200::DataBufferAllocator&)  (in AGXMetalG16X)"
+        ]
+      },
+      {
+        "thread": "Thread_15023959:",
+        "sample_count": 200,
+        "name": "dxmt-finish-thr",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "NtYieldExecution  (in ntdll.so)",
+          "cthread_yield  (in libsystem_pthread.dylib)",
+          "__wine_unix_call_dispatcher  (in ntdll.so)",
+          "_MTLCommandBuffer_waitUntilCompleted  (in winemetal.so)",
+          "-[_MTLCommandBuffer waitUntilCompleted]  (in Metal)",
+          "_pthread_cond_wait  (in libsystem_pthread.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15023960",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "_SharedEventListener_start  (in winemetal.so)",
+          "CFRunLoopRun  (in CoreFoundation)",
+          "_CFRunLoopRunSpecificWithOptions  (in CoreFoundation)",
+          "__CFRunLoopRun  (in CoreFoundation)",
+          "__CFRunLoopServiceMachPort  (in CoreFoundation)",
+          "mach_msg  (in libsystem_kernel.dylib)",
+          "mach_msg_overwrite  (in libsystem_kernel.dylib)",
+          "mach_msg2_internal  (in libsystem_kernel.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023961",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address  (in libsystem_platform.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023962",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address  (in libsystem_platform.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023965",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023966",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta JIT) ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff4021cbf0 "
+        ]
+      },
+      {
+        "thread": "Thread_15023968",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "sysv_NtClose  (in ntdll.so)",
+          "server_call_unlocked  (in ntdll.so)",
+          "NtQueryValueKey  (in ntdll.so)",
+          "wine_server_call  (in ntdll.so)",
+          "NtOpenKeyEx  (in ntdll.so)",
+          "NtSetValueKey  (in ntdll.so)"
+        ]
+      },
+      {
+        "thread": "Thread_15023969",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023970:",
+        "sample_count": 200,
+        "name": "wine_xinput_hid_update",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtUserMsgWaitForMultipleObjectsEx  (in win32u.so)",
+          "wait_message  (in win32u.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023971:",
+        "sample_count": 200,
+        "name": "wine_sechost_device_notify",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023974:",
+        "sample_count": 200,
+        "name": "wine_dinput_worker",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtUserMsgWaitForMultipleObjectsEx  (in win32u.so)",
+          "wait_message  (in win32u.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023975",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023976",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024100",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address_with_timeout  (in libsystem_platform.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15024101",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024102",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024103",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024104",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta JIT) "
+        ]
+      },
+      {
+        "thread": "Thread_15024105",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "__wine_top_down  (in wine64)"
+        ]
+      },
+      {
+        "thread": "Thread_15024106",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024107",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024108",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024109",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024110",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024111",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024112",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024113",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024116",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024147:",
+        "sample_count": 200,
+        "name": "caulk.messenger.shared:17",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "caulk::thread_proxy<std::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::tuple<caulk::concurrent::details::worker_thread*>>>(void*)  (in caulk)",
+          "caulk::concurrent::details::worker_thread::run()  (in caulk)",
+          "caulk::semaphore::timed_wait(double)  (in caulk)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024148:",
+        "sample_count": 200,
+        "name": "caulk.messenger.shared:high",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "caulk::thread_proxy<std::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::tuple<caulk::concurrent::details::worker_thread*>>>(void*)  (in caulk)",
+          "caulk::concurrent::details::worker_thread::run()  (in caulk)",
+          "caulk::semaphore::timed_wait(double)  (in caulk)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024193:",
+        "sample_count": 200,
+        "name": "caulk::deferred_logger",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "caulk::thread_proxy<std::tuple<caulk::thread::attributes, void (caulk::concurrent::details::worker_thread::*)(), std::tuple<caulk::concurrent::details::worker_thread*>>>(void*)  (in caulk)",
+          "caulk::concurrent::details::worker_thread::run()  (in caulk)",
+          "caulk::semaphore::timed_wait(double)  (in caulk)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024194:",
+        "sample_count": 200,
+        "name": "com.apple.audio.IOThread.client",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "HALC_IOThread::Entry(void*)  (in CoreAudio)",
+          "invocation function for block in HALC_ProxyIOContext::HALC_ProxyIOContext(unsigned int, unsigned int)  (in CoreAudio)",
+          "HALC_ProxyIOContext::IOWorkLoop()  (in CoreAudio)",
+          "caulk::mach::semaphore::wait_signal_or_error(caulk::mach::semaphore&)  (in caulk)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024207:",
+        "sample_count": 200,
+        "name": "wine_mmdevapi_notification",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtNotifyChangeKey  (in ntdll.so)",
+          "NtNotifyChangeMultipleKeys  (in ntdll.so)",
+          "NtWaitForSingleObject  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024208",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024209",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024210:",
+        "sample_count": 200,
+        "name": "audio_client_timer",
+        "frames": [
+          "unix_timer_loop  (in winecoreaudio.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "cthread_yield  (in libsystem_pthread.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15024211",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024212",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "???  (in wine64)  load address 0x200000000 + 0xffffffff41e7abd8 ",
+          "???  (in Rosetta JIT) "
+        ]
+      },
+      {
+        "thread": "Thread_15024213",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address_with_timeout  (in libsystem_platform.dylib)",
+          "???  (in <unknown binary>) ",
+          "msync_set_event  (in ntdll.so)",
+          "signal_all  (in ntdll.so)"
+        ]
+      },
+      {
+        "thread": "Thread_15024214",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024324",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address  (in libsystem_platform.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024325",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address  (in libsystem_platform.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024326",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address  (in libsystem_platform.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024327",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address  (in libsystem_platform.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024328",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address  (in libsystem_platform.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024411:",
+        "sample_count": 200,
+        "name": "wine_rpcrt4_server",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024413",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024568",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15024923",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15025059",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtDelayExecution  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15025405",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15025406",
+        "sample_count": 200,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15025371",
+        "sample_count": 199,
+        "name": "",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta Runtime Routines) "
+        ]
+      },
+      {
+        "thread": "Thread_15023949",
+        "sample_count": 198,
+        "name": "",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta Runtime Routines) "
+        ]
+      },
+      {
+        "thread": "Thread_15023967",
+        "sample_count": 197,
+        "name": "",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta Runtime Routines) "
+        ]
+      },
+      {
+        "thread": "Thread_15025619",
+        "sample_count": 193,
+        "name": "",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta Runtime Routines) "
+        ]
+      },
+      {
+        "thread": "Thread_15023844",
+        "sample_count": 155,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "msync_wait_objects  (in ntdll.so)",
+          "msync_wait_multiple  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta JIT) "
+        ]
+      },
+      {
+        "thread": "Thread_15023645",
+        "sample_count": 127,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address_with_timeout  (in libsystem_platform.dylib)",
+          "???  (in Rosetta JIT) "
+        ]
+      },
+      {
+        "thread": "Thread_15023837",
+        "sample_count": 127,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address_with_timeout  (in libsystem_platform.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15023878",
+        "sample_count": 127,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address_with_timeout  (in libsystem_platform.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15023839",
+        "sample_count": 126,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "NtWaitForAlertByThreadId  (in ntdll.so)",
+          "os_sync_wait_on_address_with_timeout  (in libsystem_platform.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15023840",
+        "sample_count": 126,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta JIT) "
+        ]
+      },
+      {
+        "thread": "Thread_15023893",
+        "sample_count": 125,
+        "name": "",
+        "frames": [
+          "__wine_syscall_dispatcher  (in ntdll.so)",
+          "NtRemoveIoCompletion  (in ntdll.so)",
+          "NtWaitForMultipleObjects  (in ntdll.so)",
+          "server_wait  (in ntdll.so)",
+          "server_select  (in ntdll.so)",
+          "wait_select_reply  (in ntdll.so)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_<multiple>",
+        "sample_count": 12,
+        "name": "DispatchQueue_579: com.Metal.CommandQueueDispatch (serial)",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "_dispatch_workloop_worker_thread  (in libdispatch.dylib)",
+          "_dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib)",
+          "_dispatch_lane_invoke  (in libdispatch.dylib)",
+          "_dispatch_lane_serial_drain  (in libdispatch.dylib)",
+          "_dispatch_source_invoke  (in libdispatch.dylib)",
+          "_dispatch_continuation_pop  (in libdispatch.dylib)",
+          "_dispatch_client_callout  (in libdispatch.dylib)",
+          "-[_MTLCommandQueue _submitAvailableCommandBuffers]  (in Metal)",
+          "-[IOGPUMetalCommandQueue submitCommandBuffers:count:]  (in IOGPU)",
+          "-[IOGPUMetalCommandQueue _submitCommandBuffers:count:]  (in IOGPU)",
+          "IOGPUCommandQueueSubmitCommandBuffers  (in IOGPU)",
+          "IOConnectTrap4  (in IOKit)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023967",
+        "sample_count": 1,
+        "name": "DispatchQueue_750: com.apple.FramePacing.LayerStateSyncQueue (serial)",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "_dispatch_workloop_worker_thread  (in libdispatch.dylib)",
+          "_dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib)",
+          "_dispatch_lane_invoke  (in libdispatch.dylib)",
+          "_dispatch_lane_serial_drain  (in libdispatch.dylib)",
+          "_dispatch_client_callout  (in libdispatch.dylib)",
+          "_dispatch_call_block_and_release  (in libdispatch.dylib)",
+          "__47+[FPCAMetalLayerState _updateLayerState:block:]_block_invoke  (in FramePacing)",
+          "???  (in <unknown binary>) "
+        ]
+      }
+    ]
+  },
+  "launcher": {
+    "thread_count": 26,
+    "threads": [
+      {
+        "thread": "Thread_15021457",
+        "sample_count": 1013,
+        "name": "DispatchQueue_1: com.apple.main-thread (serial)",
+        "frames": [
+          "CallDescrWorkerInternal  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) ",
+          "ThreadNative_Sleep  (in XIVLauncher.Core)",
+          "Thread::UserSleep(int)  (in XIVLauncher.Core)",
+          "SleepEx  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::BlockThread(CorUnix::CPalThread*, unsigned int, bool, bool, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::ThreadNativeWait(CorUnix::_ThreadNativeWaitData*, unsigned int, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "_pthread_cond_wait  (in libsystem_pthread.dylib)",
+          "???  (in Rosetta Runtime Routines) ",
+          "SDL_PollEvent_REAL  (in libsdl2.dylib)",
+          "Cocoa_PumpEvents  (in libsdl2.dylib)",
+          "-[AGXG16XFamilyRenderContext drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:]  (in AGXMetalG16X)",
+          "AGX::RenderContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::CommandEncoding>::encodeAndEmitRenderState(AGX::HAL200::VertexProgramVariant const*, AGX::HAL200::FragmentProgramVariant const*, AGX::HAL200::FixedLayoutUserArgumentTable*, AGX::HAL200::FixedLayoutUserArgumentTable*, AGX::RenderDirtyBits<AGX::HAL200::Classes>&, bool)  (in AGXMetalG16X)",
+          "AGX::Mempool<16u, 0u, true, 0u, 0u, AGX::HAL200::BVHStateHeapElem>::addToResourceList(std::array<AGX::Mempool<16u, 0u, true, 0u, 0u, AGX::HAL200::BVHStateHeapElem>::ChunkInfo, 1ul>&&, MTLResourceList*, bool*)  (in AGXMetalG16X)",
+          "-[AGXG16XFamilyCommandBuffer renderCommandEncoderWithDescriptor:]  (in AGXMetalG16X)",
+          "-[AGXG16XFamilyRenderContext initWithCommandBuffer:descriptor:subEncoderIndex:framebuffer:]  (in AGXMetalG16X)",
+          "AGX::FramebufferGen3_3<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::FramebufferGen3_3(AGXG16XFamilyDevice*, AGX::HAL200::CommandBuffer*, AGX::HAL200::FramebufferDriverConfig const&, unsigned int, unsigned int, bool)  (in AGXMetalG16X)",
+          "-[CAMetalLayer nextDrawable]  (in QuartzCore)",
+          "CAMetalLayerPrivateNextDrawableLocked(CAMetalLayer*, CAMetalDrawable**, unsigned long*)  (in QuartzCore)",
+          "CAImageQueueCollect_  (in QuartzCore)",
+          "release_images(_CAImageQueue*, CAImageQueueReleased*)  (in QuartzCore)",
+          "CAImageQueueDidComposite  (in QuartzCore)",
+          "layer_composited(_CAImageQueue*, void*, unsigned int, unsigned int)  (in QuartzCore)",
+          "objc_alloc_init  (in libobjc.A.dylib)",
+          "-[AGXG16XFamilyDevice newBufferWithLength:options:]  (in AGXMetalG16X)",
+          "-[AGXBuffer initWithDevice:length:alignment:options:isSuballocDisabled:pinnedGPULocation:]  (in AGXMetalG16X)",
+          "-[AGXBuffer(Internal) initWithDevice:length:alignment:options:isSuballocDisabled:resourceInArgs:pinnedGPULocation:]  (in AGXMetalG16X)",
+          "-[AGXBuffer(Internal) initWithDevice:length:alignment:pointerTag:options:isSuballocDisabled:resourceInArgs:pinnedGPULocation:]  (in AGXMetalG16X)",
+          "-[IOGPUMetalBuffer initWithPrimaryBuffer:heapIndex:bufferIndex:bufferOffset:length:args:argsSize:gpuTag:]  (in IOGPU)",
+          "-[IOGPUMetalResource initWithDevice:options:args:argsSize:]  (in IOGPU)",
+          "-[IOGPUMetalResource initWithDevice:remoteStorageResource:options:args:argsSize:]  (in IOGPU)",
+          "AGX::Framebuffer<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::Framebuffer(AGXG16XFamilyDevice*, AGX::HAL200::CommandBuffer*, AGX::HAL200::FramebufferDriverConfig const&, unsigned int, unsigned int, bool)  (in AGXMetalG16X)",
+          "AGX::Device<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::populateEndOfTileProgramVariants(AGX::EndOfTileProgramKey const&, NSArray<id<MTLBinaryArchive>>*, AGX::HAL200::EndOfTileProgramVariant*&, AGX::HAL200::EndOfTileProgramVariant*, AGX::HAL200::EndOfTileProgramVariant*, unsigned long long)  (in AGXMetalG16X)",
+          "-[CAMetalDrawable initWithDrawablePrivate:layer:waitStart:]  (in QuartzCore)",
+          "FPDrawableLifetimeMarkStarted  (in FramePacing)",
+          "[FPCAMetalLayerState _updateLayerState:block:]  (in FramePacing)",
+          "dispatch_async  (in libdispatch.dylib)",
+          "_dispatch_Block_copy  (in libdispatch.dylib)",
+          "_Block_copy  (in libsystem_blocks.dylib)",
+          "_call_copy_helpers_excp  (in libsystem_blocks.dylib)",
+          "_Block_object_assign  (in libsystem_blocks.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15021459:",
+        "sample_count": 1013,
+        "name": "com.apple.rosetta.exceptionserver",
+        "frames": [
+          "???  (in Rosetta Runtime Routines) "
+        ]
+      },
+      {
+        "thread": "Thread_15021465",
+        "sample_count": 1013,
+        "name": "",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "SEHExceptionThread(void*)  (in XIVLauncher.Core)",
+          "MachMessage::Receive(unsigned int)  (in XIVLauncher.Core)",
+          "mach_msg  (in libsystem_kernel.dylib)",
+          "mach_msg_overwrite  (in libsystem_kernel.dylib)",
+          "mach_msg2_internal  (in libsystem_kernel.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15021466:",
+        "sample_count": 1013,
+        "name": ".NET SynchManager",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "CorUnix::CPalThread::ThreadEntry(void*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::WorkerThread(void*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::ReadBytesFromProcessPipe(int, unsigned char*, int)  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15021467:",
+        "sample_count": 1013,
+        "name": ".NET EventPipe",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "CorUnix::CPalThread::ThreadEntry(void*)  (in XIVLauncher.Core)",
+          "server_thread(void*)  (in XIVLauncher.Core)",
+          "ds_ipc_stream_factory_get_next_available_stream(void (*)(char const*, unsigned int))  (in XIVLauncher.Core)",
+          "ds_ipc_poll(_DiagnosticsIpcPollHandle*, unsigned long, unsigned int, void (*)(char const*, unsigned int))  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15021468:",
+        "sample_count": 1013,
+        "name": ".NET DebugPipe",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "CorUnix::CPalThread::ThreadEntry(void*)  (in XIVLauncher.Core)",
+          "DbgTransportSession::TransportWorkerStatic(void*)  (in XIVLauncher.Core)",
+          "DbgTransportSession::TransportWorker()  (in XIVLauncher.Core)",
+          "TwoWayPipe::WaitForConnection()  (in XIVLauncher.Core)",
+          "open$NOCANCEL  (in libsystem_kernel.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15021469:",
+        "sample_count": 1013,
+        "name": ".NET Debugger",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "CorUnix::CPalThread::ThreadEntry(void*)  (in XIVLauncher.Core)",
+          "DebuggerRCThread::ThreadProcStatic(void*)  (in XIVLauncher.Core)",
+          "DebuggerRCThread::ThreadProc()  (in XIVLauncher.Core)",
+          "DebuggerRCThread::MainLoop()  (in XIVLauncher.Core)",
+          "WaitForMultipleObjectsEx  (in XIVLauncher.Core)",
+          "CorUnix::InternalWaitForMultipleObjectsEx(CorUnix::CPalThread*, unsigned int, void* const*, int, unsigned int, int, int)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::BlockThread(CorUnix::CPalThread*, unsigned int, bool, bool, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::ThreadNativeWait(CorUnix::_ThreadNativeWaitData*, unsigned int, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "_pthread_cond_wait  (in libsystem_pthread.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15021470",
+        "sample_count": 1013,
+        "name": "",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "CorUnix::CPalThread::ThreadEntry(void*)  (in XIVLauncher.Core)",
+          "FinalizerThread::FinalizerThreadStart(void*)  (in XIVLauncher.Core)",
+          "ManagedThreadBase::KickOff(void (*)(void*), void*)  (in XIVLauncher.Core)",
+          "FinalizerThread::FinalizerThreadWorker(void*)  (in XIVLauncher.Core)",
+          "FinalizerThread::WaitForFinalizerEvent(CLREvent*)  (in XIVLauncher.Core)",
+          "CLREventBase::WaitEx(unsigned int, WaitMode, PendingSync*)  (in XIVLauncher.Core)",
+          "WaitForSingleObjectEx  (in XIVLauncher.Core)",
+          "CorUnix::InternalWaitForMultipleObjectsEx(CorUnix::CPalThread*, unsigned int, void* const*, int, unsigned int, int, int)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::BlockThread(CorUnix::CPalThread*, unsigned int, bool, bool, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::ThreadNativeWait(CorUnix::_ThreadNativeWaitData*, unsigned int, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "_pthread_cond_wait  (in libsystem_pthread.dylib)",
+          "???  (in <unknown binary>) ",
+          "WaitForMultipleObjectsEx  (in XIVLauncher.Core)"
+        ]
+      },
+      {
+        "thread": "Thread_15021472:",
+        "sample_count": 1013,
+        "name": ".NET SigHandler",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "SignalHandlerLoop  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15021479:",
+        "sample_count": 1013,
+        "name": ".NET Sockets",
+        "frames": [
+          "CallDescrWorkerInternal  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) ",
+          "SystemNative_WaitForSocketEvents  (in XIVLauncher.Core)"
+        ]
+      },
+      {
+        "thread": "Thread_15021501:",
+        "sample_count": 1013,
+        "name": ".NET Long Running Task",
+        "frames": [
+          "CallDescrWorkerInternal  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) ",
+          "Monitor_Wait  (in XIVLauncher.Core)",
+          "SyncBlock::Wait(int)  (in XIVLauncher.Core)",
+          "Thread::Block(int, PendingSync*)  (in XIVLauncher.Core)",
+          "CLREventBase::WaitEx(unsigned int, WaitMode, PendingSync*)  (in XIVLauncher.Core)",
+          "Thread::DoAppropriateWait(int, void**, int, unsigned int, WaitMode, PendingSync*)  (in XIVLauncher.Core)",
+          "Thread::DoAppropriateWaitWorker(int, void**, int, unsigned int, WaitMode, void*)  (in XIVLauncher.Core)",
+          "WaitForMultipleObjectsEx  (in XIVLauncher.Core)",
+          "CorUnix::InternalWaitForMultipleObjectsEx(CorUnix::CPalThread*, unsigned int, void* const*, int, unsigned int, int, int)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::BlockThread(CorUnix::CPalThread*, unsigned int, bool, bool, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::ThreadNativeWait(CorUnix::_ThreadNativeWaitData*, unsigned int, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "_pthread_cond_wait  (in libsystem_pthread.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15021519:",
+        "sample_count": 1013,
+        "name": ".NET TP Gate",
+        "frames": [
+          "CallDescrWorkerInternal  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) ",
+          "WaitHandle_WaitOneCore  (in XIVLauncher.Core)",
+          "Thread::DoAppropriateWait(int, void**, int, unsigned int, WaitMode, PendingSync*)  (in XIVLauncher.Core)",
+          "Thread::DoAppropriateWaitWorker(int, void**, int, unsigned int, WaitMode, void*)  (in XIVLauncher.Core)",
+          "WaitForMultipleObjectsEx  (in XIVLauncher.Core)",
+          "CorUnix::InternalWaitForMultipleObjectsEx(CorUnix::CPalThread*, unsigned int, void* const*, int, unsigned int, int, int)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::BlockThread(CorUnix::CPalThread*, unsigned int, bool, bool, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::ThreadNativeWait(CorUnix::_ThreadNativeWaitData*, unsigned int, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "_pthread_cond_wait  (in libsystem_pthread.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15021522:",
+        "sample_count": 1013,
+        "name": ".NET Timer",
+        "frames": [
+          "CallDescrWorkerInternal  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) ",
+          "WaitHandle_WaitOneCore  (in XIVLauncher.Core)",
+          "Thread::DoAppropriateWait(int, void**, int, unsigned int, WaitMode, PendingSync*)  (in XIVLauncher.Core)",
+          "Thread::DoAppropriateWaitWorker(int, void**, int, unsigned int, WaitMode, void*)  (in XIVLauncher.Core)",
+          "WaitForMultipleObjectsEx  (in XIVLauncher.Core)",
+          "CorUnix::InternalWaitForMultipleObjectsEx(CorUnix::CPalThread*, unsigned int, void* const*, int, unsigned int, int, int)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::BlockThread(CorUnix::CPalThread*, unsigned int, bool, bool, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::ThreadNativeWait(CorUnix::_ThreadNativeWaitData*, unsigned int, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "_pthread_cond_wait  (in libsystem_pthread.dylib)",
+          "ReleaseSemaphore  (in XIVLauncher.Core)",
+          "CorUnix::InternalReleaseSemaphore(CorUnix::CPalThread*, void*, int, int*)  (in XIVLauncher.Core)",
+          "CorUnix::CListedObjectManager::ReferenceObjectByHandle(CorUnix::CPalThread*, void*, CorUnix::CAllowedObjectTypes*, CorUnix::IPalObject**)  (in XIVLauncher.Core)"
+        ]
+      },
+      {
+        "thread": "Thread_15021523:",
+        "sample_count": 1013,
+        "name": ".NET TP Worker",
+        "frames": [
+          "CallDescrWorkerInternal  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) ",
+          "ThreadNative_YieldThread  (in XIVLauncher.Core)",
+          "SwitchToThread  (in XIVLauncher.Core)",
+          "cthread_yield  (in libsystem_pthread.dylib)",
+          "???  (in Rosetta Runtime Routines) ",
+          "???  (in Rosetta JIT) "
+        ]
+      },
+      {
+        "thread": "Thread_15021524:",
+        "sample_count": 1013,
+        "name": ".NET TP Worker",
+        "frames": [
+          "CallDescrWorkerInternal  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) ",
+          "WaitHandle_WaitOnePrioritized  (in XIVLauncher.Core)",
+          "PAL_WaitForSingleObjectPrioritized  (in XIVLauncher.Core)",
+          "CorUnix::InternalWaitForMultipleObjectsEx(CorUnix::CPalThread*, unsigned int, void* const*, int, unsigned int, int, int)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::BlockThread(CorUnix::CPalThread*, unsigned int, bool, bool, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::ThreadNativeWait(CorUnix::_ThreadNativeWaitData*, unsigned int, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "_pthread_cond_wait  (in libsystem_pthread.dylib)",
+          "ThreadNative_YieldThread  (in XIVLauncher.Core)",
+          "SwitchToThread  (in XIVLauncher.Core)",
+          "cthread_yield  (in libsystem_pthread.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15021531:",
+        "sample_count": 1013,
+        "name": "com.apple.NSEventThread",
+        "frames": [
+          "thread_start  (in libsystem_pthread.dylib)",
+          "_pthread_start  (in libsystem_pthread.dylib)",
+          "_NSEventThread  (in AppKit)",
+          "_CFRunLoopRunSpecificWithOptions  (in CoreFoundation)",
+          "__CFRunLoopRun  (in CoreFoundation)",
+          "__CFRunLoopServiceMachPort  (in CoreFoundation)",
+          "mach_msg  (in libsystem_kernel.dylib)",
+          "mach_msg_overwrite  (in libsystem_kernel.dylib)",
+          "mach_msg2_internal  (in libsystem_kernel.dylib)",
+          "???  (in <unknown binary>) "
+        ]
+      },
+      {
+        "thread": "Thread_15023213:",
+        "sample_count": 1013,
+        "name": ".NET TP Worker",
+        "frames": [
+          "CallDescrWorkerInternal  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) ",
+          "WaitHandle_WaitOnePrioritized  (in XIVLauncher.Core)",
+          "PAL_WaitForSingleObjectPrioritized  (in XIVLauncher.Core)",
+          "CorUnix::InternalWaitForMultipleObjectsEx(CorUnix::CPalThread*, unsigned int, void* const*, int, unsigned int, int, int)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::BlockThread(CorUnix::CPalThread*, unsigned int, bool, bool, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::ThreadNativeWait(CorUnix::_ThreadNativeWaitData*, unsigned int, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "_pthread_cond_wait  (in libsystem_pthread.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15023220:",
+        "sample_count": 1013,
+        "name": ".NET TP Worker",
+        "frames": [
+          "CallDescrWorkerInternal  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) ",
+          "Monitor_Wait  (in XIVLauncher.Core)",
+          "SyncBlock::Wait(int)  (in XIVLauncher.Core)",
+          "Thread::Block(int, PendingSync*)  (in XIVLauncher.Core)",
+          "CLREventBase::WaitEx(unsigned int, WaitMode, PendingSync*)  (in XIVLauncher.Core)",
+          "Thread::DoAppropriateWait(int, void**, int, unsigned int, WaitMode, PendingSync*)  (in XIVLauncher.Core)",
+          "Thread::DoAppropriateWaitWorker(int, void**, int, unsigned int, WaitMode, void*)  (in XIVLauncher.Core)",
+          "WaitForMultipleObjectsEx  (in XIVLauncher.Core)",
+          "CorUnix::InternalWaitForMultipleObjectsEx(CorUnix::CPalThread*, unsigned int, void* const*, int, unsigned int, int, int)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::BlockThread(CorUnix::CPalThread*, unsigned int, bool, bool, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "CorUnix::CPalSynchronizationManager::ThreadNativeWait(CorUnix::_ThreadNativeWaitData*, unsigned int, CorUnix::ThreadWakeupReason*, unsigned int*)  (in XIVLauncher.Core)",
+          "_pthread_cond_wait  (in libsystem_pthread.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_15023926",
+        "sample_count": 1013,
+        "name": "",
+        "frames": [
+          "CallDescrWorkerInternal  (in XIVLauncher.Core)",
+          "???  (in <unknown binary>) ",
+          "SystemNative_Read  (in XIVLauncher.Core)"
+        ]
+      },
+      {
+        "thread": "Thread_15021532",
+        "sample_count": 1010,
+        "name": "",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta Runtime Routines) "
+        ]
+      },
+      {
+        "thread": "Thread_15022810",
+        "sample_count": 1009,
+        "name": "",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta Runtime Routines) "
+        ]
+      },
+      {
+        "thread": "Thread_15022811",
+        "sample_count": 1009,
+        "name": "",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "???  (in <unknown binary>) ",
+          "???  (in Rosetta Runtime Routines) "
+        ]
+      },
+      {
+        "thread": "Thread_<multiple>",
+        "sample_count": 4,
+        "name": "DispatchQueue_223: com.Metal.CompletionQueueDispatch (serial)",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "_dispatch_workloop_worker_thread  (in libdispatch.dylib)",
+          "_dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib)",
+          "_dispatch_lane_invoke  (in libdispatch.dylib)",
+          "_dispatch_lane_serial_drain  (in libdispatch.dylib)",
+          "_dispatch_mach_invoke  (in libdispatch.dylib)",
+          "_dispatch_mach_msg_invoke  (in libdispatch.dylib)",
+          "_dispatch_client_callout4  (in libdispatch.dylib)",
+          "__IOGPUNotificationQueueSetDispatchQueue_block_invoke  (in IOGPU)",
+          "IOGPUNotificationQueueDispatchAvailableCompletionNotifications  (in IOGPU)",
+          "-[_MTLCommandBuffer didScheduleWithStartTime:endTime:error:]  (in Metal)",
+          "MTLDispatchListApply  (in Metal)",
+          "__45-[_MTLCommandBuffer presentDrawable:options:]_block_invoke  (in Metal)",
+          "-[CAMetalDrawable present]  (in QuartzCore)",
+          "layer_private_present(_CAMetalLayerPrivate*, CAMetalDrawable*, double, double, unsigned int)  (in QuartzCore)",
+          "FPDrawableLifetimeMarkClientDidPresent  (in FramePacing)",
+          "???  (in <unknown binary>) ",
+          "-[_MTLCommandQueue commandBufferDidComplete:startTime:completionTime:error:]  (in Metal)",
+          "-[IOGPUMetalCommandBuffer didCompleteWithStartTime:endTime:error:]  (in IOGPU)",
+          "-[NSMutableArray removeObject:]  (in CoreFoundation)",
+          "_Block_release  (in libsystem_blocks.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_<multiple>",
+        "sample_count": 3,
+        "name": "DispatchQueue_220: com.Metal.CommandQueueDispatch (serial)",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "_dispatch_workloop_worker_thread  (in libdispatch.dylib)",
+          "_dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib)",
+          "_dispatch_lane_invoke  (in libdispatch.dylib)",
+          "_dispatch_lane_serial_drain  (in libdispatch.dylib)",
+          "_dispatch_source_invoke  (in libdispatch.dylib)",
+          "_dispatch_continuation_pop  (in libdispatch.dylib)",
+          "_dispatch_client_callout  (in libdispatch.dylib)",
+          "-[_MTLCommandQueue _submitAvailableCommandBuffers]  (in Metal)",
+          "-[IOGPUMetalCommandQueue submitCommandBuffers:count:]  (in IOGPU)",
+          "-[IOGPUMetalCommandQueue _submitCommandBuffers:count:]  (in IOGPU)",
+          "IOGPUCommandQueueSubmitCommandBuffers  (in IOGPU)",
+          "IOConnectTrap4  (in IOKit)",
+          "???  (in <unknown binary>) ",
+          "IOConnectCallMethod  (in IOKit)",
+          "io_connect_method  (in IOKit)",
+          "mach_msg2_internal  (in libsystem_kernel.dylib)"
+        ]
+      },
+      {
+        "thread": "Thread_<multiple>",
+        "sample_count": 2,
+        "name": "DispatchQueue_230: com.apple.coreanimation.CAMetalLayerEventListenerQueue (serial)",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "_dispatch_workloop_worker_thread  (in libdispatch.dylib)",
+          "_dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib)",
+          "_dispatch_lane_invoke  (in libdispatch.dylib)",
+          "_dispatch_lane_serial_drain  (in libdispatch.dylib)",
+          "_dispatch_source_invoke  (in libdispatch.dylib)",
+          "_dispatch_continuation_pop  (in libdispatch.dylib)",
+          "_dispatch_client_callout  (in libdispatch.dylib)",
+          "dispatch_mig_server  (in libdispatch.dylib)",
+          "_IODispatchCalloutWithDispatch  (in IOKit)",
+          "IODispatchCalloutFromCFMessage  (in IOKit)",
+          "_Block_release  (in libsystem_blocks.dylib)",
+          "_call_dispose_helpers_excp  (in libsystem_blocks.dylib)",
+          "-[CAMetalDrawable release]  (in QuartzCore)",
+          "-[CAMetalDrawable dealloc]  (in QuartzCore)",
+          "-[IOSurfaceSharedEvent dealloc]  (in IOSurface)",
+          "mach_port_mod_refs  (in libsystem_kernel.dylib)",
+          "???  (in <unknown binary>) ",
+          "_ioSurfaceEventNotificationCallback2  (in IOSurface)",
+          "layer_private_present_impl(_CAMetalLayerPrivate*, CAMetalDrawable*, double, unsigned int)  (in QuartzCore)",
+          "layer_collectable_signal(_CAImageQueue*, void*) (.11027)  (in QuartzCore)",
+          "layer_private_cleanup_callbacks(_CAMetalLayerPrivate*)  (in QuartzCore)"
+        ]
+      },
+      {
+        "thread": "Thread_15022810",
+        "sample_count": 2,
+        "name": "DispatchQueue_233: com.apple.FramePacing.LayerStateSyncQueue (serial)",
+        "frames": [
+          "start_wqthread  (in libsystem_pthread.dylib)",
+          "_pthread_wqthread  (in libsystem_pthread.dylib)",
+          "_dispatch_workloop_worker_thread  (in libdispatch.dylib)",
+          "_dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib)",
+          "_dispatch_lane_invoke  (in libdispatch.dylib)",
+          "_dispatch_lane_serial_drain  (in libdispatch.dylib)",
+          "_dispatch_client_callout  (in libdispatch.dylib)",
+          "_dispatch_call_block_and_release  (in libdispatch.dylib)",
+          "__55+[FPCAMetalLayerState _updateCommandBufferState:block:]_block_invoke  (in FramePacing)",
+          "[FPCAMetalLayerState _commandBufferForAddress:]  (in FramePacing)",
+          "-[__NSDictionaryM objectForKeyedSubscript:]  (in CoreFoundation)",
+          "???  (in <unknown binary>) ",
+          "__56+[FPCAMetalLayerState commandBufferCreate:creationTime:]_block_invoke  (in FramePacing)",
+          "-[__NSCFNumber isEqualToNumber:]  (in CoreFoundation)",
+          "-[__NSCFNumber compare:]  (in CoreFoundation)"
+        ]
+      }
+    ]
+  }
+}

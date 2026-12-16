@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
+<ItemGroup><Reference Include="BossMod"><HintPath>/Users/twiliminal/.xlcore_cn/devPlugins/BossMod/7.5.7.5/BossMod.dll</HintPath><Private>false</Private></Reference></ItemGroup>
+</Project>

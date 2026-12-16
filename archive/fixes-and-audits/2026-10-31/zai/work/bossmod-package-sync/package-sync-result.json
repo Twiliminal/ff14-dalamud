@@ -1,0 +1,62 @@
+{
+  "modified_existing_files": [
+    "SHA256SUMS.txt",
+    "payload/plugins/BossMod/7.5.7.5/BossMod.Autorotation.dll",
+    "先读我.txt",
+    "插件版本与安装清单.json",
+    "给其他Codex的安装提示词.txt"
+  ],
+  "added_files": [
+    "rollback/BossMod-original/7.5.7.5/BossMod.Autorotation.dll",
+    "sources/BossModMovementPatcher/MovementPatch.cs",
+    "sources/BossModMovementPatcher/Patcher.csproj",
+    "sources/BossModMovementPatcher/Program.cs",
+    "sources/BossModMovementPatcher/README.md",
+    "sources/BossModMovementPatcher/Tests/Program.cs",
+    "sources/BossModMovementPatcher/Tests/README.txt",
+    "sources/BossModMovementPatcher/Tests/TEST-RESULTS.txt",
+    "sources/BossModMovementPatcher/Tests/Tests.csproj",
+    "sources/BossModMovementPatcher/patch-report.json",
+    "sources/BossModMovementPatcher/复现与回退说明.txt"
+  ],
+  "all_configs_unchanged": true,
+  "all_other_plugin_files_unchanged": true,
+  "all_existing_sources_unchanged": true,
+  "all_existing_rollback_files_unchanged": true,
+  "delivered_source_files_hash_verified": true,
+  "archive_crc_verified": true,
+  "all_archive_hashes_verified": true,
+  "backup_archive_sha256": "8248ae656fff92761891627e9a931a7bd92be43de4df3cff3e19a1fb78ad94bd",
+  "checked_at": "2026-11-02T16:50:20.198887+08:00",
+  "patch": {
+    "local_fix": "normal-movement-grid-neighborhood-bounds-20261102",
+    "base_plugin_version": "7.5.7.5",
+    "assembly": "payload/plugins/BossMod/7.5.7.5/BossMod.Autorotation.dll",
+    "original_sha256": "eba43854a718ec5dba0d994eb4a1fdadffe1ae601f73a8d9b2c1045113ccaa90",
+    "patched_sha256": "4819776d21a2087d5ccbe338cb384e5297686bcd66b61cbb5e8bf5a08012e8de",
+    "matching_main_dll_sha256": "9e475cae562e80edb6982c9b54f8ab8c90e997a202226b156d5e5f08a9a13b97",
+    "changed_methods": [
+      "BossMod.Autorotation.MiscAI.NormalMovement.Execute"
+    ],
+    "changed_method_count": 1,
+    "method_fingerprints_checked": 2162,
+    "behavior": "Guard only optional 3x3 trapped-pixel optimization; invalid neighborhood continues ordinary movement",
+    "preserves_ordinary_movement": true,
+    "configuration_changed": false,
+    "assembly_version_changed": false,
+    "assembly_references_preserved": true,
+    "embedded_pdb_preserved": true,
+    "new_dependencies": false,
+    "offline_regression": "17/17 groups against serialized artifact; 512 exhaustive interior patterns",
+    "delivered_source_reproduces_patched_hash": true,
+    "source": "sources/BossModMovementPatcher",
+    "rollback": "rollback/BossMod-original/7.5.7.5/BossMod.Autorotation.dll",
+    "reload_required": "Boss Mod only; no game exit",
+    "runtime_reload_verified": false,
+    "in_game_error_resolved": false
+  },
+  "archive_sha256": "e2c27e05e5158ca19827a301b989dd470573a4a6080da04ce6e679e0e548e881",
+  "archive_bytes": 48478075,
+  "archive_files": 708,
+  "sha256sums_entries": 707
+}

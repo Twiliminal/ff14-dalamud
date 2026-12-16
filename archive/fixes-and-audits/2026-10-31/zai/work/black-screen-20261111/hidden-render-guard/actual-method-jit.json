@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "972a1b31e340bad237eee1acdf22f455922efecb4ac9f3030e508fc1099bdf6c",
+  "runtime_architecture": "X64",
+  "actual_candidate_methods_jitted": [
+    "Void Main(System.String[])",
+    "Void ShowWindow()",
+    "Void HideWindow()",
+    "Void ApplyWindowVisibilityRequests()"
+  ],
+  "methods_invoked": false,
+  "game_or_native_window_started": false
+}

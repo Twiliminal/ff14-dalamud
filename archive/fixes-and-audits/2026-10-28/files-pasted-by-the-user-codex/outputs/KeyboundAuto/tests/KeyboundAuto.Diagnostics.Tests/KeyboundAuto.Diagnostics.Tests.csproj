@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/KeyboundAuto/Diagnostics/CaptureJournal.cs" Link="Production/CaptureJournal.cs" />
+    <Compile Include="../../src/KeyboundAuto/Diagnostics/DebugRecord.cs" Link="Production/DebugRecord.cs" />
+    <Compile Include="../../src/KeyboundAuto/Diagnostics/AutomaticReportState.cs" Link="Production/AutomaticReportState.cs" />
+  </ItemGroup>
+</Project>

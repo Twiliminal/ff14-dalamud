@@ -1,0 +1,46 @@
+using Questionable.Domain;
+using Questionable.Functions;
+using Questionable.Model.Questing;
+
+namespace Questionable.Controller.GameUi;
+
+internal sealed class DialogueReferenceResolver(ExcelFunctions excelFunctions)
+{
+	public StringOrRegex? Resolve(Quest? quest, string? excelSheet, ExcelRef? excelRef, bool isRegExp)
+	{
+		if (excelRef == null)
+		{
+			return null;
+		}
+		if (excelRef.Type == ExcelRef.EType.Key)
+		{
+			return excelFunctions.GetDialogueText(quest, excelSheet, excelRef.AsKey(), isRegExp);
+		}
+		if (excelRef.Type == ExcelRef.EType.RowId)
+		{
+			return excelFunctions.GetDialogueTextByRowId(excelSheet, excelRef.AsRowId(), isRegExp);
+		}
+		if (excelRef.Type == ExcelRef.EType.RawString)
+		{
+			return new StringOrRegex(excelRef.AsRawString());
+		}
+		return null;
+	}
+
+	public static bool IsMatch(string? actualAnswer, StringOrRegex? expectedAnswer)
+	{
+		if (actualAnswer == null && expectedAnswer == null)
+		{
+			return true;
+		}
+		if (actualAnswer == null || expectedAnswer == null)
+		{
+			return false;
+		}
+		if (!expectedAnswer.IsMatch(actualAnswer) && !expectedAnswer.IsMatch(actualAnswer.Replace("\n", string.Empty)))
+		{
+			return expectedAnswer.IsMatch(actualAnswer.Split('\n')[0]);
+		}
+		return true;
+	}
+}

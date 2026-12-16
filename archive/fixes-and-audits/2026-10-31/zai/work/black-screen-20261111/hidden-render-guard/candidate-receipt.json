@@ -1,0 +1,23 @@
+{
+  "status": "frozen_core_candidate_only_not_installed_not_packaged",
+  "candidate": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/black-screen-20261111/hidden-render-guard/XIVLauncher.Core.hidden-render-guard.dll",
+  "sha256": "972a1b31e340bad237eee1acdf22f455922efecb4ac9f3030e508fc1099bdf6c",
+  "baseline_core_sha256": "76f06f95ba7baf9b2bf07e3a4103bb9bdbaa3b00cde84690c0cb927eb381bdea",
+  "scope": "Skip render only when launcher window.Visible is false; keep event pumping, close handling and queued show requests.",
+  "modified_from_76f_methods": [
+    "XIVLauncher.Core.Program.Main"
+  ],
+  "unchanged_from_76f_methods": 1108,
+  "unchanged_original_c7_methods": 1105,
+  "actual_x64_four_method_jit": "PASS",
+  "independent_main_control_flow_review": "PASS",
+  "evidence": [
+    "method-diff.json",
+    "actual-method-jit.json",
+    "independent-review.json"
+  ],
+  "app_built": false,
+  "live_modified": false,
+  "game_started_or_stopped": false,
+  "game_black_screen_root_cause_claimed": false
+}

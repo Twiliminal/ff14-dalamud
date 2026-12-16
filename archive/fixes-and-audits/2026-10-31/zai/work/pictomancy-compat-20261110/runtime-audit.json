@@ -1,0 +1,35 @@
+{
+  "read_only_config_observation": true,
+  "BossModuleConfig": {
+    "Enable": true,
+    "AllowIncompleteModules": false,
+    "DisabledModules": [],
+    "DisabledCategories": [],
+    "ShowMechanicTimers": true,
+    "ShowGlobalHints": true,
+    "ShowPlayerHints": true,
+    "HintsInSeparateWindow": false,
+    "HintsFloating": false
+  },
+  "ZoneModuleConfig": {
+    "MinMaturity": "WIP"
+  },
+  "DtrConfig": {
+    "HideWithGameUi": true
+  },
+  "display_flow": {
+    "uiBuilder_DisableAutomaticUiHide": true,
+    "main_window_opens_when": "BossModuleConfig.Enable && (LoadedModules.Count>0 || zone hints)",
+    "text_and_radar": "BossModule.Draw uses ImGui and MiniArena, separate from Pictomancy Stroke",
+    "world_outlines": "Camera.DrawWorld* queues lines, circles, cones to Pictomancy; DXRenderer catches failed Stroke compile, leaves Stroke null, and DrawStroke uses null conditional Add",
+    "hide_conditions": "TickService suppresses entire window draw when HideWithGameUi and native UI hidden or three cutscene conditions",
+    "log_level": "BossMod.Service.Log uses PluginLog.Debug; no BMM lines at INFO does not demonstrate failure to activate"
+  },
+  "necron_runtime_matching_unresolved": true,
+  "log_observation": "03:33:47.349 Pictomancy Stroke compile failure, 03:33:55.830 BossMod host started; no INFO BMM messages as expected with Debug logging suppressed",
+  "minimal_configuration_advice": [
+    "Existing settings do not globally disable verified module hints; avoid unrelated switches.",
+    "Do not blindly enable AllowIncompleteModules to claim all dungeons: it changes which AI-capable modules instantiate and affects more than hint visibility.",
+    "Use supported module coverage update and live encounter/replay matching for missing hints; distinguish from separate Pictomancy world outline failure."
+  ]
+}

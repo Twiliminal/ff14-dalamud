@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "reviewer": "independent Dalamud audit agent",
+  "candidate_sha256": "972a1b31e340bad237eee1acdf22f455922efecb4ac9f3030e508fc1099bdf6c",
+  "actual_decompiled_control_flow": "ApplyWindowVisibilityRequests; if (!window.Visible) continue; existing while.Exists -> Sleep(50) -> PumpEvents -> alive check -> Apply. Show consumes and invalidates before render in the same iteration.",
+  "changed_from_76f": "Main adds three IL instructions only; all 1108 other methods and fields/resources/references remain unchanged.",
+  "login_injection_waitgame_logic_unchanged": true,
+  "blocking_findings": [],
+  "not_a_proven_game_black_screen_fix": true
+}

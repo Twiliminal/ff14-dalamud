@@ -1,0 +1,31 @@
+TYPE Dalamud.Plugin.Services.IGameInteropProvider size=
+Method System.Void InitializeFromAttributes(System.Object)
+Method Dalamud.Hooking.Hook`1[T] HookFromFunctionPointerVariable[T](System.IntPtr, T)
+Method Dalamud.Hooking.Hook`1[T] HookFromImport[T](System.Diagnostics.ProcessModule, System.String, System.String, System.UInt32, T)
+Method Dalamud.Hooking.Hook`1[T] HookFromSymbol[T](System.String, System.String, T, Dalamud.Plugin.Services.IGameInteropProvider+HookBackend)
+Method Dalamud.Hooking.Hook`1[T] HookFromAddress[T](System.IntPtr, T, Dalamud.Plugin.Services.IGameInteropProvider+HookBackend)
+Method Dalamud.Hooking.Hook`1[T] HookFromAddress[T](System.UIntPtr, T, Dalamud.Plugin.Services.IGameInteropProvider+HookBackend)
+Method Dalamud.Hooking.Hook`1[T] HookFromAddress[T](System.Void*, T, Dalamud.Plugin.Services.IGameInteropProvider+HookBackend)
+Method Dalamud.Hooking.Hook`1[T] HookFromSignature[T](System.String, T, Dalamud.Plugin.Services.IGameInteropProvider+HookBackend)
+NestedType Dalamud.Plugin.Services.IGameInteropProvider+HookBackend
+TYPE Dalamud.Hooking.Hook`1 size=0
+Method System.IntPtr get_Address()
+Method T get_Original()
+Method T get_OriginalDisposeSafe()
+Method System.Boolean get_IsEnabled()
+Method System.Boolean get_IsDisposed()
+Method System.String get_BackendName()
+Method System.Void Dispose()
+Method System.Void Enable()
+Method System.Void Disable()
+Property System.IntPtr Address
+Property T Original
+Property T OriginalDisposeSafe
+Property System.Boolean IsEnabled
+Property System.Boolean IsDisposed
+Property System.String BackendName
+TYPE FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentInputBase+CallbackDelegate size=0
+Method FFXIVClientStructs.FFXIV.Component.GUI.InputCallbackResult Invoke(FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase*, FFXIVClientStructs.FFXIV.Component.GUI.InputCallbackType, InteropGenerator.Runtime.CStringPointer, InteropGenerator.Runtime.CStringPointer, System.Int32)
+Method System.IAsyncResult BeginInvoke(FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase*, FFXIVClientStructs.FFXIV.Component.GUI.InputCallbackType, InteropGenerator.Runtime.CStringPointer, InteropGenerator.Runtime.CStringPointer, System.Int32, System.AsyncCallback, System.Object)
+Method FFXIVClientStructs.FFXIV.Component.GUI.InputCallbackResult EndInvoke(System.IAsyncResult)
+Constructor System.Void .ctor(System.Object, System.IntPtr)

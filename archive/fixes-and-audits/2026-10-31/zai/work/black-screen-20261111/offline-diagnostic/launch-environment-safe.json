@@ -1,0 +1,28 @@
+{
+  "captured_at_utc": "2026-11-10T18:09:47.448732+00:00",
+  "source": "launcher.ini explicitly allowlisted engine settings only",
+  "settings": {
+    "ClientLanguage": "ChineseSimplified",
+    "DpiAwareness": "Unaware",
+    "GameModeEnabled": "false",
+    "DxvkAsyncEnabled": "true",
+    "ESyncEnabled": "true",
+    "FSyncEnabled": "false",
+    "MSyncEnabled": "true",
+    "DxmtEnabled": "true",
+    "MetalFxEnabled": "true",
+    "MetalFxFactor": "2",
+    "SetWin7": "false",
+    "WineStartupType": "Managed",
+    "WineBinaryPath": "/usr/bin",
+    "WineDebugVars": "-all",
+    "FixLDP": "false",
+    "FixIM": "false",
+    "FixLocale": "false",
+    "ModernMvkEnabled": "true",
+    "DxvkFrameLimit": "0",
+    "DxvkHudType": "None",
+    "WineEnv": "",
+    "FixError127": "false"
+  }
+}

@@ -1,0 +1,10 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><EnableWindowsTargeting>true</EnableWindowsTargeting><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><Use_DalamudPackager>false</Use_DalamudPackager><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../outputs/KeyboundAuto/src/KeyboundAuto.Core/KeyboundAuto.Core.csproj" />
+    <Compile Include="../../outputs/KeyboundAuto/src/KeyboundAuto/Automation/AutoDutyController.cs" Link="AutoDutyController.cs" />
+    <Compile Include="../../outputs/KeyboundAuto/src/KeyboundAuto/Automation/AutoDutyPolicy.cs" Link="AutoDutyPolicy.cs" />
+    <Compile Include="../../outputs/KeyboundAuto/src/KeyboundAuto/Detection/BoundedMemoryReader.cs" Link="BoundedMemoryReader.cs" />
+    <Compile Include="../../outputs/KeyboundAuto/src/KeyboundAuto/Detection/UiSnapshot.cs" Link="UiSnapshot.cs" />
+  </ItemGroup>
+</Project>

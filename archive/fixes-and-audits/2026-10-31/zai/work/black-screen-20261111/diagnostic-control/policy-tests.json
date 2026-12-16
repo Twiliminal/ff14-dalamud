@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "assertions": 123,
+  "allowlisted_plugins": 21,
+  "normal_official_temporary_commands_only": true,
+  "no_game_services_used": true,
+  "all_write_roots_temporary": true,
+  "live_touched": false
+}

@@ -1,0 +1,11 @@
+{
+  "Version": 5,
+  "NpcEnabled": false,
+  "CutsceneEnabled": false,
+  "AdvanceNpcDialogue": false,
+  "SelectFirstNpcChoice": false,
+  "SelectFirstCutsceneChoice": false,
+  "ConfirmWaitForCompanions": false,
+  "IntervalSeconds": 0.6,
+  "ShowDuringCutscenes": true
+}

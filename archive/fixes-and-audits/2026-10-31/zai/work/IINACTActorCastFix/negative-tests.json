@@ -1,0 +1,12 @@
+[
+  {
+    "name": "same-path",
+    "rejected": true,
+    "message": "Unhandled exception. System.InvalidOperationException: Input and output paths must differ"
+  },
+  {
+    "name": "already-patched",
+    "rejected": true,
+    "message": "Unhandled exception. System.InvalidOperationException: Refusing unrecognized source assembly hash"
+  }
+]

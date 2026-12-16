@@ -1,0 +1,935 @@
+{
+  "OpCodes": {
+    "$type": "WrathCombo.Core.OpCodeConfig, WrathCombo",
+    "GameVersion": "2026.11.03.0000.0000",
+    "RetailVersion": "7.58"
+  },
+  "OpCodesBackup": [
+    {
+      "$type": "WrathCombo.Core.FFXIVOPCodes, WrathCombo",
+      "version": "7.58",
+      "region": "CN",
+      "lists": {
+        "$type": "WrathCombo.Core.Lists, WrathCombo",
+        "ServerZoneIpcType": [
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "AoeEffect32",
+            "opcode": 221
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ActorCast",
+            "opcode": 352
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ActorControl",
+            "opcode": 735
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "AirshipStatusList",
+            "opcode": 758
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "AoeEffect16",
+            "opcode": 281
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ActorGauge",
+            "opcode": 803
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ActorControlTarget",
+            "opcode": 256
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "AirshipExplorationResult",
+            "opcode": 211
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "AoeEffect24",
+            "opcode": 924
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ActorMove",
+            "opcode": 174
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ActorControlSelf",
+            "opcode": 169
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "AirshipTimers",
+            "opcode": 335
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "AoeEffect8",
+            "opcode": 563
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "AirshipStatus",
+            "opcode": 490
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ActorSetPos",
+            "opcode": 934
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "BalloonTalk4",
+            "opcode": 793
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "BalloonTalk2",
+            "opcode": 107
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "BattleTalk8",
+            "opcode": 560
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "BlackList",
+            "opcode": 142
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "BattleTalk4",
+            "opcode": 364
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "BalloonTalk8",
+            "opcode": 620
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "BossSpawn",
+            "opcode": 765
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "BattleTalk2",
+            "opcode": 236
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "CFNotify",
+            "opcode": 959
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "CFPreferredRole",
+            "opcode": 818
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "CEDirector",
+            "opcode": 622
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ContainerInfo",
+            "opcode": 408
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "CraftingLog",
+            "opcode": 419
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "CFRegistered",
+            "opcode": 752
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "CountdownCancel",
+            "opcode": 137
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "CFDutyInfo",
+            "opcode": 207
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "CurrencyCrystalInfo",
+            "opcode": 748
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "Countdown",
+            "opcode": 604
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "CFCancel",
+            "opcode": 103
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "DespawnCharacter",
+            "opcode": 442
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "DesynthResult",
+            "opcode": 165
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EnvironmentControl8",
+            "opcode": 357
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EffectResult",
+            "opcode": 659
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EventPlay8",
+            "opcode": 561
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "Effect",
+            "opcode": 400
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EnvironmentControl12",
+            "opcode": 394
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EventPlay128",
+            "opcode": 703
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EffectResultBasic64",
+            "opcode": 422
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EffectResultBasic16",
+            "opcode": 607
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EffectResultBasic8",
+            "opcode": 431
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EventPlay255",
+            "opcode": 485
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EnvironmentControl4",
+            "opcode": 583
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "Examine",
+            "opcode": 649
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EffectResultBasic",
+            "opcode": 586
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EventPlay",
+            "opcode": 523
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EffectResult8",
+            "opcode": 713
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EventPlay16",
+            "opcode": 109
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EventPlay32",
+            "opcode": 114
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EffectResultBasic32",
+            "opcode": 119
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ExamineFreeCompanyInfo",
+            "opcode": 941
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EnvironmentControl",
+            "opcode": 151
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ExamineSearchInfo",
+            "opcode": 930
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EventStart",
+            "opcode": 927
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EventFinish",
+            "opcode": 182
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EffectResult4",
+            "opcode": 853
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EventPlay64",
+            "opcode": 836
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EffectResult16",
+            "opcode": 891
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EffectResultBasic4",
+            "opcode": 827
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "EventPlay4",
+            "opcode": 264
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "FirstAttack",
+            "opcode": 739
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "FashionReport",
+            "opcode": 365
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "FreeCompanyDialog",
+            "opcode": 565
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "FreeCompanyInfo",
+            "opcode": 202
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "FishCaught",
+            "opcode": 295
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "GatheringLog",
+            "opcode": 585
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "GCAffiliation",
+            "opcode": 909
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "HousingWardInfo",
+            "opcode": 624
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "IslandWorkshopSupplyDemand",
+            "opcode": 805
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "InventoryTransaction",
+            "opcode": 829
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "IslandWorkshopGranaryResult",
+            "opcode": 682
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "InventoryActionAck",
+            "opcode": 705
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "InventoryTransactionFinish",
+            "opcode": 944
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "InitSearchInfo",
+            "opcode": 540
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "IslandWorkshopDemandResearch",
+            "opcode": 847
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ItemMarketBoardSummary",
+            "opcode": 636
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ItemMarketBoardInfo",
+            "opcode": 762
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ItemInfo",
+            "opcode": 986
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "IslandWorkshopFavors",
+            "opcode": 316
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "Init",
+            "opcode": 146
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "InitZone",
+            "opcode": 171
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "LogMessage",
+            "opcode": 545
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "Logout",
+            "opcode": 199
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ModelEquip",
+            "opcode": 370
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MapUpdate4",
+            "opcode": 297
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MarketBoardPurchase",
+            "opcode": 263
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MapUpdate",
+            "opcode": 825
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MapUpdate16",
+            "opcode": 250
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MapUpdate128",
+            "opcode": 828
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MapUpdate32",
+            "opcode": 247
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MarketBoardSale",
+            "opcode": 695
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MarketBoardItemListingCount",
+            "opcode": 613
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MapUpdate8",
+            "opcode": 328
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MarketBoardSearchResult",
+            "opcode": 954
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MapUpdate64",
+            "opcode": 896
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MiniCactpotInit",
+            "opcode": 945
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MarketBoardItemListing",
+            "opcode": 181
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "MarketBoardItemListingHistory",
+            "opcode": 491
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "NpcSpawn",
+            "opcode": 374
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "NpcYell",
+            "opcode": 837
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ObjectDespawn",
+            "opcode": 267
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ObjectSpawn",
+            "opcode": 219
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlaceFieldMarker",
+            "opcode": 233
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlayerAddedToBlacklist",
+            "opcode": 913
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PartyFinderList",
+            "opcode": 537
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlayerClassInfo",
+            "opcode": 301
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "Playtime",
+            "opcode": 246
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlayerStateFlags",
+            "opcode": 122
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PartyMessage",
+            "opcode": 325
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlayerTitleList",
+            "opcode": 159
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlayerSpawn",
+            "opcode": 764
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlayerRetainerInfo",
+            "opcode": 539
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlayerBlueMageActions",
+            "opcode": 697
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PrepareZoning",
+            "opcode": 688
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlayerRemovedFromBlacklist",
+            "opcode": 676
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlayerSetup",
+            "opcode": 430
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlayerStats",
+            "opcode": 398
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "PlaceFieldMarkerPreset",
+            "opcode": 375
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "RetainerState",
+            "opcode": 664
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ResultDialog",
+            "opcode": 603
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "RetainerSummary",
+            "opcode": 593
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "RSVData",
+            "opcode": 594
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "RSFData",
+            "opcode": 903
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "RetainerInformation",
+            "opcode": 502
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "RetainerSaleHistory",
+            "opcode": 517
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SubmarineStatusList",
+            "opcode": 242
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "StatusEffectListPlayer",
+            "opcode": 861
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "StatusEffectListEureka",
+            "opcode": 452
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "StatusEffectList",
+            "opcode": 349
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SystemLogMessage2",
+            "opcode": 466
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SocialRequestResponse",
+            "opcode": 908
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SystemLogMessage",
+            "opcode": 478
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "StatusEffectListBozja",
+            "opcode": 164
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SocialMessage",
+            "opcode": 488
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SystemLogMessage4",
+            "opcode": 907
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SocialMessage2",
+            "opcode": 831
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SubmarineTimers",
+            "opcode": 608
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ServerNotice",
+            "opcode": 763
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SystemLogMessage16",
+            "opcode": 303
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SubmarineExplorationResult",
+            "opcode": 661
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SubmarineProgressionStatus",
+            "opcode": 409
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "ServerNoticeShort",
+            "opcode": 648
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SetOnlineStatus",
+            "opcode": 640
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "StatusEffectListPlayerDouble",
+            "opcode": 760
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "StatusEffectListOccult",
+            "opcode": 376
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SocialList",
+            "opcode": 259
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "SystemLogMessage8",
+            "opcode": 625
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "StatusEffectListDouble",
+            "opcode": 800
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateHate",
+            "opcode": 730
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateHater",
+            "opcode": 978
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateDutyRecastTimes5",
+            "opcode": 947
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdatePartyMemberPositions",
+            "opcode": 946
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateInventorySlot",
+            "opcode": 315
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateClassInfoOccult",
+            "opcode": 126
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateClassInfoBozja",
+            "opcode": 501
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateClassInfoEureka",
+            "opcode": 310
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateAllianceNormalMemberPositions",
+            "opcode": 702
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateAllianceSmall",
+            "opcode": 253
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateClassInfo",
+            "opcode": 460
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateDutyRecastTimes",
+            "opcode": 911
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateRecastTimes",
+            "opcode": 269
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateAllianceNormal",
+            "opcode": 776
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateAllianceSmallMemberPositions",
+            "opcode": 779
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateHpMpTp",
+            "opcode": 940
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "UpdateSearchInfo",
+            "opcode": 403
+          },
+          {
+            "$type": "WrathCombo.Core.ServerZoneIpcType, WrathCombo",
+            "name": "WeatherChange",
+            "opcode": 960
+          }
+        ],
+        "ClientZoneIpcType": [
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "ActionRequestGroundTargeted",
+            "opcode": 623
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "ActionRequest",
+            "opcode": 882
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "ChatHandler",
+            "opcode": 443
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "ClientTrigger",
+            "opcode": 565
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "ClientCountdownInitiate",
+            "opcode": 741
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "InventoryModifyHandler",
+            "opcode": 318
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "LogoutHandler",
+            "opcode": 260
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "MarketBoardPurchaseHandler",
+            "opcode": 630
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "MarketBoardRequestItemListingInfo",
+            "opcode": 967
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "SetSearchInfoHandler",
+            "opcode": 645
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "UpdatePositionHandler",
+            "opcode": 555
+          },
+          {
+            "$type": "WrathCombo.Core.ClientZoneIpcType, WrathCombo",
+            "name": "UpdatePositionInstance",
+            "opcode": 938
+          }
+        ],
+        "ServerLobbyIpcType": [],
+        "ClientLobbyIpcType": [],
+        "ServerChatIpcType": [],
+        "ClientChatIpcType": []
+      }
+    }
+  ]
+}

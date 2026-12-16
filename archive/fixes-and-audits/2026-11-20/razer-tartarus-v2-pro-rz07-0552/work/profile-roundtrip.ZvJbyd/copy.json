@@ -1,0 +1,21 @@
+{
+  "keyboardRemap" : false,
+  "profile" : {
+    "baseLayer" : "base",
+    "joystick" : {
+      "deadZone" : 0.35,
+      "diagonals" : true,
+      "hysteresis" : 0.09,
+      "output" : "wasd"
+    },
+    "layers" : {
+      "base" : {
+
+      }
+    },
+    "name" : "摇杆 WASD"
+  },
+  "stickOrientation" : "local",
+  "stickSource" : "right",
+  "version" : 1
+}

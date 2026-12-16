@@ -1,0 +1,11 @@
+{
+  "input": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/RsrLocalizationTests/baseline/RsrLocalizationFixture.dll",
+  "output": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/RsrLocalizationTests/patched/RsrLocalizationFixture.dll",
+  "assembly": "RsrLocalizationFixture, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "inputSha256": "e4b84dbed246a1d5c966296e893328be7c579a3cac8eab329ad24590f96df043",
+  "outputSha256": "694e48245c7210606d5397dad7c806977aeceaa0b2dab1e4dcd2b9ecc0641fee",
+  "changedMethods": [
+    "System.String RotationSolver.Data.EnumExtensions::GetDescription(T)"
+  ],
+  "methodsChecked": 23
+}

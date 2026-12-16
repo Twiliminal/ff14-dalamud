@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "KeyboundAuto/0.2.3": {
+        "dependencies": {
+          "KeyboundAuto.Core": "1.0.0"
+        },
+        "runtime": {
+          "KeyboundAuto.dll": {}
+        }
+      },
+      "KeyboundAuto.Core/1.0.0": {
+        "runtime": {
+          "KeyboundAuto.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "KeyboundAuto/0.2.3": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "KeyboundAuto.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

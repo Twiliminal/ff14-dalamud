@@ -1,0 +1,13 @@
+Source plugin Key King 1.0.1.5. User confirmed normal in-game use on 2026-10-29. These filtered source-plugin lines are not evidence that the transplanted KeyboundAuto version has run.
+2026-10-29 02:32:43.343 +08:00 [INF] [KeyKing] [KeyKing] 目标: 爱丽丝
+2026-10-29 02:32:43.500 +08:00 [INF] [KeyKing] [KeyKing] 注入文本: 爱丽丝
+2026-10-29 02:32:45.517 +08:00 [INF] [KeyKing] [KeyKing] 目标: 赛特拉
+2026-10-29 02:32:45.671 +08:00 [INF] [KeyKing] [KeyKing] 注入文本: 赛特拉
+2026-10-29 02:32:47.299 +08:00 [INF] [KeyKing] [KeyKing] 目标: 绝空
+2026-10-29 02:32:47.450 +08:00 [INF] [KeyKing] [KeyKing] 注入文本: 绝空
+2026-10-29 02:32:48.783 +08:00 [INF] [KeyKing] [KeyKing] 目标: 普莉希拉
+2026-10-29 02:32:48.936 +08:00 [INF] [KeyKing] [KeyKing] 注入文本: 普莉希拉
+2026-10-29 02:32:50.204 +08:00 [INF] [KeyKing] [KeyKing] 目标: 海龙
+2026-10-29 02:32:50.367 +08:00 [INF] [KeyKing] [KeyKing] 注入文本: 海龙
+2026-10-29 02:32:52.436 +08:00 [INF] [KeyKing] [KeyKing] 目标: 雪崩
+2026-10-29 02:32:52.587 +08:00 [INF] [KeyKing] [KeyKing] 注入文本: 雪崩

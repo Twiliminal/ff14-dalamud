@@ -1,0 +1,26 @@
+[
+  {
+    "string": "KTGEWord-name2",
+    "lea": "0x14170154d",
+    "function": "0x141701510",
+    "end": "0x141701565"
+  },
+  {
+    "string": "KTGInput-name2",
+    "lea": "0x1417065e6",
+    "function": "0x1417064f0",
+    "end": "0x141706592"
+  },
+  {
+    "string": "KTGHudLog-name2",
+    "lea": "0x141707766",
+    "function": "0x1417075b0",
+    "end": "0x141707724"
+  },
+  {
+    "string": "KTGHudScore-name2",
+    "lea": "0x141708256",
+    "function": "0x141708150",
+    "end": "0x141708215"
+  }
+]

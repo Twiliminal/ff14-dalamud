@@ -1,0 +1,14 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version><AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <Author>Local diagnostic controller</Author><Name>DiagnosticControl</Name><InternalName>DiagnosticControl</InternalName>
+    <Punchline>Isolated offline plugin diagnostics only</Punchline>
+    <Description>Restricted temporary plugin load/unload controller for an explicitly marked isolated test root.</Description>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks><TreatWarningsAsErrors>true</TreatWarningsAsErrors><DebugType>none</DebugType>
+    <Use_DalamudPackager>false</Use_DalamudPackager><Use_Dalamud_ImGui>false</Use_Dalamud_ImGui>
+    <Use_Dalamud_FFXIVClientStructs>false</Use_Dalamud_FFXIVClientStructs><Use_Dalamud_Newtonsoft_Json>false</Use_Dalamud_Newtonsoft_Json>
+    <Use_Dalamud_Lumina>false</Use_Dalamud_Lumina><Use_Dalamud_Lumina_Excel>false</Use_Dalamud_Lumina_Excel>
+    <Use_Dalamud_Serilog>false</Use_Dalamud_Serilog><Use_Dalamud_MSObjectPool>false</Use_Dalamud_MSObjectPool>
+  </PropertyGroup>
+</Project>

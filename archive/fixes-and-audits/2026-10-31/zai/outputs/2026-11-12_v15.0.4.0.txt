@@ -1,0 +1,1 @@
+这是 FF14 国服 Mac 登录黑屏修复，适配客户端 2026.11.03.0000.0000 和卫月 15.0.4.0。请关闭游戏和 XIVLauncherCN.Core，解压后运行 python3 install.py，让卫月在进入角色后再加载已启用的插件。保留原有插件和配置。客户端更新前可用 python3 install.py --rollback 恢复启动器的注入设置。

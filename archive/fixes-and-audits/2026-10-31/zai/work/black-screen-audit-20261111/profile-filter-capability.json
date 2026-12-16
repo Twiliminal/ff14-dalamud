@@ -1,0 +1,22 @@
+{
+  "native_filter": "exact CID whitelist only",
+  "blacklist_inversion_wildcard_cid_not_zero_supported": false,
+  "default_profile_can_hold_filter": true,
+  "new_collection_required": false,
+  "existing_local_character_cache_count": 6,
+  "role_cache_is_authoritative_all_server_characters": false,
+  "automatic_addition_of_future_characters": false,
+  "candidate_changed_paths": [
+    "/DefaultProfile/e4c",
+    "/DefaultProfile/pc/$values"
+  ],
+  "plugin_entry_count_preserved": 21,
+  "enabled_plugin_count_preserved": 17,
+  "working_plugin_ids_and_user_settings_preserved": true,
+  "known_role_loading_point": "Lobby Login start using selected/hovered CID, before world login",
+  "cost": "Unknown or new characters excluded until explicitly added; UI/default-collection editing may not expose the filter",
+  "private_patch_path": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/black-screen-audit-20261111/private/profile-character-filter-candidate/candidate-config.patch.json",
+  "candidate_patch_sha256": "cdbaffb28935737fe1aed5948ed3ecdb65d731b0005932b7297a0362e553f631",
+  "live_configuration_modified": false,
+  "cid_values_or_role_names_disclosed": false
+}

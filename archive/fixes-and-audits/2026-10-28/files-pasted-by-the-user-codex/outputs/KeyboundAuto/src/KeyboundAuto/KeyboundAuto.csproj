@@ -1,0 +1,21 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.2.4</Version>
+    <Author>踢嗷嗷</Author>
+    <Name>KeyboundAuto</Name>
+    <InternalName>KeyboundAuto</InternalName>
+    <Punchline>狒山词霸！魔光键影自动打字！</Punchline>
+    <Description>狒山词霸！魔光键影自动打字！</Description>
+    <Tags>debug;typing;keybound</Tags>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Keep direct-project and solution/x64 builds in the same packaging directory. -->
+    <OutputPath>bin/$(Configuration)/</OutputPath>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestoreLockedMode Condition="'$(ContinuousIntegrationBuild)' == 'true'">true</RestoreLockedMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../KeyboundAuto.Core/KeyboundAuto.Core.csproj" />
+    <Compile Remove="UI/MainWindow.cs" />
+    <Content Include="images/icon.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

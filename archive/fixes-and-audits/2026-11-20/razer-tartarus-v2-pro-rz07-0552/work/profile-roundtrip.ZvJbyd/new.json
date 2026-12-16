@@ -1,0 +1,21 @@
+{
+  "keyboardRemap" : false,
+  "profile" : {
+    "baseLayer" : "base",
+    "joystick" : {
+      "deadZone" : 0.35,
+      "diagonals" : true,
+      "hysteresis" : 0.09,
+      "output" : "arrows"
+    },
+    "layers" : {
+      "base" : {
+
+      }
+    },
+    "name" : "摇杆方向键"
+  },
+  "stickOrientation" : "local",
+  "stickSource" : "right",
+  "version" : 1
+}

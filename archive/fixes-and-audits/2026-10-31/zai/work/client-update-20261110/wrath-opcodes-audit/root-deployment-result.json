@@ -1,0 +1,9 @@
+{
+  "status": "committed",
+  "script_sha256": "cd73765fde6ce86d5bdd957e8fe4aacf9e00dded16223854e070c80fdbda2595",
+  "config_sha256": "4e224f4b7d9a4c87bce4f3280d14ab737c3abeffe298ac0b8fa6e99e0dcc56e8",
+  "two_cache_values_only": true,
+  "jobs_and_rotation_settings_byte_identical": true,
+  "process_guard_windows_path_normalization_verified": 5,
+  "in_game_cache_retest_requested": false
+}

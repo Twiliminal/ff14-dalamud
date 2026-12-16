@@ -1,0 +1,15 @@
+{
+  "verified_at_utc": "2026-11-10T17:54:17.907788+00:00",
+  "installed_code_hashes_verified": true,
+  "previous_other_repairs_preserved": [
+    "BossMod.Autorotation.dll",
+    "BossMod.Pictomancy.dll",
+    "NpcTalkAuto.dll"
+  ],
+  "profile_registration_and_enabled_states_unchanged": true,
+  "next_boot_safe_mode_flag": false,
+  "current_game_running": false,
+  "last_diagnostic_session_normal_shutdown_local": "2026-11-11 01:37:05; before deployment at 01:50:47",
+  "full_plugin_start_after_repair_verified": false,
+  "verification_scope": "actual no-plugin normal-screen control; offline code/JIT/geometry probes and installed-file/signature verification"
+}

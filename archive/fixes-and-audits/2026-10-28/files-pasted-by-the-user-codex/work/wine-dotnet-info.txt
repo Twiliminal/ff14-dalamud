@@ -1,0 +1,28 @@
+
+Host:
+  Version:      10.0.1
+  Architecture: x64
+  Commit:       fad253f51b
+  RID:          win-x64
+
+.NET SDKs installed:
+  No SDKs were found.
+
+.NET runtimes installed:
+  Microsoft.NETCore.App 10.0.1 [Z:\Users\twiliminal\.xlcore_cn\runtime\shared\Microsoft.NETCore.App]
+  Microsoft.WindowsDesktop.App 10.0.1 [Z:\Users\twiliminal\.xlcore_cn\runtime\shared\Microsoft.WindowsDesktop.App]
+
+Other architectures found:
+  None
+
+Environment variables:
+  DOTNET_EnableWriteXorExecute             [0]
+
+global.json file:
+  Not found
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download

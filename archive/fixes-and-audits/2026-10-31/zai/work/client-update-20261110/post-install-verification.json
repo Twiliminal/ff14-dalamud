@@ -1,0 +1,19 @@
+{
+  "game_version": "2026.11.03.0000.0000",
+  "dalamud": "15.0.3.9",
+  "track": "canary",
+  "custom_fix_hashes_verified": {
+    "BossMod.dll": "00953c7bf639ef4c49b0ef05ccc686ba18c6526d43de3d24cf6e311dc6399c41",
+    "BossMod.Autorotation.dll": "4819776d21a2087d5ccbe338cb384e5297686bcd66b61cbb5e8bf5a08012e8de",
+    "BossMod.Pictomancy.dll": "fffc1c9082d65911b35cbaff36c782b8da3ee6f2131a348acb3956ba40c96625",
+    "BossMod.ExtraEncounters.dll": "975308a8944de495c1714ea6ddce3538ee3152ec205786f6b069b0cf3e36e4f7",
+    "NpcTalkAuto.dll": "d83444a07690e4c12d0d3cf8c2dcd87540a427bf2d19472dcdda7eec10507956",
+    "Questionable.dll": "112d54b5fe0460cc4c41a85f21437c18d0dee0b2898169e42448ae1ed3604f0b",
+    "QuestionableCreditsGuard.dll": "e62aad4adfcecaf38433d58183cedf5345af67129e3edeaea40d452f3fbca534",
+    "IINACT.OverlayPlugin.Core.dll": "740ff9bc027d15c4aef2de117898c5df9822aef7dcf2fa138b2c54cc07ba59ae",
+    "AutoDuty.Pictomancy.dll": "fffc1c9082d65911b35cbaff36c782b8da3ee6f2131a348acb3956ba40c96625"
+  },
+  "dev_paths_updated": true,
+  "profiles_states_preserved": true,
+  "gameplay_not_yet_verified": true
+}

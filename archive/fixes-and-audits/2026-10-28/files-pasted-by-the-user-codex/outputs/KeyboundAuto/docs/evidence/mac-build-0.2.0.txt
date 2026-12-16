@@ -1,0 +1,502 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  Dalamud.NET.Sdk: root at /Users/twiliminal/.xlcore_cn/dalamud/Hooks/15.0.3.8/
+  KeyboundAuto.CapturePolicy.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.CapturePolicy.Tests/bin/Release/net10.0/KeyboundAuto.CapturePolicy.Tests.dll
+  KeyboundAuto.Diagnostics.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Diagnostics.Tests/bin/Release/net10.0/KeyboundAuto.Diagnostics.Tests.dll
+  KeyboundAuto.Core -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/src/KeyboundAuto.Core/bin/Release/net10.0/KeyboundAuto.Core.dll
+  KeyboundAuto.WordFill.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.WordFill.Tests/bin/Release/net10.0/KeyboundAuto.WordFill.Tests.dll
+  KeyboundAuto.Memory.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Memory.Tests/bin/Release/net10.0/KeyboundAuto.Memory.Tests.dll
+  KeyboundAuto.HostCheck -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.HostCheck/bin/Release/net10.0/KeyboundAuto.HostCheck.dll
+  KeyboundAuto.KeyChannel.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.KeyChannel.Tests/bin/Release/net10.0/KeyboundAuto.KeyChannel.Tests.dll
+  KeyboundAuto.AutoDuty.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.AutoDuty.Tests/bin/Release/net10.0/KeyboundAuto.AutoDuty.Tests.dll
+  KeyboundAuto.Detection.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Detection.Tests/bin/Release/net10.0/KeyboundAuto.Detection.Tests.dll
+  KeyboundAuto.Input.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Input.Tests/bin/Release/net10.0/KeyboundAuto.Input.Tests.dll
+  KeyboundAuto.Commit.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Commit.Tests/bin/Release/net10.0/KeyboundAuto.Commit.Tests.dll
+  KeyboundAuto.Reading.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Reading.Tests/bin/Release/net10.0/KeyboundAuto.Reading.Tests.dll
+  KeyboundAuto.Core.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Core.Tests/bin/Release/net10.0/KeyboundAuto.Core.Tests.dll
+  KeyboundAuto.WordAutomation.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.WordAutomation.Tests/bin/Release/net10.0/KeyboundAuto.WordAutomation.Tests.dll
+  KeyboundAuto.Observation.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Observation.Tests/bin/Release/net10.0/KeyboundAuto.Observation.Tests.dll
+  KeyboundAuto.InputObservation.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.InputObservation.Tests/bin/Release/net10.0/KeyboundAuto.InputObservation.Tests.dll
+  KeyboundAuto -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/src/KeyboundAuto/bin/Release/KeyboundAuto.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:01.87
+PASS default disabled sends nothing
+PASS enable adopts without typing on the same frame
+PASS untrusted initial data stays detecting
+PASS strict UTF-8 preserves case digits punctuation and spaces
+PASS invalid UTF-8 rejected
+PASS invalid UTF-16 rejected
+PASS raw game string payload rejected
+PASS control and replacement characters rejected
+PASS empty and overlong target rejected
+PASS literal punctuation is not stripped as markup
+PASS remaining text uses Unicode scalars
+PASS one down then one up then verified progress
+PASS no second character until feedback
+PASS feedback timeout stops without resending
+PASS interval delays next press
+PASS full state machine target cycle and game completion
+PASS same text with new sequence is a new target
+PASS same text and identity cannot restart a completed target
+PASS same identity with changed text is rejected
+PASS retired target identity is rejected
+PASS unconfirmed target switch stops and releases without a new press
+PASS different target slot establishes a distinct identity
+PASS ambiguous simultaneous targets rejected
+PASS missing identity rejected
+PASS progress cannot jump over a character
+PASS progress cannot regress while input pending
+PASS unscheduled manual progress requires explicit resync
+PASS existing valid manual prefix is adopted
+PASS focus loss releases and pauses
+PASS pause cancels pending key
+PASS resume observes consumed cancelled character
+PASS stop releases and disables
+PASS backend switch cancels old input and pauses
+PASS unavailable backend cannot input
+PASS backend disappearing releases pending key
+PASS failed key down stops
+PASS failed key up invokes cancellation and stops
+PASS stale data rejected
+PASS future timestamps rejected
+PASS loss of trusted data stops active input
+PASS game incorrect input state stops
+PASS active phase loss is an error
+PASS pre-game phase waits without input
+PASS inconsistent completion flag rejected
+PASS out-of-range progress rejected
+PASS clock regression stops and releases
+PASS invalid timing configuration stops
+PASS error requires explicit enable
+PASS reader exception becomes error with key cleanup
+PASS cancellation failure prevents backend change
+PASS public input controller rejects untrusted direct calls
+PASS enable waits for a capture after its first tick
+PASS stop and enable cannot reuse a precancellation capture
+PASS resume waits for a postcancellation capture
+PASS prepress observation cannot acknowledge an input
+PASS observation timestamp regression is rejected
+Offline managed tests: 56/56 passed. Real client, memory mapping and native input remain outside this harness.
+PASS Native INPUT uses x64 union alignment and size
+PASS A native macOS host cannot activate the native backend
+PASS Default backend has no input permission
+PASS Untrusted reading cannot start a probe
+PASS Stale reading cannot start a probe
+PASS Future reading cannot start a probe
+PASS Multiple active targets cannot start a probe
+PASS Completed target cannot start a probe
+PASS Unknown phase cannot start a probe
+PASS Missing identity cannot start a probe
+PASS Control characters cannot start a probe
+PASS Invalid UTF16 cannot start a probe
+PASS Foreground process must be the game
+PASS Physical modifiers block down events
+PASS Open IME blocks calibration
+PASS Transport success alone does not verify game acceptance
+PASS Probe down and normal up never occur in the same Framework tick
+PASS Focus loss overrides probe hold time and cleans up immediately
+PASS Invalid data overrides probe hold time and cleans up immediately
+PASS Only exact +1 feedback unlocks the current Rune
+PASS Same text with a new identity cannot verify a probe
+PASS Text mutation under the same identity cannot verify a probe
+PASS Progress +2 is rejected
+PASS Unchanged observation timestamp cannot confirm acceptance
+PASS A progress snapshot captured before sending cannot confirm acceptance
+PASS Late feedback cannot resurrect an expired probe
+PASS Untrusted feedback releases owned event and rejects calibration
+PASS Focus loss releases without another down
+PASS Explicit final progress is accepted without guessing completion
+PASS Cancel releases owned packet and removes probe
+PASS A cancelled probe cannot resend at the same target progress
+PASS A timed out probe cannot resend at the same target progress
+PASS Observed progress change permits a probe for the new position
+PASS Regressed progress under the same identity does not permit another probe
+PASS Changed text under the same identity does not permit another probe
+PASS A new target identity permits its own same-text probe
+PASS Explicit revoke clears the probe attempt latch
+PASS Revoke clears session-only evidence
+PASS Changed keyboard layout invalidates evidence
+PASS IME change during a probe clears evidence
+PASS Supplementary Rune uses two UTF16 events and scalar progress
+PASS Partial down is not retried and releases only inserted prefix
+PASS Zero accepted down events do not fabricate cleanup key ups
+PASS Release failure is a hard stop
+PASS Wrong Rune release cannot release a different owned character
+PASS A held Rune prevents another down
+PASS Cancel exposes a failed native release to the caller
+PASS Revoke clears evidence even when releasing input fails
+PASS State machine Stop reports ERROR when the native cancellation failed
+PASS Partial release cleanup retries only the unreleased UTF16 suffix
+Input tests: 50/50 passed. Fake native boundary; zero real keyboard events.
+PASS synthetic complete profile validates
+PASS missing profile cannot trust a target
+PASS unverified semantics rejected
+PASS missing evidence rejected
+PASS JSON null evidence rejected without exception
+PASS JSON null phase map rejected without exception
+PASS null unused node path permits a valid value source
+PASS null node path without a value source rejected
+PASS null addon name rejected
+PASS control in addon name rejected
+PASS two target sources rejected
+PASS no target source rejected
+PASS target value index bounded
+PASS unknown negative target source rejected
+PASS distinct target identity fields required
+PASS text and numeric fields cannot alias
+PASS unknown character count unit rejected
+PASS numeric phase names rejected
+PASS undefined phase names rejected
+PASS missing active phase mapping rejected
+PASS runtime mismatch rejected
+PASS game version mismatch rejected
+PASS region mismatch rejected
+PASS client language mismatch rejected
+PASS client structs build mismatch rejected
+PASS unknown actual game version cannot validate
+PASS synthetic plain text read and Rune progress
+PASS same text new sequence has new identity
+PASS new addon generation has new identity
+PASS same sequence text and generation retain identity
+PASS no addon capture rejected
+PASS wrong addon capture rejected
+PASS negative addon generation rejected
+PASS expired capture rejected
+PASS future capture rejected
+PASS hidden addon rejected
+PASS truncated capture rejected
+PASS bounded read error rejects whole capture
+PASS null snapshot collections rejected
+PASS missing numeric field rejected
+PASS numeric payload with wrong type rejected
+PASS missing numeric union value rejected
+PASS duplicate numeric field rejected
+PASS negative progress rejected
+PASS progress beyond target length rejected
+PASS oversized progress rejected
+PASS negative session rejected
+PASS negative sequence rejected
+PASS unknown phase rejected
+PASS multiple active targets are ambiguous
+PASS zero active targets cannot type
+PASS unbounded active count rejected
+PASS hidden target text rejected
+PASS duplicate visible target paths rejected
+PASS SeString display text is not automatically input text
+PASS raw control in plain target rejected
+PASS value text source supported
+PASS value source requires a string type
+PASS duplicate value text source rejected
+PASS value string with unverified payload rejected
+PASS verified terminal phase can omit target text
+PASS terminal phase still requires identity fields
+PASS inactive phase preserved
+PASS game failure phase preserved
+PASS target complete requires full observed progress
+Offline reader/profile tests: 65/65 passed. All Addon names, indices and fingerprints in this harness are synthetic.
+PASS BFS completes root level before component children
+PASS same-depth components rotate before one large ULD monopolizes visits
+PASS twenty hidden clone groups never enumerate or starve a visible low-ID slot
+PASS visible content is ordered before hidden and small IDs before clones
+PASS empty component groups cannot block following groups
+PASS lazy groups stop enumeration when the caller stops at a cap
+PASS depth queues clear on disposal
+PASS empty UTF8 is plain diagnostic text while empty targets stay rejected
+PASS probe plain decode preserves Chinese and punctuation
+PASS invalid UTF8 cannot be labelled plain
+PASS SeString control payload cannot be labelled plain
+PASS float value changes are part of the content key
+PASS float content key is invariant across display cultures
+PASS source event remains diagnostic metadata without spamming identical content
+PASS optional metadata keeps existing snapshot constructors compatible
+PASS JSON exports metrics source and real numeric float
+Offline detection/scheduler tests: 16/16 passed. Native memory and real UI capture remain outside this harness.
+PASS capacity partition sums to exactly 600
+PASS fresh journal exposes zero counts and drops
+PASS ten thousand noisy HUD records cannot evict Word Input or critical events
+PASS each saturated lane respects its own fixed capacity
+PASS lane FIFO evicts only its oldest entry
+PASS timestamp ordering wins over lane and insertion order
+PASS equal timestamps retain original insertion order across lanes
+PASS duplicate event records remain separate observations
+PASS snapshot array is detached from internal queues
+PASS count snapshots stay detached after later writes
+PASS drop snapshots stay detached after later evictions
+PASS control baseline survives general saturation and has explicit bounded retention
+PASS invalid lanes are rejected without changing retention
+PASS concurrent lane writers preserve bounds and exact drop counts
+PASS automatic whitelist preserves faults and rejects arbitrary UI or chat controls
+PASS write ticket stays pending until worker completion and is published once
+PASS no game and no fault do not schedule an automatic report
+PASS an active periodic report stays in flight until actual completion
+PASS final request clears only after its worker succeeds
+PASS failed final write remains pending and retries only after fifteen seconds
+PASS periodic job completing after game end cannot clear the newer final request
+PASS new fault arriving during a final job requires another saved report
+PASS probe failure before any visible Addon still schedules a final fault report
+PASS busy worker uses quarter second backoff instead of every frame
+PASS snapshot preparation failure waits fifteen seconds without losing final obligation
+PASS write failure fault revision cannot bypass failure backoff
+PASS disabling automatic diagnostics cancels unscheduled final saves
+PASS already saved fault revision does not generate endless inactive reports
+PASS successful periodic reports keep the normal fifteen second interval
+PASS repeated per frame faults cannot turn successful final reports into a write storm
+Offline capture journal tests: 30/30 passed. No game or input API was used.
+PASS Critical names are exact and case sensitive
+PASS 10000 HUD attempts cannot spend any critical attempt or time budget
+PASS Critical attempt cap is shared by the three critical addons
+PASS Critical elapsed budget blocks further critical attempts
+PASS Background count cap permits only one addon attempt per frame
+PASS Background elapsed time is isolated from critical elapsed time
+PASS Per-addon background throttling survives frame reset
+PASS BeginFrame clears frame counters while cumulative counters remain
+PASS Actual duration overruns remain visible in the summary
+PASS Invalid critical durations fail closed without blocking background
+PASS Invalid background durations fail closed without blocking critical
+PASS Zero elapsed time is valid and does not add time
+PASS Critical one-value submission candidates are never merged
+PASS Critical zero and two-value refresh events are never merged
+PASS Critical receive-event metadata is never merged even with many values
+PASS Critical setup events are never merged
+PASS Critical rendering-like refreshes merge exact repeated content
+PASS Different signatures are immediately retained
+PASS Raw discriminator prevents alternating commands from evading deduplication
+PASS Background event types are eligible for exact-content deduplication
+PASS Addon and event names remain separate retention keys
+PASS Heartbeat is measured from retained time, not repeated last-seen time
+PASS Retention detects backwards clock relative to the last duplicate observation
+PASS Backwards background clock is visible and does not silently throttle
+PASS Retention cache evicts its least-recently observed key and stays bounded
+PASS Background attempt cache stays bounded with eviction counters
+PASS Evicted background names cannot evade the one-second throttle
+PASS Backwards clocks do not silently drop an unknown evicted background name
+PASS Summary is a detached read-only value
+Capture policy tests: 29/29 passed. Managed policy only; no native/game access.
+PASS real capture replay keybound-20261028-150139-363.json
+PASS real capture replay keybound-20261028-150148-298.json
+PASS real capture replay keybound-20261028-150154-274.json
+PASS real fixture contains expected five four two candidate cases
+PASS fixture records full-original source hashes
+PASS fixture retains only allowed word input and numeric score display fields
+PASS observation reader has no trusted-target interface
+PASS valid display observations need no profile and are never automation eligible
+PASS snapshot age exactly five hundred milliseconds is accepted for display
+PASS stale word is rejected without hiding a fresh independent input display
+PASS future word capture is rejected
+PASS truncated word capture cannot supply candidates
+PASS failed word capture cannot supply candidates
+PASS hidden word Addon cannot supply visible candidates
+PASS hidden word node cannot supply a candidate
+PASS payload-bearing word is excluded even when display text looks normal
+PASS empty word is excluded while empty input remains a valid display observation
+PASS unicode punctuation is preserved in candidate display
+PASS wrong text node ID is excluded
+PASS deeper clone path is excluded rather than guessed as a display slot
+PASS nonnumeric component path is excluded
+PASS duplicate visible slot paths are rejected as ambiguous display evidence
+PASS equal words in different slots remain separate display candidates
+PASS reused slot never manufactures a new game identity
+PASS returned candidate collection is detached from subsequent captures
+PASS input composition text is displayed without canonical progress inference
+PASS hidden input text preserves its visibility flag without making it progress
+PASS hidden input Addon is rejected
+PASS stale input is rejected while current words remain displayable
+PASS duplicate input paths do not choose an arbitrary editor value
+PASS input display text is bounded
+PASS cross Addon sample times remain separate and explicitly non atomic
+PASS runtime patch language and MVID drift close the observation schema
+PASS wrong source Addon and negative generation are rejected
+PASS oversized text-node collection is rejected
+PASS source exception returns an ineligible empty observation
+Observation replay/boundary tests: 36/36 passed. These are display observations, never trusted targets or native input acceptance evidence.
+PASS Pre-observation positional UiSnapshot constructor remains compatible
+PASS Existing source-event positional argument remains in its original position
+PASS JSON roundtrip preserves raw and evaluated bytes separately
+PASS Schema carries candidates and no canonical/focus/IME/trust conclusions
+PASS Failed ownership observation has absent buffers and absent scalar candidates
+PASS Empty input observation is valid diagnostic data while empty target remains rejected
+PASS Raw buffer changes update ContentKey when displayed text is unchanged
+PASS Evaluated buffer changes independently update ContentKey
+PASS Ownership and read failures cannot keep a previous healthy ContentKey
+PASS Cursor and selection numbers roundtrip unchanged without assuming units
+PASS Activity candidate changes update ContentKey without becoming a focus property
+PASS Existing text-input constructors default callback metadata to absent
+PASS Legacy JSON without callback metadata remains readable
+PASS Raw callback metadata roundtrips without assigning Enter or success semantics
+PASS Callback presence distinguishes false from unknown without retaining an address
+PASS Callback event kind and presence independently affect ContentKey
+Input observation schema tests: 16/16 passed. Pure managed DTO/serialization tests; no component memory, focus, IME or game-input acceptance verified.
+PASS disabled by default with no operations
+PASS all five protocol semantics must be verified before any input
+PASS start barrier rejects a cached observation
+PASS adoption frame sends no Rune
+PASS one Rune down then up needs exact new buffer before proceeding
+PASS interval prevents a premature second Rune
+PASS Unicode supplementary Rune is one logical input
+PASS buffer timeout never retries a Rune or submits
+PASS two extra characters cannot confirm one in-flight Rune
+PASS wrong same-length Chinese buffer is rejected
+PASS canonical buffer must remain the exact target prefix
+PASS prepress canonical observation cannot acknowledge acceptance
+PASS late exact buffer still stops after the confirmation deadline
+PASS unscheduled buffer edits require explicit resynchronization
+PASS composition blocks input before typing
+PASS composition beginning during Rune input releases and pauses
+PASS focus loss releases Rune and does not auto resume
+PASS resume waits for fresh canonical progress and avoids repeating consumed Rune
+PASS stop releases input and stays disabled
+PASS backend switch releases old input and requires explicit resume
+PASS unverified canonical data cannot be replaced with display observations
+PASS identity change while typing cancels and stops
+PASS identity change before commit cannot silently skip a word
+PASS same identity cannot change target text
+PASS full matching canonical buffer commits with no extra Rune
+PASS full word with composition active cannot commit
+PASS buffer clear is not a submission ACK
+PASS new target is not a submission ACK
+PASS global completion alone cannot acknowledge an in-flight commit
+PASS matching identity and attempt success advances to WaitNext
+PASS wrong attempt ACK does not advance
+PASS wrong target identity ACK does not advance
+PASS stale matching ACK is rejected
+PASS future matching ACK is rejected
+PASS explicit matching failure stops and never silently retries
+PASS commit timeout preserves unresolved attempt and never retries
+PASS stop and enable cannot replay an unresolved commit
+PASS pause and resume preserve unresolved commit until its exact ACK
+PASS backend switch cannot replay an unresolved commit
+PASS explicit ACK may confirm previous word after next identity already appears
+PASS same submitted identity cannot resubmit even if buffer clears
+PASS same text with different verified identities completes two loops
+PASS matching ACK plus explicit completion ends the loop
+PASS loss of validation during Rune input releases and errors
+PASS stale active snapshot errors with cleanup
+PASS clock regression cancels active input
+PASS invalid timing options fail closed
+PASS unavailable backend sends nothing
+PASS failed Rune down stops
+PASS failed Rune up triggers owned cleanup
+PASS failed commit down stays unresolved to prevent retry
+PASS failed commit up releases through cancellation without retry
+PASS focus loss during commit releases it but retains unresolved attempt
+PASS cancellation failure is visible as Error
+PASS invalid identity sends nothing
+PASS control characters cannot enter the word transport
+PASS invalid canonical data during commit cannot be masked by a matching ACK
+PASS legacy constructor defaults input-control focus to false
+PASS foreground game without input-control focus sends zero keys
+PASS input-control focus loss mid Rune releases and requires explicit resume
+PASS full canonical buffer cannot submit after input-control focus loss
+PASS input-control focus loss during held commit releases and retains unresolved attempt
+Offline word protocol tests: 62/62 passed. All game semantics and ACKs are mock-only; no live automation is claimed.
+PASS Default evidence source keeps commit unavailable and sends no key
+PASS A default invalid context cannot enable commit
+PASS Unacknowledged offline stub cannot enable commit
+PASS Evidence from another game session is refused
+PASS Evidence from another plugin session is refused
+PASS Evidence from another runtime fingerprint is refused
+PASS Unsupported host cannot send Return even with the offline stub
+PASS An evidence source exception fails closed
+PASS Return event builder uses VK_RETURN and no Unicode flag
+PASS Native control whitelist rejects Escape and arbitrary keys before PInvoke
+PASS Foreground loss blocks Return down
+PASS A focus race detected by the second pre-send check blocks down
+PASS Physical modifier keys block Return down
+PASS Already pressed physical Return is never acquired or released
+PASS Open IME blocks Return down
+PASS Keyboard layout change invalidates transport readiness at send time
+PASS Wine runtime change blocks Return down
+PASS Submission attempts must match the current game session
+PASS Missing attempt identity or invalid target text sends no Return
+PASS Stubbed readiness transports exactly one Return down and a separate Return up
+PASS A held Return prevents any additional down
+PASS Wrong submission attempt cannot release another attempt's Return
+PASS Cancel releases only the owned Return and never Escape
+PASS Cancellation still releases after focus and evidence are lost
+PASS A cancelled attempt cannot resend Return down
+PASS A released attempt cannot resend Return down without a new attempt identity
+PASS Zero native down acceptance is a hard failure with no retry or fabricated keyup
+PASS An uncertain down exception is cleaned up and never retried
+PASS Cancel exposes a failed release and retains owned Return for later cleanup
+PASS Keyup failure cannot be hidden by a subsequent down attempt
+PASS Session attempt history fails closed at its finite bound
+PASS One validated calibration transport does not grant readiness or fabricate an ACK
+PASS Each missing data-validation claim blocks calibration before native inspection
+PASS Unavailable or missing validation snapshots cannot authorize calibration
+PASS An incomplete, excess, different or null canonical buffer cannot authorize calibration
+PASS Calibration requires an exact target-text match with the attempted word
+PASS Calibration requires the exact session, generation, target sequence and slot identity
+PASS Even mutually matching attempt and snapshot cannot use another game session
+PASS Active composition prevents calibration
+PASS Verified game-window focus alone does not prove input-control focus
+PASS Input-control focus without current game-window focus cannot authorize calibration
+PASS Calibration requires the actual active game phase
+PASS Stale calibration snapshots send no Return
+PASS Stale calibration attempts send no Return
+PASS Future calibration snapshots send no Return
+PASS Future calibration attempts send no Return
+PASS Freshness boundary permits a single calibration transport without readiness
+PASS Calibration still checks native context, focus, modifiers and physical Return
+PASS A cancelled calibration shares the main attempt latch and cannot resend
+PASS A zero-acceptance calibration failure cannot retry with another attempt
+PASS Calibration cancellation failures propagate and retain the owned Return
+Commit transport tests: 51/51 passed. Offline evidence stubs and fake native calls only; no real client acceptance or keyboard input.
+PASS disabled by default sends no actions
+PASS whole word protocol observes 800 150 100 300 timings and exact Unicode buffer
+PASS new activation sample required
+PASS pause and resume discard a partly opened word and restart interval
+PASS stop during buffer wait prevents submit even after reenabling
+PASS game focus loss cancels immediately and needs explicit resume
+PASS input control focus is required at fill
+PASS input control focus loss after fill cancels before submit delay
+PASS replacement of same slot text cancels the old word
+PASS same text in a new slot generation cancels pending old slot
+PASS raw mismatch prevents submit
+PASS evaluated mismatch prevents submit
+PASS unresolved edit or unreadable buffer prevents fill and submit
+PASS pre-fill snapshot cannot confirm a write
+PASS stale and future timestamps pause before input
+PASS temporary invalid capture before opening waits and restarts a full interval
+PASS invalid capture after open or fill still cancels and pauses the pending action
+PASS inactive game discards queue then waits a full interval
+PASS enabled outside the minigame keeps waiting even when there are no target data
+PASS live capture may be timestamped after Tick enters without being treated as future
+PASS failed open fill or submit enters error and never retries itself
+PASS cancel exceptions are visible errors
+PASS configured interval fluctuation and clamps preserve expected timing
+PASS missing or invalid candidates never open input
+PASS clear buffer after a submitted word is not counted as a second success
+25/25 passed (offline actions only; no game input)
+PASS Down and up occur on different update frames
+PASS A pending release prevents a second down
+PASS Only Return Control and Numpad0 are accepted
+PASS Foreground loss prevents any down
+PASS An absent window prevents any down
+PASS Cancel releases only the owned key and is idempotent
+PASS Update releases after focus loss without another down
+PASS A changed window cannot receive the old owned release
+PASS No pending input means cancellation sends nothing
+PASS A rejected down does not manufacture a release
+PASS An uncertain native down exception retains cleanup ownership
+PASS A failed release is visible and ownership is retained
+PASS The next down is allowed only after the previous release
+Key channel tests: 13/13 passed. Fake window messages only; zero real input.
+PASS Explicit KTG participation prompt can be matched
+PASS Unrelated participation is rejected despite a recent KTG request
+PASS Generic participation needs the recent KTG parent's identity
+PASS A stale parent identity cannot authorize a generic prompt
+PASS KTG exit and other yes/no prompts are not mistaken for participation
+PASS Other duty commencement titles are rejected
+PASS Cancel abandon and exit participation prompts cannot click Yes
+PASS A matching recent parent cannot authorize a reverse generic prompt
+PASS The same open application window retries at seven seconds without permanent marking
+PASS A retry starts a new seven-second throttle instead of sending every update
+PASS New window identity and explicit stop clear the old application schedule
+Auto-duty prompt/schedule tests: 11/11 passed. Pure policy only; no game UI, callbacks, targeting or keyboard actions executed.
+SKIP: Windows/Wine ReadProcessMemory boundary tests require a Windows CLR; current OS=macOS 26.5.2, architecture=Arm64.
+No memory boundary test is counted as passed on this host.
+Build and offline checks passed. Install every DLL and manifest from dist/. Real-client loading and input acceptance are separate checks.

@@ -1,0 +1,17 @@
+PASS only exact addon match, active native gate, dangerous state and missing data can suppress
+PASS both reproduced state 1 and analogous state 2 null paths are protected
+PASS initialization and safe scrolling/cleanup states always retain original update
+PASS restored credit data immediately allows update without remembered suppression
+PASS guard attachment succeeds without changing host interface
+PASS unsupported guard initialization leaves host attach usable
+PASS completed original disposal releases guard exactly once
+PASS incomplete original disposal retains protection until completion
+PASS completed original failure is preserved and still releases guard once
+PASS pending original failure keeps protection until fault and preserves same exception
+PASS completed cancellation preserves its token and releases guard once
+PASS pending cancellation retains protection until cancellation and preserves token
+PASS absent guard leaves successful and faulted original disposal unchanged
+PASS guard cleanup failure cannot replace original success
+PASS guard cleanup failure cannot mask original failure
+PASS guard cleanup failure cannot mask original cancellation
+16/16 groups passed; 104 assertions; compiled actual GuardPolicy.cs and HostEntry.cs

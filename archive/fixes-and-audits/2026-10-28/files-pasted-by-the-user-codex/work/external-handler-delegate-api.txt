@@ -1,0 +1,5 @@
+TYPE FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface+Delegates+CallHandler size=0
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkValue* Invoke(FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface*, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*, System.UInt32, System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.IAsyncResult BeginInvoke(FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface*, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*, System.UInt32, System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*, System.AsyncCallback, System.Object)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkValue* EndInvoke(System.IAsyncResult)
+Constructor System.Void .ctor(System.Object, System.IntPtr)

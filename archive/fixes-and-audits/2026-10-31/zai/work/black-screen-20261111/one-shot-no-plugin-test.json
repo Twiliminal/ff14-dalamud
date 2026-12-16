@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-11-10T17:35:03.932693+00:00",
+  "only_changed_field": "PluginSafeMode",
+  "value": true,
+  "automatically_resets_on_next_framework_start": true,
+  "profiles_and_plugin_enabled_states_unchanged": true,
+  "config_backup_private": "work/black-screen-20261111/private/dalamudConfig-before-one-shot-20261111-013503.json",
+  "original_sha256": "a4d52a0318e01f035c18b2b31fb277716d4ab2aaac4f46c132c94d7b8d2eab83",
+  "test_config_sha256": "626fe7b60098c667cfbde55c0bacd78286afc0cdc6144d5bafa82df7f720653a"
+}

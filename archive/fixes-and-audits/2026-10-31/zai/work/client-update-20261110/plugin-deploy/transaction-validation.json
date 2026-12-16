@@ -1,0 +1,45 @@
+{
+  "script_sha256": "56fb616ee1c7d521cdefb5f5aaf30c06d5b319c66f9f4b4a2f0078ac41b1cf1b",
+  "fixtures": [
+    {
+      "case": "complete-install",
+      "passed": true
+    },
+    {
+      "case": "second-directory-rename-failure",
+      "passed": true
+    },
+    {
+      "case": "config-replace-failure",
+      "passed": true
+    },
+    {
+      "case": "receipt-failure-after-config",
+      "passed": true
+    },
+    {
+      "case": "unknown-concurrent-config",
+      "passed": true
+    },
+    {
+      "case": "game-running",
+      "passed": true
+    },
+    {
+      "case": "wrong-game-version",
+      "passed": true
+    },
+    {
+      "case": "preexisting-target",
+      "passed": true
+    },
+    {
+      "case": "candidate-tamper",
+      "passed": true
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "all_write_roots_are_temporary": true,
+  "live_written": false
+}

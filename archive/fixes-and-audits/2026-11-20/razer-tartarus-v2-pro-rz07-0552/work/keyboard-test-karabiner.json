@@ -1,0 +1,181 @@
+{
+  "rules" : [
+    {
+      "description" : "Razer Tartarus V2 Pro · 临时验证",
+      "manipulators" : [
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 30,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "key_code" : 28,
+              "modifiers" : [
+                "left_shift"
+              ]
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 31,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "set_variable" : {
+                "expression" : "rz07_0552_d3e68edb84dc63e4_sequence + 1",
+                "key_up_value" : 0,
+                "name" : "rz07_0552_d3e68edb84dc63e4_layer_1_hold_31"
+              }
+            },
+            {
+              "set_variable" : {
+                "expression" : "rz07_0552_d3e68edb84dc63e4_sequence + 1",
+                "name" : "rz07_0552_d3e68edb84dc63e4_sequence"
+              }
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            },
+            {
+              "expression" : "(max(rz07_0552_d3e68edb84dc63e4_layer_1_hold_31, rz07_0552_d3e68edb84dc63e4_layer_1_toggle) > 0)",
+              "type" : "expression_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 32,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "key_code" : 29
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 33,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "set_variable" : {
+                "expression" : "if(rz07_0552_d3e68edb84dc63e4_layer_1_toggle > 0, 0, rz07_0552_d3e68edb84dc63e4_sequence + 1)",
+                "name" : "rz07_0552_d3e68edb84dc63e4_layer_1_toggle"
+              }
+            },
+            {
+              "set_variable" : {
+                "expression" : "rz07_0552_d3e68edb84dc63e4_sequence + 1",
+                "name" : "rz07_0552_d3e68edb84dc63e4_sequence"
+              }
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 53,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "key_code" : 27
+            }
+          ],
+          "type" : "basic"
+        }
+      ]
+    }
+  ],
+  "title" : "Razer Tartarus V2 Pro · 临时验证"
+}

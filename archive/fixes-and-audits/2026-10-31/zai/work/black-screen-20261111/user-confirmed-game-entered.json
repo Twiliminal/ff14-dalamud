@@ -1,0 +1,26 @@
+{
+  "at_utc": "2026-11-10T18:18:35.286462+00:00",
+  "user_confirmed_entered_game": true,
+  "loaded_plugin_count": 17,
+  "loaded_plugins": [
+    "PandorasBox",
+    "AntiAfkKick-Dalamud",
+    "Stylist",
+    "KeyboundAuto",
+    "PalacePal",
+    "Lifestream",
+    "TextAdvance",
+    "Splatoon",
+    "Automaton",
+    "NecroLens",
+    "vnavmesh",
+    "AutoDuty",
+    "WrathCombo",
+    "BossMod",
+    "GlamourLog",
+    "IINACT",
+    "Questionable"
+  ],
+  "plugin_safe_mode": false,
+  "further_changes_stopped": true
+}

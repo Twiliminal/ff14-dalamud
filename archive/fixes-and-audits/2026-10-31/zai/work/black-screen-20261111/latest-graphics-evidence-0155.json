@@ -1,0 +1,59 @@
+{
+  "status": "read_only_latest_graphics_review",
+  "session": "2026-11-11 01:55-01:56",
+  "wine_log": {
+    "bytes": 4096,
+    "last_modified": "2026-11-11T01:55:50.890409",
+    "observations": [
+      "DXMT config reports d3d11.metalSpatialUpscaleFactor=2;preferredMaxFrameRate=0",
+      "MoltenVK 1.2.7 / Vulkan1.2.268 startup information and extensions",
+      "No d3d11/Metal/VM/driver error line in this short available log"
+    ],
+    "limit": "Only a 4096-byte startup log is available, not a complete graphics diagnostic; missing error text does not prove rendered output is correct."
+  },
+  "crashhandler": {
+    "latest_exit": "2026-11-11 01:56:44",
+    "exit_code": 0,
+    "new_exception_dump_reported": false
+  },
+  "native_log_review": {
+    "launcher_log_new_graphics_error": false,
+    "unified_system_graphics_events_0154_to0157": 0,
+    "separate_CoreNative_log_path_found": false
+  },
+  "active_game_configuration": {
+    "relative_to_home": "ff14/game/My Games/FINAL FANTASY XIV - A Realm Reborn/FFXIV.cfg",
+    "mtime": "2026-11-11T01:55:38.677848",
+    "ScreenWidth": 1920,
+    "ScreenHeight": 1080,
+    "ScreenMode": 0,
+    "GraphicsRezoScale": 100,
+    "GraphicsRezoUpscaleType": 0,
+    "DynamicRezoType": 1,
+    "DynamicRezoThreshold": 2,
+    "DynamicRezoEnableCutScene": 1,
+    "interpretation": "FSR selected, dynamic resolution allowed; current file does not prove DynamicRezoActive was true on the black frame."
+  },
+  "launcher_configuration": {
+    "DxmtEnabled": true,
+    "MetalFxEnabled": true,
+    "MetalFxFactor": 2,
+    "ModernMvkEnabled": true,
+    "ESyncEnabled": true,
+    "MSyncEnabled": true,
+    "FSyncEnabled": false
+  },
+  "configuration_path_warning": {
+    "configured_GameConfigPath_exists": false,
+    "documents_FFXIV_cfg_is_stale_2020": true,
+    "do_not_edit_or_restore_stale_copy": true
+  },
+  "source_evidence": {
+    "dxmt": "https://github.com/3Shain/dxmt/blob/0df86108348bab2aaa5c4610a5eb63a9de9047ac/src/d3d11/d3d11_swapchain.cpp",
+    "dxmt_docs": "https://github.com/3Shain/dxmt/blob/0df86108348bab2aaa5c4610a5eb63a9de9047ac/docs/CUSTOMIZATION.md",
+    "game_config": "https://github.com/aers/FFXIVClientStructs/blob/80cb4a7b7e11a6702e2eb8839afd301a918c638e/FFXIVClientStructs/FFXIV/Client/Graphics/Render/GraphicsConfig.cs"
+  },
+  "inference": "The configuration enables a possible two-stage game scaling / external swapchain upscaling path. Both settings are valid. A no-plugin session worked with the same graphics settings, so this is not evidence of a deterministic standalone graphics configuration error.",
+  "minimum_next_step": "Continue targeted plugin startup/render-state diagnosis or an authorized isolated loopback-only automated comparison. If a graphics comparison is later warranted, change only MetalFxEnabled while keeping DXMT/Wine/game CFG constant; do not call it a verified fix before evidence.",
+  "mutated_settings_or_game_processes": false
+}

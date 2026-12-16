@@ -1,0 +1,20 @@
+{
+  "Author": "KeyboundAuto contributors",
+  "Name": "KeyboundAuto",
+  "InternalName": "KeyboundAuto",
+  "AssemblyVersion": "0.2.0.0",
+  "Description": "Whole-word input and Enter submission adapted from the locally tested Key King workflow, with bounded component reads, cancellation, optional anti-AFK and duty handling. Typing is off on every load.",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "debug",
+    "typing",
+    "keybound"
+  ],
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0,
+  "Punchline": "魔光键影整词输入、Enter提交与自动排本",
+  "AcceptsFeedback": true
+}

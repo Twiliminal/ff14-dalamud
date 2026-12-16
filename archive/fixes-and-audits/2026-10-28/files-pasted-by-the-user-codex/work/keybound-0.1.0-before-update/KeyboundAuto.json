@@ -1,0 +1,20 @@
+{
+  "Author": "KeyboundAuto contributors",
+  "Name": "KeyboundAuto",
+  "InternalName": "KeyboundAuto",
+  "AssemblyVersion": "0.1.0.0",
+  "Description": "Bounded UI lifecycle inspection; verified-profile target reader and cancellable character input. Automation is off by default. Game-specific mapping and input acceptance require real-client validation.",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "debug",
+    "typing",
+    "keybound"
+  ],
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0,
+  "Punchline": "魔光键影 UI 探测与反馈驱动输入实验工具",
+  "AcceptsFeedback": true
+}

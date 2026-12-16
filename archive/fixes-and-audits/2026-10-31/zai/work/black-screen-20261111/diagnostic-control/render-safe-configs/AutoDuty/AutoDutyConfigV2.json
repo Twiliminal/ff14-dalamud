@@ -1,0 +1,361 @@
+{
+  "profileData": [
+    {
+      "Name": "Profile1",
+      "CIDs": [],
+      "Config": {
+        "Meta": {
+          "dutyModeEnum": "Support",
+          "PathSelectionsByPath": {},
+          "AutoDutyModeEnum": "Looping",
+          "LoopTimes": 1,
+          "DutyModeEnum": "Support",
+          "Unsynced": false,
+          "HideUnavailableDuties": false,
+          "PreferTrustOverSupportLeveling": false,
+          "SquadronAssignLowestMembers": true,
+          "Crucible": {
+            "TeamMode": "Recommended",
+            "CustomTeam": [],
+            "FightPicks": true,
+            "Loot": true,
+            "Treasure": true,
+            "Shop": true,
+            "Rest": true,
+            "Items": true
+          },
+          "ShowMainWindowOnStartup": false,
+          "UseSliderInputs": false,
+          "LoopActionsOpenByDefault": true
+        },
+        "Log": {
+          "AutoScroll": true,
+          "LogEventLevel": "Debug"
+        },
+        "Overlay": {
+          "Show": true,
+          "HideWhenStopped": false,
+          "Lock": false,
+          "NoBG": false,
+          "AnchorBottom": false,
+          "ShowDutyLoopText": true,
+          "ShowActionText": true,
+          "GoToActions": true,
+          "LoopActions": [
+            {
+              "$type": "AutoDuty.Configurations.GCTurnInLoopActionConfig, AutoDuty",
+              "SlotsLeftBool": false,
+              "SlotsLeft": 5,
+              "UseTicket": false,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.DesynthLoopActionConfig, AutoDuty",
+              "SkillUp": false,
+              "SkillUpLimit": 50,
+              "NQOnly": false,
+              "NoGearset": true,
+              "ProtectGearsetterUpgrades": false,
+              "Categories": 1,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.ExtractLoopActionConfig, AutoDuty",
+              "AutoExtractAll": false,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.RepairLoopActionConfig, AutoDuty",
+              "AutoRepairPct": 50,
+              "AutoRepairSelf": false,
+              "PreferredRepairNPC": null,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.AutoEquipLoopActionConfig, AutoDuty",
+              "RecommendedGearSource": "Vanilla",
+              "GearsetterOldToInventory": false,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.CofferOpenLoopActionConfig, AutoDuty",
+              "Gearset": null,
+              "UseBlacklist": false,
+              "Blacklist": {},
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.TripleTriadUseLoopActionConfig, AutoDuty",
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.TripleTriadSellLoopActionConfig, AutoDuty",
+              "TripleTriadSellMinItemCount": 1,
+              "TripleTriadSellMinSlotCount": 1,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            }
+          ]
+        },
+        "DutyConfig": {
+          "AutoExitDuty": true,
+          "OnlyExitWhenDutyDone": false,
+          "AutoManageRotationPluginState": true,
+          "RotationPlugin": "BossMod",
+          "Wrath": {
+            "AutoSetupJobs": true,
+            "TargetingTank": "Highest_Max",
+            "TargetingNonTank": "Lowest_Current"
+          },
+          "RSR": {
+            "TargetHostileType": "AllTargetsCanAttack",
+            "TargetingTypeTank": "HighHP",
+            "TargetingTypeNonTank": "LowHP"
+          },
+          "AutoManageBossModAISettings": true,
+          "BossMod": {
+            "UpdatePresetsAutomatically": true,
+            "MaxDistanceToTargetRoleBased": true,
+            "MaxDistanceToTargetFloat": 2.6,
+            "MaxDistanceToTargetAoEFloat": 12.0,
+            "PositionalRoleBased": true,
+            "MaxDistanceToTargetRoleMelee": 2.6,
+            "MaxDistanceToTargetRoleRanged": 10.0,
+            "PositionalEnum": "Any"
+          },
+          "AutoManageVnavAlignCamera": true,
+          "LootTreasure": true,
+          "LootMethodEnum": "AutoDuty",
+          "LootBossTreasureOnly": false,
+          "TreasureCofferScanDistance": 25,
+          "Stuck": {
+            "RebuildNavmeshOnStuck": true,
+            "RebuildNavmeshAfterStuckXTimes": 5,
+            "MinStuckTime": 500,
+            "StuckOnStep": true,
+            "StuckReturnX": 10,
+            "StuckReturn": true
+          },
+          "PathDrawEnabled": false,
+          "PathDrawStepCount": 5,
+          "DisableRenderWhileActive": false,
+          "OverridePartyValidation": false,
+          "UsingAlternativeRotationPlugin": false,
+          "UsingAlternativeMovementPlugin": false,
+          "UsingAlternativeBossPlugin": false,
+          "TreatUnsyncAsW2W": true,
+          "W2WJobs": "Tanks",
+          "LevelingListExperimentalEntries": false
+        },
+        "Loop": {
+          "Pre": {
+            "Enabled": true,
+            "Actions": [
+              {
+                "$type": "AutoDuty.Configurations.ExecuteCommandsLoopActionConfig, AutoDuty",
+                "CustomCommands": [],
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.PlaylistPreLoopActionConfig, AutoDuty",
+                "Enabled": true,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.ConsumeItemsLoopActionConfig, AutoDuty",
+                "AutoConsumeIgnoreStatus": false,
+                "AutoConsumeTime": 29,
+                "AutoConsumeItemsList": [],
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": true
+              },
+              {
+                "$type": "AutoDuty.Configurations.AutoEquipLoopActionConfig, AutoDuty",
+                "RecommendedGearSource": "Vanilla",
+                "GearsetterOldToInventory": false,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.RepairLoopActionConfig, AutoDuty",
+                "AutoRepairPct": 50,
+                "AutoRepairSelf": false,
+                "PreferredRepairNPC": null,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.RetireLoopActionConfig, AutoDuty",
+                "RetireLocationEnum": "Inn",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              }
+            ]
+          },
+          "Between": {
+            "Enabled": true,
+            "ExecuteLastLoop": false,
+            "Actions": [
+              {
+                "$type": "AutoDuty.Configurations.WaitLoopActionConfig, AutoDuty",
+                "WaitTime": 1000,
+                "WaitOnPlugins": "None",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.ExecuteCommandsLoopActionConfig, AutoDuty",
+                "CustomCommands": [],
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.CofferOpenLoopActionConfig, AutoDuty",
+                "Gearset": null,
+                "UseBlacklist": false,
+                "Blacklist": {},
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.AutoRetainerLoopActionConfig, AutoDuty",
+                "PreferredSummoningBellEnum": "Inn",
+                "AutoRetainerRemainingTime": 0,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.AutoRetainerMultiModeLoopActionConfig, AutoDuty",
+                "MultiModeType": "Everything",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.PlaylistSwitchLoopActionConfig, AutoDuty",
+                "Enabled": true,
+                "EnabledOnlyWhenQueuing": true
+              },
+              {
+                "$type": "AutoDuty.Configurations.AutoEquipLoopActionConfig, AutoDuty",
+                "RecommendedGearSource": "Vanilla",
+                "GearsetterOldToInventory": false,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.ExtractLoopActionConfig, AutoDuty",
+                "AutoExtractAll": false,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.DesynthLoopActionConfig, AutoDuty",
+                "SkillUp": false,
+                "SkillUpLimit": 50,
+                "NQOnly": false,
+                "NoGearset": true,
+                "ProtectGearsetterUpgrades": false,
+                "Categories": 1,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.GCTurnInLoopActionConfig, AutoDuty",
+                "SlotsLeftBool": false,
+                "SlotsLeft": 5,
+                "UseTicket": false,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.TripleTriadUseLoopActionConfig, AutoDuty",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.TripleTriadSellLoopActionConfig, AutoDuty",
+                "TripleTriadSellMinItemCount": 1,
+                "TripleTriadSellMinSlotCount": 1,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.DiscardItemsLoopActionConfig, AutoDuty",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.ConsumeItemsLoopActionConfig, AutoDuty",
+                "AutoConsumeIgnoreStatus": false,
+                "AutoConsumeTime": 29,
+                "AutoConsumeItemsList": [],
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": true
+              }
+            ]
+          },
+          "Termination": {
+            "Enabled": true,
+            "StopLevel": false,
+            "StopLevelInt": 1,
+            "StopNoRestedXP": false,
+            "StopItemQty": false,
+            "StopItemAll": false,
+            "StopItemQtyItemDictionary": {},
+            "StopItemQtyInt": 1,
+            "StopWhenDutyGathered": false,
+            "TerminationBLUSpellsEnabled": false,
+            "TerminationBLUSpells": [],
+            "TerminationBLUSpellsAll": false,
+            "TerminationInventoryFree": false,
+            "TerminationInventoryFreeSlots": 0,
+            "TerminationiLvl": false,
+            "TerminationiLvlInt": 0,
+            "Actions": [
+              {
+                "$type": "AutoDuty.Configurations.ExecuteCommandsLoopActionConfig, AutoDuty",
+                "CustomCommands": [],
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.PlaySoundLoopActionConfig, AutoDuty",
+                "CustomSound": false,
+                "CustomSoundVolume": 0.5,
+                "SoundEnum": "None",
+                "SoundPath": "",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              }
+            ],
+            "TerminationMethodEnum": "Do_Nothing",
+            "TerminationKeepActive": true
+          }
+        },
+        "SelectedTrustMembers": [
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "DoNotUpdatePathFiles": [],
+  "updatePathsOnStartup": false,
+  "DefaultConfigName": "Profile1",
+  "Language": "zh-CN",
+  "Playlists": [
+    {
+      "Name": "Ephemeral",
+      "Entries": []
+    }
+  ]
+}

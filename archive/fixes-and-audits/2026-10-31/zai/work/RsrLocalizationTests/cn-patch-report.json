@@ -1,0 +1,12 @@
+{
+  "input": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/RsrLocalizationTests/cn-baseline/RotationSolver.dll",
+  "output": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/RsrLocalizationTests/cn-patched/RotationSolver.dll",
+  "assembly": "RotationSolver, Version=7.5.6.11, Culture=neutral, PublicKeyToken=null",
+  "inputSha256": "abbf2e1e3897081660c3fdbd6f3f615587dddb7d5ec9c989e7a4d6113c69f217",
+  "outputSha256": "652d7a8fbc9abc665fc39e136f969a8e24812d7e100af1fac2227167bad54fe1",
+  "changedMethods": [
+    "System.Boolean RotationSolver.UI.RotationConfigWindow::get_CNLanguageClient()",
+    "System.String RotationSolver.Data.EnumExtensions::GetDescription(T)"
+  ],
+  "methodsChecked": 36
+}

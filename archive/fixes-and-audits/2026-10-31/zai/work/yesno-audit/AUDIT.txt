@@ -1,0 +1,38 @@
+SelectYesno audit (API15 / live installation DLL metadata, read-only)
+
+Confirmed standard UI:
+- Host AddonSelectYesno layout = 0x2E8 (744 bytes).
+- PromptText*: 0x238; YesButton*: 0x240; NoButton*: 0x248.
+- AtkValues[0] also holds the prompt (StandardTypedAtkValues.PromptText).
+- Read PromptText.NodeText through MemoryHelper.ReadSeStringNullTerminated(...).TextValue to remove SeString formatting.
+- AtkComponentButton.IsEnabled dereferences AtkComponentBase.OwnerNode. Check button and OwnerNode before reading it; additionally check node visibility.
+
+Confirmation callback:
+- Installed Questionable 15.756.3.2402 YesNoChoiceHandler explicitly invokes FireCallbackInt(dialogueChoice.Yes ? 0 : 1).
+- Thus 0 = Yes and 1 = No is verified against the supplied running plugin implementation, not guessed.
+- Its DontSkipCutscenes option intentionally suppresses the callback for scripted Yes/No replies while printing a suggestion. This contributes to the current user-observed behavior.
+- Callback path does not require adding ECommons references to the custom companion DLL.
+- FireCallbackInt bool only confirms callback dispatch acceptance; actual window close / story progression requires runtime observation.
+
+Alternative native button event path:
+- Installed TextAdvance ECommons SelectYesno.Yes() uses YesButton.OwnerNode.AtkResNode.AtkEventManager.Event and addon.ReceiveEvent(event.State.EventType, (int)event.Param, event, null).
+- The default ECommons RespectDisabledButtons=false forcibly enables disabled buttons; do not use it unconfigured.
+- First-choice native callback is simpler for this existing plugin after explicit enabled/visible checks.
+
+Integration recommendations:
+- Default allowlist: full normalized prompt matching the screenshot text only: 要等同伴们回来吗？
+- Normalize FormKC plus whitespace; use exact full-match, not substring/regex matching.
+- Own independent toggle and timer; handle before normal string choices and ordinary Talk.
+- Do not use existing ChoiceBlocked() unchanged: SelectYesno is itself in NonChoiceBlockers and would permanently self-block.
+- Keep SelectYesno as an ordinary Talk blocker.
+- Include SelectYesno lifecycle revisions (PostSetup/PostRefresh/PreFinalize) in identity with addon pointer and prompt.
+- Re-fetch pointer, full prompt, readiness/visibility and button enabled state immediately before FireCallbackInt(0).
+- Independent of cutscene flags, since the recognized prompt is safe in ordinary quest events as well as cutscene contexts.
+- No live game UI or DLL/config was changed by this audit.
+
+Evidence files:
+work/yesno-audit/host-addon-selectyesno.cs (actual host decompile)
+work/yesno-audit/questionable-yesno.cs (actual Questionable decompile)
+work/yesno-audit/ecommons-clickhelper-extensions.cs (actual TextAdvance ECommons decompile)
+work/ff14-install/ecommons-talk.cs lines4271-4338 (SelectYesno helpers)
+work/ff14-install/ecommons-addonbase-generic-design.cs lines85-95 (button enabled/visible path)

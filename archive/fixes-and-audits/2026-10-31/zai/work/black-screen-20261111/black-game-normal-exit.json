@@ -1,0 +1,8 @@
+{
+  "at_utc": "2026-11-10T17:34:36.457719+00:00",
+  "black_screen_game_pid": 96976,
+  "signal": "SIGTERM",
+  "game_exited": true,
+  "launcher_or_wineserver_terminated": false,
+  "settings_changed": false
+}

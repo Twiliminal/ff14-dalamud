@@ -1,0 +1,74 @@
+[
+  {
+    "file": "cn-source.cs",
+    "url": "https://raw.githubusercontent.com/MeowZWR/WrathCombo/cn/WrathCombo/Core/OpCodeConfig.cs",
+    "final_url": "https://raw.githubusercontent.com/MeowZWR/WrathCombo/cn/WrathCombo/Core/OpCodeConfig.cs",
+    "sha256": "e6fffa25334afd75b3b4395e0612b0ded5e48798c6957d2439c20bcbc8342308",
+    "bytes": 3695,
+    "headers": {
+      "Date": "Tue, 10 Nov 2026 15:19:02 GMT",
+      "ETag": "\"1e4183e73d8adba042b626ffcffeb3fdd8bbd87beaa246e076899db7d798e4ce\"",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "upstream-source.cs",
+    "url": "https://raw.githubusercontent.com/PunishXIV/WrathCombo/main/WrathCombo/Core/OpCodeConfig.cs",
+    "final_url": "https://raw.githubusercontent.com/PunishXIV/WrathCombo/main/WrathCombo/Core/OpCodeConfig.cs",
+    "sha256": "e6fffa25334afd75b3b4395e0612b0ded5e48798c6957d2439c20bcbc8342308",
+    "bytes": 3695,
+    "headers": {
+      "Date": "Tue, 10 Nov 2026 15:19:02 GMT",
+      "ETag": "\"1e4183e73d8adba042b626ffcffeb3fdd8bbd87beaa246e076899db7d798e4ce\"",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "cn-pants.json",
+    "url": "https://raw.githubusercontent.com/MeowZWR/DalamudPlugin/main/pants.json",
+    "final_url": "https://raw.githubusercontent.com/MeowZWR/DalamudPlugin/main/pants.json",
+    "sha256": "cce11df7d16ae3dbac283e43fa62ca66165b7d68256ea471da6b28e19c3c82e2",
+    "bytes": 3616,
+    "headers": {
+      "Date": "Tue, 10 Nov 2026 15:19:02 GMT",
+      "ETag": "\"94e85b3a5a86af3cd13c3d998384724ff4c8bf7e4809e650734e1899fb5aabe6\"",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "cn-release.json",
+    "url": "https://api.github.com/repos/MeowZWR/WrathCombo/releases/latest",
+    "final_url": "https://api.github.com/repos/MeowZWR/WrathCombo/releases/latest",
+    "sha256": "9ab22b4160c8d97d11bc9193d5a9d85e1534a89cd18b06841e79d73a6ff53394",
+    "bytes": 3607,
+    "headers": {
+      "Date": "Tue, 10 Nov 2026 15:19:02 GMT",
+      "ETag": "W/\"9ab22b4160c8d97d11bc9193d5a9d85e1534a89cd18b06841e79d73a6ff53394\"",
+      "Last-Modified": "Mon, 23 Feb 2026 01:48:25 GMT"
+    }
+  },
+  {
+    "file": "global-versions.json",
+    "url": "https://raw.githubusercontent.com/xivdev/opcodediff/main/automation/ffxiv_versions_global.json",
+    "final_url": "https://raw.githubusercontent.com/xivdev/opcodediff/main/automation/ffxiv_versions_global.json",
+    "sha256": "bfd1d7193782a85c3239ae46d9b901b1fb6adb306c10d6b3d1d54b10189d7e90",
+    "bytes": 4065,
+    "headers": {
+      "Date": "Tue, 10 Nov 2026 15:19:02 GMT",
+      "ETag": "\"3440f1ebaf94d57c4ebd2e201f6520abfa09f2917fae1f060e99167aa6024d0a\"",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "karashiiro-opcodes.json",
+    "url": "https://cdn.jsdelivr.net/gh/karashiiro/FFXIVOpcodes@latest/opcodes.json",
+    "final_url": "https://cdn.jsdelivr.net/gh/karashiiro/FFXIVOpcodes@latest/opcodes.json",
+    "sha256": "ce2ebbd996795ee687e8e31d603b04608567bc4bb4eb81e94c51d2f6026b5b01",
+    "bytes": 57034,
+    "headers": {
+      "Date": "Tue, 10 Nov 2026 15:19:02 GMT",
+      "ETag": "W/\"deca-13286a9574ffc4e8\"",
+      "Last-Modified": null
+    }
+  }
+]

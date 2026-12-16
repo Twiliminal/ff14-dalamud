@@ -1,0 +1,13 @@
+TYPE FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface size=8
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkValue* CallHandler(FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*, System.UInt32, System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.Void PlaySoundEffect(FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*, System.Int32)
+Field System.Int32 StructSize
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface+AtkExternalInterfaceVirtualTable* VirtualTable
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface+AtkExternalInterfaceVirtualTable
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface+Delegates
+TYPE FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface+Delegates size=0
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface+Delegates+CallHandler
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface+Delegates+PlaySoundEffect
+TYPE FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface+AtkExternalInterfaceVirtualTable size=0
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*(FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface*, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*, System.UInt32, System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*) CallHandler
+Field System.Void(FFXIVClientStructs.FFXIV.Component.GUI.AtkExternalInterface*, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*, System.Int32) PlaySoundEffect

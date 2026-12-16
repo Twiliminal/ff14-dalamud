@@ -1,0 +1,46 @@
+{
+  "$type": "Questionable.Configuration, Questionable",
+  "Version": 2,
+  "PluginSetupCompleteVersion": 5,
+  "General": {
+    "Language": "zh-cn",
+    "CombatModule": 1,
+    "ConfigureTextAdvance": true,
+    "DontSkipCutscenes": false,
+    "UseEscToCancelQuesting": false,
+    "TitleBarPillCenter": false,
+    "MountId": 1,
+    "GrandCompany": 0,
+    "CombatJob": 0,
+    "CraftingJob": 8,
+    "GatheringJob": 16,
+    "GearsetUpdateSource": 0,
+    "UseQuestionableTheme": true,
+    "ShowIncompleteSeasonalEvents": true,
+    "ShowCompleteSeasonalEvents": false,
+    "QuestIcons": true,
+    "HideSponsorButton": false,
+    "HideRemainingTasks": false,
+    "HideInAllInstances": true,
+    "HidePatch": false,
+    "HideQuestStartedJob": false,
+    "HideThingsNotAvailable": false,
+    "HideQuestRequiredLevel": false,
+    "DontShowAnswerSuggestions": false,
+    "SkipLowPriorityDuties": true,
+    "UseTickets": true,
+    "SameJobThroughoutQuest": false,
+    "IgnoreNextQuestIfPrioSet": false,
+    "DismissedReportWarning": false,
+    "ReportsDisabled": false,
+    "ClaimMail": false,
+    "AutoStepRefreshEnabled": false,
+    "AutoStepRefreshDelaySeconds": 30
+  },
+  "Duties": {
+    "RunInstancedContentWithAutoDuty": true
+  },
+  "SinglePlayerDuties": {
+    "RunSoloInstancesWithBossMod": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-11-10T17:42:33.855981+00:00",
+  "ab_test_user_result": "normal login/character selection screen",
+  "actual_finished_plugin_loads": 0,
+  "one_shot_safemode_flag_now": false,
+  "protected_profile_and_registration_keys_checked": [
+    "DevPluginSettings",
+    "DevPluginLoadLocations",
+    "SavedProfiles",
+    "DefaultProfile",
+    "ProfilesEnabled",
+    "ProfilesHasSeenTutorial"
+  ],
+  "protected_keys_changed": [],
+  "graphics_wine_network_settings_changed": false,
+  "current_working_session_preserved": true
+}

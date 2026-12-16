@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/primary.swiftdeps"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Sources/TartarusHID/Inventory.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/Inventory.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/Inventory.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/Inventory~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/Inventory.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/Inventory.dia"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Sources/TartarusHID/Session.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/Session.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/Session.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/Session~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/Session.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusHID.build/Session.dia"
+  }
+}

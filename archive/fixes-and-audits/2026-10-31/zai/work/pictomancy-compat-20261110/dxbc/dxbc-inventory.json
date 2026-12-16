@@ -1,0 +1,38 @@
+{
+  "stroke.ps.dxbc": {
+    "sha256": "16fc824fc096d103c57fe450c9dc8098dbb242ccc8cc86637f9685a4b619bf98",
+    "bytes": 1920,
+    "chunks": [
+      "RDEF",
+      "ISGN",
+      "OSGN",
+      "SHEX",
+      "STAT"
+    ],
+    "stage_version": "0x50"
+  },
+  "stroke.vs.dxbc": {
+    "sha256": "8c997ee3747644e364c697b9ac0626605bb62a425cf2554a2c3fcaf4ca8e460f",
+    "bytes": 1560,
+    "chunks": [
+      "RDEF",
+      "ISGN",
+      "OSGN",
+      "SHEX",
+      "STAT"
+    ],
+    "stage_version": "0x10050"
+  },
+  "stroke.gs.dxbc": {
+    "sha256": "12e9a2f22437b5f66361abc3b78fc366897e7e80513bc5a85dc168e4dfea5a10",
+    "bytes": 4980,
+    "chunks": [
+      "RDEF",
+      "ISGN",
+      "OSG5",
+      "SHEX",
+      "STAT"
+    ],
+    "stage_version": "0x20050"
+  }
+}

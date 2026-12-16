@@ -1,0 +1,17 @@
+[
+  {
+    "case": "same_input_output",
+    "rejected": true,
+    "reason": "Unhandled exception. System.InvalidOperationException: Input/output paths must differ"
+  },
+  {
+    "case": "already_patched_input",
+    "rejected": true,
+    "reason": "Unhandled exception. System.InvalidOperationException: Unrecognized source DLL"
+  },
+  {
+    "case": "wrong_shader",
+    "rejected": true,
+    "reason": "Unhandled exception. System.InvalidOperationException: Unrecognized exact shader vs"
+  }
+]

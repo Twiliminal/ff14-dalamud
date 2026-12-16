@@ -1,0 +1,26 @@
+Memory test host: Microsoft Windows 10.0.19043; X64; .NET 10.0.1
+Scope: own allocations in this test process only. No game process, game pointers, other-process reads or input APIs.
+PASS Self-owned committed buffer roundtrips bytes
+PASS Unmanaged scalar is copied from own buffer
+PASS NULL address is rejected with empty output
+PASS Low address guard rejects before any native read
+PASS Negative address is rejected
+PASS Negative byte count is rejected
+PASS One read cannot exceed 8192 bytes
+PASS Maximum single read of 8192 bytes succeeds
+PASS Zero byte read of an owned address returns an empty buffer
+PASS Address overflow is rejected before any native read
+PASS Own PAGE_NOACCESS page is rejected without dereference crash
+PASS Read crossing from own readable into own NOACCESS page is rejected
+PASS CString preserves UTF8 bytes and removes the first terminator
+PASS Empty CString succeeds with empty bytes
+PASS CString stops before inaccessible next page
+PASS CString continues across own readable page boundary
+PASS CString on own NOACCESS page fails with empty output
+PASS CString without NUL within 4096-byte bound is rejected
+PASS CString permits a NUL at byte 4095 without reading byte 4096
+PASS Capture byte budget rejects a thirteenth 8192-byte read
+PASS Reset restores capture budget
+PASS Expired 2ms capture deadline refuses an otherwise readable address
+PASS Reset restores an expired capture deadline
+Memory boundary tests: 23/23 passed. Only this process's own allocated pages were read; no live game verification.

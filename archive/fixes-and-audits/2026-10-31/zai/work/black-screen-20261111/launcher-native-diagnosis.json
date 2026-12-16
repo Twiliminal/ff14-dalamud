@@ -1,0 +1,44 @@
+{
+  "checked_at_utc": "2026-11-10T17:30:18.199977Z",
+  "scope": "read_only_launcher_game_native_graphics_diagnosis",
+  "live_launcher_sha256": "0afbc2b05ba256e81fbcd3dda9e1d733f29185a3c32bbac4c20d920227c02b7e",
+  "processes": {
+    "launcher_core_pid": 96616,
+    "game_pid": 96976,
+    "dalamud_crash_handler_pid": 96987,
+    "wine_cmd_or_start_process_present": false
+  },
+  "version_pipeline": {
+    "latest_dalamud_target": "15.0.3.9 / 2026.11.03.0000.0000",
+    "official_version_gate_passed": true,
+    "actual_game_started": true
+  },
+  "native_sample": {
+    "game": "Wine Cocoa/AppKit event loop alive; dxmt-encode-thr performs AGX Metal render/blit command encoding; dxmt-finish-thr waits for Metal command completion",
+    "launcher": "main thread in CAMetalLayer nextDrawable/Metal buffer creation; Metal present completion callbacks observed",
+    "limitations": "Rosetta guest/.NET unwinding repeats dispatch stubs. This is an unwind artifact and does not establish recursion, a deadlock, or guest call-site ownership. A 2-second native sample cannot prove the cause of black output.",
+    "safe_frame_report": "native-frame-summary.json"
+  },
+  "host_evidence": {
+    "fresh_mac_crash_report_found": false,
+    "recent_gpu_hang_reset_device_removed_error_found": false,
+    "memory_free_percentage": 86,
+    "loaded_graphics": "existing Wineprefix d3d11.dll/dxgi.dll, winemetal.so and DXMT shader cache; no backend replacement detected"
+  },
+  "comparison_to_previous_failures": {
+    "yesterday_sdl_hidewindow_crash": "Different observed signature: current Core remains running and renders, no matching native crash",
+    "health_probe_start_cmd_hang": "Current game process, Wine event loop and DXMT work exist; this is after that startup stage, no cmd.exe/start.exe process remains"
+  },
+  "unresolved_hypotheses": [
+    "Hidden launcher continues obtaining Metal drawables: Core was 98.4% CPU after 3 minutes and existing Main has no visibility guard. A candidate visible-only render guard would be minimal but is not yet proven causal for game black output.",
+    "Game/overlay or presentation path: real GPU work exists but native sample does not show a successful game drawable present. Needs framework/plugin evidence or a controlled next-launch comparison before changing DXMT/Wine."
+  ],
+  "mutations": {
+    "live_app": false,
+    "wine_dxmt_settings": false,
+    "cache": false,
+    "processes_killed": false,
+    "new_game_started": false
+  },
+  "sensitive_data_policy": "No account/QR/token/full login arguments or dump/locals were output."
+}

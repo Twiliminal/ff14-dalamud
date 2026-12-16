@@ -1,0 +1,13 @@
+{
+  "state": "installed_for_next_normal_start",
+  "installed_at_utc": "2026-11-10T17:50:47.784348+00:00",
+  "launcher_executable_sha256": "e8647ef303dc0ce5065d5da549d9a2fa37f9fb7081c7ea69409e955b3453bcc5",
+  "bossmod_sha256": "d264a86b643c0115186654b6733598a277260c152405afbff304dd218c7bb020",
+  "launcher_signature_verified": true,
+  "active_game_or_launcher_stopped": false,
+  "profiles_registrations_and_enabled_states_preserved": true,
+  "one_shot_safe_mode_reset": true,
+  "graphics_wine_network_settings_changed": false,
+  "full_plugin_restart_after_fix_verified": false,
+  "backup_directory": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/black-screen-20261111/private/render-guards-20261111-015047"
+}

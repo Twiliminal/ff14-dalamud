@@ -1,0 +1,18 @@
+{
+  "local_fix": "credits-postsetup-native-close-mitigation-20261102",
+  "input_sha256": "3a9de82e2a0e85966fbd84c73d2e2d4c7993314c31fde6ee07088620738238bf",
+  "output_sha256": "8fa07a7c030ca5207f3f1aa98c48025b002ff362d112798f0a74ddc516d663dd",
+  "total_methods": 7152,
+  "changed_methods": [
+    "System.Void Questionable.Controller.GameUi.CreditsController::CreditScrollPostSetup(Dalamud.Game.Addon.Lifecycle.AddonEvent,Dalamud.Game.Addon.Lifecycle.AddonArgTypes.AddonArgs)",
+    "System.Void Questionable.Controller.GameUi.CreditsController::CreditPostSetup(Dalamud.Game.Addon.Lifecycle.AddonEvent,Dalamud.Game.Addon.Lifecycle.AddonArgTypes.AddonArgs)",
+    "System.Void Questionable.Controller.GameUi.CreditsController::CreditPlayerPostSetup(Dalamud.Game.Addon.Lifecycle.AddonEvent,Dalamud.Game.Addon.Lifecycle.AddonArgTypes.AddonArgs)"
+  ],
+  "public_surface_fields_types_references_preserved": true,
+  "constructor_dispose_and_other_method_bodies_preserved": true,
+  "native_calls_in_target_handlers": 0,
+  "symbols_before": true,
+  "symbols_after": true,
+  "in_game_verified": false,
+  "root_cause_proven": false
+}

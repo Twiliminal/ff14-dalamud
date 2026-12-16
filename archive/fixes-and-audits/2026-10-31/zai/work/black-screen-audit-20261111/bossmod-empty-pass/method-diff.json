@@ -1,0 +1,23 @@
+{
+  "input_sha256": "00953c7bf639ef4c49b0ef05ccc686ba18c6526d43de3d24cf6e311dc6399c41",
+  "candidate_sha256": "d264a86b643c0115186654b6733598a277260c152405afbff304dd218c7bb020",
+  "original_method_count": 11954,
+  "changed_original_methods": [
+    "System.Void BossMod.Camera::Update()"
+  ],
+  "added_methods": [
+    "System.Boolean BossMod.Camera::HasQueuedGeometry()"
+  ],
+  "original_update_il_identical_after_removing_only_three_gate_instructions": true,
+  "gate_position": "after original camera matrices/viewport store; before original nullable Draw argument setup and using try/finally",
+  "empty_path": "branch to original final ret; no Pictomancy.Draw, DrawToTexture, FSP or Execute",
+  "nonempty_path": "all original arguments, Draw, queues, cleanup and finally unchanged",
+  "matrix_viewport_updates_unchanged": true,
+  "camera_null_branch_unchanged": true,
+  "original_queue_cleanup_unchanged": true,
+  "no_login_state_gate_added": true,
+  "constructors_loadsync_configuration_and_all_other_original_methods_unchanged": true,
+  "assembly_references_fields_resources_preserved": true,
+  "native_libraries_or_shader_bytes_changed": false,
+  "deployed": false
+}

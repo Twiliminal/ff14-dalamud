@@ -1,0 +1,15 @@
+PASS original CN float Rotation reproduces InvalidCastException
+PASS all 65536 ushort headings retain byte-for-byte original ToString output
+PASS all 65536 Chinese low-word headings equal original ushort output
+PASS real CN packet rotation words preserve ability, actor, xyz ordering and six-field format
+PASS float raw-bit variants including NaN, infinities and signed zero preserve low-word only
+PASS unknown boxed rotation types fail explicitly without numeric coercion
+PASS InvariantCulture output survives non-English current cultures
+{
+  "test_groups": 7,
+  "assertions": 131305,
+  "actual_original_and_serialized_patched_assemblies": true,
+  "exhaustive_global_headings": 65536,
+  "exhaustive_chinese_headings": 65536,
+  "gameplay_verified": false
+}

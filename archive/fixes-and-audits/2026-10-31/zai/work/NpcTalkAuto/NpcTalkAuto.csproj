@@ -1,0 +1,18 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.8</Version>
+    <!-- The hosted entry-point ABI stays compatible with the installed TextAdvance bootstrap. -->
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <Author>Wang Zhi</Author>
+    <Name>NPC 对话自动播放</Name>
+    <InternalName>NpcTalkAuto</InternalName>
+    <Punchline>普通对话与剧情动画分别控制</Punchline>
+    <Description>两个按钮独立控制普通对话和剧情动画，按设定间隔推进，主线确认及选项优先采用脚本答案。命令 /npctalk。</Description>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Tests/**/*.cs" />
+  </ItemGroup>
+</Project>

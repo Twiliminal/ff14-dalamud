@@ -1,0 +1,11 @@
+{
+  "time_utc": "2026-11-10T15:15:33.032108+00:00",
+  "action": "SIGTERM to a hung directory-health probe only",
+  "pid": 68341,
+  "parent_launcher_pid": 67913,
+  "expected_probe_operation_confirmed": true,
+  "active_games": 0,
+  "game_launcher_or_wineserver_terminated": false,
+  "configuration_changed": false,
+  "arguments_recorded": false
+}

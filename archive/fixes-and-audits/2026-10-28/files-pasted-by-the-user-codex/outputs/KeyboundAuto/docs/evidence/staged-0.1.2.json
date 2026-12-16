@@ -1,0 +1,22 @@
+{
+  "Version": "0.1.2.0",
+  "MainDllSha256": "97574c0b7c678df41127f9dc0e60394b480075c3e046a0ff494780d20f1c719d",
+  "Mvid": "43607fbb-fdd2-4414-af94-473d748c3c4a",
+  "ManagedTypesResolved": 104,
+  "MacOfflineTests": 411,
+  "WineOfflineAndOwnMemoryTests": 434,
+  "InstalledFiles": {
+    "KeyboundAuto.Core.dll": "585c875a3c09d5415ae4b41ab6ce05e2236f5cfd26f52d97aa2bbbd3eec8584a",
+    "KeyboundAuto.deps.json": "6ebf3529a81208ae67aa252972402db0326b6e8f1e73539764704c3c74b56a9b",
+    "KeyboundAuto.json": "c8448a3bbdc2b19a5b6fefdf41a2111348f4f163dd67747cbfd74fe6ead16197",
+    "KeyboundAuto.dll": "97574c0b7c678df41127f9dc0e60394b480075c3e046a0ff494780d20f1c719d"
+  },
+  "StagingMethod": "Atomic file replacements, dependencies first, main DLL last; then update main LastWrite for the already-enabled Dalamud developer watcher.",
+  "InGameLoadConfirmed": false,
+  "StagedAtUtc": "2026-10-28T17:24:02.766790+00:00",
+  "AutomaticReloadEnabledInHostConfig": true,
+  "ReloadNotificationAttempts": [
+    "Mac LastWriteTime",
+    "Windows CLR File.SetLastWriteTimeUtc; SHA-256 unchanged"
+  ]
+}

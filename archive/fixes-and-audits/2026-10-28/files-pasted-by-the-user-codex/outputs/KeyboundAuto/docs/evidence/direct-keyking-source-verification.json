@@ -1,0 +1,62 @@
+{
+  "GetRandomizedInterval": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "9f4fd0c83999d29bb4805b411b74494ec95482ae97e6ace494714e52f1499468"
+  },
+  "HandleAutoDuty": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "87da2856d25e5a3f988e28f1c5bf9afbd8e292a71bfa94744879841f5a3ff059"
+  },
+  "IsPartyLeaderOrSolo": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "0d01cf9e4fda84f95943061c13b909db03ae754ed7ee1924b928994e9f6b044f"
+  },
+  "ClickButton": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "5096dbb88bd1e7b108626f0b1c92283becd386eb9f76b57ec6b75dcbbbcd94e1"
+  },
+  "AddonContainsText": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "720e21b083e05111ceff5f7e95852c9c5b3570c74053d9ada61404b8142ad530"
+  },
+  "ClickButtonByText": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "c57d833e80a2b42e5e3ac4eb71d87e789df775bc693f2d79a3fae0c5ca61a63b"
+  },
+  "ClickButtonByTextInUld": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "449ec7b783a895d0a29008787fccd43b3f892210524634022458857b1fc9c096"
+  },
+  "SetInputText": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "13f174235f6bf9ecba54cf8f3831ebdb2e270b781cea907781338053304d55d3"
+  },
+  "GetAddonByName": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "e924d93362d673a579493ce723bca0b3bed2b61372adabe1a7b0aa16ae50a050"
+  },
+  "GetVisibleWords": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "3bf2211f9885750e5a0d113aad7cce1504c844b3573b25e41759572a3923f7ac"
+  },
+  "CollectFromUld": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "426cee9b107f16b6aa9b1a1446c916a94432aab0cd0003fb41c074d22d1580ef"
+  },
+  "SafeReadText": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "9ffc2092c2b6b16d5d27d157278ef1e3751565cf3729e0dd3ed6e7f8119e55e5"
+  },
+  "StripColorCodes": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "30f6eb222811e6015fcfa64b5c244e3e3b23ac010ccc367d2a5bfe39a09e556e"
+  },
+  "SendKey": {
+    "IdenticalToProvidedKeyKing": true,
+    "NormalizedBodySha256": "924c77bc17d93b2240f78f075c20128766f60301999387bad5136b6ec5294698"
+  },
+  "OnFrameworkUpdate": {
+    "IdenticalExceptSourcePluginCoexistenceGuard": true,
+    "NormalizedBodySha256": "5d99f725dbfdfbb09634f23cc08c26f96dcefaa1f5a9a4ed6dc9ca71b3b7a9dd"
+  }
+}

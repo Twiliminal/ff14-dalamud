@@ -1,0 +1,45 @@
+Read-only background runtime audit, 2026-11-01 (Asia/Shanghai)
+
+Finding: the game/Framework is not wholly suspended while inactive.
+The active log records NpcTalkAuto 0.1.7 loading at 16:13:13, background=true
+at 16:13:17.742, and no return to foreground until 16:14:34.859. During that
+background interval Questionable completed combat/changed sequence at 16:13:59,
+began navigation at 16:14:00, mounted at 16:14:02, reached the destination at
+16:14:25, and interacted with the quest NPC at 16:14:26. Thus Framework and
+navigation continued in the background. No cutscene dispatch log was observed
+after the background switch in that interval, but ordinary NPC clicks are not
+logged by the current implementation, so this does not distinguish a gating
+failure from a consumed identity/no-progression failure.
+
+Configuration provenance remains ambiguous; do not edit an assumed file.
+- launcher.ini GameConfigPath points to /Users/twiliminal/.xlcore_cn/ffxivConfig,
+  which does not exist at audit time.
+- Wine user.reg Personal points to C:\users\twiliminal\Documents; this is a
+  symlink to /Users/twiliminal/Documents. Its My Games FFXIV.cfg is from 2020.
+- /Users/twiliminal/ff14/game/My Games/FINAL FANTASY XIV - A Realm Reborn/FFXIV.cfg
+  was written today at about 13:04 and has Fps=1, FPSInActive=1, FPSDownAFK=0.
+- The live ffxiv_dx11.exe process cwd is /Users/twiliminal/FF14/game. Its start
+  time is 02:41:49. lsof found no open configuration file, so the game-relative
+  copy is plausible but not conclusively the current configuration.
+- AlwaysInput=0 is in the GamePad settings group and is not evidence that
+  ordinary programmatic UI callbacks are globally disabled when inactive.
+
+To observe actual runtime configuration, prefer the public IGameConfig service:
+TryGet(SystemConfigOption.FPSInActive, out uint value), similarly FPSDownAFK.
+This is a read-only diagnostic and avoids path guessing. No game setting was
+changed in this audit.
+
+Native UI input facts, not a verified replacement call:
+- ClientStructs exposes AtkEventType.InputReceived=12.
+- AtkEventData.InputData has InputId/int and State/InputState.
+- Client.System.Input.InputId.OK=1.
+- UIInputModule exposes IsInputIdPressed and HandleTargetingKeybinds, not a
+  public generic Confirm/NextTalk method.
+- The fact that these enums exist does not prove AddonTalk.ReceiveEvent
+  accepts a synthetic InputReceived/OK event. Do not substitute it blindly.
+- The local ida/data.yml is international 2026.10.16; its AddonTalk vtable is
+  not verified for the running CN executable and must not be called by address.
+
+No code, game configuration, executable or input state was modified; no game
+input was sent. Process inspection used pid/comm/cwd/start time only, never full
+command line arguments.

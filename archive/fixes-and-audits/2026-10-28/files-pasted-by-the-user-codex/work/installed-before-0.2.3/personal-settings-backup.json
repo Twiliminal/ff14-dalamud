@@ -1,0 +1,10 @@
+{
+  "$type": "KeyboundAuto.Configuration, KeyboundAuto",
+  "Version": 2,
+  "Enabled": true,
+  "Interval": 1824,
+  "IntervalFluctuation": 25,
+  "AntiAfkEnabled": true,
+  "AntiAfkInterval": 36,
+  "AutoDutyEnabled": true
+}

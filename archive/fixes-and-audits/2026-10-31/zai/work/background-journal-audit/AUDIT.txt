@@ -1,0 +1,25 @@
+Questionable / TextAdvance journal-window background audit (read-only)
+
+Exact installed versions examined: Questionable 15.756.3.2402, TextAdvance 3.3.0.1 + NpcTalkAuto 0.1.7.
+
+1. Questionable.Controller.GameUi.InteractionUiController only handles existing dialogue lists, YesNo, and PointMenu. JournalAccept/JournalResult acceptance/completion is delegated through TextAdvance.
+2. Questionable.External.TextAdvanceIpc.OnUpdate is framework-based. While main automation runs, it enables TA external control with EnableQuestAccept/EnableQuestComplete/EnableRewardPick/Request flags true. DontSkipCutscenes only disables talk/cutscene skipping. No foreground condition is present here.
+3. TextAdvance Tick runs via EzFrameworkUpdate(Tick), not UiBuilder.Draw. ExecQuestAccept.Tick locates JournalAccept, checks ready, button node44 enabled, throttles, then registered-event ClickAddonButton. ExecQuestComplete.Tick does the same for JournalResult node37. No explicit WindowInactive/foreground checks are present.
+4. ECommons ClickAddonButton dispatches the target button's registered AtkEvent type+param directly via addon.ReceiveEvent. It does not send an OS mouse click or key.
+5. TA WindowInactive references found in the main class only qualify temporary Ctrl/Alt/Shift enable/disable key behavior; they do not directly disable quest-window processing in background.
+6. Current TA config explicitly enables quest accept, quest complete, reward pick and request hand-in. Thus a missing checkbox is not established.
+
+Observed sequence 2026-11-01:
+16:13:17 background=true; Qst keeps moving/combat/sequence transitions.
+16:14:26 Interact(1037969), on quest 4288 sequence255 completion step.
+16:14:34 briefly foreground then background.
+16:14:58 foreground, 16:14:59 background.
+16:15:00 TA logs Component (its JournalResult setup log) and Qst announces next quest 4428.
+16:15:37 interact NPC1040092.
+16:15:47 TA dispatches cutscene dialogue in background; 16:15:57 foreground, followed by more cutscene dispatches.
+
+Interpretation: the completion step may involve JournalResult/JournalAccept, which NpcTalkAuto intentionally treats as blockers. But there is NO journal-specific foreground gate in the inspected managed code, and the JournalResult setup log appears only after the foreground switch; the earlier stall may still have been Talk. Therefore logs alone cannot establish Journal as the cause. Do not add blind Journal acceptance or remove blockers merely from this timeline.
+
+Minimal next diagnostic: log the actual visible Talk / JournalAccept / JournalResult / Request / choice addons plus active blocker/status at the moment background stalls. If a journal button is visibly enabled but TA repeatedly dispatches without progress, investigate native event handling. If Talk was already dispatched and identity never changes, bounded retry/reveal-only handling is the separate candidate.
+
+No live files/settings/input were changed. Decompiled evidence is in interaction.cs, qst-ta-ipc.cs, exec-accept.cs, exec-complete.cs, exec-pick.cs, config.cs, click-extensions.cs in this directory.

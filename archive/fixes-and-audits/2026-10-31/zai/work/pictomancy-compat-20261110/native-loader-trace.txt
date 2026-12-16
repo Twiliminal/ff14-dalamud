@@ -1,0 +1,23 @@
+01b8:trace:loaddll:build_module Loaded L"Z:\\Users\\twiliminal\\Documents\\Codex\\2026-10-31\\zai\\work\\pictomancy-compat-20261110\\compile-native.exe" at 0000000140000000: native
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006FFFFFD50000: builtin
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006FFFFFEB0000: builtin
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006FFFFFAE0000: builtin
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006FFFFFC20000: builtin
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\sechost.dll" at 00006FFFFFBE0000: builtin
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ADVAPI32.dll" at 00006FFFFFCF0000: builtin
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\RPCRT4.dll" at 00006FFFFFA00000: builtin
+01b8:trace:loaddll:build_module Loaded L"Z:\\Users\\twiliminal\\Documents\\Codex\\2026-10-31\\zai\\work\\pictomancy-compat-20261110\\compiler47.native.dll" at 00006FFFFE600000: native
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\winemetal.dll" at 00006FFFFE200000: builtin
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006FFFFF5D0000: builtin
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006FFFFF6D0000: builtin
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\GDI32.dll" at 00006FFFFF620000: builtin
+01b8:trace:loaddll:build_module Loaded L"Z:\\Users\\twiliminal\\Documents\\Codex\\2026-10-31\\zai\\work\\pictomancy-compat-20261110\\backend\\dxgi.dll" at 00006FFFFE4D0000: native
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006FFFFF590000: builtin
+01b8:trace:loaddll:build_module Loaded L"Z:\\Users\\twiliminal\\Documents\\Codex\\2026-10-31\\zai\\work\\pictomancy-compat-20261110\\backend\\d3d11.dll" at 00006FFFFDA10000: native
+01b8:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winemac.drv" at 00006FFFFDDF0000: builtin
+01b8:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006FFFFDDA0000: builtin
+info:  Maximum supported feature level: D3D_FEATURE_LEVEL_11_1
+info:  Using feature level D3D_FEATURE_LEVEL_11_1
+01b8:trace:loaddll:free_modref Unloaded module L"Z:\\Users\\twiliminal\\Documents\\Codex\\2026-10-31\\zai\\work\\pictomancy-compat-20261110\\backend\\d3d11.dll" : native
+01b8:trace:loaddll:free_modref Unloaded module L"Z:\\Users\\twiliminal\\Documents\\Codex\\2026-10-31\\zai\\work\\pictomancy-compat-20261110\\compiler47.native.dll" : native
+01b8:trace:loaddll:free_modref Unloaded module L"C:\\windows\\system32\\RPCRT4.dll" : builtin

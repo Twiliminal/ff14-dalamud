@@ -1,0 +1,19 @@
+Testing serialized patched artifact: BossMod.Autorotation.dll
+PASS empty map original crashes; patched reaches ordinary movement
+PASS null storage original crashes; patched reaches ordinary movement
+PASS short backing storage is rejected before cell read
+PASS all four corners and every edge bypass grid trap and retain ordinary movement
+PASS original top-left corner reproduces neighbor index exception
+PASS positions outside map and extreme coordinates retain ordinary movement
+PASS small maps have no valid 3x3 neighborhood
+PASS overflowing declared dimensions cannot pass backing array validation
+PASS negative dimensions cannot pass guard
+PASS interior diagonal escape preserves all four exact original directions
+PASS interior negative center preserves ordinary path
+PASS interior center at MaxG preserves ordinary path
+PASS interior with any free cardinal cell preserves original path
+PASS interior without free diagonal preserves ordinary path
+PASS NaN center preserves original comparisons
+PASS larger allocated storage never permits geometric edge wrapping
+PASS exhaustive 3x3 interior maps preserve all local binary patterns
+17/17 passed (actual original and patched IL fragments; 512 exhaustive interior patterns)

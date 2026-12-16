@@ -1,0 +1,64 @@
+Questionable scripted confirmation / list choice audit
+Read-only; actual installed version 15.756.3.2402; 2026-11-01
+
+Why already-known choices do not execute:
+- YesNoChoiceHandler.HandleDefaultYesNo resolves the active quest step's DialogueChoice,
+  matches the actual prompt, logs Returning Yes/No, and prints:
+  [QST v15.756.3.2402] Question: 'actual prompt', scripted: Yes
+  (or No).
+- With General.DontSkipCutscenes=true, it skips FireCallbackInt at lines 340-342.
+  It still returns true, so the handler considers the choice handled.
+- DialogueChoiceHandler handles SelectString, CutSceneSelectString, SelectIconString
+  similarly: HandleListChoice returns the correct script-matched answer index, but
+  the top-level handlers suppress the native callback when DontSkipCutscenes=true.
+- This is broader than skipping cinematic playback; preserving that configuration
+  also suppresses routine story confirmations and Start/Wait list choices.
+- Some special cases bypass that guard (force-Yes with missing prompt key,
+  solo duty confirmation, travel, shopping); these should remain owned by QST.
+
+Existing public IPC:
+- Questionable.IsRunning -> bool
+- Questionable.GetCurrentQuestId -> string
+- Questionable.GetCurrentStepData -> internal StepData containing QuestId,
+  Sequence, Step, InteractionType, Position, TerritoryId only.
+- There is no public IPC returning a resolved current yes/no or list answer.
+- The StepData class is defined inside Questionable's assembly; a subscriber
+  using a local object/DTO needs IPC type-compatibility confirmation. The simple
+  bool/string IPCs avoid that issue.
+
+Lowest-impact semantic bridge without patching QST:
+- Subscribe to the public API15 IChatGui.ChatMessage event.
+- QST's PrintTagged messages flow through ChatGui.UpdateQueue and then
+  HandlePrintMessageDetour; plugin-generated messages DO reach ChatMessage.
+- Exact handler signature: void Handler(IHandleableChatMessage message),
+  namespace Dalamud.Game.Chat. Properties: LogKind, Sender.TextValue,
+  Message.TextValue.
+- Current GeneralChatType is 1 (XivChatType.Debug). Require Debug, empty sender,
+  exact QST version tag, a currently loaded/running Questionable instance,
+  current quest ID, visible addon revision, exact actual prompt and answer label,
+  and a short freshness deadline. Do not accept player chat or broad keywords.
+- The resolved answer can be Yes, No, or an answer string. Keep the QST decision;
+  do not convert every suggestion into Yes or index zero.
+- Only execute after the user's configured interval and re-check addon identity,
+  prompt, item/button readiness, current quest and running state before native
+  dispatch.
+- Use existing NPC/cutscene group enable state. Do not alter DontSkipCutscenes.
+
+Reload boundary:
+- A popup already open before the new bridge loads has already emitted QST's
+  PostSetup suggestion. The new subscription cannot observe the old event.
+- Retain exact known-prompt fallback entries for confirmed current cases, or
+  explicitly refresh an existing QST check by a supported route. CheckExisting
+  is public on internal handler classes but has no dedicated IPC. Avoid
+  reflecting/invoking side-effecting private handlers merely to resolve a choice.
+
+Evidence files:
+- ipc.cs: actual Questionable.External.QuestionableIpc.
+- dialogue.cs: actual DialogueChoiceHandler and exact answer matching.
+- resolver.cs: actual DialogueReferenceResolver.
+- ../yesno-audit/questionable-yesno.cs: actual YesNoChoiceHandler.
+- ../duty-handoff-audit/qst-commands.cs: exact QST message tag and commands.
+- Local Dalamud API15 Game/Gui/ChatGui.cs, Plugin/Services/IChatGui.cs,
+  Game/Chat/ChatMessage.cs: chat event pipeline and current event signature.
+
+No live plugin, configuration, or game state was changed by this audit.

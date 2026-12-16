@@ -1,0 +1,30 @@
+{
+  "old": [
+    {
+      "rva": "0x179fe40",
+      "bytes": 216,
+      "sha256": "8585b1653acd1d3cb309bf32731f54cb388025169520df8dbbbbb492ec99c4ff",
+      "task_id_store_0x31_count": 1
+    },
+    {
+      "rva": "0x17b65d0",
+      "bytes": 261,
+      "sha256": "85a74338b36bb6919ccd67ba42df835a13839fbd1b63f0d117ef5fd49cc39a56",
+      "task_id_store_0x31_count": 0
+    }
+  ],
+  "new": [
+    {
+      "rva": "0x17a0120",
+      "bytes": 216,
+      "sha256": "c017b2e5746054bb12d3afea6c9237c2970d986f9a8fe77ca7bce8f4db9bebc4",
+      "task_id_store_0x31_count": 1
+    },
+    {
+      "rva": "0x17b68b0",
+      "bytes": 261,
+      "sha256": "b6a676b9b57edcf8bc8b55c741a2f44bd140c4448cd84c1339bd424da0e157ce",
+      "task_id_store_0x31_count": 0
+    }
+  ]
+}

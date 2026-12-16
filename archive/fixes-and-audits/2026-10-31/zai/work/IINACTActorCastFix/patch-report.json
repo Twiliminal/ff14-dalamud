@@ -1,0 +1,15 @@
+{
+  "input_sha256": "e69953dd9a6e6dca89918d4b576a1cf45081a03ec71bb9f645d10cfd3b5b4624",
+  "output_sha256": "4423266def200271a0d9ec22cb04a7b7184cef32fd8ef09eedd4b27b977bdf38",
+  "output_pdb_sha256": "b6c96f39531a5b4a6c2cb0f596d340f8a62054d4046e8355c0a4cd575540b02f",
+  "input_method_count": 1925,
+  "original_methods_changed": [
+    "System.String RainbowMage.OverlayPlugin.NetworkProcessors.LineActorCastExtra/ActorCastExtraPacket::ToString(System.Int64,System.UInt32)"
+  ],
+  "methods_added": [
+    "System.UInt16 RainbowMage.OverlayPlugin.NetworkProcessors.LineActorCastExtra/ActorCastExtraPacket::ReadRotationUInt16(System.Object)"
+  ],
+  "existing_metadata_resources_references_preserved": true,
+  "portable_pdb_preserved": true,
+  "gameplay_verified": false
+}

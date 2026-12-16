@@ -1,0 +1,243 @@
+BossMod.Modules.dll BossMod.Modules, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null sha=E2EC0A3FF350D13172E6709BEB0EC46D611D848006A839E91CF21709B9CE3A91 symbols=True
+  ref BossMod, Version=7.5.7.5, Culture=neutral, PublicKeyToken=null
+BossMod.Autorotation.dll BossMod.Autorotation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null sha=EBA43854A718EC5DBA0D994EB4A1FDADFFE1AE601F73A8D9B2C1045113CCAA90 symbols=True
+  ref BossMod, Version=7.5.7.5, Culture=neutral, PublicKeyToken=null
+SP 0000: 120:9-120:42
+SP 0012: 121:13-121:20
+SP 0013: 125:9-125:33
+SP 0025: 126:13-126:20
+SP 0026: 133:9-133:210
+DOC C:\UGit\FF14\ffxiv_bossmod\BossMod.Autorotation\MiscAI\NormalMovement.cs
+LOCAL 0 BossMod.BossModule
+LOCAL 1 BossMod.Autorotation.StrategyValues/OptionRef
+LOCAL 2 BossMod.Autorotation.MiscAI.NormalMovement/CastStrategy
+LOCAL 3 System.Boolean
+LOCAL 4 System.Boolean
+LOCAL 5 BossMod.ActorStatus
+LOCAL 6 System.Single
+LOCAL 7 BossMod.Autorotation.StrategyValues/OptionRef
+LOCAL 8 BossMod.Autorotation.MiscAI.NormalMovement/DestinationStrategy
+LOCAL 9 BossMod.Autorotation.MiscAI.NormalMovement/ForbiddenZoneCushionStrategy
+LOCAL 10 System.Single
+LOCAL 11 System.Single
+LOCAL 12 System.Boolean
+LOCAL 13 System.Single
+LOCAL 14 BossMod.Pathfinding.NavigationDecision
+LOCAL 15 System.Boolean
+LOCAL 16 BossMod.Autorotation.StrategyValues/OptionRef
+LOCAL 17 BossMod.Autorotation.MiscAI.NormalMovement/RangeStrategy
+LOCAL 18 BossMod.Pathfinding.Map
+LOCAL 19 System.Int32
+LOCAL 20 System.Int32
+LOCAL 21 System.Int32
+LOCAL 22 BossMod.WDir
+LOCAL 23 System.Single
+LOCAL 24 System.Single
+LOCAL 25 BossMod.ActorCastInfo
+LOCAL 26 BossMod.BossModuleRegistry/Info
+LOCAL 27 BossMod.BossModuleInfo/Category
+LOCAL 28 BossMod.StateMachine
+LOCAL 29 System.Boolean
+LOCAL 30 BossMod.WDir
+LOCAL 31 BossMod.Autorotation.StrategyValues/OptionRef
+LOCAL 32 BossMod.Autorotation.MiscAI.NormalMovement/<>c__DisplayClass23_0
+LOCAL 33 BossMod.Actor
+LOCAL 34 System.Nullable`1<System.DateTime>
+LOCAL 35 System.Nullable`1<BossMod.ActorStatus>
+LOCAL 36 System.Single
+LOCAL 37 System.Collections.Generic.IEnumerator`1<BossMod.AIHints/Enemy>
+LOCAL 38 BossMod.AIHints/Enemy
+LOCAL 39 BossMod.WPos
+LOCAL 40 BossMod.Angle
+LOCAL 41 System.Nullable`1<BossMod.WPos>
+LOCAL 42 System.Nullable`1<BossMod.Angle>
+LOCAL 43 BossMod.Autorotation.MiscAI.NormalMovement/<>c__DisplayClass23_1
+LOCAL 44 BossMod.WPos
+LOCAL 45 System.Single
+LOCAL 46 System.Boolean
+LOCAL 47 System.Single
+LOCAL 48 System.Nullable`1<System.Boolean>
+LOCAL 49 System.DateTime
+LOCAL 50 BossMod.Pathfinding.NavigationDecision
+LOCAL 51 BossMod.WPos
+LOCAL 52 BossMod.Actor
+LOCAL 53 System.Single
+LOCAL 54 BossMod.WDir
+LOCAL 55 System.Single
+LOCAL 56 System.Single
+LOCAL 57 BossMod.Role
+LOCAL 58 BossMod.WPos
+LOCAL 59 System.Single
+LOCAL 60 System.Int32
+LOCAL 61 System.Int32
+LOCAL 62 System.Int32
+LOCAL 63 System.Int32
+LOCAL 64 System.Int32
+LOCAL 65 System.Int32
+LOCAL 66 System.ValueTuple`2<System.Int32,System.Int32>[]
+LOCAL 67 System.Int32
+LOCAL 68 System.Int32
+LOCAL 69 System.Int32
+LOCAL 70 BossMod.Angle
+LOCAL 71 System.Boolean
+LOCAL 72 System.Numerics.Vector3
+LOCAL 73 System.Boolean
+LOCAL 74 System.Boolean
+LOCAL 75 System.Single
+READBLOCK
+IL_0a31: ldfld System.Single BossMod.Pathfinding.NavigationDecision::LeewaySeconds
+IL_0a36: ldc.r4 0
+IL_0a3b: ble.un.s IL_0aaf
+IL_0a3d: ldarg.0
+IL_0a3e: ldfld BossMod.Pathfinding.NavigationDecision/Context BossMod.Autorotation.MiscAI.NormalMovement::CtxInactive
+IL_0a43: ldfld BossMod.Pathfinding.Map BossMod.Pathfinding.NavigationDecision/Context::Map
+IL_0a48: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0a4d: ldloc.s V_60
+IL_0a4f: ldc.r4 0
+IL_0a54: call !!0 BossMod.Utils::BoundSafeAt<System.Single>(!!0[],System.Int32,!!0)
+IL_0a59: ldarg.0
+IL_0a5a: ldfld BossMod.Pathfinding.NavigationDecision/Context BossMod.Autorotation.MiscAI.NormalMovement::CtxInactive
+IL_0a5f: ldfld BossMod.Pathfinding.Map BossMod.Pathfinding.NavigationDecision/Context::Map
+IL_0a64: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0a69: ldloc.s V_61
+IL_0a6b: ldc.r4 0
+READBLOCK
+IL_0a4d: ldloc.s V_60
+IL_0a4f: ldc.r4 0
+IL_0a54: call !!0 BossMod.Utils::BoundSafeAt<System.Single>(!!0[],System.Int32,!!0)
+IL_0a59: ldarg.0
+IL_0a5a: ldfld BossMod.Pathfinding.NavigationDecision/Context BossMod.Autorotation.MiscAI.NormalMovement::CtxInactive
+IL_0a5f: ldfld BossMod.Pathfinding.Map BossMod.Pathfinding.NavigationDecision/Context::Map
+IL_0a64: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0a69: ldloc.s V_61
+IL_0a6b: ldc.r4 0
+IL_0a70: call !!0 BossMod.Utils::BoundSafeAt<System.Single>(!!0[],System.Int32,!!0)
+IL_0a75: blt.un.s IL_0a87
+IL_0a77: ldloca.s V_14
+IL_0a79: ldloc.s V_58
+IL_0a7b: newobj System.Void System.Nullable`1<BossMod.WPos>::.ctor(!0)
+IL_0a80: stfld System.Nullable`1<BossMod.WPos> BossMod.Pathfinding.NavigationDecision::Destination
+IL_0a85: br.s IL_0aaf
+READBLOCK
+IL_0add: ldloc.s V_18
+IL_0adf: ldloc.s V_19
+IL_0ae1: ldloc.s V_20
+IL_0ae3: callvirt System.Int32 BossMod.Pathfinding.Map::GridToIndex(System.Int32,System.Int32)
+IL_0ae8: stloc.s V_21
+IL_0aea: ldloc.s V_18
+IL_0aec: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0af1: ldloc.s V_21
+IL_0af3: ldelem.r4
+IL_0af4: ldc.r4 0
+IL_0af9: blt.un IL_0c4c
+IL_0afe: ldloc.s V_18
+IL_0b00: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b05: ldloc.s V_21
+IL_0b07: ldelem.r4
+IL_0b08: ldloc.s V_18
+READBLOCK
+IL_0aec: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0af1: ldloc.s V_21
+IL_0af3: ldelem.r4
+IL_0af4: ldc.r4 0
+IL_0af9: blt.un IL_0c4c
+IL_0afe: ldloc.s V_18
+IL_0b00: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b05: ldloc.s V_21
+IL_0b07: ldelem.r4
+IL_0b08: ldloc.s V_18
+IL_0b0a: ldfld System.Single BossMod.Pathfinding.Map::MaxG
+IL_0b0f: bge.un IL_0c4c
+IL_0b14: ldloc.s V_18
+IL_0b16: ldloc.s V_19
+IL_0b18: ldc.i4.1
+IL_0b19: sub
+READBLOCK
+IL_0b45: ldloc.s V_20
+IL_0b47: ldc.i4.1
+IL_0b48: add
+IL_0b49: callvirt System.Int32 BossMod.Pathfinding.Map::GridToIndex(System.Int32,System.Int32)
+IL_0b4e: stloc.s V_65
+IL_0b50: ldloc.s V_18
+IL_0b52: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b57: ldloc.s V_62
+IL_0b59: ldelem.r4
+IL_0b5a: ldc.r4 0
+IL_0b5f: bge.un IL_0c4c
+IL_0b64: ldloc.s V_18
+IL_0b66: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b6b: ldloc.s V_63
+IL_0b6d: ldelem.r4
+IL_0b6e: ldc.r4 0
+READBLOCK
+IL_0b52: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b57: ldloc.s V_62
+IL_0b59: ldelem.r4
+IL_0b5a: ldc.r4 0
+IL_0b5f: bge.un IL_0c4c
+IL_0b64: ldloc.s V_18
+IL_0b66: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b6b: ldloc.s V_63
+IL_0b6d: ldelem.r4
+IL_0b6e: ldc.r4 0
+IL_0b73: bge.un IL_0c4c
+IL_0b78: ldloc.s V_18
+IL_0b7a: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b7f: ldloc.s V_64
+IL_0b81: ldelem.r4
+IL_0b82: ldc.r4 0
+READBLOCK
+IL_0b66: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b6b: ldloc.s V_63
+IL_0b6d: ldelem.r4
+IL_0b6e: ldc.r4 0
+IL_0b73: bge.un IL_0c4c
+IL_0b78: ldloc.s V_18
+IL_0b7a: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b7f: ldloc.s V_64
+IL_0b81: ldelem.r4
+IL_0b82: ldc.r4 0
+IL_0b87: bge.un IL_0c4c
+IL_0b8c: ldloc.s V_18
+IL_0b8e: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b93: ldloc.s V_65
+IL_0b95: ldelem.r4
+IL_0b96: ldc.r4 0
+READBLOCK
+IL_0b7a: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b7f: ldloc.s V_64
+IL_0b81: ldelem.r4
+IL_0b82: ldc.r4 0
+IL_0b87: bge.un IL_0c4c
+IL_0b8c: ldloc.s V_18
+IL_0b8e: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0b93: ldloc.s V_65
+IL_0b95: ldelem.r4
+IL_0b96: ldc.r4 0
+IL_0b9b: bge.un IL_0c4c
+IL_0ba0: ldc.i4.4
+IL_0ba1: newarr System.ValueTuple`2<System.Int32,System.Int32>
+IL_0ba6: dup
+IL_0ba7: ldc.i4.0
+IL_0ba8: ldc.i4.m1
+READBLOCK
+IL_0bee: dup
+IL_0bef: ldfld !0 System.ValueTuple`2<System.Int32,System.Int32>::Item1
+IL_0bf4: stloc.s V_68
+IL_0bf6: ldfld !1 System.ValueTuple`2<System.Int32,System.Int32>::Item2
+IL_0bfb: stloc.s V_69
+IL_0bfd: ldloc.s V_18
+IL_0bff: ldfld System.Single[] BossMod.Pathfinding.Map::PixelMaxG
+IL_0c04: ldloc.s V_18
+IL_0c06: ldloc.s V_19
+IL_0c08: ldloc.s V_68
+IL_0c0a: add
+IL_0c0b: ldloc.s V_20
+IL_0c0d: ldloc.s V_69
+IL_0c0f: add
+IL_0c10: callvirt System.Int32 BossMod.Pathfinding.Map::GridToIndex(System.Int32,System.Int32)
+IL_0c15: ldelem.r4
+IL_0000: ldarg.0
+BossMod.Ultimate.dll BossMod.Ultimate, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null sha=5EEAE7AF112E0335B1EDB9A3E58DAE967E4A6793006C4C022EBB297A8C82DDF3 symbols=True
+  ref BossMod, Version=7.5.7.5, Culture=neutral, PublicKeyToken=null
+BossMod.dll BossMod, Version=7.5.7.5, Culture=neutral, PublicKeyToken=null sha=9E475CAE562E80EDB6982C9B54F8AB8C90E997A202226B156D5E5F08A9A13B97 symbols=True

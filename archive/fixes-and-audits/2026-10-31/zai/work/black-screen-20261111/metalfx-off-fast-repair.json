@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-11-10T18:16:57.576603+00:00",
+  "only_changed_setting": "MetalFxEnabled",
+  "old": true,
+  "new": false,
+  "all_other_configuration_bytes_unchanged": true,
+  "dalamud_plugin_settings_changed": false,
+  "effective_for_new_launcher_instance": true,
+  "runtime_result_verified": false
+}

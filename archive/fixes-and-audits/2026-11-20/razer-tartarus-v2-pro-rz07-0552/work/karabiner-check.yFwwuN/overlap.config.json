@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "keyboardRemap": true,
+  "stickSource": "right",
+  "stickOrientation": "local",
+  "profile": {
+    "name": "方向键与改键示例",
+    "baseLayer": "base",
+    "joystick": {
+      "deadZone": 0.35,
+      "hysteresis": 0.09,
+      "diagonals": true,
+      "output": "arrows"
+    },
+    "layers": {
+      "base": {
+        "key:grave": {
+          "type": "key",
+          "key": "escape"
+        },
+        "key:tab": {
+          "type": "chord",
+          "keys": [
+            "leftShift",
+            "digit1"
+          ]
+        },
+        "key:capsLock": {
+          "type": "momentaryLayer",
+          "layer": "skills"
+        },
+        "key:digit5": {
+          "type": "toggleLayer",
+          "layer": "skills"
+        },
+        "key:digit6": {
+          "type": "momentaryLayer",
+          "layer": "alt"
+        },
+        "key:q": {
+          "type": "key",
+          "key": "w"
+        }
+      },
+      "skills": {
+        "key:q": {
+          "type": "key",
+          "key": "f1"
+        },
+        "key:e": {
+          "type": "key",
+          "key": "f2"
+        }
+      },
+      "alt": {
+        "key:e": {
+          "type": "disabled"
+        },
+        "key:q": {
+          "type": "chord",
+          "keys": [
+            "leftControl",
+            "rightOption",
+            "f3"
+          ]
+        }
+      }
+    }
+  }
+}

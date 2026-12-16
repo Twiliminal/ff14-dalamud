@@ -1,0 +1,35 @@
+{
+  "status": "candidate_only_not_deployed_not_a_proven_black_screen_fix",
+  "input_sha256": "76f06f95ba7baf9b2bf07e3a4103bb9bdbaa3b00cde84690c0cb927eb381bdea",
+  "output_sha256": "972a1b31e340bad237eee1acdf22f455922efecb4ac9f3030e508fc1099bdf6c",
+  "baseline76_method_count": 1109,
+  "changed_from_76f_methods": [
+    "System.Void XIVLauncher.Core.Program::Main(System.String[])"
+  ],
+  "unchanged_from_76f_methods": 1108,
+  "original_c7_method_count": 1108,
+  "changed_original_c7_methods": [
+    "System.Void XIVLauncher.Core.Program::Main(System.String[])",
+    "System.Void XIVLauncher.Core.Program::ShowWindow()",
+    "System.Void XIVLauncher.Core.Program::HideWindow()"
+  ],
+  "unchanged_original_c7_methods": 1105,
+  "main_identical_after_removing_only_three_guard_instructions": true,
+  "control_flow": {
+    "after_pump_and_alive_check": true,
+    "after_visibility_request_consume": true,
+    "getter": "System.Boolean Veldrid.Sdl2.Sdl2Window::get_Visible()",
+    "hidden_branch": "existing while(window.Exists) condition -\u003E existing Sleep(50) -\u003E PumpEvents -\u003E ApplyWindowVisibilityRequests",
+    "visible_fallthrough": "ldc.i4.0",
+    "draw_and_swap_block_unmodified": true,
+    "show_hide_queue_helpers_unmodified": true
+  },
+  "visibility_request_methods_and_fields_preserved": true,
+  "resources_preserved": true,
+  "assembly_references_preserved": true,
+  "all_login_injection_waitgame_methods_preserved": true,
+  "native_libraries_changed": false,
+  "configuration_changed": false,
+  "game_started": false,
+  "live_app_modified": false
+}

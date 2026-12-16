@@ -1,0 +1,55 @@
+PASS waits a full fixed interval and advances only once
+PASS every unsafe gate prevents an overdue click and restarts the wait
+PASS changing text starts a fresh interval instead of using the old deadline
+PASS an identical next line with a new lifecycle revision can advance once
+PASS closing and reopening the same window waits again
+PASS a frame hitch restarts pending timers without repeating consumed lines
+PASS a three second gap is permitted and a longer gap is reset
+PASS a backward clock never immediately advances a pending line
+PASS changing the configured interval restarts a pending wait
+PASS clamps too short intervals and replaces NaN with the one second default
+PASS clamps long intervals to sixty seconds without treating regular frames as a hitch
+PASS invalid timestamps clear state and explicit reset cancels pending work
+PASS ordinary choices preserve the configured 0.7 second interval
+PASS cutscene-only menu never selects during ordinary dialogue
+PASS ordinary and cutscene choices each honor only their own enable toggle
+PASS choice context transitions wait a full interval instead of using an old deadline
+PASS confirmations, quest dialogs and other unsupported menus never select
+PASS a blocked, unready or logged-out menu cannot consume an overdue selection
+PASS a consumed menu does not repeat and a new identical menu revision can select
+PASS choice hitches, interval changes and explicit resets start a fresh wait
+PASS the known story confirmation accepts displayed punctuation and whitespace variants
+PASS unknown prompts and surrounding purchase or deletion text are never allowed
+PASS a story yes confirmation waits the user half-second interval and fires once
+PASS every confirmation gate clears a pending click and requires a fresh interval
+PASS an unrelated replacement prompt cannot inherit a due story confirmation
+PASS a new confirmation revision restarts the wait and can be confirmed once
+PASS a closing confirmation cannot leave an old timer armed when reopened
+PASS confirmation stalls and interval changes start a fresh wait
+PASS version four JSON with all automation off stays off after the two-button migration
+PASS every old flag combination migrates ordinary and cutscene groups independently
+PASS version five group fields are authoritative over contradictory legacy flags
+PASS ordinary and animation button changes never toggle the other group
+PASS changing the shared interval cannot restore either stopped group
+PASS the global off command closes both groups and normalization keeps them off
+PASS the two independent button states survive a JSON round trip
+PASS ordinary and cinematic text each honor only their own button
+PASS a reused Talk identity waits again when crossing either dialogue context
+PASS a choice window cancels a due cinematic click and restarts the full interval
+PASS a cinematic line clicks once but an identical new revision can click again
+PASS cinematic text forwards login visibility readiness and identity gates
+PASS quest hints parse exact tagged scripted yes and no without changing the prompt
+PASS quest list hints preserve empty prompts and internal apostrophes
+PASS quest hint parser rejects wrong tags answering messages and surrounding text
+PASS quest hints reject empty yes-no questions and empty list answers
+PASS quest tag punctuation is matched literally rather than as a pattern
+PASS quest hint scope window and complete prompt must all match
+PASS a hint remembered before addon readiness remains available in the same window
+PASS quest decisions expire after the maximum age and reject backward time
+PASS nonfinite hint timestamps never authorize a dialogue action
+PASS new quest decisions replace a prior decision and clear removes all hints
+PASS the logged Lyna waiting prompt is an exact fallback confirmation
+PASS only a bound quest decision permits a new complete yes-no prompt
+PASS losing a quest decision cancels a due unknown confirmation
+PASS even a bound decision cannot bypass empty prompt button or visibility gates
+54/54 scheduler/configuration/quest-hint checks passed.

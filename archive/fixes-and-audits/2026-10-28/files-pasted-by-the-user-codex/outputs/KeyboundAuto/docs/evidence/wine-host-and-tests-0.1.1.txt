@@ -1,0 +1,300 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  KeyboundAuto.HostCheck -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.HostCheck/bin/Release/net10.0/KeyboundAuto.HostCheck.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.39
+
+Independent Wine Windows CLR dependency check:
+Host: OS=Microsoft Windows 10.0.19043; Architecture=X64; Is64BitProcess=True
+CLR: .NET 10.0.1
+Scope: managed type/dependency inspection only; no plugin constructor, service injection, game functions or native input.
+Plugin: KeyboundAuto 0.1.1.0; MVID=8ebb17d5-a42e-4952-a63c-4d6f0123d2f0
+PE: Machine=Amd64; CorFlags=ILOnly
+Plugin SHA256: eb31c5346da0b604b98409f86c4ddb8fc6059e160ff729c49c0628d2a050f6ba
+Managed types resolved: 66
+Plugin contract: KeyboundAuto.Plugin implements Dalamud.Plugin.IDalamudPlugin
+Dalamud dependency: 15.0.3.8; MVID=71736142-f95d-4d41-b351-44f4e6825baf
+ClientStructs dependency: 7.57.0.9472; MVID=6bd8c837-cd1b-4d84-929a-32831bfa40dc
+Resolved local assemblies: Dalamud, Dalamud.Bindings.ImGui, FFXIVClientStructs, KeyboundAuto, KeyboundAuto.Core
+PASS: x64 managed image, plugin contract and referenced type metadata resolved in this CLR.
+NOT VERIFIED: Dalamud service injection, plugin construction, GUI, live UI pointers, game target data or character acceptance.
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  KeyboundAuto.Core -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/src/KeyboundAuto.Core/bin/Release/net10.0/KeyboundAuto.Core.dll
+  KeyboundAuto.Core.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Core.Tests/bin/Release/net10.0/KeyboundAuto.Core.Tests.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.49
+
+Isolated Core suite in Wine CLR (Memory uses self-owned pages, others use fakes):
+PASS default disabled sends nothing
+PASS enable adopts without typing on the same frame
+PASS untrusted initial data stays detecting
+PASS strict UTF-8 preserves case digits punctuation and spaces
+PASS invalid UTF-8 rejected
+PASS invalid UTF-16 rejected
+PASS raw game string payload rejected
+PASS control and replacement characters rejected
+PASS empty and overlong target rejected
+PASS literal punctuation is not stripped as markup
+PASS remaining text uses Unicode scalars
+PASS one down then one up then verified progress
+PASS no second character until feedback
+PASS feedback timeout stops without resending
+PASS interval delays next press
+PASS full state machine target cycle and game completion
+PASS same text with new sequence is a new target
+PASS same text and identity cannot restart a completed target
+PASS same identity with changed text is rejected
+PASS retired target identity is rejected
+PASS unconfirmed target switch stops and releases without a new press
+PASS different target slot establishes a distinct identity
+PASS ambiguous simultaneous targets rejected
+PASS missing identity rejected
+PASS progress cannot jump over a character
+PASS progress cannot regress while input pending
+PASS unscheduled manual progress requires explicit resync
+PASS existing valid manual prefix is adopted
+PASS focus loss releases and pauses
+PASS pause cancels pending key
+PASS resume observes consumed cancelled character
+PASS stop releases and disables
+PASS backend switch cancels old input and pauses
+PASS unavailable backend cannot input
+PASS backend disappearing releases pending key
+PASS failed key down stops
+PASS failed key up invokes cancellation and stops
+PASS stale data rejected
+PASS future timestamps rejected
+PASS loss of trusted data stops active input
+PASS game incorrect input state stops
+PASS active phase loss is an error
+PASS pre-game phase waits without input
+PASS inconsistent completion flag rejected
+PASS out-of-range progress rejected
+PASS clock regression stops and releases
+PASS invalid timing configuration stops
+PASS error requires explicit enable
+PASS reader exception becomes error with key cleanup
+PASS cancellation failure prevents backend change
+PASS public input controller rejects untrusted direct calls
+PASS enable waits for a capture after its first tick
+PASS stop and enable cannot reuse a precancellation capture
+PASS resume waits for a postcancellation capture
+PASS prepress observation cannot acknowledge an input
+PASS observation timestamp regression is rejected
+Offline managed tests: 56/56 passed. Real client, memory mapping and native input remain outside this harness.
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  KeyboundAuto.Core -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/src/KeyboundAuto.Core/bin/Release/net10.0/KeyboundAuto.Core.dll
+  KeyboundAuto.Input.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Input.Tests/bin/Release/net10.0/KeyboundAuto.Input.Tests.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.48
+
+Isolated Input suite in Wine CLR (Memory uses self-owned pages, others use fakes):
+PASS Native INPUT uses x64 union alignment and size
+PASS A native macOS host cannot activate the native backend
+PASS Default backend has no input permission
+PASS Untrusted reading cannot start a probe
+PASS Stale reading cannot start a probe
+PASS Future reading cannot start a probe
+PASS Multiple active targets cannot start a probe
+PASS Completed target cannot start a probe
+PASS Unknown phase cannot start a probe
+PASS Missing identity cannot start a probe
+PASS Control characters cannot start a probe
+PASS Invalid UTF16 cannot start a probe
+PASS Foreground process must be the game
+PASS Physical modifiers block down events
+PASS Open IME blocks calibration
+PASS Transport success alone does not verify game acceptance
+PASS Probe down and normal up never occur in the same Framework tick
+PASS Focus loss overrides probe hold time and cleans up immediately
+PASS Invalid data overrides probe hold time and cleans up immediately
+PASS Only exact +1 feedback unlocks the current Rune
+PASS Same text with a new identity cannot verify a probe
+PASS Text mutation under the same identity cannot verify a probe
+PASS Progress +2 is rejected
+PASS Unchanged observation timestamp cannot confirm acceptance
+PASS A progress snapshot captured before sending cannot confirm acceptance
+PASS Late feedback cannot resurrect an expired probe
+PASS Untrusted feedback releases owned event and rejects calibration
+PASS Focus loss releases without another down
+PASS Explicit final progress is accepted without guessing completion
+PASS Cancel releases owned packet and removes probe
+PASS A cancelled probe cannot resend at the same target progress
+PASS A timed out probe cannot resend at the same target progress
+PASS Observed progress change permits a probe for the new position
+PASS Regressed progress under the same identity does not permit another probe
+PASS Changed text under the same identity does not permit another probe
+PASS A new target identity permits its own same-text probe
+PASS Explicit revoke clears the probe attempt latch
+PASS Revoke clears session-only evidence
+PASS Changed keyboard layout invalidates evidence
+PASS IME change during a probe clears evidence
+PASS Supplementary Rune uses two UTF16 events and scalar progress
+PASS Partial down is not retried and releases only inserted prefix
+PASS Zero accepted down events do not fabricate cleanup key ups
+PASS Release failure is a hard stop
+PASS Wrong Rune release cannot release a different owned character
+PASS A held Rune prevents another down
+PASS Cancel exposes a failed native release to the caller
+PASS Revoke clears evidence even when releasing input fails
+PASS State machine Stop reports ERROR when the native cancellation failed
+PASS Partial release cleanup retries only the unreleased UTF16 suffix
+Input tests: 50/50 passed. Fake native boundary; zero real keyboard events.
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  KeyboundAuto.Core -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/src/KeyboundAuto.Core/bin/Release/net10.0/KeyboundAuto.Core.dll
+  KeyboundAuto.Reading.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Reading.Tests/bin/Release/net10.0/KeyboundAuto.Reading.Tests.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.48
+
+Isolated Reading suite in Wine CLR (Memory uses self-owned pages, others use fakes):
+PASS synthetic complete profile validates
+PASS missing profile cannot trust a target
+PASS unverified semantics rejected
+PASS missing evidence rejected
+PASS JSON null evidence rejected without exception
+PASS JSON null phase map rejected without exception
+PASS null unused node path permits a valid value source
+PASS null node path without a value source rejected
+PASS null addon name rejected
+PASS control in addon name rejected
+PASS two target sources rejected
+PASS no target source rejected
+PASS target value index bounded
+PASS unknown negative target source rejected
+PASS distinct target identity fields required
+PASS text and numeric fields cannot alias
+PASS unknown character count unit rejected
+PASS numeric phase names rejected
+PASS undefined phase names rejected
+PASS missing active phase mapping rejected
+PASS runtime mismatch rejected
+PASS game version mismatch rejected
+PASS region mismatch rejected
+PASS client language mismatch rejected
+PASS client structs build mismatch rejected
+PASS unknown actual game version cannot validate
+PASS synthetic plain text read and Rune progress
+PASS same text new sequence has new identity
+PASS new addon generation has new identity
+PASS same sequence text and generation retain identity
+PASS no addon capture rejected
+PASS wrong addon capture rejected
+PASS negative addon generation rejected
+PASS expired capture rejected
+PASS future capture rejected
+PASS hidden addon rejected
+PASS truncated capture rejected
+PASS bounded read error rejects whole capture
+PASS null snapshot collections rejected
+PASS missing numeric field rejected
+PASS numeric payload with wrong type rejected
+PASS missing numeric union value rejected
+PASS duplicate numeric field rejected
+PASS negative progress rejected
+PASS progress beyond target length rejected
+PASS oversized progress rejected
+PASS negative session rejected
+PASS negative sequence rejected
+PASS unknown phase rejected
+PASS multiple active targets are ambiguous
+PASS zero active targets cannot type
+PASS unbounded active count rejected
+PASS hidden target text rejected
+PASS duplicate visible target paths rejected
+PASS SeString display text is not automatically input text
+PASS raw control in plain target rejected
+PASS value text source supported
+PASS value source requires a string type
+PASS duplicate value text source rejected
+PASS value string with unverified payload rejected
+PASS verified terminal phase can omit target text
+PASS terminal phase still requires identity fields
+PASS inactive phase preserved
+PASS game failure phase preserved
+PASS target complete requires full observed progress
+Offline reader/profile tests: 65/65 passed. All Addon names, indices and fingerprints in this harness are synthetic.
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  KeyboundAuto.Core -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/src/KeyboundAuto.Core/bin/Release/net10.0/KeyboundAuto.Core.dll
+  KeyboundAuto.Detection.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Detection.Tests/bin/Release/net10.0/KeyboundAuto.Detection.Tests.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.49
+
+Isolated Detection suite in Wine CLR (Memory uses self-owned pages, others use fakes):
+PASS BFS completes root level before component children
+PASS same-depth components rotate before one large ULD monopolizes visits
+PASS twenty hidden clone groups never enumerate or starve a visible low-ID slot
+PASS visible content is ordered before hidden and small IDs before clones
+PASS empty component groups cannot block following groups
+PASS lazy groups stop enumeration when the caller stops at a cap
+PASS depth queues clear on disposal
+PASS empty UTF8 is plain diagnostic text while empty targets stay rejected
+PASS probe plain decode preserves Chinese and punctuation
+PASS invalid UTF8 cannot be labelled plain
+PASS SeString control payload cannot be labelled plain
+PASS float value changes are part of the content key
+PASS float content key is invariant across display cultures
+PASS source event remains diagnostic metadata without spamming identical content
+PASS optional metadata keeps existing snapshot constructors compatible
+PASS JSON exports metrics source and real numeric float
+Offline detection/scheduler tests: 16/16 passed. Native memory and real UI capture remain outside this harness.
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  KeyboundAuto.Memory.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Memory.Tests/bin/Release/net10.0/KeyboundAuto.Memory.Tests.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.39
+
+Isolated Memory suite in Wine CLR (Memory uses self-owned pages, others use fakes):
+Memory test host: Microsoft Windows 10.0.19043; X64; .NET 10.0.1
+Scope: own allocations in this test process only. No game process, game pointers, other-process reads or input APIs.
+PASS Self-owned committed buffer roundtrips bytes
+PASS Unmanaged scalar is copied from own buffer
+PASS NULL address is rejected with empty output
+PASS Low address guard rejects before any native read
+PASS Negative address is rejected
+PASS Negative byte count is rejected
+PASS One read cannot exceed 8192 bytes
+PASS Maximum single read of 8192 bytes succeeds
+PASS Zero byte read of an owned address returns an empty buffer
+PASS Address overflow is rejected before any native read
+PASS Own PAGE_NOACCESS page is rejected without dereference crash
+PASS Read crossing from own readable into own NOACCESS page is rejected
+PASS CString preserves UTF8 bytes and removes the first terminator
+PASS Empty CString succeeds with empty bytes
+PASS CString stops before inaccessible next page
+PASS CString continues across own readable page boundary
+PASS CString on own NOACCESS page fails with empty output
+PASS CString without NUL within 4096-byte bound is rejected
+PASS CString permits a NUL at byte 4095 without reading byte 4096
+PASS Capture byte budget rejects a thirteenth 8192-byte read
+PASS Reset restores capture budget
+PASS Expired 2ms capture deadline refuses an otherwise readable address
+PASS Reset restores an expired capture deadline
+Memory boundary tests: 23/23 passed. Only this process's own allocated pages were read; no live game verification.

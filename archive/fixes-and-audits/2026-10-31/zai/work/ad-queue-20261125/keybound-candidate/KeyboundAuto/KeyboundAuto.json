@@ -1,0 +1,20 @@
+{
+  "Author": "踢嗷嗷",
+  "Name": "KeyboundAuto",
+  "InternalName": "KeyboundAuto",
+  "AssemblyVersion": "0.2.4.0",
+  "Description": "狒山词霸！魔光键影自动打字！",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "debug",
+    "typing",
+    "keybound"
+  ],
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0,
+  "Punchline": "狒山词霸！魔光键影自动打字！",
+  "AcceptsFeedback": true
+}

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>RsrLocalizationFixture</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="OriginalUiString.cs;Stubs.cs;Program.cs" /></ItemGroup>
+  <ItemGroup><None Update="expected-native-zh.json" CopyToOutputDirectory="Always" /></ItemGroup>
+</Project>

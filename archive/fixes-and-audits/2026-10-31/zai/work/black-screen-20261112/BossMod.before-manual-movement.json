@@ -1,0 +1,1006 @@
+{
+  "version": 10,
+  "payload": {
+    "BossMod.ActionTweaksConfig": {
+      "RemoveAnimationLockDelay": false,
+      "AnimationLockDelayMax": 26,
+      "RemoveCooldownDelay": false,
+      "PreventMovingWhileCasting": true,
+      "MoveEscapeHatch": "None",
+      "CancelCastOnDeadTarget": false,
+      "AutoPyretic": true,
+      "PyreticThreshold": 1,
+      "AutoMisdirection": false,
+      "MisdirectionThreshold": 180,
+      "PreferMouseover": false,
+      "UseManualQueue": false,
+      "SmartTargets": true,
+      "CountdownHold": false,
+      "DashSafety": true,
+      "DashSafetyExtra": true,
+      "AutoAutos2": true,
+      "AutoDismount": true,
+      "GTMode": "AtTarget"
+    },
+    "BossMod.DNCConfig": {
+      "AlignDashToCamera": false
+    },
+    "BossMod.DRGConfig": {
+      "ElusiveJump": "Default"
+    },
+    "BossMod.MCHConfig": {
+      "PauseForFlamethrower": false
+    },
+    "BossMod.PCTConfig": {
+      "AlignDashToCamera": false
+    },
+    "BossMod.PLDConfig": {
+      "Wings": "Default"
+    },
+    "BossMod.RPRConfig": {
+      "AlignDashToCamera": false
+    },
+    "BossMod.WARConfig": {
+      "HolmgangSelf": true
+    },
+    "BossMod.WHMConfig": {
+      "AlignDashToCamera": false
+    },
+    "BossMod.OutOfCombatActionsConfig": {
+      "Enabled": false,
+      "AutoPeloton2": false
+    },
+    "BossMod.SmartRotationConfig": {
+      "Enabled": false,
+      "Enabled2": true,
+      "AvoidGazes": true,
+      "MinTimeToAvoid": 0.5
+    },
+    "BossMod.AIHintsConfig": {
+      "DonutFallback": "AssumeCircle",
+      "ConeFallbackAngle": 180,
+      "OmenSetting": "Automatic",
+      "AdditionalPathfindingCushion": 0.3,
+      "EnableRaycasts": true,
+      "PriorityTracing": false
+    },
+    "BossMod.BossModuleConfig": {
+      "EffectiveArenaScale": 1,
+      "AllowAutomaticActions": true,
+      "AllowAutomaticInteract": true,
+      "ShowDemo": false,
+      "AllowIncompleteModules": false,
+      "EnableDummyModule": false,
+      "Enable": true,
+      "CloseBehavior": "Prompt",
+      "Lock": false,
+      "TrishaMode": false,
+      "OpaqueArenaBackground": false,
+      "ShowOutlinesAndShadows": false,
+      "ArenaScale": 1,
+      "ThicknessScale": 1,
+      "ActorDynamicScale": true,
+      "ActorScale": 1,
+      "RotateArena": true,
+      "AddSlackForRotations": true,
+      "ShowBorder": true,
+      "ShowBorderRisk": true,
+      "ShowCardinals": false,
+      "HighlightN": false,
+      "CardinalsFontSize": 17,
+      "ShowWaymarks": false,
+      "StrokeWaymarks": false,
+      "ShowSigns": false,
+      "ShowMeleeRange": false,
+      "ShowIrrelevantPlayers": false,
+      "ShowAllPlayers": true,
+      "ShowPet": false,
+      "ColorPlayersBasedOnRole": false,
+      "ShowFocusTargetPlayer": false,
+      "ShowPullDebug": false,
+      "HintsInSeparateWindow": false,
+      "HintsFloating": false,
+      "HintShadowColor": "#000000FF",
+      "ShowMechanicTimers": true,
+      "ShowGlobalHints": true,
+      "ShowPlayerHints": true,
+      "ShowWorldArrows": false,
+      "DisabledModules": [],
+      "DisabledCategories": []
+    },
+    "BossMod.ZoneModuleConfig": {
+      "MinMaturity": "WIP",
+      "EnableQuestBattles": true,
+      "ShowWaypoints": false,
+      "UseDash": true
+    },
+    "BossMod.ColorConfig": {
+      "ArenaBackground": "#0F0F0FC0",
+      "ArenaBorder": "#FFFFFFFF",
+      "ArenaHighlightN": "#FFFF00FF",
+      "ArenaAOE": "#80800080",
+      "ArenaSafeFromAOE": "#00800080",
+      "ArenaDanger": "#FFFF00FF",
+      "ArenaSafe": "#00FF00FF",
+      "ArenaEnemy": "#FF0000FF",
+      "ArenaObject": "#FF8000FF",
+      "ArenaPC": "#00FF00FF",
+      "ArenaPlayerInteresting": "#C0C0C0FF",
+      "ArenaPlayerVulnerable": "#FF00FFFF",
+      "ArenaPlayerGeneric": "#808080FF",
+      "ArenaPlayerReallyGeneric": "#80808080",
+      "ArenaPlayerGenericTank": "#1E326EFF",
+      "ArenaPlayerGenericHealer": "#1E6E32FF",
+      "ArenaPlayerGenericMelee": "#6E1E1EFF",
+      "ArenaPlayerGenericCaster": "#461E6EFF",
+      "ArenaPlayerGenericPhysRanged": "#6E5A1EFF",
+      "ArenaPlayerGenericFocus": "#00FFFFFF",
+      "ArenaMeleeRing": "#FFFFFF80",
+      "PlannerBackground": "#002B3680",
+      "PlannerBackgroundHighlight": "#07364280",
+      "PlannerCooldown": "#586E7580",
+      "PlannerFallback": "#83949680",
+      "PlannerEffect": "#00FF0080",
+      "PlannerWindow": [
+        "#B5890080",
+        "#CB4B1680",
+        "#DC322F80",
+        "#D3368280",
+        "#6C71C480",
+        "#268BD280",
+        "#2AA19880",
+        "#85990080"
+      ]
+    },
+    "BossMod.PartyRolesConfig": {
+      "Assignments": {}
+    },
+    "BossMod.DeveloperConfig": {
+      "ModulePackDirectory": "",
+      "MapSourcePath": "",
+      "AutoBitmaps": true,
+      "DebugWindowOpen": false
+    },
+    "BossMod.DtrConfig": {
+      "HideWithGameUi": true,
+      "ShowAutorot": "None",
+      "ShowAI": true,
+      "ShowStats": false,
+      "ShowPresets": [
+        "VBM Default",
+        "VBM AI"
+      ]
+    },
+    "BossMod.ModuleConfig": {},
+    "BossMod.ReplayManagementConfig": {
+      "ShowUI": false,
+      "AutoRecord": true,
+      "AutoARR": true,
+      "Anonymize": true,
+      "MaxReplays": 20,
+      "RecordServerPackets": false,
+      "DumpServerPackets": false,
+      "DumpServerPacketsPlayerOnly": false,
+      "DumpClientPackets": false,
+      "WorldLogFormat": "BinaryCompressed",
+      "ZoneSubfolders": false
+    },
+    "BossMod.Stormblood.StormbloodConfig": {},
+    "BossMod.Shadowbringers.ShadowbringersConfig": {},
+    "BossMod.Endwalker.EndwalkerConfig": {},
+    "BossMod.Dawntrail.DawntrailConfig": {},
+    "BossMod.Autorotation.AutorotationConfig": {
+      "ShowUI": false,
+      "HideDefaultPreset": false,
+      "SuggestHealerAI": true,
+      "ShowPositionals": false,
+      "ClearPresetOnCombatEnd": false,
+      "ClearPresetOnDeath": true,
+      "ClearPresetOnLuring": false,
+      "ClearForceDisableOnCombatEnd": true,
+      "EarlyPullThreshold": 1.5,
+      "PlannedPullSafety": true,
+      "ShowStatsDTR": false,
+      "ShowDTR": "None"
+    },
+    "BossMod.AI.AIConfig": {
+      "Enabled": false,
+      "DrawUI": false,
+      "FocusTargetMaster": false,
+      "DistanceToMaster": 25,
+      "FollowDuringBoss": false,
+      "OverrideRange": false,
+      "MaxDistanceToSlot": 1,
+      "FollowTarget": false,
+      "MaxDistanceToTarget": 2.6,
+      "FollowDuringActiveBossModule": false,
+      "FollowDuringCombat": false,
+      "FollowOutOfCombat": false,
+      "ForbidMovement": false,
+      "ForbidActions": false,
+      "AutoFate": true,
+      "BroadcastToSlaves": false,
+      "GoalZoneFallback": true,
+      "ChatConfirmation": false,
+      "ShowDTR": true
+    },
+    "BossMod.ClassShared.SharedActionsConfig": {
+      "AlignDashToCamera": false
+    },
+    "BossMod.Stormblood.Foray.EurekaConfig": {
+      "Enabled": true,
+      "MaxPullDistance": 30,
+      "MaxPullCount": 10,
+      "AssistMode": false
+    },
+    "BossMod.Stormblood.Foray.Pyros.PyrosConfig": {
+      "FarmTarget": "None"
+    },
+    "BossMod.Stormblood.Foray.Pagos.PagosConfig": {
+      "FarmTarget": "None"
+    },
+    "BossMod.Stormblood.Foray.Hydatos.HydatosConfig": {
+      "FarmTarget": "None"
+    },
+    "BossMod.Stormblood.Foray.Anemos.AnemosConfig": {
+      "FarmTarget": "None"
+    },
+    "BossMod.Shadowbringers.Foray.DuelFarmConfig": {
+      "Enabled": true,
+      "MaxPullDistance": 30,
+      "MaxPullCount": 10,
+      "AssistMode": false
+    },
+    "BossMod.Shadowbringers.Foray.BozjaFarmConfig": {
+      "FarmTarget": "None"
+    },
+    "BossMod.Shadowbringers.Foray.ZadnorFarmConfig": {
+      "FarmTarget": "None"
+    },
+    "BossMod.Shadowbringers.Alliance.A34RedGirl.A34RedGirlConfig": {
+      "AutoHack": true
+    },
+    "BossMod.RealmReborn.RealmRebornConfig": {},
+    "BossMod.Heavensward.HeavenswardConfig": {},
+    "BossMod.Global.DeepDungeon.AutoDDConfig": {
+      "Enable": true,
+      "EnableMinimap": true,
+      "MinimapScale": 1,
+      "TrapHints": true,
+      "DrawTraps": false,
+      "AutoPassage": true,
+      "AutoClear": "Leveling",
+      "ForbidDOTs": false,
+      "MaxPull": 0,
+      "AutoLOS": false,
+      "AutoMoveTreasure": true,
+      "OpenChestsFirst": false,
+      "GoldCoffer": true,
+      "SilverCoffer": true,
+      "BronzeCoffer": true,
+      "FullClear": false,
+      "AutoPoms": {
+        "Raw": 0
+      },
+      "AutoMagicite": {
+        "Raw": 0
+      },
+      "AutoDemiclone": {
+        "Raw": 0
+      }
+    },
+    "BossMod.Endwalker.Savage.P8S2.P8S2Config": {
+      "LimitlessDesolationTHRight": false,
+      "HC1LongGoS": true
+    },
+    "BossMod.Endwalker.Savage.P8S1Hephaistos.P8S1Config": {
+      "Snake1Assignments": {
+        "Assignments": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "Snake2Assignments": {
+        "Assignments": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "Snake2CardinalPriorities": true
+    },
+    "BossMod.Endwalker.Savage.P4S2Hesperos.P4S2Config": {
+      "Act4DarkSoakCCW": false,
+      "Act4WaterBreakCCW": false,
+      "CurtainCallDDFirst": false
+    },
+    "BossMod.Endwalker.Savage.P1SErichthonios.P1SConfig": {
+      "IntemperanceAsymmetricalSwapCorner": "NW"
+    },
+    "BossMod.Endwalker.Savage.P12S2PallasAthena.P12S2PallasAthenaConfig": {
+      "PangenesisFirstStack": true
+    },
+    "BossMod.Endwalker.Savage.P12S1Athena.P12S1AthenaConfig": {
+      "Engravement1Hints": "Default"
+    },
+    "BossMod.Endwalker.Criterion.C03AAI.C033Statice.C033SStaticeConfig": {
+      "Fireworks2Invert": false
+    },
+    "BossMod.Dawntrail.Savage.RM12S2TheLindwurm.RM12S2TheLindwurmConfig": {
+      "Rep2Assignments": {
+        "RolesOrdered": [
+          "Boss",
+          "Cone1",
+          "Stack1",
+          "Defam1",
+          "None",
+          "Defam2",
+          "Stack2",
+          "Cone2"
+        ],
+        "RelativeNorth": "N"
+      },
+      "Rep3Assignments": {
+        "RolesOrdered": [
+          "Stack1",
+          "Stack2",
+          "Stack3",
+          "Stack4",
+          "Defam1",
+          "Defam2",
+          "Defam3",
+          "Defam4"
+        ]
+      }
+    },
+    "BossMod.Dawntrail.Savage.RM11STheTyrant.RM11STheTyrantConfig": {
+      "WeaponHints": true,
+      "WeaponHintsScythe": {
+        "Assignments": [
+          0,
+          4,
+          6,
+          2,
+          5,
+          3,
+          7,
+          1
+        ]
+      },
+      "WeaponHintsSword": "Standard",
+      "ForegoneFatalityAssignments": "StandardNS",
+      "StampedeTowersAssignment": {
+        "Assignments": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7,
+          4,
+          5
+        ]
+      }
+    },
+    "BossMod.Dawntrail.Savage.RM10STheXtremes.RM10STheXtremesConfig": {
+      "IA2CleanseOrder": "HMR"
+    },
+    "BossMod.Dawntrail.Savage.RM09SVampFatale.RM09SVampFataleConfig": {
+      "HellCellAssignments": {
+        "Assignments": [
+          0,
+          4,
+          1,
+          5,
+          2,
+          6,
+          3,
+          7
+        ]
+      }
+    },
+    "BossMod.Dawntrail.Savage.RM08SHowlingBlade.RM08SHowlingBladeConfig": {
+      "ReignHints": "Standard",
+      "TRHints": "None",
+      "QuadMoonlightHints": false,
+      "TowerHints": "Rinon",
+      "WindfangStonefangSpots": {
+        "Assignments": [
+          0,
+          4,
+          6,
+          2,
+          5,
+          3,
+          7,
+          1
+        ]
+      }
+    },
+    "BossMod.Dawntrail.Savage.RM06SSugarRiot.RM06SSugarRiotConfig": {
+      "EnableAddsHints": false,
+      "SmartDots": true,
+      "CatDotPolicy": "RangedOnly",
+      "MantaPrio": true,
+      "JabberwockPrio": true,
+      "ForbiddenManta": true
+    },
+    "BossMod.Dawntrail.Savage.RM05SDancingGreen.RM05SDancingGreenConfig": {
+      "SpotlightHintSeconds": 15
+    },
+    "BossMod.Dawntrail.Quantum.Q01TheFinalVerse.Q01TheFinalVerseConfig": {
+      "SinBearerOrder": "AccelFirst",
+      "FlamebornAssignments": {
+        "NW": "None",
+        "NE": "None",
+        "Center": "None",
+        "SW": "None",
+        "SE": "None"
+      }
+    },
+    "BossMod.Dawntrail.Foray.ForkedTower.ForkedTowerConfig": {
+      "PlayerAlliance": "None",
+      "DrawOverlay": true
+    },
+    "BossMod.Dawntrail.Foray.CriticalEngagement.TradeTortoise.TradeTortoiseConfig": {
+      "CoinGame": true
+    },
+    "BossMod.Dawntrail.Extreme.Ex8Enuo.Ex8EnuoConfig": {
+      "VoidGaze": {
+        "Assignments": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "IntermissionTower": {
+        "Assignments": [
+          6,
+          0,
+          4,
+          2,
+          5,
+          3,
+          7,
+          1
+        ]
+      }
+    },
+    "BossMod.Dawntrail.Extreme.Ex4Zelenia.Ex4ZeleniaConfig": {
+      "ShowHolyHazard": true
+    },
+    "BossMod.Dawntrail.Extreme.Ex3Sphene.Ex3SpheneConfig": {
+      "AbsoluteAuthorityIgnoreFlares": true
+    },
+    "BossMod.Stormblood.Ultimate.UWU.UWUConfig": {
+      "P3GaolPriorities": {
+        "Assignments": [
+          0,
+          2,
+          5,
+          7,
+          1,
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    "BossMod.Stormblood.Ultimate.UCOB.UCOBConfig": {
+      "P1Fireball1LBHints": true,
+      "P3QuickmarchTrioAssignments": {
+        "Assignments": [
+          0,
+          4,
+          1,
+          5,
+          2,
+          6,
+          3,
+          7
+        ]
+      },
+      "P3HeavensfallTrioTowers": {
+        "Assignments": [
+          7,
+          0,
+          6,
+          1,
+          5,
+          2,
+          4,
+          3
+        ]
+      },
+      "P1PlummetTargets": {
+        "Raw": 0
+      }
+    },
+    "BossMod.Shadowbringers.Ultimate.TEA.TEAConfig": {
+      "P1DollAssignments": {
+        "Assignments": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      "P1DollPullSafety": true,
+      "P2IntermissionHints": "FirstForOddPairs",
+      "P2NisiPairs": {
+        "Assignments": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "BossMod.Endwalker.Ultimate.TOP.TOPConfig": {
+      "P1ProgramLoopAssignments": {
+        "Assignments": [
+          5,
+          4,
+          1,
+          0,
+          7,
+          6,
+          3,
+          2
+        ]
+      },
+      "P1ProgramLoopGlobalPriority": true,
+      "P1PantokratorAssignments": {
+        "Assignments": [
+          0,
+          4,
+          3,
+          7,
+          1,
+          5,
+          2,
+          6
+        ]
+      },
+      "P1PantokratorNESW": false,
+      "P1PantokratorGlobalPriority": false,
+      "P2PartySynergyAssignments": {
+        "Assignments": [
+          3,
+          7,
+          2,
+          6,
+          1,
+          5,
+          0,
+          4
+        ]
+      },
+      "P2PartySynergyGlobalPriority": false,
+      "P2PartySynergyG2ReverseAll": true,
+      "P2PartySynergyStackSwapSouth": true,
+      "P3IntermissionAssignments": {
+        "Assignments": [
+          2,
+          5,
+          3,
+          4,
+          1,
+          6,
+          0,
+          7
+        ]
+      },
+      "P3IntermissionStacksNorth": true,
+      "P3MonitorsAssignments": {
+        "Assignments": [
+          2,
+          3,
+          0,
+          1,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "P3LastMonitorSouth": false,
+      "P3MonitorForbiddenDirections": true,
+      "P4WaveCannonAssignments": {
+        "Assignments": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          2,
+          3
+        ]
+      }
+    },
+    "BossMod.Endwalker.Ultimate.DSW2.DSW2Config": {
+      "P2SanctityGroups": {
+        "Assignments": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "P2SanctityRelative": false,
+      "P2SanctitySwapRole": "None",
+      "P2Sanctity2AutomaticAntiKB": true,
+      "P2Sanctity2Pairs": {
+        "Assignments": [
+          0,
+          2,
+          1,
+          3,
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "P2Sanctity2PreyCardinals": "AlwaysNS",
+      "P2Sanctity2ForcePreferredPrey": true,
+      "P2Sanctity2SwapDirection": "RotateCW",
+      "P2Sanctity2PreferCWTowerAsPrey": true,
+      "P2Sanctity2OuterTowers": "Individual",
+      "P2Sanctity2InnerTowers": "CW",
+      "P2Sanctity2NonPreyTowerCW": false,
+      "P3DiveFromGraceLookWest": false,
+      "P3DarkdragonDiveCounterGroups": {
+        "Assignments": [
+          0,
+          2,
+          5,
+          7,
+          1,
+          3,
+          4,
+          6
+        ]
+      },
+      "P3DarkdragonDiveCounterPreferCCWFlex": false,
+      "P6MortalVowOrder": "None"
+    },
+    "BossMod.Endwalker.Ultimate.DSW1.DSW1Config": {
+      "Heavensflame": "None"
+    },
+    "BossMod.Dawntrail.Ultimate.UMAD.UMADConfig": {
+      "P1WaveCannonConga": {
+        "Assignments": [
+          3,
+          2,
+          1,
+          0,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "P1Arrows": "BigBox",
+      "P2ForsakenStrategy": "None",
+      "P2ForsakenPairs": {
+        "Assignments": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          3,
+          2,
+          3
+        ]
+      },
+      "P2ForsakenTiebreaker": {
+        "Assignments": [
+          3,
+          2,
+          1,
+          0,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "P3BlackholeStrategy": "None",
+      "P3SlapHappyHints": true,
+      "P5MaddeningSpreadAll": true,
+      "P5CelestriadStrategy": "CW",
+      "P1GravityPuddleStrategy": "None",
+      "P1GravityPuddleSpread": {
+        "Assignments": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "P1ArrowsConfettiStrategy": "None",
+      "P1ArrowsSpreadStrategy": "None"
+    },
+    "BossMod.Dawntrail.Ultimate.FRU.FRUConfig": {
+      "P1BoundOfFaithAssignment": {
+        "Assignments": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "P1FallOfFaithAssignment": {
+        "Assignments": [
+          2,
+          3,
+          0,
+          1,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "P1FallOfFaithEW": false,
+      "P1ExplosionsAssignment": {
+        "Assignments": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          3
+        ]
+      },
+      "P1ExplosionsPriorityFill": false,
+      "P1ExplosionsTankbusterCheese": false,
+      "P2DiamondDustCardinals": {
+        "Assignments": [
+          0,
+          2,
+          3,
+          1,
+          7,
+          6,
+          4,
+          5
+        ]
+      },
+      "P2DiamondDustSupportsCCW": false,
+      "P2DiamondDustDDCCW": false,
+      "P2DiamondDustKnockbacks": {
+        "Assignments": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "P2LightRampantAssignment": {
+        "Assignments": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "P3UltimateRelativityAssignment": {
+        "Assignments": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "P3ApocalypseAssignments": {
+        "Assignments": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "P3ApocalypseUptime": false,
+      "P3ApocalypseStaticSpreads": false,
+      "P4DarklitDragonsongAssignments": {
+        "Assignments": [
+          2,
+          3,
+          0,
+          1,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "P4CrystallizeTimeAssignments": {
+        "Assignments": [
+          3,
+          2,
+          1,
+          0,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "P1CyclonicBreakSpots": {
+        "Assignments": [
+          0,
+          4,
+          6,
+          2,
+          5,
+          3,
+          7,
+          1
+        ]
+      },
+      "P1CyclonicBreakStackSupportsCCW": true,
+      "P1CyclonicBreakSpreadSupportsCCW": false,
+      "P1CyclonicBreakSpreadDDCCW": false,
+      "P1UtopianSkyInitialSpots": {
+        "Assignments": [
+          0,
+          1,
+          6,
+          2,
+          5,
+          3,
+          7,
+          4
+        ]
+      },
+      "P1UtopianSkySpreadSpots": {
+        "Assignments": [
+          1,
+          5,
+          0,
+          4,
+          2,
+          6,
+          3,
+          7
+        ]
+      },
+      "P2MirrorMirror1SpreadSpots": {
+        "Assignments": [
+          0,
+          1,
+          4,
+          5,
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      "P2MirrorMirror2SpreadSpots": {
+        "Assignments": [
+          1,
+          0,
+          6,
+          7,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "P2Banish2SpreadSpots": {
+        "Assignments": [
+          0,
+          4,
+          6,
+          2,
+          5,
+          3,
+          7,
+          1
+        ]
+      },
+      "P2Banish2SupportsMoveToStack": true,
+      "P2Banish2MoveCCWToStack": true,
+      "P2IntermissionClockSpots": {
+        "Assignments": [
+          0,
+          2,
+          5,
+          3,
+          4,
+          6,
+          7,
+          1
+        ]
+      },
+      "P3ApocalypseDarkWater1ReferenceDirection": -90,
+      "P3DarkestDanceOTBait": false,
+      "P4SomberDanceOTBait": true,
+      "P5AkhMornAssignments": {
+        "Assignments": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "P5PolarizingStrikesAssignments": {
+        "Assignments": [
+          0,
+          4,
+          3,
+          7,
+          1,
+          5,
+          2,
+          6
+        ]
+      }
+    }
+  },
+  "AssemblyVersion": "7.5.7.5"
+}

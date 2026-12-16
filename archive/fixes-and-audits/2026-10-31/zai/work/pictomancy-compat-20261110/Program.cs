@@ -1,0 +1,14 @@
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+var input="/Users/twiliminal/.xlcore_cn/devPlugins/BossMod/7.5.7.5/Pictomancy.dll";
+var output=Path.GetFullPath(args[0]); Directory.CreateDirectory(output);
+using var asm=AssemblyDefinition.ReadAssembly(input);
+var ctor=asm.MainModule.GetType("Pictomancy.DXDraw.Stroke").Methods.Single(x=>x.IsConstructor&&x.Parameters.Count==2);
+var sources=ctor.Body.Instructions.Where(i=>i.OpCode==OpCodes.Ldstr && i.Operand is string s && s.Length>1000 && s.Contains("viewProj")).Select(i=>(string)i.Operand).ToList();
+if(sources.Count!=1)throw new Exception("Expected one shared complete Stroke shader source, got "+sources.Count);
+File.WriteAllText(Path.Combine(output,"stroke.exact.hlsl"),sources[0],new UTF8Encoding(false));
+var compile=ctor.Body.Instructions.Where(i=>i.OpCode==OpCodes.Call && i.Operand is MethodReference m && m.Name=="Compile").Select(i=>i.Operand.ToString()).ToArray();
+Console.WriteLine(JsonSerializer.Serialize(new{dll_sha256=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(input))).ToLowerInvariant(),shader_sha256=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sources[0]))).ToLowerInvariant(),compile_calls=compile,assembly_references=asm.MainModule.AssemblyReferences.Select(x=>x.FullName)},new JsonSerializerOptions{WriteIndented=true}));

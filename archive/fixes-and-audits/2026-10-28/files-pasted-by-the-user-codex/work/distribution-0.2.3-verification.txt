@@ -1,0 +1,33 @@
+PASS GetRandomizedInterval
+PASS HandleAutoDuty
+PASS IsPartyLeaderOrSolo
+PASS ClickButton
+PASS AddonContainsText
+PASS ClickButtonByText
+PASS ClickButtonByTextInUld
+PASS SetInputText
+PASS GetAddonByName
+PASS GetVisibleWords
+PASS CollectFromUld
+PASS SafeReadText
+PASS StripColorCodes
+PASS SendKey
+PASS OnFrameworkUpdate
+Gameplay source verification: 15/15 matched pinned 0.2.2 bodies.
+Scope: static source verification only; no plugin/game code or native input executed.
+[
+  {
+    "File": "KeyboundAuto-v0.2.3-安装包.zip",
+    "Sha256": "9dadf625cc30aee82cc10685edaa9a2bc4868313975fa79445cd5b481c0e11d4",
+    "Entries": 9,
+    "PluginSha256": "6d5d4111fbc6f95f386c02818ef3c296f6b66bc814ae8f968b24817b8992173a",
+    "ManifestOnlyEnglishDescription": false
+  },
+  {
+    "File": "KeyboundAuto-v0.2.3-English-description.zip",
+    "Sha256": "68cb6058526d17555c1df7e6b972cf1ae24bbdbc0ed6df7dc7d6764680486b9b",
+    "Entries": 9,
+    "PluginSha256": "6d5d4111fbc6f95f386c02818ef3c296f6b66bc814ae8f968b24817b8992173a",
+    "ManifestOnlyEnglishDescription": true
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "global" : {
+    "show_in_menu_bar" : true
+  },
+  "profiles" : [
+    {
+      "complex_modifications" : {
+        "parameters" : {
+          "basic.to_if_alone_timeout_milliseconds" : 1234
+        },
+        "rules" : [
+          {
+            "description" : "Other rule",
+            "manipulators" : [
+              {
+                "from" : {
+                  "key_code" : "b"
+                },
+                "to" : [
+                  {
+                    "key_code" : "v"
+                  }
+                ],
+                "type" : "basic"
+              }
+            ]
+          }
+        ]
+      },
+      "devices" : [
+        {
+          "identifiers" : {
+            "product_id" : 43,
+            "vendor_id" : 198
+          },
+          "ignore" : true
+        },
+        {
+          "identifiers" : {
+            "is_keyboard" : true,
+            "product_id" : 747,
+            "vendor_id" : 5426
+          },
+          "ignore" : true
+        },
+        {
+          "identifiers" : {
+            "is_keyboard" : true,
+            "is_pointing_device" : true,
+            "product_id" : 747,
+            "vendor_id" : 5426
+          },
+          "ignore" : true
+        }
+      ],
+      "name" : "Active",
+      "selected" : true
+    },
+    {
+      "name" : "Other",
+      "virtual_hid_keyboard" : {
+        "keyboard_type" : "iso"
+      }
+    }
+  ]
+}

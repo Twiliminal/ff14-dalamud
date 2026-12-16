@@ -1,0 +1,689 @@
+TYPE Dalamud.Plugin.Services.IGameGui size=
+Method System.Void add_UiHideToggled(System.EventHandler`1[System.Boolean])
+Method System.Void remove_UiHideToggled(System.EventHandler`1[System.Boolean])
+Method System.Void add_HoveredItemChanged(System.EventHandler`1[System.UInt64])
+Method System.Void remove_HoveredItemChanged(System.EventHandler`1[System.UInt64])
+Method System.Void add_HoveredActionChanged(System.EventHandler`1[Dalamud.Game.Gui.HoveredAction])
+Method System.Void remove_HoveredActionChanged(System.EventHandler`1[Dalamud.Game.Gui.HoveredAction])
+Method System.Void add_AgentUpdate(System.Action`1[Dalamud.Game.Gui.AgentUpdateFlag])
+Method System.Void remove_AgentUpdate(System.Action`1[Dalamud.Game.Gui.AgentUpdateFlag])
+Method System.Boolean get_GameUiHidden()
+Method System.UInt64 get_HoveredItem()
+Method System.Void set_HoveredItem(System.UInt64)
+Method Dalamud.Game.Gui.HoveredAction get_HoveredAction()
+Method System.Boolean OpenMapWithMapLink(Dalamud.Game.Text.SeStringHandling.Payloads.MapLinkPayload)
+Method System.Boolean OpenMapWithMapLink(System.UInt32, System.UInt32, System.Numerics.Vector3)
+Method System.Boolean WorldToScreen(System.Numerics.Vector3, System.Numerics.Vector2&)
+Method System.Boolean WorldToScreen(System.Numerics.Vector3, System.Numerics.Vector2&, System.Boolean&)
+Method System.Boolean ScreenToWorld(System.Numerics.Vector2, System.Numerics.Vector3&, System.Single)
+Method Dalamud.Game.NativeWrapper.UIModulePtr GetUIModule()
+Method Dalamud.Game.NativeWrapper.AtkUnitBasePtr GetAddonByName(System.String, System.Int32)
+Method Dalamud.Game.NativeWrapper.AtkUnitBasePtr GetAddonByName(System.ReadOnlySpan`1[System.Byte], System.Int32)
+Method T* GetAddonByName[T](System.String, System.Int32)
+Method T* GetAddonByName[T](System.ReadOnlySpan`1[System.Byte], System.Int32)
+Method Dalamud.Game.NativeWrapper.AgentInterfacePtr GetAgentById(System.Int32)
+Method Dalamud.Game.NativeWrapper.AgentInterfacePtr FindAgentInterface(System.String)
+Method Dalamud.Game.NativeWrapper.AgentInterfacePtr FindAgentInterface(System.ReadOnlySpan`1[System.Byte])
+Method Dalamud.Game.NativeWrapper.AgentInterfacePtr FindAgentInterface(Dalamud.Game.NativeWrapper.AtkUnitBasePtr)
+Property System.Boolean GameUiHidden
+Property System.UInt64 HoveredItem
+Property Dalamud.Game.Gui.HoveredAction HoveredAction
+Event System.EventHandler`1[System.Boolean] UiHideToggled
+Event System.EventHandler`1[System.UInt64] HoveredItemChanged
+Event System.EventHandler`1[Dalamud.Game.Gui.HoveredAction] HoveredActionChanged
+Event System.Action`1[Dalamud.Game.Gui.AgentUpdateFlag] AgentUpdate
+TYPE Dalamud.Game.Addon.Lifecycle.AddonArgTypes.AddonArgs size=0
+Method System.ReadOnlySpan`1[System.Byte] get_InvalidAddonNameSpan()
+Method System.String get_AddonName()
+Method System.ReadOnlySpan`1[System.Byte] get_AddonNameSpan()
+Method Dalamud.Game.NativeWrapper.AtkUnitBasePtr get_Addon()
+Method Dalamud.Game.Addon.Lifecycle.AddonArgsType get_Type()
+Method System.Boolean get_PreventOriginalRequested()
+Method System.Void PreventOriginal()
+Method T* GetAddonPointer[T]()
+Property System.ReadOnlySpan`1[System.Byte] InvalidAddonNameSpan
+Property System.String AddonName
+Property System.ReadOnlySpan`1[System.Byte] AddonNameSpan
+Property Dalamud.Game.NativeWrapper.AtkUnitBasePtr Addon
+Property Dalamud.Game.Addon.Lifecycle.AddonArgsType Type
+Property System.Boolean PreventOriginalRequested
+Field System.String InvalidAddonName
+TYPE Dalamud.Game.Addon.Lifecycle.AddonEvent size=0
+Field System.Int32 value__
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreSetup
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostSetup
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreUpdate
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostUpdate
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreDraw
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostDraw
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreFinalize
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreRequestedUpdate
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostRequestedUpdate
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreRefresh
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostRefresh
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreReceiveEvent
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostReceiveEvent
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreOpen
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostOpen
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreClose
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostClose
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreShow
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostShow
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreHide
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostHide
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreMove
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostMove
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreMouseOver
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostMouseOver
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreMouseOut
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostMouseOut
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreFocus
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostFocus
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PreFocusChanged
+Field Dalamud.Game.Addon.Lifecycle.AddonEvent PostFocusChanged
+TYPE Dalamud.Game.NativeWrapper.AtkUnitBasePtr size=8
+Method System.Boolean get_IsNull()
+Method System.Boolean get_IsReady()
+Method System.Boolean get_IsVisible()
+Method System.String get_Name()
+Method System.ReadOnlySpan`1[System.Byte] get_NameSpan()
+Method System.UInt16 get_Id()
+Method System.UInt16 get_ParentId()
+Method System.UInt16 get_HostId()
+Method System.Single get_Scale()
+Method System.Int16 get_X()
+Method System.Int16 get_Y()
+Method System.Single get_Width()
+Method System.Single get_Height()
+Method System.Single get_ScaledWidth()
+Method System.Single get_ScaledHeight()
+Method System.Numerics.Vector2 get_Position()
+Method System.Numerics.Vector2 get_Size()
+Method System.Numerics.Vector2 get_ScaledSize()
+Method System.Int32 get_AtkValuesCount()
+Method System.Collections.Generic.IEnumerable`1[Dalamud.Game.NativeWrapper.AtkValuePtr] get_AtkValues()
+Method System.IntPtr op_Implicit(Dalamud.Game.NativeWrapper.AtkUnitBasePtr)
+Method Dalamud.Game.NativeWrapper.AtkUnitBasePtr op_Implicit(System.IntPtr)
+Method Dalamud.Game.NativeWrapper.AtkUnitBasePtr op_Implicit(System.Void*)
+Method System.Boolean op_Equality(Dalamud.Game.NativeWrapper.AtkUnitBasePtr, Dalamud.Game.NativeWrapper.AtkUnitBasePtr)
+Method System.Boolean op_Inequality(Dalamud.Game.NativeWrapper.AtkUnitBasePtr, Dalamud.Game.NativeWrapper.AtkUnitBasePtr)
+Method System.Void Focus()
+Method System.Boolean Equals(Dalamud.Game.NativeWrapper.AtkUnitBasePtr)
+Method System.Boolean Equals(System.Object)
+Method System.Int32 GetHashCode()
+Constructor System.Void .ctor(System.IntPtr)
+Property System.Boolean IsNull
+Property System.Boolean IsReady
+Property System.Boolean IsVisible
+Property System.String Name
+Property System.ReadOnlySpan`1[System.Byte] NameSpan
+Property System.UInt16 Id
+Property System.UInt16 ParentId
+Property System.UInt16 HostId
+Property System.Single Scale
+Property System.Int16 X
+Property System.Int16 Y
+Property System.Single Width
+Property System.Single Height
+Property System.Single ScaledWidth
+Property System.Single ScaledHeight
+Property System.Numerics.Vector2 Position
+Property System.Numerics.Vector2 Size
+Property System.Numerics.Vector2 ScaledSize
+Property System.Int32 AtkValuesCount
+Property System.Collections.Generic.IEnumerable`1[Dalamud.Game.NativeWrapper.AtkValuePtr] AtkValues
+Field System.IntPtr Address
+TYPE FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase size=568
+Method System.Boolean get_IsReady()
+Method System.Boolean get_ShouldFireCallbackAndHideOrClose()
+Method System.Void set_ShouldFireCallbackAndHideOrClose(System.Boolean)
+Method System.Boolean get_DisableAddonConfig()
+Method System.Void set_DisableAddonConfig(System.Boolean)
+Method System.Boolean get_EnableTextNodePopulation()
+Method System.Void set_EnableTextNodePopulation(System.Boolean)
+Method System.Boolean get_EnableCollisionClipping()
+Method System.Void set_EnableCollisionClipping(System.Boolean)
+Method System.Boolean get_EnableFilter()
+Method System.Void set_EnableFilter(System.Boolean)
+Method System.Boolean get_DisableUserScaling()
+Method System.Void set_DisableUserScaling(System.Boolean)
+Method System.Boolean get_IgnoreUIDisplayMode()
+Method System.Void set_IgnoreUIDisplayMode(System.Boolean)
+Method System.Boolean get_DisableCloseOnLoadScreen()
+Method System.Void set_DisableCloseOnLoadScreen(System.Boolean)
+Method System.UInt32 get_DepthLayer()
+Method System.Void set_DepthLayer(System.UInt32)
+Method System.Boolean get_IsVisible()
+Method System.Void set_IsVisible(System.Boolean)
+Method System.Span`1[FFXIVClientStructs.FFXIV.Component.GUI.AtkValue] get_AtkValuesSpan()
+Method System.Single GetGlobalUIScale()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase* Ctor()
+Method System.Void Destructor()
+Method System.Single GetScale()
+Method System.Void SetSize(System.UInt16, System.UInt16)
+Method System.Single GetScaledWidth(System.Boolean)
+Method System.Single GetScaledHeight(System.Boolean)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* GetNodeById(System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode* GetTextNodeById(System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkImageNode* GetImageNodeById(System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentButton* GetComponentButtonById(System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentList* GetComponentListById(System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentBase* GetComponentByNodeId(System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentNode* GetComponentNodeById(System.UInt32)
+Method System.Boolean FireCallbackInt(System.Int32)
+Method System.Boolean FireCallback(System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*, System.Boolean)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkValue* FireCallbackWithResult(FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*, System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.Void UpdateCollisionNodeList(System.Boolean)
+Method System.Boolean SetFocusNode(FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode*, System.Boolean, System.UInt32)
+Method System.Void SetComponentFocusNode(FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentBase*)
+Method System.Void SubscribeAtkArrayData(System.Byte, System.Byte)
+Method System.Void UnsubscribeAtkArrayData(System.Byte, System.Byte, System.Boolean)
+Method System.Boolean LoadUldByName(InteropGenerator.Runtime.CStringPointer, System.Byte, System.UInt32)
+Method System.Void SetOpenTransition(System.Single, System.Int16, System.Int16, System.Single)
+Method System.Void SetCloseTransition(System.Single, System.Int16, System.Int16, System.Single)
+Method System.Boolean SetAtkValues(System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.Boolean MoveDelta(System.Int16*, System.Int16*)
+Method System.Boolean ContainsNode(FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode*)
+Method System.Boolean SetOperationGuide(FFXIVClientStructs.FFXIV.Component.GUI.OperationGuide*)
+Method System.Boolean SetOperationGuideEx(System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.OperationGuidePoint, System.Int32, FFXIVClientStructs.FFXIV.Component.GUI.OperationGuidePoint, System.Int16, System.Int16)
+Method System.Boolean ClearOperationGuide(System.Int32)
+Method System.Boolean LoadAddonConfig(System.Int16*, System.Int16*, InteropGenerator.Runtime.CStringPointer, System.Boolean)
+Method System.Void SaveAddonConfig(InteropGenerator.Runtime.CStringPointer, System.Boolean, System.Boolean)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkEvent* RegisterEvent(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventType, System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkEventListener*, FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode*)
+Method System.Boolean UnregisterEvent(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventType, System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkEventListener*)
+Method System.Boolean UpdateAppliedVisibilityState()
+Method System.Boolean Open(System.UInt32)
+Method System.Boolean Close(System.Boolean)
+Method System.Void Show(System.Boolean, System.UInt32)
+Method System.Void Hide(System.Boolean, System.Boolean, System.UInt32)
+Method System.Void SetPosition(System.Int16, System.Int16)
+Method System.Void SetX(System.Int16)
+Method System.Void SetY(System.Int16)
+Method System.Int16 GetX()
+Method System.Int16 GetY()
+Method System.Void GetPosition(System.Int16*, System.Int16*)
+Method System.Void SetAlpha(System.Byte)
+Method System.Void SetScale(System.Single, System.Boolean)
+Method System.Void GetSize(System.UInt16*, System.UInt16*, System.Boolean)
+Method System.Void Hide2()
+Method System.SByte SetScaleToHudLayoutScale()
+Method System.Boolean ShouldCollideWithWindow(FFXIVClientStructs.FFXIV.Component.GUI.AtkCollisionNode*)
+Method System.Void OnMove()
+Method System.Boolean HandleCursorTypeChange()
+Method System.Boolean ShouldIgnoreInputs()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* GetRootNode()
+Method System.Void GetWindowBounds(FFXIVClientStructs.FFXIV.Common.Math.Bounds*)
+Method System.Void GetRootBounds(FFXIVClientStructs.FFXIV.Common.Math.Bounds*)
+Method System.Boolean SetDepthLayer(System.UInt32)
+Method System.Boolean ShouldAllowCursorFocus()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase* GetUnitBaseForFocus()
+Method System.Void Focus()
+Method System.Void Initialize()
+Method System.Void Finalizer()
+Method System.Void Update(System.Single)
+Method System.Void Draw()
+Method System.Boolean LoadUldResourceHandle()
+Method System.Boolean CheckWindowCollisionAtCoords(System.Int16, System.Int16)
+Method System.Void OnSetup(System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.Boolean OnRefresh(System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.Void OnRequestedUpdate(FFXIVClientStructs.FFXIV.Component.GUI.NumberArrayData**, FFXIVClientStructs.FFXIV.Component.GUI.StringArrayData**)
+Method System.Void FireCloseCallback()
+Method System.Void SetSizeFromConfig(System.Single, System.Single)
+Method System.Boolean HandleCustomInput(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventData+AtkInputData*)
+Method System.Void OnFocusChange(System.Boolean)
+Method System.Void OnScreenSizeChange(System.Int32, System.Int32)
+Method System.Void OnConfigLoaded(System.Boolean)
+Method System.Void OnMouseOver()
+Method System.Void OnMouseOut()
+Method System.Boolean IsFullyLoaded()
+Method System.Void PlaySoundEffect(System.Int32)
+Method System.Boolean HandleDPadInput(System.Int32, System.Boolean)
+Method System.Boolean HandleBackButtonInput(System.Int32, System.Boolean)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase+AtkUnitBaseVirtualTable* get_StaticVirtualTablePointer()
+Method System.Boolean LoadUldByName(System.String, System.Byte, System.UInt32)
+Method System.Boolean LoadUldByName(System.ReadOnlySpan`1[System.Byte], System.Byte, System.UInt32)
+Method System.Boolean LoadAddonConfig(System.Int16*, System.Int16*, System.String, System.Boolean)
+Method System.Boolean LoadAddonConfig(System.Int16*, System.Int16*, System.ReadOnlySpan`1[System.Byte], System.Boolean)
+Method System.Void SaveAddonConfig(System.String, System.Boolean, System.Boolean)
+Method System.Void SaveAddonConfig(System.ReadOnlySpan`1[System.Byte], System.Boolean, System.Boolean)
+Method System.Span`1[System.Byte] get_Name()
+Method System.String get_NameString()
+Method System.Void set_NameString(System.String)
+Method System.Span`1[FFXIVClientStructs.Interop.Pointer`1[FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode]] get_AdditionalMoveableNodes()
+Method System.Span`1[FFXIVClientStructs.Interop.Pointer`1[FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode]] get_AdditionalFocusableNodes()
+Method System.Span`1[FFXIVClientStructs.FFXIV.Component.GUI.OperationGuide] get_OperationGuides()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBaseVisibilityState get_VisibilityState()
+Method System.Void set_VisibilityState(FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBaseVisibilityState)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBaseVisibilityState get_AppliedVisibilityState()
+Method System.Void set_AppliedVisibilityState(FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBaseVisibilityState)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBaseLoadState get_LoadState()
+Method System.Void set_LoadState(FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBaseLoadState)
+Method System.Boolean get_DisableFocusability()
+Method System.Void set_DisableFocusability(System.Boolean)
+Method System.Boolean get_DisableFocusOnShow()
+Method System.Void set_DisableFocusOnShow(System.Boolean)
+Method System.Boolean get_WasLoadUldByNameCalled()
+Method System.Void set_WasLoadUldByNameCalled(System.Boolean)
+Method System.Boolean get_DisableHideTransition()
+Method System.Void set_DisableHideTransition(System.Boolean)
+Method System.Boolean get_DisableShowHideSoundEffects()
+Method System.Void set_DisableShowHideSoundEffects(System.Boolean)
+Method System.Boolean get_EnableTitleBarContextMenu()
+Method System.Void set_EnableTitleBarContextMenu(System.Boolean)
+Method System.Boolean get_DisableShowOnOpen()
+Method System.Void set_DisableShowOnOpen(System.Boolean)
+Method FFXIVClientStructs.FFXIV.Client.UI.UiFlags get_UiFlags()
+Method System.Void set_UiFlags(FFXIVClientStructs.FFXIV.Client.UI.UiFlags)
+Method System.Boolean get_DisableUnfocusedCloseOnEsc()
+Method System.Void set_DisableUnfocusedCloseOnEsc(System.Boolean)
+Method System.Boolean get_IsScalingWithGlobalUIScale()
+Method System.Void set_IsScalingWithGlobalUIScale(System.Boolean)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkEventListener* Dtor(System.Byte)
+Method System.Void ReceiveGlobalEvent(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventType, System.Int32, FFXIVClientStructs.FFXIV.Component.GUI.AtkEvent*, FFXIVClientStructs.FFXIV.Component.GUI.AtkEventData*)
+Method System.Void ReceiveEvent(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventType, System.Int32, FFXIVClientStructs.FFXIV.Component.GUI.AtkEvent*, FFXIVClientStructs.FFXIV.Component.GUI.AtkEventData*)
+Property System.Boolean IsReady
+Property System.Boolean ShouldFireCallbackAndHideOrClose
+Property System.Boolean DisableAddonConfig
+Property System.Boolean EnableTextNodePopulation
+Property System.Boolean EnableCollisionClipping
+Property System.Boolean EnableFilter
+Property System.Boolean DisableUserScaling
+Property System.Boolean IgnoreUIDisplayMode
+Property System.Boolean DisableCloseOnLoadScreen
+Property System.UInt32 DepthLayer
+Property System.Boolean IsVisible
+Property System.Span`1[FFXIVClientStructs.FFXIV.Component.GUI.AtkValue] AtkValuesSpan
+Property FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase+AtkUnitBaseVirtualTable* StaticVirtualTablePointer
+Property System.Span`1[System.Byte] Name
+Property System.String NameString
+Property System.Span`1[FFXIVClientStructs.Interop.Pointer`1[FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode]] AdditionalMoveableNodes
+Property System.Span`1[FFXIVClientStructs.Interop.Pointer`1[FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode]] AdditionalFocusableNodes
+Property System.Span`1[FFXIVClientStructs.FFXIV.Component.GUI.OperationGuide] OperationGuides
+Property FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBaseVisibilityState VisibilityState
+Property FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBaseVisibilityState AppliedVisibilityState
+Property FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBaseLoadState LoadState
+Property System.Boolean DisableFocusability
+Property System.Boolean DisableFocusOnShow
+Property System.Boolean WasLoadUldByNameCalled
+Property System.Boolean DisableHideTransition
+Property System.Boolean DisableShowHideSoundEffects
+Property System.Boolean EnableTitleBarContextMenu
+Property System.Boolean DisableShowOnOpen
+Property FFXIVClientStructs.FFXIV.Client.UI.UiFlags UiFlags
+Property System.Boolean DisableUnfocusedCloseOnEsc
+Property System.Boolean IsScalingWithGlobalUIScale
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManager UldManager
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkWidgetAlignment WidgetAlignment
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* RootNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkCollisionNode* WindowCollisionNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkCollisionNode* WindowHeaderCollisionNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* CursorTarget
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* FocusNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* ComponentFocusNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentNode* CurrentDropDownOwnerNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentNode* WindowNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkSimpleTween RootNodeTween
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkValue* AtkValues
+Field FFXIVClientStructs.STD.StdVector`1[InteropGenerator.Runtime.CStringPointer] CachedAtkValueStrings
+Field System.UInt32 Flags198
+Field System.Byte Flags1A0
+Field System.Byte Flags1A1
+Field System.Byte Flags1A2
+Field System.Byte Flags1A3
+Field System.Byte Flags1A4
+Field System.Byte Flags1A5
+Field System.Int32 Param
+Field System.UInt32 ShowTransitionDuration
+Field System.UInt32 HideTransitionDuration
+Field System.UInt32 Flags1B4
+Field System.Byte NumBlockingAddons
+Field System.Byte UiFlagsHideCount
+Field System.Single ShowTransitionScale
+Field System.Single HideTransitionScale
+Field System.Single Scale
+Field System.UInt32 Flags1C8
+Field System.Byte ScdResourceIndex
+Field System.Byte HUDScaleTableIndex
+Field System.UInt16 VisibilityFlags
+Field System.UInt16 DrawOrderIndex
+Field System.SByte HudAnchoringInfoIndex
+Field System.Int16 X
+Field System.Int16 Y
+Field System.Int16 ShowTransitionOffsetX
+Field System.Int16 ShowTransitionOffsetY
+Field System.Int16 HideTransitionOffsetX
+Field System.Int16 HideTransitionOffsetY
+Field System.Int16 ShowSoundEffectId
+Field System.UInt16 AtkValuesCount
+Field System.UInt16 Id
+Field System.UInt16 ParentId
+Field System.UInt16 HostId
+Field System.UInt16 BlockedParentId
+Field System.Byte CursorNavigationOwnIndex
+Field System.Byte Alpha
+Field System.Byte ShowHideFlags
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode** CollisionNodeList
+Field System.UInt32 CollisionNodeListCount
+Field System.Int32 StructSize
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase+AtkUnitBaseVirtualTable* VirtualTable
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkEventListener AtkEventListener
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase+Addresses
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase+AtkUnitBaseVirtualTable
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase+Delegates
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase+MemberFunctionPointers
+TYPE FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode size=384
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode* Ctor()
+Method System.Void SetText(InteropGenerator.Runtime.CStringPointer)
+Method System.Void SetText(System.String)
+Method System.Void SetText(System.ReadOnlySpan`1[System.Byte])
+Method InteropGenerator.Runtime.CStringPointer GetText()
+Method System.Void SetNumber(System.Int32, System.Boolean, System.Boolean, System.Byte, System.Boolean)
+Method System.Void ResizeNodeForCurrentText()
+Method System.Void GetTextDrawSize(System.UInt16*, System.UInt16*, System.Byte*, System.Int32, System.Int32, System.Boolean)
+Method System.Void SetAlignment(FFXIVClientStructs.FFXIV.Component.GUI.AlignmentType)
+Method System.Void SetFont(FFXIVClientStructs.FFXIV.Component.GUI.FontType)
+Method System.Void ApplyTextFlow()
+Method System.Void BuildFontCache()
+Method System.Void FreeFontCache()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AlignmentType get_AlignmentType()
+Method System.Void set_AlignmentType(FFXIVClientStructs.FFXIV.Component.GUI.AlignmentType)
+Method FFXIVClientStructs.FFXIV.Component.GUI.FontType get_FontType()
+Method System.Void set_FontType(FFXIVClientStructs.FFXIV.Component.GUI.FontType)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode+AtkTextNodeVirtualTable* get_StaticVirtualTablePointer()
+Method FFXIVClientStructs.FFXIV.Component.GUI.NodeType GetNodeType()
+Method System.UInt32 GetBaseNodeId()
+Method System.Boolean IsDuplicatedNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkImageNode* GetAsAtkImageNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode* GetAsAtkTextNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkNineGridNode* GetAsAtkNineGridNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkCounterNode* GetAsAtkCounterNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkCollisionNode* GetAsAtkCollisionNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkClippingMaskNode* GetAsAtkClippingMaskNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentNode* GetAsAtkComponentNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentBase* GetComponent()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentButton* GetAsAtkComponentButton()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentWindow* GetAsAtkComponentWindow()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentCheckBox* GetAsAtkComponentCheckBox()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentRadioButton* GetAsAtkComponentRadioButton()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentGaugeBar* GetAsAtkComponentGaugeBar()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentSlider* GetAsAtkComponentSlider()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentTextInput* GetAsAtkComponentTextInput()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentNumericInput* GetAsAtkComponentNumericInput()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentList* GetAsAtkComponentList()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentDropDownList* GetAsAtkComponentDropdownList()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentTab* GetAsAtkComponentTab()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentTreeList* GetAsAtkComponentTreeList()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentScrollBar* GetAsAtkComponentScrollBar()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentListItemRenderer* GetAsAtkComponentListItemRenderer()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentIcon* GetAsAtkComponentIcon()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentIconText* GetAsAtkComponentIconText()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentDragDrop* GetAsAtkComponentDragDrop()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentGuildLeveCard* GetAsAtkComponentGuildLeveCard()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentTextNineGrid* GetAsAtkComponentTextNineGrid()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentJournalCanvas* GetAsAtkComponentJournalCanvas()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentMultipurpose* GetAsAtkComponentMultipurpose()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentMap* GetAsAtkComponentMap()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentPreview* GetAsAtkComponentPreview()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentHoldButton* GetAsAtkComponentHoldButton()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentPortrait* GetAsAtkComponentPortrait()
+Method System.Boolean CheckCollisionAtCoords(System.Int16, System.Int16, System.Boolean)
+Method System.Void AddEvent(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventType, System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkEventListener*, FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode*, System.Boolean)
+Method System.Void RemoveEvent(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventType, System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkEventListener*, System.Boolean)
+Method System.Void RemoveAllEventsFromListener(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventListener*)
+Method System.Void ClearEvents()
+Method System.Boolean DispatchEvent(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventDispatcher+Event*)
+Method System.Boolean IsEventRegistered(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventType)
+Method System.UInt32 GetEventParam(FFXIVClientStructs.FFXIV.Component.GUI.AtkEventType)
+Method System.Void GetBounds(FFXIVClientStructs.FFXIV.Common.Math.Bounds*)
+Method System.Void GetPositionFloat(System.Single*, System.Single*)
+Method System.Void SetPositionFloat(System.Single, System.Single)
+Method System.Void GetPositionShort(System.Int16*, System.Int16*)
+Method System.Void SetPositionShort(System.Int16, System.Int16)
+Method System.Void GetScale(System.Single*, System.Single*)
+Method System.Single GetScaleX()
+Method System.Single GetScaleY()
+Method System.Void SetScale(System.Single, System.Single)
+Method System.Void SetScaleX(System.Single)
+Method System.Void SetScaleY(System.Single)
+Method System.Single GetXFloat()
+Method System.Single GetYFloat()
+Method System.Int16 GetXShort()
+Method System.Int16 GetYShort()
+Method System.Void SetXFloat(System.Single)
+Method System.Void SetYFloat(System.Single)
+Method System.Void SetXShort(System.Int16)
+Method System.Void SetYShort(System.Int16)
+Method System.UInt16 GetWidth()
+Method System.UInt16 GetHeight()
+Method System.Void SetWidth(System.UInt16)
+Method System.Void SetHeight(System.UInt16)
+Method System.Single GetRotation()
+Method System.Void SetRotation(System.Single)
+Method System.Single GetRotationDegrees()
+Method System.Void SetRotationDegrees(System.Single)
+Method System.Void SetAlpha(System.Byte)
+Method System.UInt16 GetPriority()
+Method System.Void SetPriority(System.UInt16)
+Method System.Boolean IsVisible()
+Method System.Void ToggleVisibility(System.Boolean)
+Method System.Void SetUseDepthBasedPriority(System.Boolean)
+Method System.Void SetOrigin(System.Single, System.Single)
+Method System.UInt16 GetTimelineLabel()
+Method System.Void EnableTimeline()
+Method System.Void DisableTimeline()
+Method System.Boolean IsAnimated()
+Method System.Void Destroy(System.Boolean)
+Method System.Void UpdateFromTimeline()
+Method System.Boolean get_IsDirty()
+Method System.Void set_IsDirty(System.Boolean)
+Method System.Boolean get_IsStoppingRapidCursorNavigationUp()
+Method System.Void set_IsStoppingRapidCursorNavigationUp(System.Boolean)
+Method System.Boolean get_IsStoppingRapidCursorNavigationDown()
+Method System.Void set_IsStoppingRapidCursorNavigationDown(System.Boolean)
+Method System.Boolean get_IsStoppingRapidCursorNavigationLeft()
+Method System.Void set_IsStoppingRapidCursorNavigationLeft(System.Boolean)
+Method System.Boolean get_IsStoppingRapidCursorNavigationRight()
+Method System.Void set_IsStoppingRapidCursorNavigationRight(System.Boolean)
+Method System.Boolean get_IsDrawDisabled()
+Method System.Void set_IsDrawDisabled(System.Boolean)
+Method System.Boolean get_IsCollisionClipped()
+Method System.Void set_IsCollisionClipped(System.Boolean)
+Method System.Boolean get_IsClickableCursorOnHover()
+Method System.Void set_IsClickableCursorOnHover(System.Boolean)
+Method System.Boolean get_IsRenderedOnTop()
+Method System.Void set_IsRenderedOnTop(System.Boolean)
+Method System.Boolean get_IsTextInputCursorOnHover()
+Method System.Void set_IsTextInputCursorOnHover(System.Boolean)
+Method System.Boolean get_IsEllipticalCollision()
+Method System.Void set_IsEllipticalCollision(System.Boolean)
+Method System.Boolean get_IsTransformedCollision()
+Method System.Void set_IsTransformedCollision(System.Boolean)
+Method System.Byte get_ClipCount()
+Method System.Void set_ClipCount(System.Byte)
+Property FFXIVClientStructs.FFXIV.Component.GUI.AlignmentType AlignmentType
+Property FFXIVClientStructs.FFXIV.Component.GUI.FontType FontType
+Property FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode+AtkTextNodeVirtualTable* StaticVirtualTablePointer
+Property System.Boolean IsDirty
+Property System.Boolean IsStoppingRapidCursorNavigationUp
+Property System.Boolean IsStoppingRapidCursorNavigationDown
+Property System.Boolean IsStoppingRapidCursorNavigationLeft
+Property System.Boolean IsStoppingRapidCursorNavigationRight
+Property System.Boolean IsDrawDisabled
+Property System.Boolean IsCollisionClipped
+Property System.Boolean IsClickableCursorOnHover
+Property System.Boolean IsRenderedOnTop
+Property System.Boolean IsTextInputCursorOnHover
+Property System.Boolean IsEllipticalCollision
+Property System.Boolean IsTransformedCollision
+Property System.Byte ClipCount
+Field System.UInt32 TextId
+Field FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor TextColor
+Field FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor EdgeColor
+Field FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor BackgroundColor
+Field FFXIVClientStructs.FFXIV.Client.System.String.Utf8String NodeText
+Field InteropGenerator.Runtime.CStringPointer OriginalTextPointer
+Field FFXIVClientStructs.STD.StdList`1[FFXIVClientStructs.Interop.Pointer`1[FFXIVClientStructs.FFXIV.Component.GUI.LinkData]]* LinkData
+Field System.UInt32 SelectStart
+Field System.UInt32 SelectEnd
+Field System.Byte NumberFormat
+Field System.Byte LineSpacing
+Field System.Byte CharSpacing
+Field System.Byte AlignmentFontType
+Field System.Byte FontSize
+Field System.Byte SheetType
+Field System.UInt16 FontCacheHandle
+Field FFXIVClientStructs.FFXIV.Component.GUI.TextFlags TextFlags
+Field System.Int32 StructSize
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode+AtkTextNodeVirtualTable* VirtualTable
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode AtkResNode
+Field System.UInt32 NodeId
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkTimeline* Timeline
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkEventManager AtkEventManager
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* ParentNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* PrevSiblingNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* NextSiblingNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* ChildNode
+Field FFXIVClientStructs.FFXIV.Component.GUI.NodeType Type
+Field System.UInt16 ChildCount
+Field System.Single X
+Field System.Single Y
+Field System.Single ScaleX
+Field System.Single ScaleY
+Field System.Single Rotation
+Field FFXIVClientStructs.FFXIV.Common.Math.Matrix2x2 Transform
+Field System.Single ScreenX
+Field System.Single ScreenY
+Field FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor Color
+Field System.Single Depth
+Field System.Single Depth_2
+Field System.Int16 AddRed
+Field System.Int16 AddGreen
+Field System.Int16 AddBlue
+Field System.Int16 AddRed_2
+Field System.Int16 AddGreen_2
+Field System.Int16 AddBlue_2
+Field System.Byte MultiplyRed
+Field System.Byte MultiplyGreen
+Field System.Byte MultiplyBlue
+Field System.Byte MultiplyRed_2
+Field System.Byte MultiplyGreen_2
+Field System.Byte MultiplyBlue_2
+Field System.Byte Alpha_2
+Field System.UInt16 Width
+Field System.UInt16 Height
+Field System.Single OriginX
+Field System.Single OriginY
+Field System.UInt16 Priority
+Field FFXIVClientStructs.FFXIV.Component.GUI.NodeFlags NodeFlags
+Field System.UInt32 DrawFlags
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode+Addresses
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode+AtkTextNodeVirtualTable
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode+Delegates
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode+MemberFunctionPointers
+TYPE FFXIVClientStructs.FFXIV.Component.GUI.AtkValue size=16
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkValue* CtorCopy(FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.Void Dtor()
+Method System.Boolean EqualTo(FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.Void Copy(FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.Void ChangeType(FFXIVClientStructs.FFXIV.Component.GUI.AtkValueType)
+Method System.Void SetString(System.Byte*)
+Method System.Void SetManagedString(InteropGenerator.Runtime.CStringPointer)
+Method System.Void CreateVector(System.UInt32)
+Method System.UInt32 GetVectorSize()
+Method System.Void SetVectorSize(System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkValue* GetVectorValue(System.UInt32)
+Method System.Boolean SetVectorValue(System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.Boolean SetVectorString(System.UInt32, InteropGenerator.Runtime.CStringPointer)
+Method System.Boolean CopyVectorValue(System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Method System.Int32 GetInt()
+Method System.Void ReleaseManagedMemory()
+Method System.Void SetBool(System.Boolean)
+Method System.Void SetInt(System.Int32)
+Method System.Void SetUInt(System.UInt32)
+Method System.Void SetFloat(System.Single)
+Method System.String ToString()
+Method System.String GetValueAsString()
+Method System.Void SetManagedString(System.String)
+Method System.Void SetManagedString(System.ReadOnlySpan`1[System.Byte])
+Method System.Boolean SetVectorString(System.UInt32, System.String)
+Method System.Boolean SetVectorString(System.UInt32, System.ReadOnlySpan`1[System.Byte])
+Constructor System.Void .ctor()
+Constructor System.Void .ctor(FFXIVClientStructs.FFXIV.Component.GUI.AtkValue*)
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkValueType Type
+Field System.Boolean Bool
+Field System.Byte Byte
+Field System.Int32 Int
+Field System.Int64 Int64
+Field System.UInt32 UInt
+Field System.UInt64 UInt64
+Field System.Single Float
+Field InteropGenerator.Runtime.CStringPointer String
+Field System.Char* WideString
+Field FFXIVClientStructs.STD.StdVector`1[FFXIVClientStructs.FFXIV.Component.GUI.AtkValue]* Vector
+Field System.Void* Pointer
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkValue* AtkValues
+Field System.Int32 StructSize
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkValue+Addresses
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkValue+Delegates
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkValue+MemberFunctionPointers
+TYPE FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManager size=144
+Method System.Span`1[FFXIVClientStructs.Interop.Pointer`1[FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode]] get_Nodes()
+Method System.Void InitializeResourceRendererManager()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* SearchNodeById(System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* GetDuplicatedNode(System.UInt32, System.UInt32, System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* DuplicateComponentNode(System.UInt32, System.UInt32, System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentBase* CreateAtkComponent(System.UInt32)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkComponentBase* CreateAtkComponent(FFXIVClientStructs.FFXIV.Component.GUI.ComponentType)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* CreateAtkNode(System.UInt32)
+Method System.Void SetupFromULDResourceHandle(System.Byte*, System.Byte*)
+Method System.Void SetupTimelineFromULDResourceHandle(FFXIVClientStructs.FFXIV.Client.System.Memory.IMemorySpace*, System.Byte*, System.Byte*, System.UInt16)
+Method System.Void SetupComponentFromULDResourceHandle(System.Byte*, System.UInt32, System.UInt16*, FFXIVClientStructs.FFXIV.Component.GUI.AtkUldAsset*, FFXIVClientStructs.FFXIV.Component.GUI.AtkUldPartsList*, System.UInt16, System.UInt16, FFXIVClientStructs.FFXIV.Component.GUI.AtkResourceRendererManager*, System.Boolean, System.Boolean)
+Method System.Void SetupComponentTimelineFromULDResourceHandle(System.Byte*, System.UInt32, FFXIVClientStructs.FFXIV.Component.GUI.AtkTimelineManager*, FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode*)
+Method System.Void BindTimeline(System.Byte*, FFXIVClientStructs.FFXIV.Component.GUI.AtkUldObjectInfo*, System.Byte*, FFXIVClientStructs.FFXIV.Component.GUI.AtkTimelineManager*)
+Method System.Void SetupText()
+Method System.Void SetupTextRecursive()
+Method System.Void SetupTexture(FFXIVClientStructs.FFXIV.Client.System.Memory.IMemorySpace*, FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode*, FFXIVClientStructs.FFXIV.Component.GUI.AtkUldPartsList**, System.UInt32)
+Method System.Int32 GetNodeCount(FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode*)
+Method System.Void ReadAtkTextNodeData(FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode*, System.Byte*, System.Boolean)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* CreateAtkNode(FFXIVClientStructs.FFXIV.Component.GUI.NodeType)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* CreateAtkNodeStatic(FFXIVClientStructs.FFXIV.Component.GUI.NodeType)
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* CreateAtkResNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkImageNode* CreateAtkImageNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkTextNode* CreateAtkTextNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkNineGridNode* CreateAtkNineGridNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkCounterNode* CreateAtkCounterNode()
+Method FFXIVClientStructs.FFXIV.Component.GUI.AtkCollisionNode* CreateAtkCollisionNode()
+Method System.Void ExpandNodeListSize(System.UInt16)
+Method System.Void UpdateDrawNodeList()
+Method System.Void Finalizer()
+Property System.Span`1[FFXIVClientStructs.Interop.Pointer`1[FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode]] Nodes
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkUldAsset* Assets
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkUldPartsList* PartsList
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkUldObjectInfo* Objects
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkUldComponentDataBase* ComponentData
+Field System.UInt16 AssetCount
+Field System.UInt16 PartsListCount
+Field System.UInt16 ObjectCount
+Field System.UInt16 DuplicateObjectCount
+Field FFXIVClientStructs.FFXIV.Client.System.Resource.Handle.ResourceHandle* UldResourceHandle
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManager+DuplicateNodeInfo* DuplicateNodeInfoList
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkTimelineManager* TimelineManager
+Field System.UInt16 DrawOrderIndex
+Field System.UInt16 NodeListCount
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResourceRendererManager* ResourceRendererManager
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode** NodeList
+Field FFXIVClientStructs.STD.StdLinkedList`1[FFXIVClientStructs.Interop.Pointer`1[FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManager+DuplicateObjectList]] DuplicateObjectsList
+Field FFXIVClientStructs.FFXIV.Common.Math.Bounds* ClipBounds
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkResNode* RootNode
+Field System.UInt16 RootNodeWidth
+Field System.UInt16 RootNodeHeight
+Field System.UInt16 NodeListSize
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManagerResourceFlag ResourceFlags
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManagerBaseType BaseType
+Field FFXIVClientStructs.FFXIV.Component.GUI.AtkLoadState LoadedState
+Field System.Int32 StructSize
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManager+DuplicateNodeInfo
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManager+DuplicateObjectList
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManager+Addresses
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManager+Delegates
+NestedType FFXIVClientStructs.FFXIV.Component.GUI.AtkUldManager+MemberFunctionPointers

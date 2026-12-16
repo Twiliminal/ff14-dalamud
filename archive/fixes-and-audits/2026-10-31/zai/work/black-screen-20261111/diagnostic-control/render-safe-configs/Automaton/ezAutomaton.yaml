@@ -1,0 +1,6 @@
+EnabledTweaks:
+- AutoSnipeQuests
+Tweaks:
+  Commands:
+    DisableRender: false
+ShowDebug: false

@@ -1,0 +1,22 @@
+{
+  "provider": "actual BossMod 7.5.7.5 IpcService",
+  "consumer": "AutoDuty0.0.0.395 ECommons.IPC BossModIPC",
+  "prefix": "BossMod.",
+  "used_contracts": {
+    "HasModuleByDataId": "Func<uint,bool>",
+    "Configuration": "Func<IReadOnlyList<string>,bool,List<string>>",
+    "Configuration.DisableModule": "Func<string,bool,bool>",
+    "Presets.Get": "Func<string,string?>",
+    "Presets.Create": "Func<string,bool,bool>",
+    "Presets.Delete": "Func<string,bool>",
+    "Presets.GetActive": "Func<string?>",
+    "Presets.SetActive": "Func<string,bool>",
+    "Presets.ClearActive": "Func<bool>",
+    "Presets.AddTransientStrategy": "Func<string,string,string,string,bool>"
+  },
+  "all_used_names_registered": true,
+  "existing_subscriber_methods_same_as_352_except_new_SetBasicSettings": true,
+  "configuration_type_and_field_matching_is_case_insensitive": true,
+  "six_setting_commands_runtime_test": "bossmod395-setting-contract.json",
+  "live_ipc_bus_exercised": false
+}

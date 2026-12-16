@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-11-10T15:16:26.057757+00:00",
+  "action": "SIGTERM to orphaned child of same hung directory-health probe",
+  "pid": 68413,
+  "expected_probe_operation_confirmed": true,
+  "active_games": 0,
+  "game_launcher_or_wineserver_terminated": false,
+  "configuration_changed": false,
+  "arguments_recorded": false
+}

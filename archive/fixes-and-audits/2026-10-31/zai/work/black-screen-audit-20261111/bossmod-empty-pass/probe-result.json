@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "d264a86b643c0115186654b6733598a277260c152405afbff304dd218c7bb020",
+  "runtime_architecture": "X64",
+  "assertions": 317,
+  "groups": 9,
+  "cases": [
+    "all three geometry queues empty: gate false",
+    "_lines nonempty by itself: gate true and queue untouched",
+    "_cones nonempty by itself: gate true and queue untouched",
+    "_circles nonempty by itself: gate true and queue untouched",
+    "all three queues nonempty: gate true and all geometry retained",
+    "queues cleared: gate false again",
+    "100 empty-to-geometry-to-empty queue cycles preserve the predicate and queue contents",
+    "matrix/viewport fields remain unchanged; native Pictomancy context was never constructed",
+    "actual complete candidate Camera.Update and helper JIT successfully on x64 without executing native code"
+  ],
+  "actual_candidate_type_and_helper_executed": true,
+  "camera_constructor_invoked": false,
+  "full_update_invoked": false,
+  "full_update_jit_passed": true,
+  "game_process_or_native_context_used": false,
+  "user_configuration_modified": false
+}

@@ -1,0 +1,1 @@
+21a5ea9d33b06892be3600eb99eaccdf22ef02110385152751f077baebc3cf8b  /Users/twiliminal/.config/karabiner/karabiner.json

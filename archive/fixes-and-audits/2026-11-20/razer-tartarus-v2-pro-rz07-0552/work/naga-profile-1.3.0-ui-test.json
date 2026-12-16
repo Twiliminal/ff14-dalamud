@@ -1,0 +1,19 @@
+{
+  "bindings" : [
+    {
+      "input" : {
+        "key" : {
+          "_0" : "digit1"
+        }
+      },
+      "layer" : "base",
+      "output" : {
+        "key" : {
+          "_0" : "space"
+        }
+      }
+    }
+  ],
+  "device" : "nagaBluetooth",
+  "version" : 1
+}

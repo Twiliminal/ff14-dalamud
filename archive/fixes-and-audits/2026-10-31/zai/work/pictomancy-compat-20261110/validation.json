@@ -1,0 +1,66 @@
+{
+  "live_files_modified_by_this_agent": false,
+  "local_stroke_shader_compile_compatibility": true,
+  "source_dll_sha256": "1cc749feb64ff060296b7823d4f9df56c86722a7bd206daafa28b12966474285",
+  "candidate_dll_sha256": "fffc1c9082d65911b35cbaff36c782b8da3ee6f2131a348acb3956ba40c96625",
+  "source_hlsl_sha256": "a58f4a5cd2d200b4b9f3235672795bfd8a451dbd9cdc6052cacd79af245dd70d",
+  "microsoft_compiler": {
+    "url": "https://download.microsoft.com/download/B/0/C/B0C80BA3-8AD6-4958-810B-6882485230B5/standalonesdk/Installers/61d57a7a82309cd161a854a6f4619e52.cab",
+    "cab_sha256": "f736e161547095bb8d98c636b85fdfeb4070fefeee3c3745db3ce88f6eb1d9de",
+    "dll_sha256": "e994847e01a6f1e4cbdc5a864616ac262f67ee4f14db194984661a8d927ab7f4",
+    "cab_entry": "fil3585cb2ea5db13cc0838f8d06b5c9679",
+    "only_used_at_build_time_in_work": true
+  },
+  "compiler_parameters": {
+    "entries": [
+      "vs",
+      "gs",
+      "ps"
+    ],
+    "profiles": [
+      "vs_5_0",
+      "gs_5_0",
+      "ps_5_0"
+    ],
+    "flags1": 0,
+    "flags2": 0,
+    "macros": null,
+    "include": null
+  },
+  "isolated_native_test": {
+    "prefix": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/pictomancy-compat-20261110/wineprefix",
+    "game_prefix_used": false,
+    "registry_overrides_changed": false,
+    "backend": "DXMT",
+    "exact_backend_copy_hashes": {
+      "d3d11.dll": "f368283cafd2deb33bc7ad3dd6aecbce6189ddccfde8ccaf874487ad219ca033",
+      "dxgi.dll": "fc09d3554f931ddfa62778cdaea08a47b07c243a33c51deeb8c73a0154815b4e",
+      "winemetal.dll": "e55905a3bd956a780623d8d279ff7e89ca9e61ced99e812338c93cc430110adb"
+    },
+    "loader_trace_native_d3d11_dxgi_confirmed": true,
+    "feature_level": "11_1",
+    "create_vertex_geometry_pixel_shader": "HRESULT=0",
+    "offscreen_draw": {
+      "rgba_target": [
+        128,
+        128
+      ],
+      "topology": "LINESTRIP_ADJ",
+      "vertex_stride": 52,
+      "constant_buffer_bytes": 80,
+      "readback_map_hresult": 0,
+      "nonzero_red_alpha_pixels": 684
+    }
+  },
+  "actual_serialized_loader_tests": {
+    "runtime": "official .NET 10.0.12 macOS x64 via Rosetta",
+    "assertions": 12,
+    "all_shader_payloads_match_dxbc": true
+  },
+  "gameplay_verified": false,
+  "notes": [
+    "Default Wine loader can select builtin d3d11 despite absolute LoadLibrary path; validated trace is required.",
+    "Only the isolated helper process used native selection for its work backend copies. No launcher/WineEnv/global override or game prefix was changed.",
+    "The Pictomancy API and all other original methods/resources/references remain unchanged."
+  ]
+}

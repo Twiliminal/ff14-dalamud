@@ -1,0 +1,22 @@
+headless native compiler started
+loaded Z:\Users\twiliminal\Documents\Codex\2026-10-31\zai\work\pictomancy-compat-20261110\compiler47.native.dll
+PASS vs_5_0 0x00000000
+PASS gs_5_0 0x00000000
+PASS ps_5_0 0x00000000
+loaded Z:\Users\twiliminal\Documents\Codex\2026-10-31\zai\work\pictomancy-compat-20261110\backend\dxgi.dll
+loaded Z:\Users\twiliminal\Documents\Codex\2026-10-31\zai\work\pictomancy-compat-20261110\backend\d3d11.dll
+PASS D3D11CreateDevice 0x00000000
+feature_level=0xB100
+PASS CreateVertexShader 0x00000000
+PASS CreateGeometryShader 0x00000000
+PASS CreatePixelShader 0x00000000
+PASS CreateInputLayout 0x00000000
+PASS CreateVertexBuffer 0x00000000
+PASS CreateConstantBuffer 0x00000000
+PASS CreateRenderTargetTexture 0x00000000
+PASS CreateRenderTargetView 0x00000000
+PASS CreateReadbackTexture 0x00000000
+PASS CreateRasterizerState 0x00000000
+PASS MapReadback 0x00000000
+offscreen_nonzero_red_pixels=684
+PASS all headless compile and shader creation checks

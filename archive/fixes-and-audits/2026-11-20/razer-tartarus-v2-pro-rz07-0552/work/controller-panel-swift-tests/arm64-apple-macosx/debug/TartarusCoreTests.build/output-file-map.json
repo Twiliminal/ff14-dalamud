@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/primary.swiftdeps"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusCoreTests/MapperTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/MapperTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/MapperTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/MapperTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/MapperTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/MapperTests.dia"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusCoreTests/StickFrameTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/StickFrameTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/StickFrameTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/StickFrameTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/StickFrameTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusCoreTests.build/StickFrameTests.dia"
+  }
+}

@@ -1,0 +1,51 @@
+FF14 卫月整合包移植说明
+
+包的边界
+本包只收录本次会话安装或修改的主线、副本、输出循环插件及其必要依赖和设置。此前已经存在的 ACT/IINACT、Splatoon、PalacePal、NecroLens、KeyboundAuto 等不因本次打包而被重新安装或改动。RSR 的实际 InternalName、版本与最终轮转设置，以最终清单为准。
+
+插件角色
+AutoDuty：副本和剧情辅助器流程。
+BossMod：机制、移动或单人任务战斗能力；与输出插件的职责按最终配置协调。
+vnavmesh：导航。
+AntiAfkKick-Dalamud：防离开处理。
+Questionable：主线及任务流程。
+Automaton：教程使用的狙击任务辅助。
+PandorasBox：教程使用的 QTE 辅助。
+Lifestream：传送能力。
+TextAdvance：接交任务等 UI 流程，以及本地 NPC 对话扩展宿主。
+RSR：输出循环，配置应避免与 BossMod 输出同时抢技能。
+NpcTalkAuto：TextAdvance 内载的本地扩展，不是额外的开发插件登记入口。
+
+需要复制的数据
+AutoDuty 路线文件放到目标卫月 pluginConfigs/AutoDuty/paths，避免额外嵌套 Paths/ 层。本次来源是 314 个 JSON 文件。
+Questionable 的公开下载数据位于 pluginConfigs/Questionable/PathData/bundle.zip，可保留原包用于离线首启。来源快照曾加载 4384 条任务和 593 个采集点；这不是每台目标机、每个未来版本都必须具有的固定数量。
+vnavmesh 的 meshcache 为生成缓存，不应作为跨版本配置必需项；目标机可自行构建。
+
+需要排除或清理的本机状态
+不要移植 accounts、cred、启动器登录资料、会话参数或完整启动器配置。
+不要把整个来源 dalamudConfig.json 当作目标配置覆盖。
+AutoDuty：移除 charByCID、crucibleByCID、dutyCountSinceReset、stats 等角色或统计状态；将 profileData 中的 CIDs 清空；清理 multibox 的服务器或管道映射。保留经核实的通用 Profile 配置。
+Lifestream：移除 ServiceAccounts、CharaMap、个人地址簿、房屋路径和自定义别名等来源机器资料；通用模板只保留本次需要的设置。
+Questionable：不打包 QuestCompletionLog.json；不迁移非空角色 Profile/CID 绑定或个人名字。保留通用剧情、战斗模块和副本设置；必要时保留目标机首次依赖检查。
+TextAdvance：清空来源机器的 AutoEnableNames 和个人地图条件；保留 NPC 扩展自己的配置。
+NpcTalkAuto.json：仅包含功能开关、间隔和面板显示选项，可直接作为通用模板。
+
+主 DLL 登记
+每个主插件只登记清单中 InternalName 对应的主 DLL。NpcTalkAuto.dll、ECommons.dll、各类 API 与图形 DLL 均不得单独登记。
+对目标机已有的同名开发插件，保留有效 WorkingPluginId 与既有配置档 UUID，只替换其需要升级的路径或文件。
+新增开发插件要同时写入目标机的 DevPluginLoadLocations、DevPluginSettings 和默认配置档插件条目；路径按目标机生成，UUID 也由目标机生成。
+游戏运行时的卫月配置是内存对象。单纯修改磁盘文件或打开插件列表，不会重新读入新增的开发加载位置。
+
+TextAdvance 扩展的部署与回退
+宿主插件仍叫 TextAdvance，并保留原 InternalName 和基础版本，供 Questionable 的 IPC 检测。
+将打包的修改版 TextAdvance.dll、TextAdvance.deps.json、NpcTalkAuto.dll 作为一组部署；NpcTalkAuto.deps.json 保持同目录也可。
+修改版宿主不附带旧版 TextAdvance.pdb，避免加载与修改后 IL 不匹配的符号文件。
+扩展在宿主构造后挂接，在宿主原清理代码前释放。它使用单独的 NpcTalkAuto.json，不占用 TextAdvance 原配置。
+恢复原版时，停用 TextAdvance，恢复同一备份组的原 DLL/deps/PDB，移除本地扩展依赖后重新启用。不能混用不同版本的宿主和 deps。
+
+运行与验证
+先确认插件加载成功，再检查当前职业可用的循环、主线和副本功能。不要自动启动任务来充当安装检查。
+剧情自动播放需在游戏的剧情过场中开启；原生自动播放不负责普通 NPC 对话。
+NpcTalkAuto 默认普通对话 1 秒翻页，过场正文不点击；仅在过场的指定对话选项列表中选第一项，不操作确认框或接交任务窗口。第一项禁用时等待。
+/npctalk 打开设置；/npctalk delay 1.5 调整到 1.5 秒；/npctalk on 与 off 控制两个自动功能。
+来源安装曾确认初始九项组件加载成功。BossMod 后续升级、RSR 和本地 NPC 扩展的实际验证状态，必须以最终清单记录为准；不能继承成“已经实战通过”。

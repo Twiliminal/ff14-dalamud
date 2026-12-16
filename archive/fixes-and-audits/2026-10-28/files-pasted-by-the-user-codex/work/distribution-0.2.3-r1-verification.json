@@ -1,0 +1,16 @@
+[
+  {
+    "Archive": "KeyboundAuto-v0.2.3-r1-安装包.zip",
+    "Sha256": "619dacc2d04886f90bcc7e93eaf57f62464768c1aa08619248b095d0e30d366f",
+    "PluginSha256": "d463e4b04f5b4d28d1f870c6687f221d4fcd321d0be4012d989a4952fa635d20",
+    "Entries": 9,
+    "OnlyRuntimeChange": "KeyboundAuto.dll"
+  },
+  {
+    "Archive": "KeyboundAuto-v0.2.3-r1-English-description.zip",
+    "Sha256": "639bf198bf8e58bb33d96d470266e45b2f1a7cee681a6c6261206725144a4746",
+    "PluginSha256": "d463e4b04f5b4d28d1f870c6687f221d4fcd321d0be4012d989a4952fa635d20",
+    "Entries": 9,
+    "OnlyRuntimeChange": "KeyboundAuto.dll"
+  }
+]

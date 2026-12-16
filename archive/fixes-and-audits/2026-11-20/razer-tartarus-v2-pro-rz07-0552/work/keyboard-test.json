@@ -1,0 +1,19 @@
+{
+  "version":1,
+  "keyboardRemap":true,
+  "profile":{
+    "name":"临时验证第二轮",
+    "baseLayer":"base",
+    "layers":{
+      "base":{
+        "key:grave":{"type":"key","key":"x"},
+        "key:digit1":{"type":"chord","keys":["leftShift","y"]},
+        "key:digit2":{"type":"momentaryLayer","layer":"skills"},
+        "key:digit4":{"type":"toggleLayer","layer":"skills"}
+      },
+      "skills":{
+        "key:digit3":{"type":"key","key":"z"}
+      }
+    }
+  }
+}

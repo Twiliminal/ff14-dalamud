@@ -1,0 +1,260 @@
+[
+  {
+    "sha": "0246b790a8d6cd2e41d613b61aa87ac39d1f7eed",
+    "node_id": "C_kwDOH48BytoAKDAyNDZiNzkwYThkNmNkMmU0MWQ2MTNiNjFhYTg3YWMzOWQxZjdlZWQ",
+    "commit": {
+      "author": {
+        "name": "x",
+        "email": "x@x.x",
+        "date": "2026-10-24T07:49:42Z"
+      },
+      "committer": {
+        "name": "x",
+        "email": "x@x.x",
+        "date": "2026-10-24T07:49:42Z"
+      },
+      "message": "Merge branch 'master' of github.com:44451516/ffxiv_bossmod into CN\n\n# Conflicts:\n#\tBossMod.Ultimate/Stormblood/Ultimate/UCOB/UCOBStates.cs\n#\tBossMod/BossMod.csproj\n#\tBossMod/BossModule/AIHintsConfig.cs\n#\tBossMod/Config/ConfigUI.cs\n#\tBossMod/Config/ModuleViewer.cs\n#\tBossMod/Framework/DtrConfig.cs\n#\tBossMod/Services/TickService.cs",
+      "tree": {
+        "sha": "a2f812cac678df79d8a22423f808acb1f0134542",
+        "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/git/trees/a2f812cac678df79d8a22423f808acb1f0134542"
+      },
+      "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/git/commits/0246b790a8d6cd2e41d613b61aa87ac39d1f7eed",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/0246b790a8d6cd2e41d613b61aa87ac39d1f7eed",
+    "html_url": "https://github.com/44451516/ffxiv_bossmod/commit/0246b790a8d6cd2e41d613b61aa87ac39d1f7eed",
+    "comments_url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/0246b790a8d6cd2e41d613b61aa87ac39d1f7eed/comments",
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "76a08d793f4322e8869fdf738f0eecdb0b9037ef",
+        "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/76a08d793f4322e8869fdf738f0eecdb0b9037ef",
+        "html_url": "https://github.com/44451516/ffxiv_bossmod/commit/76a08d793f4322e8869fdf738f0eecdb0b9037ef"
+      },
+      {
+        "sha": "4fc3798e283432e2bac33130f48769ba778a0eba",
+        "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/4fc3798e283432e2bac33130f48769ba778a0eba",
+        "html_url": "https://github.com/44451516/ffxiv_bossmod/commit/4fc3798e283432e2bac33130f48769ba778a0eba"
+      }
+    ]
+  },
+  {
+    "sha": "e4b26aae0f16ad484cf4342ab02d685c8ae38305",
+    "node_id": "C_kwDOH48BytoAKGU0YjI2YWFlMGYxNmFkNDg0Y2Y0MzQyYWIwMmQ2ODVjOGFlMzgzMDU",
+    "commit": {
+      "author": {
+        "name": "x",
+        "email": "x@x.x",
+        "date": "2026-10-23T15:04:02Z"
+      },
+      "committer": {
+        "name": "x",
+        "email": "x@x.x",
+        "date": "2026-10-23T15:04:02Z"
+      },
+      "message": "Merge branch 'master' of github.com:44451516/ffxiv_bossmod into CN\n\n# Conflicts:\n#\t.github/workflows/build_pr.yml\n#\tBossMod.Autorotation/MiscAI/AutoTarget.cs\n#\tBossMod.Modules/Global/DeepDungeon/Config.cs\n#\tBossMod.Modules/Shadowbringers/Foray/DuelFarm.cs\n#\tBossMod.Modules/Stormblood/Foray/EurekaFarm.cs\n#\tBossMod.sln\n#\tBossMod/AI/AIConfig.cs\n#\tBossMod/ActionTweaks/ActionTweaksConfig.cs\n#\tBossMod/ActionTweaks/ClassActions/GNBConfig.cs\n#\tBossMod/ActionTweaks/ClassActions/PLDConfig.cs\n#\tBossMod/ActionTweaks/ClassActions/RPRConfig.cs\n#\tBossMod/ActionTweaks/ClassActions/SCHConfig.cs\n#\tBossMod/ActionTweaks/ClassActions/WARConfig.cs\n#\tBossMod/ActionTweaks/SmartRotationTweak.cs\n#\tBossMod/Autorotation/AutorotationConfig.cs\n#\tBossMod/Autorotation/UIPresetDatabaseEditor.cs\n#\tBossMod/Autorotation/UIRotationWindow.cs\n#\tBossMod/BossMod.csproj\n#\tBossMod/BossModule/AIHintsConfig.cs\n#\tBossMod/BossModule/BossModuleConfig.cs\n#\tBossMod/BossModule/ZoneModuleConfig.cs\n#\tBossMod/Config/AboutTab.cs\n#\tBossMod/Config/ColorConfig.cs\n#\tBossMod/Config/ConfigChangelog.cs\n#\tBossMod/Config/ModuleViewer.cs\n#\tBossMod/Config/PartyRolesConfig.cs\n#\tBossMod/Framework/DeveloperConfig.cs\n#\tBossMod/Framework/WorldStateGameSync.cs\n#\tBossMod/Modules/ModuleConfig.cs\n#\tBossMod/Modules/Stormblood/Ultimate/UCOB/UCOBConfig.cs\n#\tBossMod/Replay/ReplayManagementConfig.cs\n#\tBossMod/packages.lock.json\n#\tbenchmarks/benchmarks.csproj",
+      "tree": {
+        "sha": "1a5aa3abd32709c60b85640834118d876643664b",
+        "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/git/trees/1a5aa3abd32709c60b85640834118d876643664b"
+      },
+      "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/git/commits/e4b26aae0f16ad484cf4342ab02d685c8ae38305",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/e4b26aae0f16ad484cf4342ab02d685c8ae38305",
+    "html_url": "https://github.com/44451516/ffxiv_bossmod/commit/e4b26aae0f16ad484cf4342ab02d685c8ae38305",
+    "comments_url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/e4b26aae0f16ad484cf4342ab02d685c8ae38305/comments",
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "d2a779438de61ea5c6582c89f4826094f626106b",
+        "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/d2a779438de61ea5c6582c89f4826094f626106b",
+        "html_url": "https://github.com/44451516/ffxiv_bossmod/commit/d2a779438de61ea5c6582c89f4826094f626106b"
+      },
+      {
+        "sha": "d409d336edb909b71b25fa8761f88667f5bdce1b",
+        "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/d409d336edb909b71b25fa8761f88667f5bdce1b",
+        "html_url": "https://github.com/44451516/ffxiv_bossmod/commit/d409d336edb909b71b25fa8761f88667f5bdce1b"
+      }
+    ]
+  },
+  {
+    "sha": "4c00e0111282ab125a363bb9b736746b7631732b",
+    "node_id": "C_kwDOH48BytoAKDRjMDBlMDExMTI4MmFiMTI1YTM2M2JiOWI3MzY3NDZiNzYzMTczMmI",
+    "commit": {
+      "author": {
+        "name": "xanunderscore",
+        "email": "149614526+xanunderscore@users.noreply.github.com",
+        "date": "2026-10-22T23:42:41Z"
+      },
+      "committer": {
+        "name": "xanunderscore",
+        "email": "149614526+xanunderscore@users.noreply.github.com",
+        "date": "2026-10-22T23:42:41Z"
+      },
+      "message": "draw stuff and ucob stuff",
+      "tree": {
+        "sha": "6a055522f3c6849a7a34d78c3a068a9d615b96d3",
+        "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/git/trees/6a055522f3c6849a7a34d78c3a068a9d615b96d3"
+      },
+      "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/git/commits/4c00e0111282ab125a363bb9b736746b7631732b",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/4c00e0111282ab125a363bb9b736746b7631732b",
+    "html_url": "https://github.com/44451516/ffxiv_bossmod/commit/4c00e0111282ab125a363bb9b736746b7631732b",
+    "comments_url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/4c00e0111282ab125a363bb9b736746b7631732b/comments",
+    "author": {
+      "login": "xanunderscore",
+      "id": 149614526,
+      "node_id": "U_kgDOCOrvvg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/149614526?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/xanunderscore",
+      "html_url": "https://github.com/xanunderscore",
+      "followers_url": "https://api.github.com/users/xanunderscore/followers",
+      "following_url": "https://api.github.com/users/xanunderscore/following{/other_user}",
+      "gists_url": "https://api.github.com/users/xanunderscore/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/xanunderscore/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/xanunderscore/subscriptions",
+      "organizations_url": "https://api.github.com/users/xanunderscore/orgs",
+      "repos_url": "https://api.github.com/users/xanunderscore/repos",
+      "events_url": "https://api.github.com/users/xanunderscore/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/xanunderscore/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "xanunderscore",
+      "id": 149614526,
+      "node_id": "U_kgDOCOrvvg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/149614526?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/xanunderscore",
+      "html_url": "https://github.com/xanunderscore",
+      "followers_url": "https://api.github.com/users/xanunderscore/followers",
+      "following_url": "https://api.github.com/users/xanunderscore/following{/other_user}",
+      "gists_url": "https://api.github.com/users/xanunderscore/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/xanunderscore/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/xanunderscore/subscriptions",
+      "organizations_url": "https://api.github.com/users/xanunderscore/orgs",
+      "repos_url": "https://api.github.com/users/xanunderscore/repos",
+      "events_url": "https://api.github.com/users/xanunderscore/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/xanunderscore/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "2f4519325a4020ccaf8c5cf31fa71b4be5597117",
+        "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/2f4519325a4020ccaf8c5cf31fa71b4be5597117",
+        "html_url": "https://github.com/44451516/ffxiv_bossmod/commit/2f4519325a4020ccaf8c5cf31fa71b4be5597117"
+      }
+    ]
+  },
+  {
+    "sha": "e7315f3a56e0af32f48bd62432540ffbc218e94a",
+    "node_id": "C_kwDOH48BytoAKGU3MzE1ZjNhNTZlMGFmMzJmNDhiZDYyNDMyNTQwZmZiYzIxOGU5NGE",
+    "commit": {
+      "author": {
+        "name": "xanunderscore",
+        "email": "149614526+xanunderscore@users.noreply.github.com",
+        "date": "2026-10-18T20:16:51Z"
+      },
+      "committer": {
+        "name": "xanunderscore",
+        "email": "149614526+xanunderscore@users.noreply.github.com",
+        "date": "2026-10-18T20:23:28Z"
+      },
+      "message": "uwu",
+      "tree": {
+        "sha": "4087e9da854fbafd5f02350452f61e13dac97896",
+        "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/git/trees/4087e9da854fbafd5f02350452f61e13dac97896"
+      },
+      "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/git/commits/e7315f3a56e0af32f48bd62432540ffbc218e94a",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/e7315f3a56e0af32f48bd62432540ffbc218e94a",
+    "html_url": "https://github.com/44451516/ffxiv_bossmod/commit/e7315f3a56e0af32f48bd62432540ffbc218e94a",
+    "comments_url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/e7315f3a56e0af32f48bd62432540ffbc218e94a/comments",
+    "author": {
+      "login": "xanunderscore",
+      "id": 149614526,
+      "node_id": "U_kgDOCOrvvg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/149614526?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/xanunderscore",
+      "html_url": "https://github.com/xanunderscore",
+      "followers_url": "https://api.github.com/users/xanunderscore/followers",
+      "following_url": "https://api.github.com/users/xanunderscore/following{/other_user}",
+      "gists_url": "https://api.github.com/users/xanunderscore/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/xanunderscore/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/xanunderscore/subscriptions",
+      "organizations_url": "https://api.github.com/users/xanunderscore/orgs",
+      "repos_url": "https://api.github.com/users/xanunderscore/repos",
+      "events_url": "https://api.github.com/users/xanunderscore/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/xanunderscore/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "xanunderscore",
+      "id": 149614526,
+      "node_id": "U_kgDOCOrvvg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/149614526?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/xanunderscore",
+      "html_url": "https://github.com/xanunderscore",
+      "followers_url": "https://api.github.com/users/xanunderscore/followers",
+      "following_url": "https://api.github.com/users/xanunderscore/following{/other_user}",
+      "gists_url": "https://api.github.com/users/xanunderscore/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/xanunderscore/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/xanunderscore/subscriptions",
+      "organizations_url": "https://api.github.com/users/xanunderscore/orgs",
+      "repos_url": "https://api.github.com/users/xanunderscore/repos",
+      "events_url": "https://api.github.com/users/xanunderscore/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/xanunderscore/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "2266b48af3a77e234fef40da4a337fa462d5fb77",
+        "url": "https://api.github.com/repos/44451516/ffxiv_bossmod/commits/2266b48af3a77e234fef40da4a337fa462d5fb77",
+        "html_url": "https://github.com/44451516/ffxiv_bossmod/commit/2266b48af3a77e234fef40da4a337fa462d5fb77"
+      }
+    ]
+  }
+]

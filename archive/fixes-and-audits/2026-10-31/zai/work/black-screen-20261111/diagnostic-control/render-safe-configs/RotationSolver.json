@@ -1,0 +1,77 @@
+{
+  "Version": 12,
+  "TargetingTypes": [
+    3
+  ],
+  "TargetingIndex": 0,
+  "AutoOnYes": {
+    "Value": false,
+    "Enable": false,
+    "Disable": false
+  },
+  "StartOnAttackedBySomeone2": {
+    "Value": false,
+    "Enable": false,
+    "Disable": false
+  },
+  "StartOnPartyIsInCombat2": {
+    "Value": false,
+    "Enable": false,
+    "Disable": false
+  },
+  "StartOnAllianceIsInCombat2": {
+    "Value": false,
+    "Enable": false,
+    "Disable": false
+  },
+  "StartOnFieldOpInCombat2": {
+    "Value": false,
+    "Enable": false,
+    "Disable": false
+  },
+  "AutoOnPvPMatchStart": {
+    "Value": false,
+    "Enable": false,
+    "Disable": false
+  },
+  "CountdownStartsManualMode": {
+    "Value": false,
+    "Enable": false,
+    "Disable": false
+  },
+  "StartOnCountdown": {
+    "Value": false,
+    "Enable": false,
+    "Disable": false
+  },
+  "AutoOffBetweenArea": {
+    "Value": true,
+    "Enable": false,
+    "Disable": false
+  },
+  "AutoOffCutScene": {
+    "Value": true,
+    "Enable": false,
+    "Disable": false
+  },
+  "AutoOffSwitchClass": {
+    "Value": true,
+    "Enable": false,
+    "Disable": false
+  },
+  "AutoOffWhenDead": {
+    "Value": true,
+    "Enable": false,
+    "Disable": false
+  },
+  "AutoOffWhenDutyCompleted": {
+    "Value": true,
+    "Enable": false,
+    "Disable": false
+  },
+  "AutoOffPvPMatchEnd": {
+    "Value": true,
+    "Enable": false,
+    "Disable": false
+  }
+}

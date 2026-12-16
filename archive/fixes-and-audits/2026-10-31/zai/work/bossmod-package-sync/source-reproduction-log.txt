@@ -1,0 +1,11 @@
+{
+  "input_sha256": "eba43854a718ec5dba0d994eb4a1fdadffe1ae601f73a8d9b2c1045113ccaa90",
+  "core_sha256": "9e475cae562e80edb6982c9b54f8ab8c90e997a202226b156d5e5f08a9a13b97",
+  "output_sha256": "4819776d21a2087d5ccbe338cb384e5297686bcd66b61cbb5e8bf5a08012e8de",
+  "changed_methods": [
+    "System.Void BossMod.Autorotation.MiscAI.NormalMovement::Execute(BossMod.Autorotation.StrategyValues,BossMod.Actor\u0026,System.Single,System.Boolean)"
+  ],
+  "total_methods": 2162,
+  "symbols_preserved": true,
+  "gameplay_verified": false
+}

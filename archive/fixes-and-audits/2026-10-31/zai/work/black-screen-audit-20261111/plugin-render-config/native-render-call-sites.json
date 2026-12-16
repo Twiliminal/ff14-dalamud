@@ -1,0 +1,93 @@
+[
+  {
+    "plugin": "vnavmesh",
+    "assembly": "vnavmesh.dll",
+    "caller": "System.Void Navmesh.Render.RenderContext::Execute()",
+    "opcode": "callvirt",
+    "callee": "System.Void SharpDX.Direct3D11.DeviceContext::ClearState()"
+  },
+  {
+    "plugin": "vnavmesh",
+    "assembly": "vnavmesh.dll",
+    "caller": "System.Void Navmesh.Render.RenderTarget::Bind(Navmesh.Render.RenderContext)",
+    "opcode": "callvirt",
+    "callee": "System.Void SharpDX.Direct3D11.DeviceContext::ClearRenderTargetView(SharpDX.Direct3D11.RenderTargetView,SharpDX.Mathematics.Interop.RawColor4)"
+  },
+  {
+    "plugin": "vnavmesh",
+    "assembly": "vnavmesh.dll",
+    "caller": "System.Void Navmesh.Render.RenderTarget::Bind(Navmesh.Render.RenderContext)",
+    "opcode": "callvirt",
+    "callee": "System.Void SharpDX.Direct3D11.DeviceContext::ClearDepthStencilView(SharpDX.Direct3D11.DepthStencilView,SharpDX.Direct3D11.DepthStencilClearFlags,System.Single,System.Byte)"
+  },
+  {
+    "plugin": "AutoDuty",
+    "assembly": "AutoDuty.dll",
+    "caller": "System.Void AutoDuty.AutoDuty::.ctor()",
+    "opcode": "call",
+    "callee": "Pictomancy.PctContext Pictomancy.PctService::Initialize(Dalamud.Plugin.IDalamudPluginInterface,Pictomancy.PctOptions)"
+  },
+  {
+    "plugin": "BossMod",
+    "assembly": "BossMod.dll",
+    "caller": "System.Void BossMod.Camera::.ctor(Dalamud.Plugin.IDalamudPluginInterface)",
+    "opcode": "call",
+    "callee": "Pictomancy.PctContext Pictomancy.PctService::Initialize(Dalamud.Plugin.IDalamudPluginInterface,Pictomancy.PctOptions)"
+  },
+  {
+    "plugin": "BossMod",
+    "assembly": "BossMod.dll",
+    "caller": "System.Void BossMod.ReplayVisualization.ColumnEnemyDetails::DrawColumnToggle(BossMod.ReplayVisualization.IToggleableColumn,System.String)",
+    "opcode": "callvirt",
+    "callee": "System.Void BossMod.ReplayVisualization.IToggleableColumn::set_Visible(System.Boolean)"
+  },
+  {
+    "plugin": "BossMod",
+    "assembly": "BossMod.dll",
+    "caller": "System.Void BossMod.ReplayVisualization.ColumnPlayerDetails::DrawResourceColumnToggle(BossMod.ReplayVisualization.IToggleableColumn,System.String)",
+    "opcode": "callvirt",
+    "callee": "System.Void BossMod.ReplayVisualization.IToggleableColumn::set_Visible(System.Boolean)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.Commands::OnCommmandNoRender(System.String,System.String)",
+    "opcode": "ldflda",
+    "callee": "System.Boolean FFXIVClientStructs.FFXIV.Client.Graphics.Render.Manager::Is3DRenderingDisabled"
+  },
+  {
+    "plugin": "Splatoon",
+    "assembly": "Splatoon.dll",
+    "caller": "System.Void Splatoon.RenderEngines.DirectX11.DirectX11Scene::.ctor(Splatoon.RenderEngines.DirectX11.DirectX11Renderer)",
+    "opcode": "call",
+    "callee": "System.Void Pictomancy.PictoService::Initialize(Dalamud.Plugin.IDalamudPluginInterface)"
+  },
+  {
+    "plugin": "GlamourLog",
+    "assembly": "GlamourLog.dll",
+    "caller": "System.Void GlamourLog.LogWindow::OnHide(FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase*)",
+    "opcode": "callvirt",
+    "callee": "System.Void KamiToolKit.ContextMenu.ContextMenu::Clear()"
+  },
+  {
+    "plugin": "GlamourLog",
+    "assembly": "GlamourLog.dll",
+    "caller": "System.Void GlamourLog.Windows.ContextMenus.PieceContextMenu::Open(KamiToolKit.BaseTypes.NativeAddon,System.UInt32,KamiToolKit.ContextMenu.ContextMenu)",
+    "opcode": "callvirt",
+    "callee": "System.Void KamiToolKit.ContextMenu.ContextMenu::Clear()"
+  },
+  {
+    "plugin": "GlamourLog",
+    "assembly": "GlamourLog.dll",
+    "caller": "System.Void GlamourLog.Windows.ContextMenus.SetContextMenu::Open(KamiToolKit.BaseTypes.NativeAddon,GlamourLog.GlamourSet,KamiToolKit.ContextMenu.ContextMenu)",
+    "opcode": "callvirt",
+    "callee": "System.Void KamiToolKit.ContextMenu.ContextMenu::Clear()"
+  },
+  {
+    "plugin": "GlamourLog",
+    "assembly": "GlamourLog.dll",
+    "caller": "System.Void GlamourLog.Windows.ContextMenus.SourceContextMenu::Open(KamiToolKit.BaseTypes.NativeAddon,System.UInt32,System.Nullable\u00601\u003CGlamourLog.SourceNavigateTarget\u003E,KamiToolKit.ContextMenu.ContextMenu)",
+    "opcode": "callvirt",
+    "callee": "System.Void KamiToolKit.ContextMenu.ContextMenu::Clear()"
+  }
+]

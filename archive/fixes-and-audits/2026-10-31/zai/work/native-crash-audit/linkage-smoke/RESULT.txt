@@ -1,0 +1,1 @@
+SMOKE NOT COMPLETED: FileLoadException: Could not load file or assembly '/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/QuestionableCreditsHostPatcher/patched/Questionable.dll'. The assembly architecture is not compatible with the current process architecture.

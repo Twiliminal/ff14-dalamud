@@ -1,0 +1,68 @@
+
+/Users/twiliminal/ff14/game/ffxiv_dx11.exe:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000140001000 <.text>:
+1417b68b0: 48 89 5c 24 10              	movq	%rbx, 0x10(%rsp)
+1417b68b5: 48 89 6c 24 18              	movq	%rbp, 0x18(%rsp)
+1417b68ba: 48 89 74 24 20              	movq	%rsi, 0x20(%rsp)
+1417b68bf: 57                          	pushq	%rdi
+1417b68c0: 48 83 ec 50                 	subq	$0x50, %rsp
+1417b68c4: 48 8b f9                    	movq	%rcx, %rdi
+1417b68c7: 48 8d 4c 24 20              	leaq	0x20(%rsp), %rcx
+1417b68cc: e8 7f 8a e3 fe              	callq	0x1405ef350 <.text+0x5ee350>
+1417b68d1: ba 01 00 00 00              	movl	$0x1, %edx
+1417b68d6: 48 8d 4c 24 20              	leaq	0x20(%rsp), %rcx
+1417b68db: e8 d0 5e e3 fe              	callq	0x1405ec7b0 <.text+0x5eb7b0>
+1417b68e0: 48 8b 4c 24 28              	movq	0x28(%rsp), %rcx
+1417b68e5: 4c 8b c0                    	movq	%rax, %r8
+1417b68e8: ba 01 00 00 00              	movl	$0x1, %edx
+1417b68ed: e8 fe 0a 14 00              	callq	0x1418f73f0 <.text+0x18f63f0>
+1417b68f2: 48 8d 4c 24 20              	leaq	0x20(%rsp), %rcx
+1417b68f7: 40 b5 01                    	movb	$0x1, %bpl
+1417b68fa: 48 8b 18                    	movq	(%rax), %rbx
+1417b68fd: e8 ae 57 e3 fe              	callq	0x1405ec0b0 <.text+0x5eb0b0>
+1417b6902: 83 f8 02                    	cmpl	$0x2, %eax
+1417b6905: 7c 12                       	jl	0x1417b6919 <.text+0x17b5919>
+1417b6907: ba 02 00 00 00              	movl	$0x2, %edx
+1417b690c: 48 8d 4c 24 20              	leaq	0x20(%rsp), %rcx
+1417b6911: e8 5a 84 e3 fe              	callq	0x1405eed70 <.text+0x5edd70>
+1417b6916: 0f b6 e8                    	movzbl	%al, %ebp
+1417b6919: 48 8b 9b 80 00 00 00        	movq	0x80(%rbx), %rbx
+1417b6920: 40 0f b6 d5                 	movzbl	%bpl, %edx
+1417b6924: 44 0f b7 05 98 fb 9d 00     	movzwl	0x9dfb98(%rip), %r8d    # 0x1421964c4
+1417b692c: 48 8b 7f 08                 	movq	0x8(%rdi), %rdi
+1417b6930: 48 8d 8b b0 1b 00 00        	leaq	0x1bb0(%rbx), %rcx
+1417b6937: e8 64 1e 12 ff              	callq	0x1408d87a0 <.text+0x8d77a0>
+1417b693c: 48 8d 8b 80 0d 00 00        	leaq	0xd80(%rbx), %rcx
+1417b6943: e8 68 e8 10 ff              	callq	0x1408c51b0 <.text+0x8c41b0>
+1417b6948: 84 c0                       	testb	%al, %al
+1417b694a: 74 25                       	je	0x1417b6971 <.text+0x17b5971>
+1417b694c: 4c 8b c3                    	movq	%rbx, %r8
+1417b694f: 48 8d 54 24 60              	leaq	0x60(%rsp), %rdx
+1417b6954: 48 8b cf                    	movq	%rdi, %rcx
+1417b6957: e8 c4 a6 02 00              	callq	0x1417e1020 <.text+0x17e0020>
+1417b695c: 48 8b 44 24 60              	movq	0x60(%rsp), %rax
+1417b6961: 48 3b 47 70                 	cmpq	0x70(%rdi), %rax
+1417b6965: 74 0a                       	je	0x1417b6971 <.text+0x17b5971>
+1417b6967: 81 88 a8 00 00 00 00 01 00 00       	orl	$0x100, 0xa8(%rax) # imm = 0x100
+1417b6971: 48 8d 8b b0 1b 00 00        	leaq	0x1bb0(%rbx), %rcx
+1417b6978: e8 b3 11 12 ff              	callq	0x1408d7b30 <.text+0x8d6b30>
+1417b697d: 84 c0                       	testb	%al, %al
+1417b697f: 74 13                       	je	0x1417b6994 <.text+0x17b5994>
+1417b6981: e8 3a 0e 3c ff              	callq	0x140b777c0 <.text+0xb767c0>
+1417b6986: 45 33 c0                    	xorl	%r8d, %r8d
+1417b6989: 48 8b d3                    	movq	%rbx, %rdx
+1417b698c: 48 8b c8                    	movq	%rax, %rcx
+1417b698f: e8 2c 1b 3d ff              	callq	0x140b884c0 <.text+0xb874c0>
+1417b6994: 48 8d 4c 24 20              	leaq	0x20(%rsp), %rcx
+1417b6999: e8 e2 89 e3 fe              	callq	0x1405ef380 <.text+0x5ee380>
+1417b699e: 48 8b 5c 24 68              	movq	0x68(%rsp), %rbx
+1417b69a3: 33 c0                       	xorl	%eax, %eax
+1417b69a5: 48 8b 6c 24 70              	movq	0x70(%rsp), %rbp
+1417b69aa: 48 8b 74 24 78              	movq	0x78(%rsp), %rsi
+1417b69af: 48 83 c4 50                 	addq	$0x50, %rsp
+1417b69b3: 5f                          	popq	%rdi
+1417b69b4: c3                          	retq
+

@@ -1,0 +1,20 @@
+{
+  "script_sha256": "56fb616ee1c7d521cdefb5f5aaf30c06d5b319c66f9f4b4a2f0078ac41b1cf1b",
+  "checks": {
+    "exactly_two_load_location_and_settings_edits": true,
+    "default_profile_unchanged": true,
+    "saved_profiles_unchanged": true,
+    "installed_iinact_settings_not_edited": true,
+    "all_candidate_payload_files_match_author_archives": true,
+    "all_local_manifest_metadata_preserved": true,
+    "original_config_bytes_unchanged": true,
+    "no_new_active_plugin_version_directory_created": true,
+    "conflicting_new_settings_key_refused": true,
+    "missing_expected_old_registration_refused": true
+  },
+  "passed": 10,
+  "total": 10,
+  "live_written": false,
+  "default_mode_read_only": true,
+  "current_config_sha256": "99d8660f08a517221d5131f4ade1668479b34f5d3f0e3d3a06c4a6d92c81b1b0"
+}

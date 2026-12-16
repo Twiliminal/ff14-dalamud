@@ -1,0 +1,2700 @@
+﻿{
+  "profileData": [
+    {
+      "Name": "Profile1",
+      "guid": "16b7e887-673b-4512-bc34-33fe21155cfd",
+      "CIDs": [],
+      "Config": {
+        "Meta": {
+          "dutyModeEnum": "Support",
+          "PathSelectionsByPath": {},
+          "AutoDutyModeEnum": "Looping",
+          "LoopTimes": 999,
+          "DutyModeEnum": "Trust",
+          "Unsynced": false,
+          "HideUnavailableDuties": false,
+          "PreferTrustOverSupportLeveling": false,
+          "SquadronAssignLowestMembers": true,
+          "Crucible": {
+            "Degree": "Standard",
+            "TeamMode": "Recommended",
+            "LevelingMode": "Minus_3",
+            "CustomTeam": [],
+            "ShopLists": [],
+            "ShopListIndex": 0,
+            "ShopGearOrder": [],
+            "BeastTierLists": [],
+            "BeastTierListIndex": 0,
+            "FightPicks": true,
+            "Loot": true,
+            "Treasure": true,
+            "Shop": true,
+            "Rest": true,
+            "Items": true,
+            "RespectGearRequirements": true,
+            "RecommendedTeamCap": 15,
+            "ClassificationLock": 0
+          },
+          "ShowMainWindowOnStartup": false,
+          "UseSliderInputs": false,
+          "LoopActionsOpenByDefault": true
+        },
+        "Log": {
+          "AutoScroll": true,
+          "LogEventLevel": "Debug"
+        },
+        "Overlay": {
+          "Show": true,
+          "HideWhenStopped": false,
+          "Lock": false,
+          "NoBG": false,
+          "AnchorBottom": false,
+          "ShowDutyLoopText": true,
+          "ShowActionText": true,
+          "GoToActions": true,
+          "LoopActions": [
+            {
+              "$type": "AutoDuty.Configurations.GCTurnInLoopActionConfig, AutoDuty",
+              "SlotsLeftBool": false,
+              "SlotsLeft": 5,
+              "UseTicket": false,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.DesynthLoopActionConfig, AutoDuty",
+              "SkillUp": false,
+              "SkillUpLimit": 50,
+              "NQOnly": false,
+              "NoGearset": true,
+              "ProtectGearsetterUpgrades": false,
+              "Categories": 1,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.ExtractLoopActionConfig, AutoDuty",
+              "AutoExtractAll": false,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.RepairLoopActionConfig, AutoDuty",
+              "AutoRepairPct": 50,
+              "AutoRepairSelf": false,
+              "PreferredRepairNPC": null,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.AutoEquipLoopActionConfig, AutoDuty",
+              "RecommendedGearSource": "Vanilla",
+              "GearsetterOldToInventory": false,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.CofferOpenLoopActionConfig, AutoDuty",
+              "Gearset": null,
+              "UseBlacklist": false,
+              "Blacklist": {},
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.TripleTriadUseLoopActionConfig, AutoDuty",
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            },
+            {
+              "$type": "AutoDuty.Configurations.TripleTriadSellLoopActionConfig, AutoDuty",
+              "TripleTriadSellMinItemCount": 1,
+              "TripleTriadSellMinSlotCount": 1,
+              "Enabled": true,
+              "EnabledOnlyWhenQueuing": false
+            }
+          ]
+        },
+        "DutyConfig": {
+          "AutoExitDuty": true,
+          "OnlyExitWhenDutyDone": false,
+          "AutoManageRotationPluginState": true,
+          "RotationPlugin": "WrathCombo",
+          "Wrath": {
+            "AutoSetupJobs": true,
+            "TargetingTank": "Highest_Max",
+            "TargetingNonTank": "Lowest_Current"
+          },
+          "RSR": {
+            "TargetHostileType": "AllTargetsCanAttack",
+            "TargetingTypeTank": "HighHP",
+            "TargetingTypeNonTank": "LowHP"
+          },
+          "AutoManageBossModAISettings": true,
+          "BossMod": {
+            "UpdatePresetsAutomatically": true,
+            "MaxDistanceToTargetRoleBased": true,
+            "MaxDistanceToTargetFloat": 10.0,
+            "MaxDistanceToTargetAoEFloat": 10.0,
+            "PositionalRoleBased": true,
+            "MaxDistanceToTargetRoleMelee": 2.6,
+            "MaxDistanceToTargetRoleRanged": 10.0,
+            "PositionalEnum": "Any"
+          },
+          "AutoManageVnavAlignCamera": true,
+          "LootTreasure": true,
+          "LootMethodEnum": "AutoDuty",
+          "LootBossTreasureOnly": true,
+          "TreasureCofferScanDistance": 25,
+          "Stuck": {
+            "RebuildNavmeshOnStuck": true,
+            "RebuildNavmeshAfterStuckXTimes": 5,
+            "MinStuckTime": 500,
+            "StuckOnStep": true,
+            "StuckReturnX": 10,
+            "StuckReturn": true
+          },
+          "WaitBeforeLeaving": 0,
+          "PathDrawEnabled": false,
+          "PathDrawStepCount": 5,
+          "DisableRenderWhileActive": false,
+          "OverridePartyValidation": false,
+          "UsingAlternativeRotationPlugin": false,
+          "UsingAlternativeMovementPlugin": false,
+          "UsingAlternativeBossPlugin": false,
+          "TreatUnsyncAsW2W": true,
+          "W2WJobs": "Tanks",
+          "LevelingListExperimentalEntries": false
+        },
+        "Loop": {
+          "Pre": {
+            "Enabled": true,
+            "Actions": [
+              {
+                "$type": "AutoDuty.Configurations.ExecuteCommandsLoopActionConfig, AutoDuty",
+                "CustomCommands": [],
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.PlaylistPreLoopActionConfig, AutoDuty",
+                "Enabled": true,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.ConsumeItemsLoopActionConfig, AutoDuty",
+                "AutoConsumeIgnoreStatus": true,
+                "AutoConsumeTime": 29,
+                "AutoConsumeItemsList": [
+                  {
+                    "Key": 48,
+                    "Value": {
+                      "ItemId": 4650,
+                      "Name": "水煮蛋",
+                      "CanBeHq": true,
+                      "StatusId": 48
+                    }
+                  }
+                ],
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": true
+              },
+              {
+                "$type": "AutoDuty.Configurations.AutoEquipLoopActionConfig, AutoDuty",
+                "RecommendedGearSource": "Vanilla",
+                "GearsetterOldToInventory": false,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.RepairLoopActionConfig, AutoDuty",
+                "AutoRepairPct": 41,
+                "AutoRepairSelf": false,
+                "PreferredRepairNPC": {
+                  "RepairIndex": 0,
+                  "DataId": 1004416,
+                  "Name": "修修扎诺",
+                  "TerritoryType": 130,
+                  "Position": {
+                    "X": 32.8822,
+                    "Y": 6.999999,
+                    "Z": -81.29857
+                  },
+                  "NPCBase": null,
+                  "NPCResident": null
+                },
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.RetireLoopActionConfig, AutoDuty",
+                "RetireLocationEnum": "Inn",
+                "AdjustForDutyModes": true,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              }
+            ]
+          },
+          "Between": {
+            "Enabled": true,
+            "ExecuteLastLoop": false,
+            "Actions": [
+              {
+                "$type": "AutoDuty.Configurations.WaitLoopActionConfig, AutoDuty",
+                "WaitTime": 1000,
+                "WaitOnPlugins": "None",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.ExecuteCommandsLoopActionConfig, AutoDuty",
+                "CustomCommands": [],
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.CofferOpenLoopActionConfig, AutoDuty",
+                "Gearset": null,
+                "UseBlacklist": false,
+                "Blacklist": {},
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.AutoRetainerLoopActionConfig, AutoDuty",
+                "PreferredSummoningBellEnum": "Inn",
+                "AutoRetainerRemainingTime": 0,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.AutoRetainerMultiModeLoopActionConfig, AutoDuty",
+                "MultiModeType": "Everything",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.PlaylistSwitchLoopActionConfig, AutoDuty",
+                "Enabled": true,
+                "EnabledOnlyWhenQueuing": true
+              },
+              {
+                "$type": "AutoDuty.Configurations.AutoEquipLoopActionConfig, AutoDuty",
+                "RecommendedGearSource": "Vanilla",
+                "GearsetterOldToInventory": false,
+                "Enabled": true,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.ExtractLoopActionConfig, AutoDuty",
+                "AutoExtractAll": false,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.DesynthLoopActionConfig, AutoDuty",
+                "SkillUp": false,
+                "SkillUpLimit": 50,
+                "NQOnly": false,
+                "NoGearset": true,
+                "ProtectGearsetterUpgrades": false,
+                "Categories": 1,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.GCTurnInLoopActionConfig, AutoDuty",
+                "SlotsLeftBool": false,
+                "SlotsLeft": 5,
+                "UseTicket": false,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.TripleTriadUseLoopActionConfig, AutoDuty",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.TripleTriadSellLoopActionConfig, AutoDuty",
+                "TripleTriadSellMinItemCount": 1,
+                "TripleTriadSellMinSlotCount": 1,
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.DiscardItemsLoopActionConfig, AutoDuty",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.ConsumeItemsLoopActionConfig, AutoDuty",
+                "AutoConsumeIgnoreStatus": false,
+                "AutoConsumeTime": 28,
+                "AutoConsumeItemsList": [
+                  {
+                    "Key": 48,
+                    "Value": {
+                      "ItemId": 4650,
+                      "Name": "水煮蛋",
+                      "CanBeHq": true,
+                      "StatusId": 48
+                    }
+                  }
+                ],
+                "Enabled": true,
+                "EnabledOnlyWhenQueuing": true
+              },
+              {
+                "$type": "AutoDuty.Configurations.RepairLoopActionConfig, AutoDuty",
+                "AutoRepairPct": 41,
+                "AutoRepairSelf": false,
+                "PreferredRepairNPC": {
+                  "RepairIndex": 0,
+                  "DataId": 1004416,
+                  "Name": "修修扎诺",
+                  "TerritoryType": 130,
+                  "Position": {
+                    "X": 32.8822,
+                    "Y": 6.999999,
+                    "Z": -81.29857
+                  },
+                  "NPCBase": null,
+                  "NPCResident": null
+                },
+                "Enabled": true,
+                "EnabledOnlyWhenQueuing": false
+              }
+            ]
+          },
+          "Termination": {
+            "Enabled": true,
+            "StopLevel": false,
+            "StopLevelInt": 1,
+            "StopNoRestedXP": false,
+            "StopItemQty": false,
+            "StopItemAll": false,
+            "StopItemQtyItemDictionary": {},
+            "StopItemQtyInt": 1,
+            "StopWhenDutyGathered": false,
+            "TerminationBLUSpellsEnabled": false,
+            "TerminationBLUSpells": [],
+            "TerminationBLUSpellsAll": false,
+            "TerminationInventoryFree": false,
+            "TerminationInventoryFreeSlots": 0,
+            "TerminationiLvl": false,
+            "TerminationiLvlInt": 0,
+            "ShouldStop": false,
+            "Actions": [
+              {
+                "$type": "AutoDuty.Configurations.ExecuteCommandsLoopActionConfig, AutoDuty",
+                "CustomCommands": [],
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              },
+              {
+                "$type": "AutoDuty.Configurations.PlaySoundLoopActionConfig, AutoDuty",
+                "CustomSound": false,
+                "CustomSoundVolume": 0.5,
+                "SoundEnum": "None",
+                "SoundPath": "",
+                "Enabled": false,
+                "EnabledOnlyWhenQueuing": false
+              }
+            ],
+            "TerminationMethodEnum": "Do_Nothing",
+            "TerminationKeepActive": true
+          }
+        },
+        "SelectedTrustMembers": [
+          "Krile",
+          "Alphinaud",
+          "Thancred"
+        ]
+      }
+    }
+  ],
+  "charByCID": {
+    "19014409510231232": {
+      "CID": 19014409510231232,
+      "Name": "Twilil",
+      "World": "紫水栈桥"
+    },
+    "19014409510752139": {
+      "CID": 19014409510752139,
+      "Name": "光明寺茉衣子",
+      "World": "海猫茶屋"
+    }
+  },
+  "profileByPluginName": {},
+  "crucibleConfigByCID": {},
+  "dutyCountSinceReset": {
+    "19014409510231232": 31
+  },
+  "dutyCountResetDate": "2026-11-11T08:00:00Z",
+  "stats": {
+    "dungeonsRun": 249,
+    "dutyRecords": [
+      {
+        "CompletionTime": "2026-10-31T19:08:43.69889Z",
+        "Duration": "00:24:44.6190510",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 517,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T09:50:12.313963Z",
+        "Duration": "00:26:01.5744790",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 519,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T14:36:20.791347Z",
+        "Duration": "00:25:43.2684430",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 531,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T15:01:32.805884Z",
+        "Duration": "00:10:04.2209690",
+        "TerritoryId": 995,
+        "CID": 19014409510231232,
+        "ilvl": 535,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T17:45:40.173316Z",
+        "Duration": "00:27:13.7730690",
+        "TerritoryId": 973,
+        "CID": 19014409510231232,
+        "ilvl": 541,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T18:33:04.429197Z",
+        "Duration": "00:32:28.4931130",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 492,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T19:05:54.848455Z",
+        "Duration": "00:32:27.0215770",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 492,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T19:39:21.063337Z",
+        "Duration": "00:33:04.3509840",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 492,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T20:15:00.396391Z",
+        "Duration": "00:35:15.8908310",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 492,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T20:51:21.286647Z",
+        "Duration": "00:35:57.9570280",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 492,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T21:28:33.679613Z",
+        "Duration": "00:36:47.6701410",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 492,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T22:03:48.59972Z",
+        "Duration": "00:34:52.3968630",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 492,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-01T22:38:29.328777Z",
+        "Duration": "00:34:16.6006410",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 492,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T01:29:59.914637Z",
+        "Duration": "00:30:56.5704820",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 518,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T02:51:22.94546Z",
+        "Duration": "00:24:53.9918730",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 518,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T03:16:25.794508Z",
+        "Duration": "00:24:36.0148800",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 518,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T03:40:45.810493Z",
+        "Duration": "00:23:55.1345250",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 518,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T04:44:40.779939Z",
+        "Duration": "01:03:30.0437290",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 518,
+        "Job": "SMN",
+        "Deaths": 17
+      },
+      {
+        "CompletionTime": "2026-11-02T05:47:43.170498Z",
+        "Duration": "00:46:22.8738060",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 518,
+        "Job": "SMN",
+        "Deaths": 11
+      },
+      {
+        "CompletionTime": "2026-11-02T06:37:54.495869Z",
+        "Duration": "00:27:50.7634500",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "SMN",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-02T09:23:16.392221Z",
+        "Duration": "00:40:55.4210170",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "SMN",
+        "Deaths": 4
+      },
+      {
+        "CompletionTime": "2026-11-02T09:54:30.863953Z",
+        "Duration": "00:30:50.6050940",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T10:26:12.102673Z",
+        "Duration": "00:31:20.5062680",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T10:57:19.78644Z",
+        "Duration": "00:30:45.2837170",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T11:32:21.243521Z",
+        "Duration": "00:34:41.4364460",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "SMN",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-02T12:03:41.497221Z",
+        "Duration": "00:30:57.5600680",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T12:34:37.892622Z",
+        "Duration": "00:30:35.5988590",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T17:40:34.610135Z",
+        "Duration": "00:25:27.6828620",
+        "TerritoryId": 1050,
+        "CID": 19014409510231232,
+        "ilvl": 574,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T19:09:06.822317Z",
+        "Duration": "00:26:58.8084160",
+        "TerritoryId": 1070,
+        "CID": 19014409510231232,
+        "ilvl": 586,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-02T20:56:12.879863Z",
+        "Duration": "00:26:13.7421000",
+        "TerritoryId": 837,
+        "CID": 19014409510231232,
+        "ilvl": 370,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T01:47:29.108121Z",
+        "Duration": "00:26:17.6384010",
+        "TerritoryId": 837,
+        "CID": 19014409510231232,
+        "ilvl": 370,
+        "Job": "SGE",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-03T02:18:07.708711Z",
+        "Duration": "00:30:15.0185590",
+        "TerritoryId": 837,
+        "CID": 19014409510231232,
+        "ilvl": 370,
+        "Job": "SGE",
+        "Deaths": 2
+      },
+      {
+        "CompletionTime": "2026-11-03T02:43:34.572245Z",
+        "Duration": "00:25:05.5377410",
+        "TerritoryId": 837,
+        "CID": 19014409510231232,
+        "ilvl": 370,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T03:08:56.887718Z",
+        "Duration": "00:24:59.1832580",
+        "TerritoryId": 837,
+        "CID": 19014409510231232,
+        "ilvl": 370,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T03:34:03.226867Z",
+        "Duration": "00:24:45.4656970",
+        "TerritoryId": 837,
+        "CID": 19014409510231232,
+        "ilvl": 370,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T04:01:51.886753Z",
+        "Duration": "00:27:25.2781370",
+        "TerritoryId": 837,
+        "CID": 19014409510231232,
+        "ilvl": 370,
+        "Job": "SGE",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-03T06:15:32.640433Z",
+        "Duration": "00:25:39.5524460",
+        "TerritoryId": 821,
+        "CID": 19014409510231232,
+        "ilvl": 384,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T06:42:03.340661Z",
+        "Duration": "00:26:05.3825790",
+        "TerritoryId": 821,
+        "CID": 19014409510231232,
+        "ilvl": 384,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T07:08:35.467162Z",
+        "Duration": "00:26:08.9301080",
+        "TerritoryId": 821,
+        "CID": 19014409510231232,
+        "ilvl": 384,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T07:34:32.622845Z",
+        "Duration": "00:25:33.6244880",
+        "TerritoryId": 821,
+        "CID": 19014409510231232,
+        "ilvl": 384,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T08:00:34.160453Z",
+        "Duration": "00:25:36.3485490",
+        "TerritoryId": 821,
+        "CID": 19014409510231232,
+        "ilvl": 395,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T08:27:51.661178Z",
+        "Duration": "00:26:53.0270410",
+        "TerritoryId": 823,
+        "CID": 19014409510231232,
+        "ilvl": 396,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T09:10:00.941898Z",
+        "Duration": "00:26:33.1080840",
+        "TerritoryId": 823,
+        "CID": 19014409510231232,
+        "ilvl": 399,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T09:36:53.841019Z",
+        "Duration": "00:26:26.8129290",
+        "TerritoryId": 823,
+        "CID": 19014409510231232,
+        "ilvl": 399,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T10:03:38.507664Z",
+        "Duration": "00:26:18.6095300",
+        "TerritoryId": 823,
+        "CID": 19014409510231232,
+        "ilvl": 399,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T10:56:27.304473Z",
+        "Duration": "00:26:04.9685040",
+        "TerritoryId": 823,
+        "CID": 19014409510231232,
+        "ilvl": 399,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T11:21:05.192594Z",
+        "Duration": "00:24:11.8355930",
+        "TerritoryId": 836,
+        "CID": 19014409510231232,
+        "ilvl": 399,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T11:49:28.807039Z",
+        "Duration": "00:28:03.5119380",
+        "TerritoryId": 836,
+        "CID": 19014409510231232,
+        "ilvl": 399,
+        "Job": "SGE",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-03T12:15:47.472458Z",
+        "Duration": "00:25:54.3377520",
+        "TerritoryId": 836,
+        "CID": 19014409510231232,
+        "ilvl": 399,
+        "Job": "SGE",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-03T12:52:58.306118Z",
+        "Duration": "00:24:07.8559150",
+        "TerritoryId": 836,
+        "CID": 19014409510231232,
+        "ilvl": 411,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T13:17:13.228036Z",
+        "Duration": "00:23:50.8408620",
+        "TerritoryId": 836,
+        "CID": 19014409510231232,
+        "ilvl": 411,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T13:41:33.885374Z",
+        "Duration": "00:24:00.2125680",
+        "TerritoryId": 836,
+        "CID": 19014409510231232,
+        "ilvl": 411,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T14:08:25.425299Z",
+        "Duration": "00:26:27.7077270",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 411,
+        "Job": "SGE",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-03T14:41:59.186091Z",
+        "Duration": "00:33:12.7911600",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 411,
+        "Job": "SGE",
+        "Deaths": 2
+      },
+      {
+        "CompletionTime": "2026-11-03T15:08:30.399866Z",
+        "Duration": "00:26:10.5255680",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 411,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T18:54:43.635308Z",
+        "Duration": "00:26:03.6912300",
+        "TerritoryId": 1097,
+        "CID": 19014409510231232,
+        "ilvl": 595,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T19:50:09.555663Z",
+        "Duration": "00:30:43.0711920",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 2
+      },
+      {
+        "CompletionTime": "2026-11-03T20:22:17.207128Z",
+        "Duration": "00:31:44.2361450",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 2
+      },
+      {
+        "CompletionTime": "2026-11-03T20:53:47.685662Z",
+        "Duration": "00:31:10.4470360",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 3
+      },
+      {
+        "CompletionTime": "2026-11-03T21:21:51.018139Z",
+        "Duration": "00:27:39.8277610",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-03T21:47:45.823651Z",
+        "Duration": "00:25:33.0714860",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T22:13:18.305404Z",
+        "Duration": "00:25:09.5298580",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T22:38:40.87088Z",
+        "Duration": "00:25:01.3415030",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T23:03:52.647851Z",
+        "Duration": "00:24:48.4816950",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T23:29:10.57021Z",
+        "Duration": "00:24:54.7801020",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-03T23:59:02.094926Z",
+        "Duration": "00:29:26.9193720",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 2
+      },
+      {
+        "CompletionTime": "2026-11-04T00:27:22.963101Z",
+        "Duration": "00:28:00.4646660",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 502,
+        "Job": "SGE",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-04T05:28:50.624321Z",
+        "Duration": "00:26:10.7563410",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 521,
+        "Job": "SGE",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-04T06:14:06.877434Z",
+        "Duration": "00:25:38.3668150",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 521,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T06:39:58.472494Z",
+        "Duration": "00:25:19.3119780",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 521,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T07:05:56.559879Z",
+        "Duration": "00:25:24.3582150",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 521,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T07:31:35.172378Z",
+        "Duration": "00:25:05.8596560",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 521,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T08:05:56.489393Z",
+        "Duration": "00:25:54.0322800",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 528,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T08:32:02.19934Z",
+        "Duration": "00:25:39.6458460",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 528,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T08:58:14.491519Z",
+        "Duration": "00:25:50.5142560",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T09:23:45.342126Z",
+        "Duration": "00:25:10.9740000",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 534,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T09:48:23.515291Z",
+        "Duration": "00:24:12.4616800",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 534,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T10:13:03.533074Z",
+        "Duration": "00:24:15.3648170",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 534,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T10:37:50.670822Z",
+        "Duration": "00:24:23.2480640",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 534,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T11:02:35.150186Z",
+        "Duration": "00:24:19.1803420",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 534,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T11:27:28.019042Z",
+        "Duration": "00:24:29.3570890",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 534,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T13:35:14.381833Z",
+        "Duration": "00:24:49.4560700",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 522,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T14:00:43.11946Z",
+        "Duration": "00:25:05.9230700",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 522,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T14:26:12.044968Z",
+        "Duration": "00:25:03.8373760",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 522,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T14:51:03.338008Z",
+        "Duration": "00:24:27.5443230",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 522,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T15:16:19.470152Z",
+        "Duration": "00:24:53.6922590",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 522,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T15:41:17.828626Z",
+        "Duration": "00:24:32.5359060",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 522,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T16:07:34.004284Z",
+        "Duration": "00:25:53.1044580",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 522,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T18:42:03.687763Z",
+        "Duration": "00:34:03.1202550",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 490,
+        "Job": "AST",
+        "Deaths": 2
+      },
+      {
+        "CompletionTime": "2026-11-04T19:15:09.60335Z",
+        "Duration": "00:32:47.1666510",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 490,
+        "Job": "AST",
+        "Deaths": 2
+      },
+      {
+        "CompletionTime": "2026-11-04T19:45:44.671216Z",
+        "Duration": "00:30:10.7207610",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 490,
+        "Job": "AST",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-04T20:15:23.700284Z",
+        "Duration": "00:29:13.6524490",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 497,
+        "Job": "AST",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-04T20:45:26.145387Z",
+        "Duration": "00:29:36.4531490",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 497,
+        "Job": "AST",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-04T21:16:43.551638Z",
+        "Duration": "00:30:51.5314170",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 497,
+        "Job": "AST",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-04T21:47:22.308561Z",
+        "Duration": "00:30:15.0496810",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 497,
+        "Job": "AST",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-04T22:15:31.200601Z",
+        "Duration": "00:27:43.7657130",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 506,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T22:43:08.855071Z",
+        "Duration": "00:27:11.5575910",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 506,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T23:10:47.862545Z",
+        "Duration": "00:27:14.8074660",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 510,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-04T23:38:36.414691Z",
+        "Duration": "00:27:24.0129980",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 511,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T00:08:04.164741Z",
+        "Duration": "00:29:03.4461170",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 528,
+        "Job": "AST",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-05T00:34:45.046736Z",
+        "Duration": "00:26:16.3752320",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 529,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T01:02:16.813493Z",
+        "Duration": "00:27:07.3319300",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 531,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T01:29:53.324676Z",
+        "Duration": "00:27:00.8054190",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 532,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T01:57:38.165255Z",
+        "Duration": "00:27:09.6286780",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 533,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T07:26:22.942824Z",
+        "Duration": "00:27:43.1241790",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 536,
+        "Job": "AST",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-05T07:53:52.169453Z",
+        "Duration": "00:27:07.6815180",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 538,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T08:21:18.918304Z",
+        "Duration": "00:27:02.8160820",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 538,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T08:48:38.986308Z",
+        "Duration": "00:26:58.6712580",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 539,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T09:14:53.705433Z",
+        "Duration": "00:25:50.7425690",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 540,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T09:41:00.445613Z",
+        "Duration": "00:25:46.6033870",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 549,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T10:06:36.253177Z",
+        "Duration": "00:25:13.4625350",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 582,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T10:32:28.348163Z",
+        "Duration": "00:25:31.4044110",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 582,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T10:58:07.664532Z",
+        "Duration": "00:25:16.2937100",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 582,
+        "Job": "AST",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T12:55:13.279408Z",
+        "Duration": "00:25:35.3266990",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 527,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T13:21:06.202878Z",
+        "Duration": "00:25:16.7576710",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 534,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T13:47:45.635728Z",
+        "Duration": "00:26:03.5903930",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 538,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T14:14:26.795618Z",
+        "Duration": "00:26:14.1141250",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 538,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T17:38:02.460643Z",
+        "Duration": "00:25:13.9183070",
+        "TerritoryId": 1126,
+        "CID": 19014409510231232,
+        "ilvl": 607,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T18:42:40.00261Z",
+        "Duration": "00:28:34.2359390",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 538,
+        "Job": "WHM",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-05T19:07:48.264748Z",
+        "Duration": "00:24:42.0547960",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 540,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T19:32:59.161576Z",
+        "Duration": "00:24:46.3754810",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 549,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T19:57:47.84408Z",
+        "Duration": "00:24:24.8509640",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T20:22:44.734363Z",
+        "Duration": "00:24:32.0429890",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T20:47:46.328608Z",
+        "Duration": "00:24:38.0912010",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T21:12:38.505811Z",
+        "Duration": "00:24:28.7467980",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T21:37:34.953734Z",
+        "Duration": "00:24:32.3215290",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T22:02:27.412174Z",
+        "Duration": "00:24:27.3806600",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T22:27:37.738861Z",
+        "Duration": "00:24:44.8645580",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T22:52:57.029012Z",
+        "Duration": "00:24:55.3597750",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T23:18:42.583915Z",
+        "Duration": "00:25:20.7666360",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-05T23:44:31.575203Z",
+        "Duration": "00:25:24.8393510",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-06T00:10:19.882105Z",
+        "Duration": "00:25:23.1059140",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-06T00:36:05.147402Z",
+        "Duration": "00:25:20.9143530",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 581,
+        "Job": "WHM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-06T06:16:02.062384Z",
+        "Duration": "00:27:24.1633260",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 511,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-06T06:50:57.952846Z",
+        "Duration": "00:25:19.1921520",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 513,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-06T07:15:44.95208Z",
+        "Duration": "00:24:23.2527270",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 513,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-06T07:49:52.764774Z",
+        "Duration": "00:26:18.2193970",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 517,
+        "Job": "PCT",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-06T08:13:57.227827Z",
+        "Duration": "00:23:41.4320940",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 523,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-06T08:38:19.424275Z",
+        "Duration": "00:23:57.4919690",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 523,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-06T09:52:58.57909Z",
+        "Duration": "00:37:38.0789940",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 523,
+        "Job": "PCT",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-06T11:00:04.267656Z",
+        "Duration": "00:23:58.4568080",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 524,
+        "Job": "PCT",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-06T11:23:40.992525Z",
+        "Duration": "00:23:04.4465370",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-07T02:14:05.726724Z",
+        "Duration": "00:24:58.5716360",
+        "TerritoryId": 1167,
+        "CID": 19014409510231232,
+        "ilvl": 634,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-07T13:50:31.477795Z",
+        "Duration": "00:27:07.0036070",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 637,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-07T14:15:57.332174Z",
+        "Duration": "00:09:56.3112710",
+        "TerritoryId": 1195,
+        "CID": 19014409510231232,
+        "ilvl": 637,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-07T16:17:15.898384Z",
+        "Duration": "00:32:17.4231770",
+        "TerritoryId": 1194,
+        "CID": 19014409510231232,
+        "ilvl": 640,
+        "Job": "BLM",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-07T18:52:13.128903Z",
+        "Duration": "00:27:12.8465530",
+        "TerritoryId": 1198,
+        "CID": 19014409510231232,
+        "ilvl": 645,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-07T21:59:42.448414Z",
+        "Duration": "00:25:37.5764550",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 530,
+        "Job": "PCT",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-07T22:22:31.544288Z",
+        "Duration": "00:22:15.4883870",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 533,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-07T22:48:18.626733Z",
+        "Duration": "00:25:16.0510920",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 534,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-07T23:14:33.777375Z",
+        "Duration": "00:25:53.9892130",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 536,
+        "Job": "PCT",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-07T23:40:16.603838Z",
+        "Duration": "00:25:21.5212820",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 536,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T00:05:24.706861Z",
+        "Duration": "00:24:44.9785260",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 542,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T00:29:43.419763Z",
+        "Duration": "00:24:00.6309490",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 552,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T00:53:40.70979Z",
+        "Duration": "00:23:35.2051690",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 604,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T01:17:52.955086Z",
+        "Duration": "00:23:52.2027580",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 604,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T01:42:01.873105Z",
+        "Duration": "00:23:46.6457140",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 604,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T02:06:56.200515Z",
+        "Duration": "00:24:34.3898340",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 605,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T02:32:17.996349Z",
+        "Duration": "00:24:59.0947670",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 605,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T02:58:06.762251Z",
+        "Duration": "00:25:28.4841420",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 605,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T03:23:40.968559Z",
+        "Duration": "00:25:11.2192050",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 616,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T04:37:03.052017Z",
+        "Duration": "00:23:24.7754410",
+        "TerritoryId": 1167,
+        "CID": 19014409510231232,
+        "ilvl": 642,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T05:12:12.123721Z",
+        "Duration": "00:31:44.4426640",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 642,
+        "Job": "PCT",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-08T05:39:09.529106Z",
+        "Duration": "00:26:34.4262350",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 642,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T06:05:40.354051Z",
+        "Duration": "00:26:09.7407720",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 646,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T06:31:44.003443Z",
+        "Duration": "00:25:39.3711330",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 653,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T07:19:37.549883Z",
+        "Duration": "00:30:27.5731180",
+        "TerritoryId": 1194,
+        "CID": 19014409510231232,
+        "ilvl": 653,
+        "Job": "PCT",
+        "Deaths": 2
+      },
+      {
+        "CompletionTime": "2026-11-08T07:48:04.923213Z",
+        "Duration": "00:28:01.9839620",
+        "TerritoryId": 1194,
+        "CID": 19014409510231232,
+        "ilvl": 654,
+        "Job": "PCT",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-08T08:15:43.634985Z",
+        "Duration": "00:27:12.7043340",
+        "TerritoryId": 1194,
+        "CID": 19014409510231232,
+        "ilvl": 656,
+        "Job": "PCT",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-08T08:43:49.882062Z",
+        "Duration": "00:26:55.5576770",
+        "TerritoryId": 1194,
+        "CID": 19014409510231232,
+        "ilvl": 656,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T09:11:18.081949Z",
+        "Duration": "00:27:07.0673120",
+        "TerritoryId": 1194,
+        "CID": 19014409510231232,
+        "ilvl": 656,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T09:37:28.916958Z",
+        "Duration": "00:25:45.4451940",
+        "TerritoryId": 1198,
+        "CID": 19014409510231232,
+        "ilvl": 662,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T10:03:41.41548Z",
+        "Duration": "00:25:48.0809230",
+        "TerritoryId": 1198,
+        "CID": 19014409510231232,
+        "ilvl": 662,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T10:29:39.573032Z",
+        "Duration": "00:25:29.4943890",
+        "TerritoryId": 1198,
+        "CID": 19014409510231232,
+        "ilvl": 665,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T10:55:28.458813Z",
+        "Duration": "00:25:28.4669640",
+        "TerritoryId": 1198,
+        "CID": 19014409510231232,
+        "ilvl": 668,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T11:24:16.575838Z",
+        "Duration": "00:25:17.6162670",
+        "TerritoryId": 1208,
+        "CID": 19014409510231232,
+        "ilvl": 669,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T12:18:24.556355Z",
+        "Duration": "00:10:44.9768480",
+        "TerritoryId": 1200,
+        "CID": 19014409510231232,
+        "ilvl": 670,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T14:11:39.336275Z",
+        "Duration": "00:25:32.9519000",
+        "TerritoryId": 1199,
+        "CID": 19014409510231232,
+        "ilvl": 671,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T16:22:36.387458Z",
+        "Duration": "00:25:39.3988420",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 504,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T16:49:03.910547Z",
+        "Duration": "00:26:06.6243610",
+        "TerritoryId": 822,
+        "CID": 19014409510231232,
+        "ilvl": 504,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T17:13:48.268644Z",
+        "Duration": "00:24:18.1974580",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 507,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T17:38:55.31938Z",
+        "Duration": "00:24:44.9694680",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 507,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T18:03:25.480477Z",
+        "Duration": "00:24:03.5331580",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 511,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T18:27:52.802528Z",
+        "Duration": "00:24:04.9283050",
+        "TerritoryId": 952,
+        "CID": 19014409510231232,
+        "ilvl": 518,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T18:52:42.232959Z",
+        "Duration": "00:24:22.5358680",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 523,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T19:17:42.092297Z",
+        "Duration": "00:24:03.1140420",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 523,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T19:42:29.872771Z",
+        "Duration": "00:24:22.6032630",
+        "TerritoryId": 969,
+        "CID": 19014409510231232,
+        "ilvl": 523,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T20:06:22.388142Z",
+        "Duration": "00:23:30.7391020",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 526,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T20:30:06.009961Z",
+        "Duration": "00:23:08.2747350",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 526,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T20:53:47.42701Z",
+        "Duration": "00:23:07.9010490",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 531,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T21:20:43.205006Z",
+        "Duration": "00:26:23.0067710",
+        "TerritoryId": 970,
+        "CID": 19014409510231232,
+        "ilvl": 531,
+        "Job": "RDM",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-08T21:47:09.304823Z",
+        "Duration": "00:25:53.5762730",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 535,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T22:12:39.592809Z",
+        "Duration": "00:25:03.3358320",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 537,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T22:38:15.058388Z",
+        "Duration": "00:25:13.4518760",
+        "TerritoryId": 974,
+        "CID": 19014409510231232,
+        "ilvl": 538,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T23:03:16.832086Z",
+        "Duration": "00:24:35.7351180",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 544,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T23:27:36.101927Z",
+        "Duration": "00:23:59.0726500",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 553,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-08T23:51:13.542582Z",
+        "Duration": "00:23:12.5527140",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 605,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T00:14:55.160509Z",
+        "Duration": "00:23:22.1154800",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 605,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T00:38:41.740451Z",
+        "Duration": "00:23:20.8501820",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 605,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T01:02:25.919261Z",
+        "Duration": "00:23:20.7771890",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 606,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T01:27:12.483801Z",
+        "Duration": "00:24:21.8977400",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 606,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T01:51:44.275655Z",
+        "Duration": "00:24:11.5031750",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 606,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T02:16:10.240944Z",
+        "Duration": "00:24:03.5155500",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 632,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T02:42:00.64194Z",
+        "Duration": "00:25:28.6774930",
+        "TerritoryId": 1167,
+        "CID": 19014409510231232,
+        "ilvl": 632,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T03:07:19.639613Z",
+        "Duration": "00:24:52.2851530",
+        "TerritoryId": 1167,
+        "CID": 19014409510231232,
+        "ilvl": 636,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T05:06:23.063056Z",
+        "Duration": "00:23:47.2132120",
+        "TerritoryId": 1167,
+        "CID": 19014409510231232,
+        "ilvl": 655,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T05:30:38.935056Z",
+        "Duration": "00:23:50.8409700",
+        "TerritoryId": 1167,
+        "CID": 19014409510231232,
+        "ilvl": 657,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T05:54:43.654297Z",
+        "Duration": "00:23:33.0364300",
+        "TerritoryId": 1167,
+        "CID": 19014409510231232,
+        "ilvl": 657,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T06:20:45.371648Z",
+        "Duration": "00:25:33.8572040",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 657,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T06:45:56.096088Z",
+        "Duration": "00:24:44.7987230",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 658,
+        "Job": "RDM",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-09T07:47:45.828171Z",
+        "Duration": "00:24:47.4281770",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 658,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T08:12:28.609995Z",
+        "Duration": "00:24:14.5686370",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 661,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T09:38:52.770902Z",
+        "Duration": "00:25:36.2432540",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 661,
+        "Job": "RDM",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-09T10:03:43.819835Z",
+        "Duration": "00:24:26.1756800",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 664,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T10:28:39.496185Z",
+        "Duration": "00:24:27.0196380",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 664,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T10:53:15.885076Z",
+        "Duration": "00:24:07.8949190",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 664,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T11:17:52.094063Z",
+        "Duration": "00:24:07.9498380",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 666,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T11:42:56.602672Z",
+        "Duration": "00:24:36.2693790",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 666,
+        "Job": "RDM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T12:20:06.653461Z",
+        "Duration": "00:26:32.8517920",
+        "TerritoryId": 1242,
+        "CID": 19014409510231232,
+        "ilvl": 690,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T14:26:31.628081Z",
+        "Duration": "00:25:20.7408910",
+        "TerritoryId": 1266,
+        "CID": 19014409510231232,
+        "ilvl": 705,
+        "Job": "PCT",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T18:24:18.663783Z",
+        "Duration": "00:29:49.0756440",
+        "TerritoryId": 1292,
+        "CID": 19014409510231232,
+        "ilvl": 720,
+        "Job": "PCT",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-09T20:00:49.48477Z",
+        "Duration": "00:24:58.3218120",
+        "TerritoryId": 1266,
+        "CID": 19014409510231232,
+        "ilvl": 731,
+        "Job": "BLM",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-09T20:36:32.274684Z",
+        "Duration": "00:32:27.1779940",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 607,
+        "Job": "SMN",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-10T18:51:16.992601Z",
+        "Duration": "00:28:17.4517270",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 607,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-10T19:21:01.785677Z",
+        "Duration": "00:26:02.3246910",
+        "TerritoryId": 1167,
+        "CID": 19014409510231232,
+        "ilvl": 633,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-10T19:46:30.592303Z",
+        "Duration": "00:25:06.0979020",
+        "TerritoryId": 1167,
+        "CID": 19014409510231232,
+        "ilvl": 633,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-10T20:30:26.060306Z",
+        "Duration": "00:31:31.0090460",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 653,
+        "Job": "SMN",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-10T20:57:48.189787Z",
+        "Duration": "00:26:55.1863920",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 654,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-10T21:23:11.937803Z",
+        "Duration": "00:25:00.9737870",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 659,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-10T21:48:53.404198Z",
+        "Duration": "00:25:14.7359410",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 659,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-10T22:15:21.00778Z",
+        "Duration": "00:25:25.5980140",
+        "TerritoryId": 1193,
+        "CID": 19014409510231232,
+        "ilvl": 659,
+        "Job": "SMN",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-10T22:41:29.113655Z",
+        "Duration": "00:24:58.1930650",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 582,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-10T23:06:27.65054Z",
+        "Duration": "00:24:34.3486980",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 582,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-10T23:31:26.123917Z",
+        "Duration": "00:24:36.7684390",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-10T23:56:04.628618Z",
+        "Duration": "00:24:17.2857490",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T00:21:05.765761Z",
+        "Duration": "00:24:41.0577590",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T00:45:50.647853Z",
+        "Duration": "00:24:21.2351680",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T01:10:51.081319Z",
+        "Duration": "00:24:37.1305180",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T01:35:52.101229Z",
+        "Duration": "00:24:36.6609460",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T02:00:54.596566Z",
+        "Duration": "00:24:42.0669690",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T02:25:32.310417Z",
+        "Duration": "00:24:16.3201910",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T02:50:32.416339Z",
+        "Duration": "00:24:38.6929680",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T03:15:14.416749Z",
+        "Duration": "00:24:18.1712490",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T03:41:52.875232Z",
+        "Duration": "00:26:17.0365240",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 1
+      },
+      {
+        "CompletionTime": "2026-11-11T04:06:46.558111Z",
+        "Duration": "00:24:29.4863400",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T04:31:50.569488Z",
+        "Duration": "00:24:41.8428550",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T04:56:32.139959Z",
+        "Duration": "00:24:20.2008210",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T05:21:39.159568Z",
+        "Duration": "00:24:46.4562810",
+        "TerritoryId": 978,
+        "CID": 19014409510231232,
+        "ilvl": 610,
+        "Job": "SGE",
+        "Deaths": 0
+      },
+      {
+        "CompletionTime": "2026-11-11T05:54:57.616333Z",
+        "Duration": "00:24:56.2952730",
+        "TerritoryId": 1314,
+        "CID": 19014409510231232,
+        "ilvl": 736,
+        "Job": "BLM",
+        "Deaths": 0
+      }
+    ],
+    "timeSpent": "5.14:07:04.7904600"
+  },
+  "DoNotUpdatePathFiles": [],
+  "updatePathsOnStartup": false,
+  "multibox": {
+    "Host": false,
+    "PipeName": "AutoDutyPipe",
+    "ServerName": ".",
+    "TransportType": "NamedPipe",
+    "ServerAddress": "127.0.0.1",
+    "ServerPort": 1716
+  },
+  "DefaultConfigName": "Profile1",
+  "Language": "zh-CN",
+  "Playlists": [
+    {
+      "Name": "Ephemeral",
+      "Entries": []
+    }
+  ]
+}

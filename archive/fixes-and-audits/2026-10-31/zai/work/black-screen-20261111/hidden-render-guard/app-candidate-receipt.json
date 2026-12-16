@@ -1,0 +1,111 @@
+{
+  "status": "offline_only_signed_candidate_not_deployed_not_a_proven_black_screen_fix",
+  "candidate": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/black-screen-20261111/hidden-render-guard/XIVLauncherCN.Core.hidden-render.candidate.app",
+  "exe_sha256": "e8647ef303dc0ce5065d5da549d9a2fa37f9fb7081c7ea69409e955b3453bcc5",
+  "source_exe_sha256": "0afbc2b05ba256e81fbcd3dda9e1d733f29185a3c32bbac4c20d920227c02b7e",
+  "core_sha256": "972a1b31e340bad237eee1acdf22f455922efecb4ac9f3030e508fc1099bdf6c",
+  "common_sha256_unchanged": "f256fd41f75211c58fe00d0b0f866303071dac73699af3e0afe019a41e7cd973",
+  "changed_bundle_entries": [
+    "XIVLauncher.Core.dll"
+  ],
+  "unchanged_other_bundle_entries": 262,
+  "codesign_deep_strict_passed": true,
+  "entitlements_preserved": true,
+  "all_v3_resources_unchanged": true,
+  "four_core_method_x64_jit": "PASS",
+  "independent_control_flow_review": "PASS",
+  "native_ui_or_game_started": false,
+  "live_application_or_session_modified": false,
+  "files": {
+    "Contents/Info.plist": {
+      "sha256": "3cff319f1a1e69c2073dd436212bd71406ad75eb9da5ddbbadad8850c2943eeb",
+      "mode": "0o644",
+      "size": 649
+    },
+    "Contents/MacOS/XIVLauncherCN.Core": {
+      "sha256": "1ae98a7ea893dc7d4b1f144498006de0185a3489a01b3ab4336683f282d1e96d",
+      "mode": "0o755",
+      "size": 256464
+    },
+    "Contents/Resources/AppIcon.icns": {
+      "sha256": "9631d1ec2396bf791c0b43ad55957e1eda070959e2197d346e35b7b0b550a020",
+      "mode": "0o600",
+      "size": 363388
+    },
+    "Contents/Resources/AppSettings.plist": {
+      "sha256": "3e4d81168ef6575c157cf7eb02e751fca9152f6f6e7380fbc97b63a7a179ef10",
+      "mode": "0o644",
+      "size": 524
+    },
+    "Contents/Resources/FfxivArgLauncher.pdb": {
+      "sha256": "4b8d9f7ed97097aeb99694ab2a2b8857d50bdc86cd5bec959766757056f74a88",
+      "mode": "0o644",
+      "size": 17412
+    },
+    "Contents/Resources/MacV3Updater/LICENSE.updater.txt": {
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "mode": "0o644",
+      "size": 35149
+    },
+    "Contents/Resources/MacV3Updater/LICENSE.xdelta3.txt": {
+      "sha256": "6cf63d87586c7c25c3ab8e62eef5c75bbaa982b0a6f9c00c59e2720255aac9ec",
+      "mode": "0o644",
+      "size": 9156
+    },
+    "Contents/Resources/MacV3Updater/mac-vcdiff-cow": {
+      "sha256": "97c8774aa49d17455c300e76d0c1b493bd08022d97056192df740d397df3ff3f",
+      "mode": "0o755",
+      "size": 70912
+    },
+    "Contents/Resources/MacV3Updater/v3_update.py": {
+      "sha256": "6ad22cb8b66e31ed71469798c2ecef246692e5c706a50e7cffd4e58be27bd942",
+      "mode": "0o644",
+      "size": 22630
+    },
+    "Contents/Resources/MainMenu.nib/designable.nib": {
+      "sha256": "692af8947d35c90376158dd5e76fa384fb1286b0134a4d37f964ca50bf674ac4",
+      "mode": "0o644",
+      "size": 54662
+    },
+    "Contents/Resources/MainMenu.nib/keyedobjects.nib": {
+      "sha256": "6b71397ed1a62502b942eb8f12e96628c9ff8962d08eec31483bda63bb17fcb9",
+      "mode": "0o644",
+      "size": 37700
+    },
+    "Contents/Resources/XIVLauncher.Common.Unix.pdb": {
+      "sha256": "623c418ddc906d1ae9682e77a2f105482db548d9200d6bae237fea04fea4e84c",
+      "mode": "0o644",
+      "size": 20832
+    },
+    "Contents/Resources/XIVLauncher.Common.Windows.pdb": {
+      "sha256": "34a0fd5d4f84a50bc93ee65c08af1d9b9aa0148515e41c50d48010fb8abe6020",
+      "mode": "0o644",
+      "size": 20544
+    },
+    "Contents/Resources/XIVLauncher.Common.pdb": {
+      "sha256": "0ddac5d2da25e427661b65e8899a7d87068187b73a0b8ff46aaade517a682c7c",
+      "mode": "0o644",
+      "size": 146648
+    },
+    "Contents/Resources/XIVLauncher.Core": {
+      "sha256": "e8647ef303dc0ce5065d5da549d9a2fa37f9fb7081c7ea69409e955b3453bcc5",
+      "mode": "0o755",
+      "size": 155226016
+    },
+    "Contents/Resources/XIVLauncher.Core.pdb": {
+      "sha256": "c7221f60b5795eadcc998f708f77799762f61269bcffe80ca57601462a212247",
+      "mode": "0o644",
+      "size": 70900
+    },
+    "Contents/Resources/script": {
+      "sha256": "9c7578f7d2489fba392d7f6c500e76e5542ed68d7a3324c6cedad4b0fda00c64",
+      "mode": "0o755",
+      "size": 28
+    },
+    "Contents/_CodeSignature/CodeResources": {
+      "sha256": "eab1c68fd7959d39b3b0e3c32ad897abec402b2dacce8c0962308ed14f691502",
+      "mode": "0o644",
+      "size": 5990
+    }
+  }
+}

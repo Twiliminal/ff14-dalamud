@@ -1,0 +1,179 @@
+{
+  "apiVersion": "openjoystickdriver/v1alpha3",
+  "document": {
+    "apiVersion": "openjoystickdriver/v1alpha3",
+    "applicationScope": {
+      "type": "Global"
+    },
+    "bindings": [
+      {
+        "axisTuning": {
+          "deadzone": 0.1,
+          "digitalActivationThreshold": 0.5,
+          "gain": 1,
+          "inverted": false,
+          "responseCurve": "EaseOut"
+        },
+        "destination": {
+          "axis": "LeftStickX",
+          "type": "GamepadAxis"
+        },
+        "id": "0C8F35D9-509A-4D4D-AEF4-C59B39890DE0",
+        "source": {
+          "axis": "RightStickY",
+          "type": "Axis"
+        }
+      },
+      {
+        "axisTuning": {
+          "deadzone": 0.1,
+          "digitalActivationThreshold": 0.5,
+          "gain": 1,
+          "inverted": true,
+          "responseCurve": "EaseOut"
+        },
+        "destination": {
+          "axis": "LeftStickY",
+          "type": "GamepadAxis"
+        },
+        "id": "8475FEB3-9398-4A6A-8D64-DDE594BAEA66",
+        "source": {
+          "axis": "RightStickX",
+          "type": "Axis"
+        }
+      },
+      {
+        "destination": {
+          "layer": "D4DE3E77-2579-5E63-B1EA-568298DA00BD",
+          "mode": "Off",
+          "type": "LayerSet"
+        },
+        "id": "13558E9F-006D-5029-BD4C-4EE9EEF8CBD6",
+        "longHold": {
+          "destination": {
+            "layer": "D4DE3E77-2579-5E63-B1EA-568298DA00BD",
+            "mode": "Off",
+            "type": "LayerSet"
+          },
+          "durationMs": 170
+        },
+        "source": {
+          "hysteresis": 0,
+          "innerRadius": 1e-05,
+          "outerRadius": 0.36,
+          "stick": "Right",
+          "type": "StickRegion"
+        }
+      }
+    ],
+    "chords": [],
+    "device": {
+      "productID": 747,
+      "vendorID": 5426
+    },
+    "id": "1C65FA0C-CA43-477D-8F04-F085806F62CD",
+    "kind": "Profile",
+    "layers": [
+      {
+        "activationMode": "Hold",
+        "activator": {
+          "hysteresis": 0,
+          "innerRadius": 0.99,
+          "outerRadius": 1,
+          "stick": "Left",
+          "type": "StickRegion"
+        },
+        "bindings": [
+          {
+            "axisTuning": {
+              "deadzone": 0.424,
+              "digitalActivationThreshold": 0.5,
+              "gain": 1,
+              "inverted": false,
+              "responseCurve": "EaseOut"
+            },
+            "destination": {
+              "axis": "LeftStickX",
+              "type": "GamepadAxis"
+            },
+            "id": "04D4514C-AB9D-59FA-BD6F-D95FC410F2FB",
+            "source": {
+              "axis": "RightStickY",
+              "type": "Axis"
+            }
+          },
+          {
+            "axisTuning": {
+              "deadzone": 0.424,
+              "digitalActivationThreshold": 0.5,
+              "gain": 1,
+              "inverted": true,
+              "responseCurve": "EaseOut"
+            },
+            "destination": {
+              "axis": "LeftStickY",
+              "type": "GamepadAxis"
+            },
+            "id": "E5C3A4D6-9A28-5551-966A-8BFC2B2C68AC",
+            "source": {
+              "axis": "RightStickX",
+              "type": "Axis"
+            }
+          }
+        ],
+        "chords": [],
+        "id": "D4DE3E77-2579-5E63-B1EA-568298DA00BD",
+        "name": "快速回中",
+        "sequences": []
+      }
+    ],
+    "name": "Tartarus FF14 左摇杆",
+    "outputPolicy": {
+      "physicalInput": "Shared",
+      "virtualGamepad": "Mapped"
+    },
+    "sequences": [
+      {
+        "destination": {
+          "layer": "D4DE3E77-2579-5E63-B1EA-568298DA00BD",
+          "mode": "On",
+          "type": "LayerSet"
+        },
+        "id": "4A665CB7-814C-53B0-8514-A8917FFB3FFA",
+        "sources": [
+          {
+            "hysteresis": 0,
+            "innerRadius": 0.65,
+            "outerRadius": 0.96,
+            "stick": "Right",
+            "type": "StickRegion"
+          },
+          {
+            "hysteresis": 0,
+            "innerRadius": 0.36,
+            "outerRadius": 0.65,
+            "stick": "Right",
+            "type": "StickRegion"
+          },
+          {
+            "hysteresis": 0,
+            "innerRadius": 1e-05,
+            "outerRadius": 0.36,
+            "stick": "Right",
+            "type": "StickRegion"
+          }
+        ],
+        "windowMs": 200
+      }
+    ]
+  },
+  "kind": "Profile",
+  "profile": {
+    "active": true,
+    "bindings": 3,
+    "controller": "1532:02EB",
+    "id": "1C65FA0C-CA43-477D-8F04-F085806F62CD",
+    "name": "Tartarus FF14 左摇杆",
+    "scope": "global"
+  }
+}

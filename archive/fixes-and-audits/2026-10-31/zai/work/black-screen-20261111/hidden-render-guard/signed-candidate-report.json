@@ -1,0 +1,41 @@
+{
+  "candidate": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/black-screen-20261111/hidden-render-guard/XIVLauncherCN.Core.hidden-render.candidate.app",
+  "exe_sha256": "e8647ef303dc0ce5065d5da549d9a2fa37f9fb7081c7ea69409e955b3453bcc5",
+  "core_sha256": "972a1b31e340bad237eee1acdf22f455922efecb4ac9f3030e508fc1099bdf6c",
+  "bundle_entry_count": 263,
+  "changed_bundle_entries": [
+    "XIVLauncher.Core.dll"
+  ],
+  "unchanged_other_bundle_entries": 262,
+  "unchanged_original_external_files": [
+    "Contents/Info.plist",
+    "Contents/Resources/XIVLauncher.Common.pdb",
+    "Contents/Resources/XIVLauncher.Common.Unix.pdb",
+    "Contents/Resources/AppIcon.icns",
+    "Contents/Resources/XIVLauncher.Core.pdb",
+    "Contents/Resources/script",
+    "Contents/Resources/AppSettings.plist",
+    "Contents/Resources/XIVLauncher.Common.Windows.pdb",
+    "Contents/Resources/FfxivArgLauncher.pdb",
+    "Contents/Resources/MacV3Updater/mac-vcdiff-cow",
+    "Contents/Resources/MacV3Updater/v3_update.py",
+    "Contents/Resources/MacV3Updater/LICENSE.xdelta3.txt",
+    "Contents/Resources/MacV3Updater/LICENSE.updater.txt",
+    "Contents/Resources/MainMenu.nib/keyedobjects.nib",
+    "Contents/Resources/MainMenu.nib/designable.nib"
+  ],
+  "outer_launcher_signature_only_change": {
+    "path": "Contents/MacOS/XIVLauncherCN.Core",
+    "unsigned_sha256": "3c8cfb3ec71137f56f9d5e8177a4e04952805a7966591f54fbf0c7937b1ba8d5"
+  },
+  "updater_resources_sha256": {
+    "mac-vcdiff-cow": "97c8774aa49d17455c300e76d0c1b493bd08022d97056192df740d397df3ff3f",
+    "v3_update.py": "6ad22cb8b66e31ed71469798c2ecef246692e5c706a50e7cffd4e58be27bd942",
+    "LICENSE.xdelta3.txt": "6cf63d87586c7c25c3ab8e62eef5c75bbaa982b0a6f9c00c59e2720255aac9ec",
+    "LICENSE.updater.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "entitlements_preserved": true,
+  "codesign_deep_strict_passed": true,
+  "live_application_installed": false,
+  "game_login_attempted": false
+}

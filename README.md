@@ -18,10 +18,12 @@ tools/
   gamesheet-dumper/   游戏表（Excel）与结构体字段导出工具，用来查无人岛流程、FATE、物品 id 等
   routes/             无人岛采集路线抓取 / 翻译 / 去重脚本，以及生成的路线数据
 patches/
-  iinact-mobdata/     IINACT 主线程卡死修复（MobDataRefresh），含补丁、dll、安装与回滚脚本
+  iinact-mobdata/     IINACT 主线程卡死修复（MobDataRefresh），含补丁与安装/回滚脚本
   sonar/              Sonar 配置补丁脚本（大型 FATE 全服播报）
   visland-templates/  早期无人岛路线模板、生成脚本、完整改动快照补丁
   fate-watch-draft/   FATE 记录模块草稿（未合入插件）
+archive/codex-era/    Codex 时代（2026-10 起）的自研补丁、审计报告、教程与配置模板
+tools/archive-import/ 把 Codex 工作目录按白名单导入 archive/ 的脚本
 refs/                 第三方 wiki / 仓库的只读副本（不入库）
 _backup/              旧版 dll 备份（不入库）
 ```

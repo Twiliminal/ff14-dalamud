@@ -1,0 +1,26 @@
+{
+  "local_fix": "credits-native-update-null-guard-20261110",
+  "original_host_sha256": "50c135176b65a56396e58d7503f2e59a24fb88374ccb23703d4ff0b2a9385ea3",
+  "patched_host_sha256": "07da7389190e06c3490d10842a0da20baa1b7c767bc19a2427eda819dc958eb0",
+  "companion_sha256": "e62aad4adfcecaf38433d58183cedf5345af67129e3edeaea40d452f3fbca534",
+  "host_deps_sha256": null,
+  "total_host_methods": 7201,
+  "changed_host_methods": [
+    "System.Void Questionable.QuestionablePlugin::.ctor(Dalamud.Plugin.IDalamudPluginInterface,Dalamud.Plugin.Services.IClientState,Dalamud.Plugin.Services.ITargetManager,Dalamud.Plugin.Services.IFramework,Dalamud.Plugin.Services.IGameGui,Dalamud.Plugin.Services.IDataManager,Dalamud.Plugin.Services.ISigScanner,Dalamud.Plugin.Services.IObjectTable,Dalamud.Plugin.Services.IPluginLog,Dalamud.Plugin.Services.ICondition,Dalamud.Plugin.Services.IChatGui,Dalamud.Plugin.Services.ICommandManager,Dalamud.Plugin.Services.IAddonLifecycle,Dalamud.Plugin.Services.IKeyState,Dalamud.Plugin.Services.IContextMenu,Dalamud.Plugin.Services.IToastGui,Dalamud.Plugin.Services.IGameInteropProvider,Dalamud.Plugin.Services.ITextureProvider)",
+    "System.Threading.Tasks.ValueTask Questionable.QuestionablePlugin::DisposeAsync()"
+  ],
+  "original_credits_controller_bytecode_restored": true,
+  "other_host_methods_fields_types_signatures_references_preserved": true,
+  "added_host_fields": [
+    "System.IDisposable _creditsGuard"
+  ],
+  "added_host_assembly_references": [
+    "QuestionableCreditsGuard, Version=0.1.0.0"
+  ],
+  "symbols_before": true,
+  "symbols_after": true,
+  "deps_changes": "original host had no deps.json; preserve its verified loose-DLL probing model",
+  "native_game_executable_modified": false,
+  "runtime_guard_verified": false,
+  "in_game_verified": false
+}

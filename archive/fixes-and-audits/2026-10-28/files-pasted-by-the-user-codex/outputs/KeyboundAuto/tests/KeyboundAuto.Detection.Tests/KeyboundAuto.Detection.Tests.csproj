@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/KeyboundAuto.Core/KeyboundAuto.Core.csproj" />
+    <Compile Include="../../src/KeyboundAuto/Detection/UiTraversalScheduler.cs" Link="Production/UiTraversalScheduler.cs" />
+    <Compile Include="../../src/KeyboundAuto/Detection/UiSnapshot.cs" Link="Production/UiSnapshot.cs" />
+  </ItemGroup>
+</Project>

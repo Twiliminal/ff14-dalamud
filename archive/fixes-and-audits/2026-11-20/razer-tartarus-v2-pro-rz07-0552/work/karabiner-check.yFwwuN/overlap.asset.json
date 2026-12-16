@@ -1,0 +1,352 @@
+{
+  "rules" : [
+    {
+      "description" : "Razer Tartarus V2 Pro · 方向键与改键示例",
+      "manipulators" : [
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            },
+            {
+              "expression" : "(rz07_0552_ccb426bc831a7f3d_layer_0_hold_35 > 0) and (rz07_0552_ccb426bc831a7f3d_layer_0_hold_35 > max(rz07_0552_ccb426bc831a7f3d_layer_2_hold_57, rz07_0552_ccb426bc831a7f3d_layer_2_toggle))",
+              "type" : "expression_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 8,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "key_code" : "vk_none"
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            },
+            {
+              "expression" : "(max(rz07_0552_ccb426bc831a7f3d_layer_2_hold_57, rz07_0552_ccb426bc831a7f3d_layer_2_toggle) > 0) and (max(rz07_0552_ccb426bc831a7f3d_layer_2_hold_57, rz07_0552_ccb426bc831a7f3d_layer_2_toggle) > rz07_0552_ccb426bc831a7f3d_layer_0_hold_35)",
+              "type" : "expression_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 8,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "key_code" : 59
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            },
+            {
+              "expression" : "(rz07_0552_ccb426bc831a7f3d_layer_0_hold_35 > 0) and (rz07_0552_ccb426bc831a7f3d_layer_0_hold_35 > max(rz07_0552_ccb426bc831a7f3d_layer_2_hold_57, rz07_0552_ccb426bc831a7f3d_layer_2_toggle))",
+              "type" : "expression_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 20,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "key_code" : 60,
+              "modifiers" : [
+                "left_control",
+                "right_option"
+              ]
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            },
+            {
+              "expression" : "(max(rz07_0552_ccb426bc831a7f3d_layer_2_hold_57, rz07_0552_ccb426bc831a7f3d_layer_2_toggle) > 0) and (max(rz07_0552_ccb426bc831a7f3d_layer_2_hold_57, rz07_0552_ccb426bc831a7f3d_layer_2_toggle) > rz07_0552_ccb426bc831a7f3d_layer_0_hold_35)",
+              "type" : "expression_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 20,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "key_code" : 58
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 20,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "key_code" : 26
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 34,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "set_variable" : {
+                "expression" : "if(rz07_0552_ccb426bc831a7f3d_layer_2_toggle > 0, 0, rz07_0552_ccb426bc831a7f3d_sequence + 1)",
+                "name" : "rz07_0552_ccb426bc831a7f3d_layer_2_toggle"
+              }
+            },
+            {
+              "set_variable" : {
+                "expression" : "rz07_0552_ccb426bc831a7f3d_sequence + 1",
+                "name" : "rz07_0552_ccb426bc831a7f3d_sequence"
+              }
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 35,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "set_variable" : {
+                "expression" : "rz07_0552_ccb426bc831a7f3d_sequence + 1",
+                "key_up_value" : 0,
+                "name" : "rz07_0552_ccb426bc831a7f3d_layer_0_hold_35"
+              }
+            },
+            {
+              "set_variable" : {
+                "expression" : "rz07_0552_ccb426bc831a7f3d_sequence + 1",
+                "name" : "rz07_0552_ccb426bc831a7f3d_sequence"
+              }
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 43,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "key_code" : 30,
+              "modifiers" : [
+                "left_shift"
+              ]
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 53,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "key_code" : 41
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "is_keyboard" : true,
+                  "is_pointing_device" : false,
+                  "product_id" : 747,
+                  "vendor_id" : 5426
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 57,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "set_variable" : {
+                "expression" : "rz07_0552_ccb426bc831a7f3d_sequence + 1",
+                "key_up_value" : 0,
+                "name" : "rz07_0552_ccb426bc831a7f3d_layer_2_hold_57"
+              }
+            },
+            {
+              "set_variable" : {
+                "expression" : "rz07_0552_ccb426bc831a7f3d_sequence + 1",
+                "name" : "rz07_0552_ccb426bc831a7f3d_sequence"
+              }
+            }
+          ],
+          "type" : "basic"
+        }
+      ]
+    }
+  ],
+  "title" : "Razer Tartarus V2 Pro · 方向键与改键示例"
+}

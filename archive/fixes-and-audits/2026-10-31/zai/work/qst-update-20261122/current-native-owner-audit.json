@@ -1,0 +1,45 @@
+{
+  "exe": "/Users/twiliminal/ff14/game/ffxiv_dx11.exe",
+  "exe_sha256": "52042b60631cf2c48851b3aaee36e9ec4fedd6d7f2c68f0e9a8c3befb0af9f98",
+  "image_base": "0x140000000",
+  "resource_name": "CreditStaff",
+  "resource_matches": 2,
+  "resource_loader_candidates": [
+    "0x1131f40",
+    "0x11378c0"
+  ],
+  "vtable_candidates": 2,
+  "selected_by_unique_unsafe_singleton_update": true,
+  "loader_rva": "0x11378c0",
+  "loader_signature_exact": "41 B9 06 00 00 00 48 8D 15 E3 9F 0C 01 41 B0 01 E9 FB BF 53 FF",
+  "resource_lea_rva": "0x11378c6",
+  "resource_name_rva": "0x22018b0",
+  "vtable_rva": "0x2209338",
+  "vtable_unique_loader_references": 1,
+  "update_virtual_slot": 43,
+  "resource_loader_virtual_slot": 46,
+  "update_rva": "0x1137640",
+  "loader_minus_update": "0x280",
+  "update_prefix_17": "40 53 48 83 EC 40 0F 29 74 24 20 48 8B D9 0F 28 F1",
+  "global_candidates": [
+    {
+      "instruction_rva": "0x11377aa",
+      "singleton_rva": "0x2aa5768"
+    }
+  ],
+  "unsafe_read_rvas": [
+    "0x11377d2"
+  ],
+  "loader_minus_unsafe_reads": [
+    "0xee"
+  ],
+  "active_flag_offset_0x1a1_instruction_matches": [
+    "0x1137656"
+  ],
+  "state_offset_0x238_instruction_matches": [
+    "0x1137663"
+  ],
+  "native_addresses_static_read_only": true,
+  "guard_patch_deployed": false,
+  "manual_control_flow_review_required": "Must inspect branches for state1/2 and null singleton use before approving a new guard. Unique owner/address anchors alone do not prove full semantic equivalence."
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "File": "KeyboundAuto.deps.json",
+    "Sha256": "b93bb3b8ac55d83ce2b75d01e9e780864d1413c6714a1d12d23031eec4ff781b"
+  },
+  {
+    "File": "KeyboundAuto.Core.dll",
+    "Sha256": "585c875a3c09d5415ae4b41ab6ce05e2236f5cfd26f52d97aa2bbbd3eec8584a"
+  },
+  {
+    "File": "KeyboundAuto.json",
+    "Sha256": "17571597a257749fc074dd4ab0a6e4c18875ae2743942ab49a518546b671403f"
+  },
+  {
+    "File": "images/icon.png",
+    "Sha256": "cad0a1410ff5d85d72ebb39e01005ad88b80e4c123faf479526066272465da33"
+  },
+  {
+    "File": "KeyboundAuto.dll",
+    "Sha256": "6d5d4111fbc6f95f386c02818ef3c296f6b66bc814ae8f968b24817b8992173a"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "result": "FAIL",
+  "scope": "Basic kernel socket and filesystem probes for Wine/.NET diagnostic policy; no Wine/game started",
+  "policy_generator_sha256": "8024fb9ca22381ab390ef0d38498e80d0e62843c4ded7ac728f870929aa3fee5",
+  "sandbox_exit_code": 1,
+  "checks": null,
+  "source_fixture_unchanged": true,
+  "stderr": "Traceback (most recent call last):\n  File \"/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/black-screen-20261111/policy-review-fixture/test/probe.py\", line 23, in <module>\n    path=str(root/'ipc'/'echo.sock');server=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);server.settimeout(2);server.bind(path);server.listen(1)\n                                                                                                                  ~~~~~~~~~~~^^^^^^\nOSError: AF_UNIX path too long\n",
+  "home_not_redirected": true,
+  "real_account_or_source_config_read": false,
+  "wine_or_game_started": false
+}

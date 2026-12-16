@@ -1,0 +1,12 @@
+Tool: image_gen.imagegen (built-in)
+Mode: generate, no references; opaque PNG
+Generated original: 1254x1254; plugin export: 256x256 PNG via sips resizing.
+
+Use case: stylized-concept
+Asset type: final square 1024 x 1024 PNG plugin icon for KeyboundAuto, a magical automatic typing game assistant.
+Primary request: one single dimensional white / pale silver keyboard keycap, with a bold abstract golden magical rune and a small brilliant gold sparkle on its top surface. The rune must be a non-linguistic magical symbol, not a letter or a word.
+Scene/backdrop: a complete opaque deep navy blue square background, with a restrained soft violet and gold magical halo behind the keycap. Keep the background simple.
+Style/medium: polished premium fantasy game skill icon, refined sculpted 3D illustration, crisp bevels, luminous gold accents, subtle silver material, very strong silhouette and high contrast.
+Composition/framing: exactly one keycap, centered, viewed slightly from above in three-quarter perspective, filling approximately 70% of the square. Bold shapes readable at 128px. Keep every important shape at least 8% inside the image edges. The icon itself is the entire image, not an icon on a poster.
+Lighting/mood: luminous magical gold on cool silver, clean controlled highlights and deep navy shadows.
+Constraints: a single finished image, square composition, full opaque background, no text, no letters, no numbers, no official FF14 or Final Fantasy logo, no trademarks, no watermark, no keyboard assembly, no hands, no complex scene, no thin tiny decorative lines, no multiple icons, no poster layout.

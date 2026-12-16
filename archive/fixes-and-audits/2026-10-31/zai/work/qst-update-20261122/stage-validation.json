@@ -1,0 +1,137 @@
+{
+  "status": "staged-not-deployed",
+  "version": "15.756.3.6401",
+  "source_release": "https://github.com/QianChangUwU/Questionable/releases/tag/v15.756.3.6401",
+  "source_archive_sha256": "777c6ff1bed932c671cf3c53dc99ef5882a32596580f10bb21f19148c608b831",
+  "author_checksum_matched": true,
+  "stage_path": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/qst-update-20261122/staged/Questionable/15.756.3.6401",
+  "stage_file_count": 26,
+  "upstream_payload_file_count": 24,
+  "upstream_payload_delta": {
+    "changed": [
+      "Questionable.dll"
+    ],
+    "added": [
+      "QuestionableCreditsGuard.deps.json",
+      "QuestionableCreditsGuard.dll"
+    ],
+    "removed": []
+  },
+  "source_main_sha256": "50c135176b65a56396e58d7503f2e59a24fb88374ccb23703d4ff0b2a9385ea3",
+  "staged_main_sha256": "07da7389190e06c3490d10842a0da20baa1b7c767bc19a2427eda819dc958eb0",
+  "current_custom_fix_retained": {
+    "original_6001_to_live_file_delta": {
+      "original_files": 24,
+      "live_files": 26,
+      "changed": [
+        "Questionable.json",
+        "Questionable.dll"
+      ],
+      "removed": [],
+      "added": [
+        "QuestionableCreditsGuard.deps.json",
+        "QuestionableCreditsGuard.dll"
+      ],
+      "hashes": {
+        "Questionable.dll": {
+          "original": "ab74dbfb463c0332f8fce95747554f66ffe57bf19108f9a7331960dce07e446c",
+          "live": "112d54b5fe0460cc4c41a85f21437c18d0dee0b2898169e42448ae1ed3604f0b"
+        },
+        "Questionable.json": {
+          "original": "4f445405eb8e21c909af49b09cc39fa99e052d2e6201473778723aaf0444cb94",
+          "live": "5909337e8e92d870c248543ec704273a406a38ff510672b3cdeba87e55703a66"
+        },
+        "QuestionableCreditsGuard.deps.json": {
+          "original": null,
+          "live": "945aa4eac5af1fb23176da92ea39f9467f61365434a04e91c53cf76bc5d3c992"
+        },
+        "QuestionableCreditsGuard.dll": {
+          "original": null,
+          "live": "e62aad4adfcecaf38433d58183cedf5345af67129e3edeaea40d452f3fbca534"
+        }
+      }
+    },
+    "live_6001_reproduced_byte_identical_using_old_patcher": true,
+    "reproduced_files": [
+      "Questionable.dll",
+      "QuestionableCreditsGuard.dll",
+      "QuestionableCreditsGuard.deps.json"
+    ],
+    "same_native_guard_dll_sha256": "e62aad4adfcecaf38433d58183cedf5345af67129e3edeaea40d452f3fbca534",
+    "same_native_guard_deps_sha256": "945aa4eac5af1fb23176da92ea39f9467f61365434a04e91c53cf76bc5d3c992",
+    "guard_display_version": "0.1.1",
+    "guard_assembly_abi": "0.1.0.0",
+    "native_game_sha256": "52042b60631cf2c48851b3aaee36e9ec4fedd6d7f2c68f0e9a8c3befb0af9f98",
+    "today_live_active_log": "2026-11-22 18:58:38.144 +09:00; singleton RVA2AA5768 loader RVA11378C0"
+  },
+  "host_patch": {
+    "local_fix": "credits-native-update-null-guard-20261110",
+    "original_host_sha256": "50c135176b65a56396e58d7503f2e59a24fb88374ccb23703d4ff0b2a9385ea3",
+    "patched_host_sha256": "07da7389190e06c3490d10842a0da20baa1b7c767bc19a2427eda819dc958eb0",
+    "companion_sha256": "e62aad4adfcecaf38433d58183cedf5345af67129e3edeaea40d452f3fbca534",
+    "host_deps_sha256": null,
+    "total_host_methods": 7201,
+    "changed_host_methods": [
+      "System.Void Questionable.QuestionablePlugin::.ctor(Dalamud.Plugin.IDalamudPluginInterface,Dalamud.Plugin.Services.IClientState,Dalamud.Plugin.Services.ITargetManager,Dalamud.Plugin.Services.IFramework,Dalamud.Plugin.Services.IGameGui,Dalamud.Plugin.Services.IDataManager,Dalamud.Plugin.Services.ISigScanner,Dalamud.Plugin.Services.IObjectTable,Dalamud.Plugin.Services.IPluginLog,Dalamud.Plugin.Services.ICondition,Dalamud.Plugin.Services.IChatGui,Dalamud.Plugin.Services.ICommandManager,Dalamud.Plugin.Services.IAddonLifecycle,Dalamud.Plugin.Services.IKeyState,Dalamud.Plugin.Services.IContextMenu,Dalamud.Plugin.Services.IToastGui,Dalamud.Plugin.Services.IGameInteropProvider,Dalamud.Plugin.Services.ITextureProvider)",
+      "System.Threading.Tasks.ValueTask Questionable.QuestionablePlugin::DisposeAsync()"
+    ],
+    "original_credits_controller_bytecode_restored": true,
+    "other_host_methods_fields_types_signatures_references_preserved": true,
+    "added_host_fields": [
+      "System.IDisposable _creditsGuard"
+    ],
+    "added_host_assembly_references": [
+      "QuestionableCreditsGuard, Version=0.1.0.0"
+    ],
+    "symbols_before": true,
+    "symbols_after": true,
+    "deps_changes": "original host had no deps.json; preserve its verified loose-DLL probing model",
+    "native_game_executable_modified": false,
+    "runtime_guard_verified": false,
+    "in_game_verified": false
+  },
+  "guard_regression_tests": {
+    "core_groups": 16,
+    "core_assertions": 104,
+    "native_groups": 10,
+    "native_assertions": 546,
+    "passed": true,
+    "current_CN_executable_constructor_compatibility_verified_offline": true
+  },
+  "installation_notes": [
+    "Preserve current WorkingPluginId, InstalledFromUrl, enable/profile state and all user configuration when registering staged newer directory.",
+    "Use this full 26-file staged directory. Register only Questionable.dll; keep guard beside it.",
+    "Stage has original author Questionable.json; local installation metadata migration belongs to deployment.",
+    "Original author release has no Questionable.deps.json; this property is preserved."
+  ],
+  "in_game_new_version_loaded": false,
+  "live_files_written": false,
+  "files": {
+    "Questionable.Model.dll": "c7f98fe02b8264ae1aaa5b07f27bd96a185cc970fabbd60172da662b3a43fdba",
+    "JsonPointer.Net.dll": "94f6e275163ccba97444bd1b080589456d0c45b73a318e9b93ab45ad98549b10",
+    "Microsoft.Extensions.Logging.dll": "4330a5efe9d110afb7f8e567d5b43eee976e0f7f6802d13a211b65d747529179",
+    "SixLabors.ImageSharp.dll": "609a57965d0a7b5ccfb79d919ea7384e7ec86c03266b0390a19bd5f2104bc353",
+    "Microsoft.Extensions.Logging.Abstractions.dll": "29e6bfaf5ce079ad4d70dc547d966038992a7428df6e726084eb9010ec837715",
+    "Questionable.Model.pdb": "e533718c1e36bbf6ffea023423cf529371774a14167322afa66a42d44a3f4e66",
+    "NotificationMasterAPI.dll": "3fbca45c4104afd962f5637a3dc2f173971c33464b6bd0811bd1a6165a6b9fb0",
+    "I18N.DotNet.dll": "30197a9e0a7cffe4c5e01552e6fa32e561ef0ab8ec0243a5aee6fc62d82761e2",
+    "Microsoft.Extensions.Primitives.dll": "446ff16e903e7479558816e213a3adee9a1c1adad65a56d853801b10933e29d7",
+    "ECommons.dll": "94f55a65c9aa3c6602c2d170787c7203e711938b8e1dae4a2a3c8b9d6550fb30",
+    "Microsoft.Extensions.DependencyInjection.dll": "2d0e268bf76b4ce36a55ebb2767354db956c6660de65d6cccfc35c957fb12cfc",
+    "Humanizer.dll": "d6853075547d7e303efd60354d911a2ff18edba582cda2fa59d91a2e5dcf9e98",
+    "Microsoft.Extensions.Options.dll": "5f9b0e589f1ce9ca656588cd92cc0bd53803fdfad258fb2916aaa14aedce682c",
+    "QuestionableCreditsGuard.dll": "e62aad4adfcecaf38433d58183cedf5345af67129e3edeaea40d452f3fbca534",
+    "Questionable.json": "a736eb2f925dc008e9eb61232b12026359a5cdd13008346d6b2712d3111c01ac",
+    "Json.More.dll": "d4ba3acb556d39d6583a68807e60cb73c0c79f351092d749ffa9a5447c03b7d2",
+    "PunishLib.dll": "a1c4dfa23d63105c225658f8e8541d6e2be49a0913ad14e4fd45a2b40cc5fafc",
+    "GatheringPaths.dll": "1ba0345d4efb8ca3cd9675f5b713ebd2ddb0fa50398fe8c1a54d99b112ffecba",
+    "JsonSchema.Net.dll": "feea47a2731b9840f05ce01e049ac05ad71917b0977c1d222e8e3a5b6d2f45f1",
+    "Questionable.dll": "07da7389190e06c3490d10842a0da20baa1b7c767bc19a2427eda819dc958eb0",
+    "Microsoft.Extensions.DependencyInjection.Abstractions.dll": "da04edc338d5aa0f38a1f5fa5ff3ee7e36affe9c961daf3ea724a428bd746bc6",
+    "QuestionableCreditsGuard.deps.json": "945aa4eac5af1fb23176da92ea39f9467f61365434a04e91c53cf76bc5d3c992",
+    "Dalamud.Extensions.MicrosoftLogging.dll": "e9e760f9474406a1dc2bd615afe89cd320aad3b2b3f065312992989494f6c73f",
+    "WrathCombo.API.dll": "727305c56473a124a6373a9dbc5ca57e529f281cd7bada829f1288e614c064b7",
+    "QuestPaths.dll": "e61c697aebb4febe8f80f72cce7398f9157704caecd11e2499ce501a8f5784f0",
+    "Resources/I18N.xml": "ec8ff5844f728e7b35af18442fe455b7eb2f13440c5b709222fcf4d0de21c728"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "mode": "read-only plan",
+  "execute_requires_game_version": "2026.11.03.0000.0000",
+  "execute_requires_exe_sha256": "52042b60631cf2c48851b3aaee36e9ec4fedd6d7f2c68f0e9a8c3befb0af9f98",
+  "current_dalamud_config_sha256": "a1543c5f5fd6fbe4eb749cee1a14b19c5776d70647b671adccc5502948cfdc79",
+  "changed_semantic_config_locations": [
+    "DevPluginLoadLocations.Path x2",
+    "DevPluginSettings path keys x2"
+  ],
+  "all_other_configuration_and_profile_guids_unchanged": true,
+  "installed_plugin_profiles_not_edited": true,
+  "plugin_configs_routes_will_not_be_written": true,
+  "private_backup_parent": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/private-plugin-backups",
+  "plugins": [
+    {
+      "name": "AutoDuty",
+      "from": "0.0.0.352",
+      "to": "0.0.0.395",
+      "source": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/plugins/candidates/AutoDuty/payload",
+      "target": "/Users/twiliminal/.xlcore_cn/devPlugins/AutoDuty/0.0.0.395",
+      "target_already_exists": false,
+      "author_payload_files": 90,
+      "old_backup_files": 90,
+      "override_hashes": {
+        "Pictomancy.dll": "fffc1c9082d65911b35cbaff36c782b8da3ee6f2131a348acb3956ba40c96625"
+      },
+      "working_plugin_id_preserved": true,
+      "installed_source_preserved": true
+    },
+    {
+      "name": "Questionable",
+      "from": "15.756.3.2402",
+      "to": "15.756.3.6001",
+      "source": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/plugins/candidates/Questionable/payload",
+      "target": "/Users/twiliminal/.xlcore_cn/devPlugins/Questionable/15.756.3.6001",
+      "target_already_exists": false,
+      "author_payload_files": 24,
+      "old_backup_files": 26,
+      "override_hashes": {
+        "Questionable.dll": "112d54b5fe0460cc4c41a85f21437c18d0dee0b2898169e42448ae1ed3604f0b",
+        "QuestionableCreditsGuard.dll": "e62aad4adfcecaf38433d58183cedf5345af67129e3edeaea40d452f3fbca534",
+        "QuestionableCreditsGuard.deps.json": "945aa4eac5af1fb23176da92ea39f9467f61365434a04e91c53cf76bc5d3c992"
+      },
+      "working_plugin_id_preserved": true,
+      "installed_source_preserved": true
+    },
+    {
+      "name": "IINACT",
+      "from": "2.10.3.11",
+      "to": "2.10.3.12",
+      "source": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/plugins/candidates/IINACT/payload",
+      "target": "/Users/twiliminal/.xlcore_cn/installedPlugins/IINACT/2.10.3.12",
+      "target_already_exists": false,
+      "author_payload_files": 31,
+      "old_backup_files": 39,
+      "override_hashes": {
+        "OverlayPlugin.Core.dll": "740ff9bc027d15c4aef2de117898c5df9822aef7dcf2fa138b2c54cc07ba59ae",
+        "OverlayPlugin.Core.pdb": "f26a5b26cbe82966a51e862bc7dd61774b91f052676f4c5981619594dc52a11a"
+      },
+      "working_plugin_id_preserved": true,
+      "installed_source_preserved": true
+    }
+  ]
+}

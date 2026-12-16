@@ -1,0 +1,72 @@
+{
+  "observed_at_utc": "2026-11-10T17:29:40.249897+00:00",
+  "read_only": true,
+  "live_configuration_or_processes_modified": false,
+  "known_repairs": {
+    "launcher_managed_core_sha256": "76f06f95ba7baf9b2bf07e3a4103bb9bdbaa3b00cde84690c0cb927eb381bdea",
+    "bossmod_core_sha256": "00953c7bf639ef4c49b0ef05ccc686ba18c6526d43de3d24cf6e311dc6399c41",
+    "both_bossmod_and_autoduty_pictomancy_sha256": "fffc1c9082d65911b35cbaff36c782b8da3ee6f2131a348acb3956ba40c96625",
+    "match_last_successfully_loaded_versions": true
+  },
+  "latest_startup": {
+    "time_local": "2026-11-11 01:26",
+    "swapchain_present_and_resize_hooks_created": true,
+    "scene_and_imgui_setup_ok_time": "01:26:17.366",
+    "all_registered_plugin_loads_started": true,
+    "framework_periodic_logs_continue_after_load": true,
+    "plugin_draw_or_init_exception_found": false,
+    "device_lost_shader_error_or_out_of_memory_found": false,
+    "slow_bossmod_draw_ms": 390.7778,
+    "slow_splatoon_load_ms": 6106.416,
+    "these_timing_warnings_alone_do_not_prove_cause": true
+  },
+  "last_successful_run_comparison": {
+    "time_local": "2026-11-10 23:17",
+    "scene_setup_ok": true,
+    "bossmod_draw_warning_ms": 201.7143,
+    "same_interface_setup_hitch_present": true,
+    "wine_dxmt_network_configuration_changed_by_update": false
+  },
+  "pressure_snapshot": {
+    "disk_free_gib_approx": 6.3,
+    "memory_total_gib": 64,
+    "memory_pressure_available_percent": 84,
+    "swap_used_mib": 0,
+    "no_space_failure_found": false
+  },
+  "graphics": {
+    "active_game_cfg_found": true,
+    "launcher_config_gameconfigpath_directory_exists": false,
+    "actual_gamefix_uses_game_my_games_ffxiv_cfg": true,
+    "screen_mode": 0,
+    "window_size": [
+      1920,
+      1080
+    ],
+    "graphics_scale": 100,
+    "cutscene_movie_opening": 1,
+    "autoduty_disable_render_while_active": false,
+    "metal_fx_enabled": true,
+    "metal_fx_factor": 2,
+    "dxmt_enabled": true,
+    "prefix_d3d11_and_dxgi_match_managed_dxmt_sources": true,
+    "d3d11_sha256": "f368283cafd2deb33bc7ad3dd6aecbce6189ddccfde8ccaf874487ad219ca033",
+    "dxgi_sha256": "fc09d3554f931ddfa62778cdaea08a47b07c243a33c51deeb8c73a0154815b4e"
+  },
+  "synchronization": {
+    "configured_esync": true,
+    "configured_msync": true,
+    "actual_wineserver_environment": {
+      "WINEESYNC": "1",
+      "WINEMSYNC": "1"
+    },
+    "combination_is_a_suspicion_only_not_a_confirmed_regression": true
+  },
+  "minimum_recovery_plan": [
+    "Use current-process window/swapchain presentation observation and thread sample to distinguish an alive framework from a blocked Present path; no plugin reinstall indicated by current hashes/logs.",
+    "If samples implicate synchronization, use one controlled next launch with backed-up ESync off and MSync retained; do not change unrelated settings.",
+    "If samples implicate rendering/upscale, use one controlled next launch with only MetalFX disabled while retaining Wine/DXMT and plugins.",
+    "Do not delete caches or repeatedly force-restart based only on the current log; 6.3 GiB free is low but not accompanied by a write failure."
+  ],
+  "private_identity_account_qr_or_session_data_in_report": false
+}

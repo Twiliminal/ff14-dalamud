@@ -1,0 +1,45 @@
+
+/Users/twiliminal/ff14/game/ffxiv_dx11.exe:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000140001000 <.text>:
+140f648c0: 48 89 5c 24 08              	movq	%rbx, 0x8(%rsp)
+140f648c5: 48 89 74 24 10              	movq	%rsi, 0x10(%rsp)
+140f648ca: 57                          	pushq	%rdi
+140f648cb: 48 83 ec 20                 	subq	$0x20, %rsp
+140f648cf: 48 8b 49 10                 	movq	0x10(%rcx), %rcx
+140f648d3: 41 0f b6 f0                 	movzbl	%r8b, %esi
+140f648d7: 8b fa                       	movl	%edx, %edi
+140f648d9: 48 8b 01                    	movq	(%rcx), %rax
+140f648dc: ff 50 40                    	callq	*0x40(%rax)
+140f648df: ba 24 00 00 00              	movl	$0x24, %edx
+140f648e4: 48 8b 08                    	movq	(%rax), %rcx
+140f648e7: 4c 8b 49 48                 	movq	0x48(%rcx), %r9
+140f648eb: 48 8b c8                    	movq	%rax, %rcx
+140f648ee: 41 ff d1                    	callq	*%r9
+140f648f1: 48 8b d8                    	movq	%rax, %rbx
+140f648f4: 48 85 c0                    	testq	%rax, %rax
+140f648f7: 74 37                       	je	0x140f64930 <.text+0xf63930>
+140f648f9: 48 8b 48 28                 	movq	0x28(%rax), %rcx
+140f648fd: 8b 51 08                    	movl	0x8(%rcx), %edx
+140f64900: 85 ff                       	testl	%edi, %edi
+140f64902: 75 05                       	jne	0x140f64909 <.text+0xf63909>
+140f64904: 83 e2 fd                    	andl	$-0x3, %edx
+140f64907: eb 08                       	jmp	0x140f64911 <.text+0xf63911>
+140f64909: 83 ff 01                    	cmpl	$0x1, %edi
+140f6490c: 75 03                       	jne	0x140f64911 <.text+0xf63911>
+140f6490e: 83 ca 02                    	orl	$0x2, %edx
+140f64911: 44 8b c2                    	movl	%edx, %r8d
+140f64914: 48 8b cb                    	movq	%rbx, %rcx
+140f64917: 41 83 f0 01                 	xorl	$0x1, %r8d
+140f6491b: 40 84 f6                    	testb	%sil, %sil
+140f6491e: 44 0f 44 c2                 	cmovel	%edx, %r8d
+140f64922: ba 02 00 00 00              	movl	$0x2, %edx
+140f64927: e8 94 1f 6d ff              	callq	0x1406368c0 <.text+0x6358c0>
+140f6492c: c6 43 1f 02                 	movb	$0x2, 0x1f(%rbx)
+140f64930: 48 8b 5c 24 30              	movq	0x30(%rsp), %rbx
+140f64935: 48 8b 74 24 38              	movq	0x38(%rsp), %rsi
+140f6493a: 48 83 c4 20                 	addq	$0x20, %rsp
+140f6493e: 5f                          	popq	%rdi
+140f6493f: c3                          	retq

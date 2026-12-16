@@ -1,0 +1,10 @@
+Portable PDB metadata only; target assembly never loaded or executed.
+Document count: 5
+Document: F:\Dalamud Project\KeyKing\Configuration.cs
+Document: F:\Dalamud Project\KeyKing\Plugin.cs
+Document: F:\Dalamud Project\KeyKing\Service.cs
+Document: F:\Dalamud Project\KeyKing\obj\Release\net10.0-windows7.0\.NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+Document: F:\Dalamud Project\KeyKing\obj\Release\net10.0-windows7.0\KeyKing.AssemblyInfo.cs
+SourceLink records: 0
+CustomDebugInformation kind=b5feec05-8cd0-4a83-96da-466284bb4bd8 count=1
+CustomDebugInformation kind=7e4d4708-096e-4c5c-aeda-cb10ba6a740d count=1

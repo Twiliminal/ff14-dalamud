@@ -1,0 +1,32 @@
+OK Run returns one task
+OK waits for Framework
+OK one Framework subscription
+OK waits for character
+OK respects stability interval
+OK loss of readiness resets timer
+OK unsubscribes at launch
+OK awaits actual loader completion
+OK dispatches once
+OK Stop before Framework prevents subscription
+OK Stop detaches waiting callback
+OK unloading Framework prevents subscription
+OK unloading on update cancels and detaches
+OK readiness exception is surfaced and detached
+JIT DeferredPluginBoot.Run
+JIT DeferredPluginBoot.Stop
+JIT DeferredPluginBoot.OnFrameworkReady
+JIT DeferredPluginBoot.OnFrameworkUpdate
+JIT DeferredPluginBoot.InvokeLoad
+JIT DeferredPluginBoot.CancelLocked
+JIT DeferredPluginBoot.FailLocked
+JIT DeferredPluginBoot.UnsubscribeLocked
+JIT DeferredPluginBoot..ctor
+JIT PluginManager.Dalamud.IInternalDisposableService.DisposeService
+JIT PluginManager.LoadAndStartLoadSyncPlugins
+JIT PluginManager.IsCharacterReadyForDeferredPluginBoot
+JIT PluginManager.GetDeferredBootFramework
+JIT PluginManager.LoadPluginsAfterCharacterEntry
+JIT PluginManager.ScheduleDeferredPluginBoot
+JIT ClientState.IsReadyForDeferredPluginBoot
+JIT <<LoadAllPlugins>b__7>d.MoveNext
+PASS sha256=e6124d76109f3645dcc45537ee6295dd60fd6648602deea37cc70c0c62677d73 runtime=X64 jit=17

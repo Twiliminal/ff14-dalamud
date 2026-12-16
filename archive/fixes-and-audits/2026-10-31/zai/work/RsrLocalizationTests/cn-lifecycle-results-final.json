@@ -1,0 +1,205 @@
+[
+  {
+    "status": "PASS",
+    "mode": "baseline-cn",
+    "language": 4,
+    "languageName": "ChineseSimplified",
+    "stages": [
+      {
+        "stage": "before_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_open",
+        "cn": true,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_close",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      }
+    ]
+  },
+  {
+    "status": "PASS",
+    "mode": "patched-cn",
+    "language": 0,
+    "languageName": "Japanese",
+    "stages": [
+      {
+        "stage": "before_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_close",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      }
+    ]
+  },
+  {
+    "status": "PASS",
+    "mode": "patched-cn",
+    "language": 1,
+    "languageName": "English",
+    "stages": [
+      {
+        "stage": "before_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_close",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      }
+    ]
+  },
+  {
+    "status": "PASS",
+    "mode": "patched-cn",
+    "language": 2,
+    "languageName": "German",
+    "stages": [
+      {
+        "stage": "before_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_close",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      }
+    ]
+  },
+  {
+    "status": "PASS",
+    "mode": "patched-cn",
+    "language": 3,
+    "languageName": "French",
+    "stages": [
+      {
+        "stage": "before_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_close",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      }
+    ]
+  },
+  {
+    "status": "PASS",
+    "mode": "patched-cn",
+    "language": 4,
+    "languageName": "ChineseSimplified",
+    "stages": [
+      {
+        "stage": "before_open",
+        "cn": true,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_open",
+        "cn": true,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_close",
+        "cn": true,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      }
+    ]
+  },
+  {
+    "status": "PASS",
+    "mode": "patched-cn",
+    "language": 5,
+    "languageName": "ChineseTraditional",
+    "stages": [
+      {
+        "stage": "before_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_open",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      },
+      {
+        "stage": "after_close",
+        "cn": false,
+        "genericChecked": 222,
+        "nonGenericChecked": 222,
+        "undefinedFallback": "PASS"
+      }
+    ]
+  }
+]

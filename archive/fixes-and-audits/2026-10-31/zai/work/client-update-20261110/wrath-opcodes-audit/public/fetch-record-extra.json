@@ -1,0 +1,43 @@
+[
+  {
+    "file": "cn-release-exact.json",
+    "url": "https://api.github.com/repos/MeowZWR/WrathCombo/releases/tags/1.0.4.27-cn",
+    "final_url": "https://api.github.com/repos/MeowZWR/WrathCombo/releases/tags/1.0.4.27-cn",
+    "bytes": 3606,
+    "sha256": "24f26446e2e3011832530433bfea3a6370508d769a08fd7baf519bcc24938845",
+    "headers": {
+      "Date": "Tue, 10 Nov 2026 15:19:29 GMT",
+      "ETag": "W/\"24f26446e2e3011832530433bfea3a6370508d769a08fd7baf519bcc24938845\"",
+      "Last-Modified": "Wed, 21 Oct 2026 07:39:34 GMT"
+    }
+  },
+  {
+    "file": "cn-opcode-versions.json",
+    "url": "https://raw.githubusercontent.com/xivdev/opcodediff/main/automation/ffxiv_versions_cn.json",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "karashiiro-origin-opcodes.json",
+    "url": "https://raw.githubusercontent.com/karashiiro/FFXIVOpcodes/master/opcodes.json",
+    "final_url": "https://raw.githubusercontent.com/karashiiro/FFXIVOpcodes/master/opcodes.json",
+    "bytes": 57033,
+    "sha256": "4a74c942b36670ca0bcc9e5c8cceead6384a1e6f4a713e9e5081f9fd8f76b271",
+    "headers": {
+      "Date": "Tue, 10 Nov 2026 15:19:29 GMT",
+      "ETag": "\"b6d11980f8e158d7cceb5beceaaa78d5ac17caa0f4a6cd87238923f23856742e\"",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "opcodediff-latest-tree.json",
+    "url": "https://api.github.com/repos/xivdev/opcodediff/git/trees/main?recursive=1",
+    "final_url": "https://api.github.com/repos/xivdev/opcodediff/git/trees/main?recursive=1",
+    "bytes": 23719,
+    "sha256": "1375b7b0cd7f7387d86b4613738d6436663b7cc3602e6cc108c5c86b8d488c7c",
+    "headers": {
+      "Date": "Tue, 10 Nov 2026 15:19:29 GMT",
+      "ETag": "W/\"1375b7b0cd7f7387d86b4613738d6436663b7cc3602e6cc108c5c86b8d488c7c\"",
+      "Last-Modified": "Tue, 10 Nov 2026 04:49:39 GMT"
+    }
+  }
+]

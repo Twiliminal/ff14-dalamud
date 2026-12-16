@@ -1,0 +1,23 @@
+Background dialogue audit, 2026-11-01
+
+Initial source findings
+- Plugin.cs had no foreground-focus check in ClickTalk: it directly dispatched AtkUnitBase.ReceiveEvent(3/9/4).
+- editingSettings was assigned from global ImGui.IsAnyItemActive in Draw and then reused by Framework.Update. It could remain true if rendering stopped/delayed after switching away, and unrelated plugin inputs could set it.
+- AdvanceScheduler restarted a pending timer after every observation gap >3 seconds. Repeated background frames slower than this could prevent a pending action indefinitely. Ordinary background FPS limiting alone does not prove a >3-second observation gap.
+- Framework.Update dispatch source had no observed foreground-only check. UiBuilder.Draw depends on rendering, and itself can also return for UI-hidden states.
+
+Configuration caveat
+- Found /Users/twiliminal/ff14/game/My Games/FINAL FANTASY XIV - A Realm Reborn/FFXIV.cfg, mtime 13:04, with Fps=1, FPSInActive=1, FPSDownAFK=0.
+- launcher.ini instead names /Users/twiliminal/.xlcore_cn/ffxivConfig as GameConfigPath; FFXIV.cfg does not exist there. Therefore the found game's-directory config must not be assumed to be currently effective or modified on this evidence alone.
+- No game or launcher settings were modified.
+
+Regression verification after root changes
+- Added 10 groups to Tests/Program.cs and linked SettingsEditingGate.cs in Tests.csproj; original 54 groups retained.
+- 64/64 passed independently. Output: work/background-click-audit-test-results.txt.
+- Verified 4-second background gaps can advance a freshly checked current identity once; consumed identities remain consumed; new revisions and contexts wait again.
+- Foreground long-frame restart, unsafe gates, backward clocks, interval edits and explicit reset remain effective.
+- Dialogue/choice/confirmation wrappers forward Background; editing gate only blocks a fresh own-input observation in foreground, expires at >0.5s, and rejects invalid timestamps.
+
+Remaining actual-game verification
+- No native background click was performed by this audit.
+- ClickTalk's true return reports dispatch, not a visible page transition. If the first click merely finishes typewriter rendering or native input is ignored in background, the identity may remain consumed. No current static/log evidence proves this occurred; diagnose only if the fixed foreground/background gating still reproduces the issue.

@@ -1,0 +1,17 @@
+{
+  "status": "read_only_capability_research_no_test_started",
+  "existing_wine_binary_embedded_info": {
+    "CFBundleIdentifier": "dezent.XIV-on-Mac.wine",
+    "CFBundleName": "CrossOver-Hosted Application",
+    "CFBundleExecutable": "wineloader",
+    "CFBundlePackageType": "APPL",
+    "LSUIElement": "1"
+  },
+  "upstream_mechanism": "Wine embeds loader/wine_info.plist in Mach-O __TEXT,__info_plist through configure link flags. Local Wine has the same mechanism but a customized identifier.",
+  "future_cua_candidate": "Use the exact embedded ID/name when an authorized Wine test process is running; ffxiv_dx11.exe is not the macOS application identifier.",
+  "cua_claim_success_verified": false,
+  "new_bundle_wrapper_reliable_child_identity_override_verified": false,
+  "quick_new_id_solution": "No verified quick wrapper-only method; a wrapper identifies the parent, not necessarily the Wine child.",
+  "live_wine_modified_or_new_game_started": false,
+  "primary_source": "https://github.com/wine-mirror/wine/blob/2af4506cc3d94e07f39975ba2a8c5bd668edfc26/configure.ac"
+}

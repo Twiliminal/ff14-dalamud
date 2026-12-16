@@ -1,0 +1,18 @@
+{
+  "$type": "Questionable.Configuration, Questionable",
+  "Version": 2,
+  "PluginSetupCompleteVersion": 0,
+  "General": {
+    "Language": "zh-cn",
+    "CombatModule": 3,
+    "ConfigureTextAdvance": true,
+    "DontSkipCutscenes": true,
+    "UseEscToCancelQuesting": true
+  },
+  "Duties": {
+    "RunInstancedContentWithAutoDuty": true
+  },
+  "SinglePlayerDuties": {
+    "RunSoloInstancesWithBossMod": true
+  }
+}

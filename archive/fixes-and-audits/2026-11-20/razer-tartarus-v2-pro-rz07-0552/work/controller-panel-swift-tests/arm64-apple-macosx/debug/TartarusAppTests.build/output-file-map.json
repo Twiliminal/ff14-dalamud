@@ -1,0 +1,68 @@
+{
+  "": {
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/primary.swiftdeps"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusAppTests/HotplugRecoveryTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/HotplugRecoveryTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/HotplugRecoveryTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/HotplugRecoveryTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/HotplugRecoveryTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/HotplugRecoveryTests.dia"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusAppTests/LEDControlsTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/LEDControlsTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/LEDControlsTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/LEDControlsTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/LEDControlsTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/LEDControlsTests.dia"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusAppTests/NagaExtraTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaExtraTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaExtraTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaExtraTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaExtraTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaExtraTests.dia"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusAppTests/NagaOnboardTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaOnboardTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaOnboardTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaOnboardTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaOnboardTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaOnboardTests.dia"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusAppTests/NagaReceiverSettingsTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaReceiverSettingsTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaReceiverSettingsTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaReceiverSettingsTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaReceiverSettingsTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/NagaReceiverSettingsTests.dia"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusAppTests/PeripheralKarabinerTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/PeripheralKarabinerTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/PeripheralKarabinerTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/PeripheralKarabinerTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/PeripheralKarabinerTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/PeripheralKarabinerTests.dia"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusAppTests/QuickStopTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/QuickStopTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/QuickStopTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/QuickStopTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/QuickStopTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/QuickStopTests.dia"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusAppTests/SettingsBatchTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/SettingsBatchTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/SettingsBatchTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/SettingsBatchTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/SettingsBatchTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/SettingsBatchTests.dia"
+  },
+  "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/outputs/TartarusMac/Tests/TartarusAppTests/TartarusExtraInputTests.swift": {
+    "dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/TartarusExtraInputTests.d",
+    "object": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/TartarusExtraInputTests.swift.o",
+    "swiftmodule": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/TartarusExtraInputTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/TartarusExtraInputTests.swiftdeps",
+    "diagnostics": "/Users/twiliminal/Documents/Codex/2026-11-20/razer-tartarus-v2-pro-rz07-0552/work/controller-panel-swift-tests/arm64-apple-macosx/debug/TartarusAppTests.build/TartarusExtraInputTests.dia"
+  }
+}

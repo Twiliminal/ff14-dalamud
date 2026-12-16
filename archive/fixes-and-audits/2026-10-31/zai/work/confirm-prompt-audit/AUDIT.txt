@@ -1,0 +1,23 @@
+只读日志审计（2026-11-01）
+
+当前日志最新到14:04:41，NpcTalkAuto0.1.4在13:25:22成功加载。
+14:01:52.980 Questionable YesNoChoiceHandler Returning Yes: 要等待莱楠吗？
+当前相关任务4419：暗之战士再次到访；Sequence2，Territory819，DataId2012123。
+路径包：QuestPaths/6.x - Endwalker/MSQ/E-Elpis/4419_Return to the Crystarium.json。
+该步骤DialogueChoices包含Type=YesNo、Prompt=TEXT_AKTKME101_04419_Q2_000_071、Yes=true，故addon是SelectYesno且点是为任务脚本已明确指定。
+
+之前日志中也出现这些脚本指定Yes：
+要骑上阿尔戈斯进行移动吗？
+要拿走这根胡萝卜吗？
+要前往住宅区吗？
+要重新挑战跟踪于里昂热吗？
+要等同伴们回来吗？
+要进入休息室休息吗？
+
+当前未出现精确“是否要开始等待”字样；用户可能泛指上述莱楠等待，或尚无日志的其它提示。
+
+机制：YesNoChoiceHandler.cs333-342中DontSkipCutscenes=true时会输出scripted Yes、Returning Yes，但不FireCallbackInt。DialogueChoiceHandler对SelectString/SelectIconString/CutSceneSelectString也以同一DontSkipCutscenes阻挡脚本答案发送。故Returning/Using choice日志不能当作实际点击证据。
+
+NpcTalkAuto已知白名单只支持要等同伴们回来吗，故莱楠等待未覆盖。末日主线包6.x MSQ含61条明确YesNo，全部Yes=true，但仅此统计不表示可对所有游戏确认点是。
+
+保持只读：未改插件、配置或游戏状态。

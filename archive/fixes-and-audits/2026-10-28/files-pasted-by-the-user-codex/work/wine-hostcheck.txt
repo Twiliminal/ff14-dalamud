@@ -1,0 +1,149 @@
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  KeyboundAuto.HostCheck -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.HostCheck/bin/Release/net10.0/KeyboundAuto.HostCheck.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.39
+
+Independent Wine Windows CLR dependency check:
+Host: OS=Microsoft Windows 10.0.19043; Architecture=X64; Is64BitProcess=True
+CLR: .NET 10.0.1
+Scope: managed type/dependency inspection only; no plugin constructor, service injection, game functions or native input.
+Plugin: KeyboundAuto 0.1.0.0; MVID=3ca62a15-e369-44d1-a4a3-200da212ab64
+PE: Machine=Amd64; CorFlags=ILOnly
+Plugin SHA256: 4e148113bb6c7e7b1c041f1fd883e53ddfc88d466152d51d60a56e38ac0fc880
+Managed types resolved: 52
+Plugin contract: KeyboundAuto.Plugin implements Dalamud.Plugin.IDalamudPlugin
+Dalamud dependency: 15.0.3.8; MVID=71736142-f95d-4d41-b351-44f4e6825baf
+ClientStructs dependency: 7.57.0.9472; MVID=6bd8c837-cd1b-4d84-929a-32831bfa40dc
+Resolved local assemblies: Dalamud, Dalamud.Bindings.ImGui, FFXIVClientStructs, KeyboundAuto, KeyboundAuto.Core
+PASS: x64 managed image, plugin contract and referenced type metadata resolved in this CLR.
+NOT VERIFIED: Dalamud service injection, plugin construction, GUI, live UI pointers, game target data or character acceptance.
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  KeyboundAuto.Core -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/src/KeyboundAuto.Core/bin/Release/net10.0/KeyboundAuto.Core.dll
+  KeyboundAuto.Core.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Core.Tests/bin/Release/net10.0/KeyboundAuto.Core.Tests.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.49
+
+Offline Core fake suite in Wine CLR:
+PASS default disabled sends nothing
+PASS enable adopts without typing on the same frame
+PASS untrusted initial data stays detecting
+PASS strict UTF-8 preserves case digits punctuation and spaces
+PASS invalid UTF-8 rejected
+PASS invalid UTF-16 rejected
+PASS raw game string payload rejected
+PASS control and replacement characters rejected
+PASS empty and overlong target rejected
+PASS literal punctuation is not stripped as markup
+PASS remaining text uses Unicode scalars
+PASS one down then one up then verified progress
+PASS no second character until feedback
+PASS feedback timeout stops without resending
+PASS interval delays next press
+PASS full state machine target cycle and game completion
+PASS same text with new sequence is a new target
+PASS same text and identity cannot restart a completed target
+PASS same identity with changed text is rejected
+PASS retired target identity is rejected
+PASS unconfirmed target switch stops and releases without a new press
+PASS different target slot establishes a distinct identity
+PASS ambiguous simultaneous targets rejected
+PASS missing identity rejected
+PASS progress cannot jump over a character
+PASS progress cannot regress while input pending
+PASS unscheduled manual progress requires explicit resync
+PASS existing valid manual prefix is adopted
+PASS focus loss releases and pauses
+PASS pause cancels pending key
+PASS resume observes consumed cancelled character
+PASS stop releases and disables
+PASS backend switch cancels old input and pauses
+PASS unavailable backend cannot input
+PASS backend disappearing releases pending key
+PASS failed key down stops
+PASS failed key up invokes cancellation and stops
+PASS stale data rejected
+PASS future timestamps rejected
+PASS loss of trusted data stops active input
+PASS game incorrect input state stops
+PASS active phase loss is an error
+PASS pre-game phase waits without input
+PASS inconsistent completion flag rejected
+PASS out-of-range progress rejected
+PASS clock regression stops and releases
+PASS invalid timing configuration stops
+PASS error requires explicit enable
+PASS reader exception becomes error with key cleanup
+PASS cancellation failure prevents backend change
+PASS public input controller rejects untrusted direct calls
+PASS enable waits for a capture after its first tick
+PASS stop and enable cannot reuse a precancellation capture
+PASS resume waits for a postcancellation capture
+PASS prepress observation cannot acknowledge an input
+PASS observation timestamp regression is rejected
+Offline managed tests: 56/56 passed. Real client, memory mapping and native input remain outside this harness.
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  KeyboundAuto.Core -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/src/KeyboundAuto.Core/bin/Release/net10.0/KeyboundAuto.Core.dll
+  KeyboundAuto.Input.Tests -> /Users/twiliminal/Documents/Codex/2026-10-28/files-pasted-by-the-user-codex/outputs/KeyboundAuto/tests/KeyboundAuto.Input.Tests/bin/Release/net10.0/KeyboundAuto.Input.Tests.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:00.48
+
+Offline Input fake suite in Wine CLR:
+PASS Native INPUT uses x64 union alignment and size
+PASS A native macOS host cannot activate the native backend
+PASS Default backend has no input permission
+PASS Untrusted reading cannot start a probe
+PASS Stale reading cannot start a probe
+PASS Future reading cannot start a probe
+PASS Multiple active targets cannot start a probe
+PASS Completed target cannot start a probe
+PASS Unknown phase cannot start a probe
+PASS Missing identity cannot start a probe
+PASS Control characters cannot start a probe
+PASS Invalid UTF16 cannot start a probe
+PASS Foreground process must be the game
+PASS Physical modifiers block down events
+PASS Open IME blocks calibration
+PASS Transport success alone does not verify game acceptance
+PASS Probe down and normal up never occur in the same Framework tick
+PASS Focus loss overrides probe hold time and cleans up immediately
+PASS Invalid data overrides probe hold time and cleans up immediately
+PASS Only exact +1 feedback unlocks the current Rune
+PASS Same text with a new identity cannot verify a probe
+PASS Text mutation under the same identity cannot verify a probe
+PASS Progress +2 is rejected
+PASS Unchanged observation timestamp cannot confirm acceptance
+PASS A progress snapshot captured before sending cannot confirm acceptance
+PASS Late feedback cannot resurrect an expired probe
+PASS Untrusted feedback releases owned event and rejects calibration
+PASS Focus loss releases without another down
+PASS Explicit final progress is accepted without guessing completion
+PASS Cancel releases owned packet and removes probe
+PASS Revoke clears session-only evidence
+PASS Changed keyboard layout invalidates evidence
+PASS IME change during a probe clears evidence
+PASS Supplementary Rune uses two UTF16 events and scalar progress
+PASS Partial down is not retried and releases only inserted prefix
+PASS Zero accepted down events do not fabricate cleanup key ups
+PASS Release failure is a hard stop
+PASS Wrong Rune release cannot release a different owned character
+PASS A held Rune prevents another down
+PASS Cancel exposes a failed native release to the caller
+PASS Revoke clears evidence even when releasing input fails
+PASS State machine Stop reports ERROR when the native cancellation failed
+PASS Partial release cleanup retries only the unreleased UTF16 suffix
+Input tests: 43/43 passed. Fake native boundary; zero real keyboard events.

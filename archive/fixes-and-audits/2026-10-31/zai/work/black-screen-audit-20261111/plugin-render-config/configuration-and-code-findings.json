@@ -1,0 +1,61 @@
+{
+  "read_only": true,
+  "current_normal_no_plugin_session_untouched": true,
+  "enabled_plugin_count": 17,
+  "explicit_suppression_findings": {
+    "Automaton": {
+      "enabled_tweaks": [
+        "AutoSnipeQuests"
+      ],
+      "Commands_tweak_enabled": false,
+      "Commands.DisableRender": false,
+      "actual_norender_command_can_toggle_Manager_Is3DRenderingDisabled": true,
+      "that_command_path_currently_not_enabled": true
+    },
+    "PandorasBox": {
+      "enabled_features": [
+        "ATMSolver"
+      ]
+    },
+    "AutoDuty": {
+      "DutyConfig.DisableRenderWhileActive": false,
+      "DutyConfig.PathDrawEnabled": false,
+      "UiBuilderOnDraw_requires_PlayerHelper_IsValid": true
+    },
+    "BossMod": {
+      "OpaqueArenaBackground": false,
+      "Camera_Update_has_no_empty_queue_guard_in_installed_baseline": true,
+      "TickService_UiBuilder_Draw_automatically_invokes_Camera_Update": true
+    },
+    "Splatoon": {
+      "RenderEngineKind": 2,
+      "RenderEngineKind_name": "ImGui_Legacy",
+      "EnabledRenderers": [
+        2
+      ],
+      "DX11EnabledOnMacLinux": false,
+      "UseVfxRendering": false,
+      "DirectX11_constructor_returns_before_scene_when_not_enabled": true
+    }
+  },
+  "pictomancy_concurrency_evidence": {
+    "both_AD_and_BossMod_initializers_run_from_constructor": true,
+    "PctService_plain_static_initialized_flag_has_no_lock": true,
+    "actual_shared_static_instance_across_plugin_load_contexts_not_demonstrated": true,
+    "RenderContext_ctor_uses_per_instance_deferred_context": true,
+    "actual_SharpDX_DeviceContext_Device_ctor_calls_CreateDeferredContext": true,
+    "RenderContext_ctor_does_not_execute_or_modify_immediate_context": true,
+    "Execute_uses_FinishCommandList_restoreState_true": true,
+    "Execute_uses_ImmediateContext_ExecuteCommandList_restoreState_true": true,
+    "shadercompat_changes_only_Stroke_compile_calls": true,
+    "state_restore_damage_from_our_shader_fix_not_found": true,
+    "concurrent_constructor_immediate_state_corruption_not_established": true
+  },
+  "specific_empty_pass_path": [
+    "BossMod.TickService UiBuilder.Draw -> Camera.Update even with no queued geometry",
+    "Camera.Update -> PctService.Draw -> PctDrawList.Dispose -> DrawToTexture",
+    "DXRenderer.EndFrame -> backbuffer copy + FullScreenPass -> RenderContext.Execute"
+  ],
+  "minimal_candidate": "../bossmod-empty-pass/patched/BossMod.dll",
+  "candidate_scope": "only skip native full-screen pass when all three camera geometry queues are empty; preserve matrices/viewport and all original cleanup; no login/construction/config changes"
+}

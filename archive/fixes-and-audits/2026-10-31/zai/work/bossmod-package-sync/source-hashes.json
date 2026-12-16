@@ -1,0 +1,11 @@
+{
+  "Program.cs": "e025c8773a0bdc8d65c2980f94002feacf2f3f131e5355526c30659f206d177f",
+  "MovementPatch.cs": "62088f398c023a3663e889766df3384d02b46f9401b7d9baf703a8d55f20b382",
+  "Patcher.csproj": "86eeaa05bd9db09cdf0f0a20ee8b4ec8b6c57d8a3576105517927e26e4d33d52",
+  "README.md": "2481372d37d317904fb584901acad2a8b91ac3a2f81204daaafea1b6b76afffa",
+  "patch-report.json": "3908e0c613c45e18aab72d2798a5390ff61c2935a1778f27d2a359ea7d8883c4",
+  "Tests/Program.cs": "e5108965b0430a7ff50b5d16a386c31ca97c6c47c2dec4582545fd519b7833a4",
+  "Tests/Tests.csproj": "18649ae8b1c53dcbdd64723a0efe20480f0e288f0781d4ecd92faaf736dcbf36",
+  "Tests/TEST-RESULTS.txt": "d5f3201535bd9481f26f1f8b0d152742e856ad08accbcfa26bf48a84b6b7be92",
+  "Tests/README.txt": "8502d62ae846b21cb074b6f5b6892a3bd167dd7500c77d3e241917aaa6c1720e"
+}

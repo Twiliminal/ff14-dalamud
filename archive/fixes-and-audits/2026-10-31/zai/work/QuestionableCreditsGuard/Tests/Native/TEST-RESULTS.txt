@@ -1,0 +1,9 @@
+PASS actual callback protects both dangerous states for exact loader identity regardless of alias
+PASS all names with wrong implementation remain untouched
+PASS unknown aliases use implementation identity and wrong lifecycle phase remains untouched
+PASS data ready, inactive native gate and safe states all retain original update
+PASS data/state transitions resume without a suppression latch
+PASS same addon diagnostics are limited instead of logging every frame
+PASS alternating target instances share one global diagnostic interval
+PASS disposed guard unregisters once and never suppresses further updates
+8/8 groups passed; 540 assertions; actual Guard.cs callback invoked against sentinel native buffers

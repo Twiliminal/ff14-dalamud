@@ -1,0 +1,13 @@
+{
+  "Version": 1,
+  "Payload": {
+    "AutoLoadNavmesh": true,
+    "EnableDTR": true,
+    "ShowQueryStatusInDTR": true,
+    "CancelMoveOnUserInput": true,
+    "StopOnStuck": true,
+    "StuckTolerance": 0.05,
+    "StuckTimeoutMs": 2000,
+    "RetryOnStuck": true
+  }
+}

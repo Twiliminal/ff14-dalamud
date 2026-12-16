@@ -1,0 +1,15 @@
+{
+  "Version": "0.2.2.0",
+  "Author": "踢嗷嗷",
+  "DescriptionZh": "狒山词霸！魔光键影自动打字！",
+  "DescriptionEn": "FFXIV Wordmaster! Auto-typing for Keybound Brawler!",
+  "DllSha256": "7b4058ecbedbf2ea9280451cc4e26e0009fe61fc612debebe58647f0252e8461",
+  "Mvid": "76436784-d5f6-496e-904d-9bf0d802a622",
+  "MacRetainedFrameworkChecks": 467,
+  "WineRetainedFrameworkAndMemoryChecks": 490,
+  "DirectGameplayMethodsCompared": 15,
+  "CodeRoute": "Direct user-provided KeyKing Plugin/Configuration/Service/ConfigWindow with identity, command, startup exclusivity and setting-name adaptation.",
+  "StageTime": "2026-10-29T03:23:12.460185+08:00",
+  "GameLoadConfirmed": false,
+  "GameplayConfirmed": false
+}

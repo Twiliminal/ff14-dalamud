@@ -1,0 +1,430 @@
+{
+  "rules" : [
+    {
+      "description" : "TartarusMac · Naga V2 HyperSpeed 蓝牙 · 068E_00B5",
+      "manipulators" : [
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "product_id" : 181,
+                  "vendor_id" : 1678
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "consumer_key_code" : 233,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "mouse_key" : {
+                "horizontal_wheel" : 0,
+                "vertical_wheel" : 32
+              }
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "product_id" : 181,
+                  "vendor_id" : 1678
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 14,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "pointing_button" : 1
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "product_id" : 181,
+                  "vendor_id" : 1678
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 20,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "set_variable" : {
+                "expression" : "if(tartarus_068e_00b5_4a258d1ee7ec203f_layer_1_toggle > 0, 0, tartarus_068e_00b5_4a258d1ee7ec203f_sequence + 1)",
+                "name" : "tartarus_068e_00b5_4a258d1ee7ec203f_layer_1_toggle"
+              }
+            },
+            {
+              "set_variable" : {
+                "expression" : "tartarus_068e_00b5_4a258d1ee7ec203f_sequence + 1",
+                "name" : "tartarus_068e_00b5_4a258d1ee7ec203f_sequence"
+              }
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "product_id" : 181,
+                  "vendor_id" : 1678
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "key_code" : 21,
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            }
+          },
+          "to" : [
+            {
+              "set_variable" : {
+                "expression" : "tartarus_068e_00b5_4a258d1ee7ec203f_sequence + 1",
+                "name" : "tartarus_068e_00b5_4a258d1ee7ec203f_layer_2_hold_key_code_21"
+              }
+            },
+            {
+              "set_variable" : {
+                "expression" : "tartarus_068e_00b5_4a258d1ee7ec203f_sequence + 1",
+                "name" : "tartarus_068e_00b5_4a258d1ee7ec203f_sequence"
+              }
+            }
+          ],
+          "to_after_key_up" : [
+            {
+              "set_variable" : {
+                "name" : "tartarus_068e_00b5_4a258d1ee7ec203f_layer_2_hold_key_code_21",
+                "value" : 0
+              }
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "product_id" : 181,
+                  "vendor_id" : 1678
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            },
+            "pointing_button" : 2
+          },
+          "to" : [
+            {
+              "key_code" : "vk_none"
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "product_id" : 181,
+                  "vendor_id" : 1678
+                }
+              ],
+              "type" : "device_if"
+            },
+            {
+              "expression" : "(tartarus_068e_00b5_4a258d1ee7ec203f_layer_1_toggle > 0) and (tartarus_068e_00b5_4a258d1ee7ec203f_layer_1_toggle > max(tartarus_068e_00b5_4a258d1ee7ec203f_layer_2_hold_key_code_21, tartarus_068e_00b5_4a258d1ee7ec203f_layer_2_toggle))",
+              "type" : "expression_if"
+            }
+          ],
+          "from" : {
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            },
+            "pointing_button" : 4
+          },
+          "to" : [
+            {
+              "consumer_key_code" : 205
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "product_id" : 181,
+                  "vendor_id" : 1678
+                }
+              ],
+              "type" : "device_if"
+            },
+            {
+              "expression" : "(max(tartarus_068e_00b5_4a258d1ee7ec203f_layer_2_hold_key_code_21, tartarus_068e_00b5_4a258d1ee7ec203f_layer_2_toggle) > 0) and (max(tartarus_068e_00b5_4a258d1ee7ec203f_layer_2_hold_key_code_21, tartarus_068e_00b5_4a258d1ee7ec203f_layer_2_toggle) > tartarus_068e_00b5_4a258d1ee7ec203f_layer_1_toggle)",
+              "type" : "expression_if"
+            }
+          ],
+          "from" : {
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            },
+            "pointing_button" : 4
+          },
+          "to" : [
+            {
+              "key_code" : 7,
+              "modifiers" : [
+                "left_shift",
+                "left_control"
+              ]
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "product_id" : 181,
+                  "vendor_id" : 1678
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            },
+            "pointing_button" : 4
+          },
+          "to" : [
+            {
+              "key_code" : 29
+            }
+          ],
+          "type" : "basic"
+        },
+        {
+          "conditions" : [
+            {
+              "identifiers" : [
+                {
+                  "product_id" : 181,
+                  "vendor_id" : 1678
+                }
+              ],
+              "type" : "device_if"
+            }
+          ],
+          "from" : {
+            "modifiers" : {
+              "optional" : [
+                "any"
+              ]
+            },
+            "pointing_button" : 5
+          },
+          "to" : [
+            {
+              "set_variable" : {
+                "expression" : "if(tartarus_068e_00b5_4a258d1ee7ec203f_layer_2_toggle > 0, 0, tartarus_068e_00b5_4a258d1ee7ec203f_sequence + 1)",
+                "name" : "tartarus_068e_00b5_4a258d1ee7ec203f_layer_2_toggle"
+              }
+            },
+            {
+              "set_variable" : {
+                "expression" : "tartarus_068e_00b5_4a258d1ee7ec203f_sequence + 1",
+                "name" : "tartarus_068e_00b5_4a258d1ee7ec203f_sequence"
+              }
+            }
+          ],
+          "type" : "basic"
+        }
+      ],
+      "tartarus_mac_peripheral" : {
+        "bindings" : [
+          {
+            "input" : {
+              "key" : {
+                "_0" : "r"
+              }
+            },
+            "layer" : "base",
+            "output" : {
+              "holdLayer" : {
+                "_0" : "战术"
+              }
+            }
+          },
+          {
+            "input" : {
+              "pointingButton" : {
+                "_0" : 5
+              }
+            },
+            "layer" : "base",
+            "output" : {
+              "toggleLayer" : {
+                "_0" : "战术"
+              }
+            }
+          },
+          {
+            "input" : {
+              "key" : {
+                "_0" : "q"
+              }
+            },
+            "layer" : "base",
+            "output" : {
+              "toggleLayer" : {
+                "_0" : "另外"
+              }
+            }
+          },
+          {
+            "input" : {
+              "pointingButton" : {
+                "_0" : 4
+              }
+            },
+            "layer" : "base",
+            "output" : {
+              "key" : {
+                "_0" : "z"
+              }
+            }
+          },
+          {
+            "input" : {
+              "pointingButton" : {
+                "_0" : 4
+              }
+            },
+            "layer" : "战术",
+            "output" : {
+              "chord" : {
+                "_0" : [
+                  "leftShift",
+                  "leftControl",
+                  "d"
+                ]
+              }
+            }
+          },
+          {
+            "input" : {
+              "pointingButton" : {
+                "_0" : 4
+              }
+            },
+            "layer" : "另外",
+            "output" : {
+              "consumer" : {
+                "_0" : 205
+              }
+            }
+          },
+          {
+            "input" : {
+              "consumer" : {
+                "_0" : 233
+              }
+            },
+            "layer" : "base",
+            "output" : {
+              "scroll" : {
+                "horizontal" : 0,
+                "vertical" : 32
+              }
+            }
+          },
+          {
+            "input" : {
+              "key" : {
+                "_0" : "k"
+              }
+            },
+            "layer" : "base",
+            "output" : {
+              "pointingButton" : {
+                "_0" : 1
+              }
+            }
+          },
+          {
+            "input" : {
+              "pointingButton" : {
+                "_0" : 2
+              }
+            },
+            "layer" : "base",
+            "output" : {
+              "disabled" : {
+
+              }
+            }
+          }
+        ],
+        "version" : 1
+      }
+    }
+  ],
+  "title" : "TartarusMac · Naga V2 HyperSpeed 蓝牙 · 068E_00B5"
+}

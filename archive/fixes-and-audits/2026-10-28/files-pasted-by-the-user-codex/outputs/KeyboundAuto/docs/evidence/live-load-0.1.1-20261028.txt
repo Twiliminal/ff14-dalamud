@@ -1,0 +1,7 @@
+2026-10-28 22:33:38.574 +08:00 [INF] [LocalPlugin] Unloading KeyboundAuto
+2026-10-28 22:33:38.606 +08:00 [INF] [KeyboundAuto] KeyboundAuto unloaded; pending input cancelled.
+2026-10-28 22:33:39.662 +08:00 [INF] [LocalPlugin] Finished unloading KeyboundAuto
+2026-10-28 22:33:48.539 +08:00 [INF] [LocalPlugin] Loading KeyboundAuto.dll
+2026-10-28 22:33:48.584 +08:00 [INF] [LocalPlugin] Creating plugin instance for KeyboundAuto (async=false)
+2026-10-28 22:33:48.609 +08:00 [INF] [KeyboundAuto] KeyboundAuto 0.1.1 loaded. Automatic input OFF; probe OFF; Enter-submit game protocol remains unverified by the reader.
+2026-10-28 22:33:48.616 +08:00 [INF] [LocalPlugin] Finished loading KeyboundAuto

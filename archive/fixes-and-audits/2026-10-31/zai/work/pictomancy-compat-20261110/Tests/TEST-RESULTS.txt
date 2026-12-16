@@ -1,0 +1,7 @@
+Actual serialized Pictomancy.dll candidate tested through reflection under official .NET 10.0.12 macOS x64 runtime via Rosetta.
+PASS vs exact payload and SharpDX ABI
+PASS gs exact payload and SharpDX ABI
+PASS ps exact payload and SharpDX ABI
+12 assertions passed, including unsupported entry/profile rejection.
+Native original Microsoft compiler compiled all three entries. Native DXMT backend copies created all three shaders and executed an offscreen stroke draw: 684 nonzero red+alpha pixels, MapReadback HRESULT=0.
+No game UI or actual boss fight acceptance test was performed.

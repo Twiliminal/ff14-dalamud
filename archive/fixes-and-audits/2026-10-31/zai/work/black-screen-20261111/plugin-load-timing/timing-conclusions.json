@@ -1,0 +1,54 @@
+{
+  "status": "read_only_timing_audit_complete",
+  "official_dalamud_version": "15.0.3.9-29-g8567fdd55",
+  "official_dalamud_sha256": "c38dd69fdacad747bf195ff0f2c3c1f55bd2119a8452092b6cef096e113bfa6b",
+  "current_launch": {
+    "load_method": "EntryPoint",
+    "DelayInitializeMs": 500
+  },
+  "delay_semantics": {
+    "actual_managed_path": "EntryPoint.RunThread loads configuration then sleeps DelayInitializeMs, before constructing Dalamud/services.",
+    "native_path": "RewrittenEntryPoint creates an unsignaled continuation event and waits for it; BlockingResolved in Dalamud ctor signals it.",
+    "game_original_entrypoint_runs_during_this_delay": false,
+    "increasing_this_delay_proves_post_render_plugin_deferral": false
+  },
+  "manifest_observation": {
+    "enabled_plugins": 17,
+    "all_load_sync": false,
+    "all_load_required_state": 0,
+    "all_load_priority": 0,
+    "state_values": {
+      "0": "DrawAvailable / InterfaceManagerWithScene",
+      "1": "FrameworkTick",
+      "2": "Anytime"
+    },
+    "detail_file": "enabled-manifest-flags.json"
+  },
+  "sync_semantics": {
+    "plugin_manager": "LoadSync=true/state0 plugins are sequentially awaited by LoadPluginsSync via Framework.RunOnTick; false/state0 plugins use Task.WhenAll(Task.Run(...)) after scene ready.",
+    "legacy_plugin_wrapper": "LocalPlugin.CreatePluginInstance calls framework.RunOnFrameworkThread(Create) only when LoadSync and state0/1.",
+    "actual_constructor": "ServiceContainer.CreateAsync always dispatches ctor.Invoke with Task.Factory.StartNew(LongRunning,TaskScheduler.Default), official source matches actual DLL.",
+    "load_sync_serializes_constructors": true,
+    "load_sync_guarantees_constructor_on_framework_owner": false,
+    "load_sync_guarantees_same_context_as_game_draw": false,
+    "non_game_actual_method_probe": "constructor-thread-probe.json"
+  },
+  "render_context_evidence": {
+    "framework": "ThreadBoundTaskScheduler runs in Framework.Update hook.",
+    "draw": "InterfaceManager DxgiSwapChainPresentDetour calls RenderDalamudDraw; RunBeforeImGuiRender queued actions execute there before backend.Render.",
+    "framework_and_present_same_thread_not_proven": true
+  },
+  "conservative_options": [
+    "Do not lengthen DelayInitializeMs as a claimed post-game-start deferral.",
+    "Keep state0; larger LoadRequiredState values load earlier, not later.",
+    "Setting only native graphics plugins LoadSync=true can remove their mutual startup concurrency but is not an owner-thread fix.",
+    "For code that touches the game immediate graphics context during ctor, evaluate a targeted render-queue initialization inside that library/plugin; do not globally change all IoC constructor scheduling."
+  ],
+  "primary_source_links": {
+    "delay": "https://github.com/goatcorp/Dalamud/blob/8567fdd550ce55756f048877168997f8ac0ad9d2/Dalamud/EntryPoint.cs",
+    "continuation": "https://github.com/goatcorp/Dalamud/blob/8567fdd550ce55756f048877168997f8ac0ad9d2/Dalamud.Boot/rewrite_entrypoint.cpp",
+    "kickoff": "https://github.com/goatcorp/Dalamud/blob/8567fdd550ce55756f048877168997f8ac0ad9d2/Dalamud/Dalamud.cs",
+    "constructor": "https://github.com/goatcorp/Dalamud/blob/8567fdd550ce55756f048877168997f8ac0ad9d2/Dalamud/IoC/Internal/ServiceContainer.cs"
+  },
+  "live_configuration_or_game_modified": false
+}

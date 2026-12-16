@@ -1,0 +1,27 @@
+{
+  "mode": "read-only plan",
+  "current_config_sha256": "940fb09bd5774c3d50dd03046f3d7eeabfe6b1daeaac9a27b2c0860ec6317924",
+  "proposed_config_sha256": "4e224f4b7d9a4c87bce4f3280d14ab737c3abeffe298ac0b8fa6e99e0dcc56e8",
+  "only_changed_top_level_values": [
+    "OpCodes",
+    "OpCodesBackup"
+  ],
+  "other_config_text_and_all_job_settings_byte_identical": true,
+  "game_version": "2026.11.03.0000.0000",
+  "retail_version": "7.58",
+  "opcode_cache_regions": [
+    "CN"
+  ],
+  "server_opcodes": 170,
+  "client_opcodes": 12,
+  "all_packet_names_and_opcode_values_unique_per_table": true,
+  "new_game_exact_exe_sha256_required": "52042b60631cf2c48851b3aaee36e9ec4fedd6d7f2c68f0e9a8c3befb0af9f98",
+  "installed_wrath_sha256_required": "2ddda11b3f4e73db22fbd065fc26663b50d48d58106645b5b9944a904e923b0f",
+  "pinned_opcodes_sha256": "4a74c942b36670ca0bcc9e5c8cceead6384a1e6f4a713e9e5081f9fd8f76b271",
+  "pinned_versions_sha256": "bfd1d7193782a85c3239ae46d9b901b1fb6adb306c10d6b3d1d54b10189d7e90",
+  "current_game_version": "2026.10.06.0000.0000",
+  "current_retail_version": "7.57",
+  "dlls_replaced": false,
+  "private_backup_parent": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/private-plugin-backups",
+  "live_written": false
+}

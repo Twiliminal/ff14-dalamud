@@ -1,0 +1,39 @@
+{
+  "apiVersion": "openjoystickdriver/v1alpha3",
+  "commandLineTool": {
+    "path": "/usr/local/bin/ojd",
+    "state": "Missing"
+  },
+  "controllers": [
+    {
+      "connection": "USB",
+      "id": "E-EJMmxgH5g19m7Mhx",
+      "name": "Razer Tartarus V2 Pro",
+      "paused": false,
+      "productID": 747,
+      "vendorID": 5426
+    }
+  ],
+  "kind": "SystemStatus",
+  "passThroughDevices": [],
+  "permissions": {
+    "inputInject": "Granted",
+    "inputRead": "Granted"
+  },
+  "service": {
+    "state": "Running",
+    "version": "0.6.0-alpha.3"
+  },
+  "skippedRecords": [],
+  "skippedVirtualDevices": [],
+  "transportExtension": {
+    "bundle": "Present",
+    "registration": "Absent"
+  },
+  "unboundDevices": [],
+  "virtualDevice": {
+    "enabled": true,
+    "published": ["E-EJMmxgH5g19m7Mhx"],
+    "status": "automatic, targets: GameControllerCompatible, publication: controller=LogicalControllerID(VID:0x1532 PID:0x02EB serial=present loc=1245184 if=0), session=0, publication=0, target=GameControllerCompatible, last-attempted=none, last-completed=none, status=on (devices=1), recovery=idle"
+  }
+}

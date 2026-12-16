@@ -1,0 +1,351 @@
+{
+  "Description": "Real-derived display-only fixture. Never a game profile or native-input acceptance test.",
+  "Sanitization": "Only KTGEWord NodeId20 word text, KTGInput root/7/16 display text, ASCII numeric KTGHudScore text and necessary snapshot metadata are retained. All callback values, player names, chat, unrelated Addons and records are omitted. Source hashes refer to the complete originals.",
+  "Cases": [
+    {
+      "SourceFile": "keybound-20261028-150139-363.json",
+      "SourceSha256": "ed0dd92e60972497f9e4668b0658e1fa4c2273ed6216b6f814568556f67b2e0e",
+      "ReplayAt": "2026-10-28T15:01:39.359809+00:00",
+      "Runtime": {
+        "GameVersion": "2026.10.06.0000.0000",
+        "Region": "CN",
+        "ClientLanguage": "ChineseSimplified",
+        "DalamudVersion": "15.0.3.8",
+        "DalamudMvid": "71736142-f95d-4d41-b351-44f4e6825baf",
+        "ClientStructsVersion": "7.57.0.9472",
+        "ClientStructsMvid": "6bd8c837-cd1b-4d84-929a-32831bfa40dc"
+      },
+      "ExpectedCandidateTexts": [
+        "消灭",
+        "再结合",
+        "西斯妮",
+        "可琳",
+        "第柒区"
+      ],
+      "ExpectedInputDisplay": "",
+      "Addons": [
+        {
+          "Addon": "KTGHudScore",
+          "AddonId": 133,
+          "Generation": 270,
+          "Visible": true,
+          "ObservedAt": "2026-10-28T15:01:39.326194+00:00",
+          "Truncated": false,
+          "Error": "",
+          "SourceEvent": "PostRefresh",
+          "Texts": [
+            {
+              "Path": "root/2/3",
+              "NodeId": 3,
+              "Visible": true,
+              "Text": "0",
+              "RawHex": "30",
+              "PlainText": true
+            },
+            {
+              "Path": "root/2/5",
+              "NodeId": 5,
+              "Visible": true,
+              "Text": "0",
+              "RawHex": "30",
+              "PlainText": true
+            }
+          ],
+          "Values": []
+        },
+        {
+          "Addon": "KTGEWord",
+          "AddonId": 126,
+          "Generation": 264,
+          "Visible": true,
+          "ObservedAt": "2026-10-28T15:01:39.283223+00:00",
+          "Truncated": false,
+          "Error": "",
+          "SourceEvent": "PostRequestedUpdate",
+          "Texts": [
+            {
+              "Path": "root/2/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "消灭",
+              "RawHex": "E6B688E781AD",
+              "PlainText": true
+            },
+            {
+              "Path": "root/20001/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "再结合",
+              "RawHex": "E5868DE7BB93E59088",
+              "PlainText": true
+            },
+            {
+              "Path": "root/20002/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "西斯妮",
+              "RawHex": "E8A5BFE696AFE5A6AE",
+              "PlainText": true
+            },
+            {
+              "Path": "root/20003/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "可琳",
+              "RawHex": "E58FAFE790B3",
+              "PlainText": true
+            },
+            {
+              "Path": "root/20004/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "第柒区",
+              "RawHex": "E7ACACE69F92E58CBA",
+              "PlainText": true
+            }
+          ],
+          "Values": []
+        },
+        {
+          "Addon": "KTGInput",
+          "AddonId": 129,
+          "Generation": 269,
+          "Visible": true,
+          "ObservedAt": "2026-10-28T15:01:39.282691+00:00",
+          "Truncated": false,
+          "Error": "",
+          "SourceEvent": "PostRefresh",
+          "Texts": [
+            {
+              "Path": "root/7/16",
+              "NodeId": 16,
+              "Visible": true,
+              "Text": "",
+              "RawHex": "",
+              "PlainText": true
+            }
+          ],
+          "Values": []
+        }
+      ]
+    },
+    {
+      "SourceFile": "keybound-20261028-150148-298.json",
+      "SourceSha256": "ff21e80746a486b9042711889a064030af2476c0c7811dec7bee064ff43100c5",
+      "ReplayAt": "2026-10-28T15:01:48.298213+00:00",
+      "Runtime": {
+        "GameVersion": "2026.10.06.0000.0000",
+        "Region": "CN",
+        "ClientLanguage": "ChineseSimplified",
+        "DalamudVersion": "15.0.3.8",
+        "DalamudMvid": "71736142-f95d-4d41-b351-44f4e6825baf",
+        "ClientStructsVersion": "7.57.0.9472",
+        "ClientStructsMvid": "6bd8c837-cd1b-4d84-929a-32831bfa40dc"
+      },
+      "ExpectedCandidateTexts": [
+        "艾丝特",
+        "围剿",
+        "可琳",
+        "第柒区"
+      ],
+      "ExpectedInputDisplay": "可琳",
+      "Addons": [
+        {
+          "Addon": "KTGHudScore",
+          "AddonId": 133,
+          "Generation": 270,
+          "Visible": true,
+          "ObservedAt": "2026-10-28T15:01:48.254162+00:00",
+          "Truncated": false,
+          "Error": "",
+          "SourceEvent": "PostRefresh",
+          "Texts": [
+            {
+              "Path": "root/2/3",
+              "NodeId": 3,
+              "Visible": true,
+              "Text": "0",
+              "RawHex": "30",
+              "PlainText": true
+            },
+            {
+              "Path": "root/2/5",
+              "NodeId": 5,
+              "Visible": true,
+              "Text": "0",
+              "RawHex": "30",
+              "PlainText": true
+            }
+          ],
+          "Values": []
+        },
+        {
+          "Addon": "KTGEWord",
+          "AddonId": 126,
+          "Generation": 264,
+          "Visible": true,
+          "ObservedAt": "2026-10-28T15:01:48.201675+00:00",
+          "Truncated": false,
+          "Error": "",
+          "SourceEvent": "PostRequestedUpdate",
+          "Texts": [
+            {
+              "Path": "root/2/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "艾丝特",
+              "RawHex": "E889BEE4B89DE789B9",
+              "PlainText": true
+            },
+            {
+              "Path": "root/20001/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "围剿",
+              "RawHex": "E59BB4E589BF",
+              "PlainText": true
+            },
+            {
+              "Path": "root/20003/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "可琳",
+              "RawHex": "E58FAFE790B3",
+              "PlainText": true
+            },
+            {
+              "Path": "root/20004/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "第柒区",
+              "RawHex": "E7ACACE69F92E58CBA",
+              "PlainText": true
+            }
+          ],
+          "Values": []
+        },
+        {
+          "Addon": "KTGInput",
+          "AddonId": 129,
+          "Generation": 269,
+          "Visible": true,
+          "ObservedAt": "2026-10-28T15:01:48.201072+00:00",
+          "Truncated": false,
+          "Error": "",
+          "SourceEvent": "PostRefresh",
+          "Texts": [
+            {
+              "Path": "root/7/16",
+              "NodeId": 16,
+              "Visible": true,
+              "Text": "可琳",
+              "RawHex": "E58FAFE790B3",
+              "PlainText": true
+            }
+          ],
+          "Values": []
+        }
+      ]
+    },
+    {
+      "SourceFile": "keybound-20261028-150154-274.json",
+      "SourceSha256": "c74e3beada2e3c54137b8528e88d3433f640807a430dc659ee461fd3e97b5f7f",
+      "ReplayAt": "2026-10-28T15:01:54.27433+00:00",
+      "Runtime": {
+        "GameVersion": "2026.10.06.0000.0000",
+        "Region": "CN",
+        "ClientLanguage": "ChineseSimplified",
+        "DalamudVersion": "15.0.3.8",
+        "DalamudMvid": "71736142-f95d-4d41-b351-44f4e6825baf",
+        "ClientStructsVersion": "7.57.0.9472",
+        "ClientStructsMvid": "6bd8c837-cd1b-4d84-929a-32831bfa40dc"
+      },
+      "ExpectedCandidateTexts": [
+        "艾丝特",
+        "义族护符"
+      ],
+      "ExpectedInputDisplay": "",
+      "Addons": [
+        {
+          "Addon": "KTGEWord",
+          "AddonId": 126,
+          "Generation": 264,
+          "Visible": true,
+          "ObservedAt": "2026-10-28T15:01:54.266068+00:00",
+          "Truncated": false,
+          "Error": "",
+          "SourceEvent": "PostRequestedUpdate",
+          "Texts": [
+            {
+              "Path": "root/2/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "艾丝特",
+              "RawHex": "E889BEE4B89DE789B9",
+              "PlainText": true
+            },
+            {
+              "Path": "root/20001/20",
+              "NodeId": 20,
+              "Visible": true,
+              "Text": "义族护符",
+              "RawHex": "E4B989E6978FE68AA4E7ACA6",
+              "PlainText": true
+            }
+          ],
+          "Values": []
+        },
+        {
+          "Addon": "KTGInput",
+          "AddonId": 129,
+          "Generation": 269,
+          "Visible": true,
+          "ObservedAt": "2026-10-28T15:01:54.265566+00:00",
+          "Truncated": false,
+          "Error": "",
+          "SourceEvent": "PostRefresh",
+          "Texts": [
+            {
+              "Path": "root/7/16",
+              "NodeId": 16,
+              "Visible": false,
+              "Text": "",
+              "RawHex": "",
+              "PlainText": true
+            }
+          ],
+          "Values": []
+        },
+        {
+          "Addon": "KTGHudScore",
+          "AddonId": 133,
+          "Generation": 270,
+          "Visible": true,
+          "ObservedAt": "2026-10-28T15:01:54.212865+00:00",
+          "Truncated": false,
+          "Error": "",
+          "SourceEvent": "PostRefresh",
+          "Texts": [
+            {
+              "Path": "root/2/3",
+              "NodeId": 3,
+              "Visible": true,
+              "Text": "100",
+              "RawHex": "313030",
+              "PlainText": true
+            },
+            {
+              "Path": "root/2/5",
+              "NodeId": 5,
+              "Visible": true,
+              "Text": "100",
+              "RawHex": "313030",
+              "PlainText": true
+            }
+          ],
+          "Values": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "changed_fields": {
+    "MainConfig.EnableTalkSkip": true,
+    "MainConfig.EnableCutsceneEsc": true,
+    "MainConfig.EnableCutsceneSkipConfirm": true
+  },
+  "control": "Questionable original DontSkipCutscenes option; NpcTalkAuto toggles only control timed clicks",
+  "portable_questionable_dont_skip_default": true,
+  "existing_target_preference_preserved": true,
+  "plugin_binaries_modified": false,
+  "sources_modified": false,
+  "runtime_reload_verified": false,
+  "actual_animation_skip_verified": false,
+  "game_exit_required": false,
+  "next_step": "Uncheck QST DontSkipCutscenes, reload TextAdvance, run main quest and test skippable cutscene",
+  "package_changed_files": [
+    "SHA256SUMS.txt",
+    "payload/configs/TextAdvance/DefaultConfig.json",
+    "先读我.txt",
+    "插件版本与安装清单.json",
+    "给其他Codex的安装提示词.txt",
+    "配置清理记录.json"
+  ],
+  "all_plugin_binaries_unchanged": true,
+  "all_sources_unchanged": true,
+  "all_other_package_payloads_unchanged": true,
+  "textadvance_template_sha256": "26f8b684b3289003e71c1a08554f215eb6396875dc5a4045271021b4570797d9",
+  "checked_at": "2026-11-01T23:23:30.471535+08:00",
+  "archive_sha256": "8248ae656fff92761891627e9a931a7bd92be43de4df3cff3e19a1fb78ad94bd",
+  "archive_bytes": 48087097,
+  "archive_files": 697,
+  "sha256sums_entries": 696,
+  "backup_archive_sha256": "4defcb4e667df1828596fda9df2e076a4259fa8cbcd61b3354e76e46fc216f61"
+}

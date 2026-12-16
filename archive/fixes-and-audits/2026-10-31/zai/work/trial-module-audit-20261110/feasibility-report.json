@@ -1,0 +1,42 @@
+{
+  "read_only_live_plugins": true,
+  "upstream_sources": {
+    "T04Zelenia.cs": "https://raw.githubusercontent.com/awgil/ffxiv_bossmod/master/BossMod.Modules/Dawntrail/Trial/T04Zelenia.cs",
+    "UnavoidableDamage.upstream.txt": "https://raw.githubusercontent.com/awgil/ffxiv_bossmod/master/BossMod/Components/UnavoidableDamage.cs",
+    "StackSpread.upstream.txt": "https://raw.githubusercontent.com/awgil/ffxiv_bossmod/master/BossMod/Components/StackSpread.cs"
+  },
+  "source_sha256": {
+    "RaidwideMultiHit.upstream.cs": "d4ef510c057970df7bf1b767e4d4d0506921709b913d05d0a02497af5284409d",
+    "T04Zelenia.cs": "af98461ad3f116cf9a0abd29581187c43a2df7bd5fe56c3ab98869bd0301987e",
+    "UnavoidableDamage.upstream.txt": "6d2e7247b8593d2371b3609d77494e20a62c0ae922663a1dfc9e65226029549c",
+    "StackSpread.upstream.txt": "4dad13b64dd055ece891341007e181cb700457fcc51b2619b717116ea5e46fd9"
+  },
+  "module_identity": {
+    "class": "BossMod.Dawntrail.Trial.T04Zelenia.T04Zelenia",
+    "GroupType": "CFC",
+    "GroupID": 1030,
+    "NameID": 13861,
+    "BossOID": "0x47C3"
+  },
+  "compile_result": "failed: 3 API compatibility errors after copying official RaidwideMultiHit helper",
+  "compatibility_errors": [
+    "UniformStackSpread constructor has no stackHits named parameter",
+    "GenericStackSpread.Stack has no Hits field",
+    "AIHints.AddPredictedDamage has no 5-parameter overload"
+  ],
+  "loader_evidence": "BossMod.Plugin.GetStorageDir() = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), vbm); ModulePackService.ModuleDir appends modules-dev when IsDev true, scans extra DLLs and calls BossModuleRegistry.Reload.",
+  "live_hashes": {
+    "BossMod.dll": "9e475cae562e80edb6982c9b54f8ab8c90e997a202226b156d5e5f08a9a13b97",
+    "BossMod.Modules.dll": "e2ec0a3ff350d13172e6709beb0ec46d611d848006a839e91cf21709b9ce3a91",
+    "BossMod.Autorotation.dll": "4819776d21a2087d5ccbe338cb384e5297686bcd66b61cbb5e8bf5a08012e8de"
+  },
+  "deployed": false,
+  "limitation": "Current core cannot directly represent newer multi-hit damage-prediction metadata; requires scoped compatibility layer or compatible official earlier source. No guessed IDs or mechanism edits made.",
+  "module_directory_exact": "/Users/twiliminal/.xlcore_cn/wineprefix/drive_c/users/twiliminal/AppData/Roaming/vbm/modules-dev",
+  "runtime_cache_verified": {
+    "Modules_matches_installed": true,
+    "Autorotation_matches_installed_patch": true,
+    "normal_Zelenia_absent": true,
+    "normal_Necron_present": true
+  }
+}

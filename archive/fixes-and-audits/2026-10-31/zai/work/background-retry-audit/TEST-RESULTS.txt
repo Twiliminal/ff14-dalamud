@@ -1,0 +1,20 @@
+NpcTalkAuto Talk-only bounded retry regression
+
+Executed with the local .NET 10 SDK:
+dotnet run --project work/NpcTalkAuto/Tests/Tests.csproj -c Release --no-restore
+
+Result: 72/72 scheduler/configuration/quest-hint/background/retry checks passed.
+
+Existing 64 groups retained. Dialogue-specific old single-shot expectations were updated to the explicit three-attempt contract; default BaseScheduler, list choice and YesNo single-shot protections remain.
+
+8 new groups:
+1. First click may reveal text; second attempt waits the 0.5-second minimum; total budget is three.
+2. User intervals longer than 0.5 seconds govern each retry in ordinary and cinematic modes.
+3. New identity/context resets budget and starts a new full wait.
+4. Low background frame rates dispatch one attempt per observation without replaying a backlog.
+5. Interval edits restart waits without refunding attempts.
+6. Clock reversal and foreground frame stalls restart waits without refunding attempts.
+7. Unsafe observations and explicit reset clear pending attempts before a new safe wait.
+8. List and YesNo schedulers never acquire the Talk retry policy.
+
+No live game action, plugin deployment or user configuration modification was performed by this test agent.

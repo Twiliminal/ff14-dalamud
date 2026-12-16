@@ -1,0 +1,13 @@
+{
+  "status": "committed",
+  "private_receipt": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/private-plugin-backups/20261110_225114_57555/receipt.private.json",
+  "plugins": [
+    "AutoDuty 0.0.0.395",
+    "Questionable 15.756.3.6001",
+    "IINACT 2.10.3.12"
+  ],
+  "config_path_edits": 4,
+  "configuration_and_routes_unchanged": true,
+  "plugin_enable_states_preserved": true,
+  "post_login_loading_verified": false
+}

@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "useEdgeTTS": true,
+  "WriteLogFile": true,
+  "DisablePvp": true,
+  "LogChatMessages": false,
+  "AutoDeleteNetworkLogs": true,
+  "NetworkLogRetentionDays": 30,
+  "GoogleTtsLanguage": "zh-CN",
+  "$type": "IINACT.Configuration, IINACT"
+}

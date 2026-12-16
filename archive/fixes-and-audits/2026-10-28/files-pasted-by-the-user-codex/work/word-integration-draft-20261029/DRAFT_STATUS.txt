@@ -1,0 +1,1 @@
+Preserved development work from the attempt to connect native word input on 2026-10-29. Not built or released. The user then supplied Key King and requested its installation. The outputs/KeyboundAuto source tree has been returned to the previously validated 0.1.2 release for these five files; installed DLLs were not changed. Native RE evidence remains in work/native-ktg-audit/.

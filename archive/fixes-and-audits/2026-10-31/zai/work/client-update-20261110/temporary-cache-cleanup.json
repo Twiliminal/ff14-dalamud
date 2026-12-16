@@ -1,0 +1,48 @@
+{
+  "removed": [
+    {
+      "path": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/pictomancy-compat-20261110/zig-aarch64-macos-0.15.2",
+      "apparent_bytes": 360164449,
+      "kind": "rebuildable tool extraction or isolated test environment",
+      "source_and_validated_outputs_retained": true
+    },
+    {
+      "path": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/pictomancy-compat-20261110/wineprefix",
+      "apparent_bytes": 288257514,
+      "kind": "rebuildable tool extraction or isolated test environment",
+      "source_and_validated_outputs_retained": true
+    },
+    {
+      "path": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/pictomancy-compat-20261110/compiler-tool",
+      "apparent_bytes": 80570083,
+      "kind": "rebuildable tool extraction or isolated test environment",
+      "source_and_validated_outputs_retained": true
+    },
+    {
+      "path": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/pictomancy-compat-20261110/compiler-tool-net8",
+      "apparent_bytes": 74103159,
+      "kind": "rebuildable tool extraction or isolated test environment",
+      "source_and_validated_outputs_retained": true
+    },
+    {
+      "path": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/pictomancy-compat-20261110/Compile/bin",
+      "apparent_bytes": 154673242,
+      "kind": "rebuildable tool extraction or isolated test environment",
+      "source_and_validated_outputs_retained": true
+    },
+    {
+      "path": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/pictomancy-compat-20261110/Compile/obj",
+      "apparent_bytes": 503879,
+      "kind": "rebuildable tool extraction or isolated test environment",
+      "source_and_validated_outputs_retained": true
+    },
+    {
+      "path": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/bossmod-update-20261110/upstream-source",
+      "apparent_bytes": 41948520,
+      "kind": "rebuildable tool extraction or isolated test environment",
+      "source_and_validated_outputs_retained": true
+    }
+  ],
+  "free_before": 2787766272,
+  "free_after": 3581095936
+}

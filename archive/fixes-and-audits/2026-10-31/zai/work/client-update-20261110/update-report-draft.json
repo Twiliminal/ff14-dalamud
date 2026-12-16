@@ -1,0 +1,33 @@
+{
+  "status": "final_launcher_installation_pending",
+  "game": {
+    "root": "/Users/twiliminal/ff14",
+    "version": "2026.11.03.0000.0000",
+    "official_updated_files_verified": 47,
+    "executable_sha256": "52042b60631cf2c48851b3aaee36e9ec4fedd6d7f2c68f0e9a8c3befb0af9f98"
+  },
+  "dalamud": {
+    "files_installed": "15.0.3.9",
+    "supported_game_version": "2026.11.03.0000.0000",
+    "public_channel": "canary",
+    "actual_launcher_selection_pending": true,
+    "exact_version_check_preserved": true,
+    "file_integrity_checks_preserved": true
+  },
+  "plugins_updated": {
+    "AutoDuty": "0.0.0.395",
+    "Questionable": "15.756.3.6001",
+    "IINACT": "2.10.3.12"
+  },
+  "preserved": [
+    "plugin configurations and profiles",
+    "314 AutoDuty routes",
+    "BossMod movement and rendering repairs",
+    "BossMod extra encounter modules",
+    "NpcTalkAuto timing/background features",
+    "Questionable credits crash guard updated for new client",
+    "IINACT CN cast parsing fix reapplied to new release",
+    "Wine/DXMT/network/account configuration"
+  ],
+  "runtime_status": "Existing game launched without Dalamud because old selector failed exact-version check; no new game launch verified."
+}

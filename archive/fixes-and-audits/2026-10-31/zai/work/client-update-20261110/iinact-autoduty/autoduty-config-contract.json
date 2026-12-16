@@ -1,0 +1,21 @@
+{
+  "candidate_version": "0.0.0.395",
+  "deserialization_passed": true,
+  "original_profiles": 1,
+  "roundtrip_profile_count": 1,
+  "original_tokens_missing": [
+    ".crucibleByCID"
+  ],
+  "original_tokens_changed": [],
+  "initialization_passed": true,
+  "existing_profiles_have_unique_nonempty_guids": true,
+  "default_profile_selected": true,
+  "active_profile_config_original_tokens_missing": [],
+  "active_profile_config_original_tokens_changed": [],
+  "scheduled_framework_actions_not_executed": 1,
+  "old_crucible_entries": 0,
+  "logged_out_player_slot_is_test_process_memory": true,
+  "private_values_exported": false,
+  "configuration_files_written": false,
+  "live_services_called": false
+}

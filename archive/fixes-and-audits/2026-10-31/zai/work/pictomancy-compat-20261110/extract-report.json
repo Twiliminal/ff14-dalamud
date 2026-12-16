@@ -1,0 +1,27 @@
+{
+  "dll_sha256": "1cc749feb64ff060296b7823d4f9df56c86722a7bd206daafa28b12966474285",
+  "shader_sha256": "a58f4a5cd2d200b4b9f3235672795bfd8a451dbd9cdc6052cacd79af245dd70d",
+  "compile_calls": [
+    "SharpDX.D3DCompiler.CompilationResult SharpDX.D3DCompiler.ShaderBytecode::Compile(System.String,System.String,System.String,SharpDX.D3DCompiler.ShaderFlags,SharpDX.D3DCompiler.EffectFlags,System.String,SharpDX.D3DCompiler.SecondaryDataFlags,SharpDX.DataStream)",
+    "SharpDX.D3DCompiler.CompilationResult SharpDX.D3DCompiler.ShaderBytecode::Compile(System.String,System.String,System.String,SharpDX.D3DCompiler.ShaderFlags,SharpDX.D3DCompiler.EffectFlags,System.String,SharpDX.D3DCompiler.SecondaryDataFlags,SharpDX.DataStream)",
+    "SharpDX.D3DCompiler.CompilationResult SharpDX.D3DCompiler.ShaderBytecode::Compile(System.String,System.String,System.String,SharpDX.D3DCompiler.ShaderFlags,SharpDX.D3DCompiler.EffectFlags,System.String,SharpDX.D3DCompiler.SecondaryDataFlags,SharpDX.DataStream)"
+  ],
+  "assembly_references": [
+    "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+    "System.Numerics.Vectors, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+    "System.Runtime.InteropServices, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+    "Dalamud, Version=15.0.2.1, Culture=neutral, PublicKeyToken=null",
+    "Dalamud.Bindings.ImGui, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "System.Collections, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+    "System.Drawing.Primitives, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+    "KamiToolKit, Version=1.1.2.0, Culture=neutral, PublicKeyToken=null",
+    "FFXIVClientStructs, Version=7.51.0.8398, Culture=neutral, PublicKeyToken=null",
+    "SharpDX.Direct3D11, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b4dcf0f35e5521f1",
+    "System.Collections.Immutable, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+    "SharpDX.D3DCompiler, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b4dcf0f35e5521f1",
+    "SharpDX.Mathematics, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b4dcf0f35e5521f1",
+    "SharpDX, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b4dcf0f35e5521f1",
+    "SharpDX.DXGI, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b4dcf0f35e5521f1",
+    "System.Linq, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+  ]
+}

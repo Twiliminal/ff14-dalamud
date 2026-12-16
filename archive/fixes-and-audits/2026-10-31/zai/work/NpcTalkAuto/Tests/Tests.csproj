@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Configuration.cs" Link="Configuration.cs" />
+    <Compile Include="../Core/AdvanceScheduler.cs" Link="AdvanceScheduler.cs" />
+    <Compile Include="../Core/DialogueAdvanceScheduler.cs" Link="DialogueAdvanceScheduler.cs" />
+    <Compile Include="../Core/ChoiceScheduler.cs" Link="ChoiceScheduler.cs" />
+    <Compile Include="../Core/ConfirmationScheduler.cs" Link="ConfirmationScheduler.cs" />
+    <Compile Include="../Core/QuestDialogueHints.cs" Link="QuestDialogueHints.cs" />
+    <Compile Include="../Core/SettingsEditingGate.cs" Link="SettingsEditingGate.cs" />
+  </ItemGroup>
+</Project>

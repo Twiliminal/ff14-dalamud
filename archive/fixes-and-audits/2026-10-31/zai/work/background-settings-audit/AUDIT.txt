@@ -1,0 +1,21 @@
+Read-only background-window settings audit
+
+Actual configuration
+- /Users/twiliminal/Documents/My Games/FINAL FANTASY XIV - A Realm Reborn/FFXIV.cfg: FPSInActive=1 (line30), AlwaysInput=0 (line90, GamePad Settings).
+- /Users/twiliminal/ff14/game/My Games/FINAL FANTASY XIV - A Realm Reborn/FFXIV.cfg also has FPSInActive=1. This second file contains NUL bytes; do not rewrite blindly.
+- AlwaysInput is represented in ClientStructs.Client.System.Input.PadDevice.GamePadSettings and is not evidence that all background keyboard/native addon input is disabled.
+
+Plugin issue supported directly by source
+- Plugin.cs Draw clears editingSettings only when Draw is called, and ends with global ImGui.IsAnyItemActive.
+- Framework OnUpdate, ChoiceBlocked, ConfirmationBlocked consume that cached bool without freshness checks.
+- UI hidden/not rendered after losing focus can therefore leave an old true value indefinitely, and IsAnyItemActive includes inputs in other plugin panels.
+- Proposed minimal correction: capture active state only for this panel's own editable numeric field, with a short observation timestamp. In Framework, treat editing as active only while the last Draw observation is recent. Do not call ImGui outside Draw.
+
+Dalamud source evidence
+- UiBuilder.cs OnDraw 741 onward has no explicit foreground/focus gate; it can return before invoking plugin Draw for GameUiHidden, cutscene, gpose. DisableCutsceneUiHide alone does not override the other gates.
+- InterfaceManager.cs Display invokes global Draw from rendering; RenderDalamudCheckAndInitialize skips DXGI_PRESENT_TEST, and RenderDalamudDraw is tied to render backend. Thus fewer/no Present calls can stop plugin Draw independently of Framework.Update.
+- FPSInActive is a supported SystemConfigOption, numeric UInt. Value1 indicates inactive-client frame limiting enabled by conventional client setting, but exact runtime background FPS was not measured here.
+
+Runtime limits
+- Latest load seen in log: 0.1.6 at 2026-11-01 15:11:15, interval=3.9999986s. Preserve the user's current interval rather than assuming0.5s.
+- No native background click was executed; no settings/code were changed.

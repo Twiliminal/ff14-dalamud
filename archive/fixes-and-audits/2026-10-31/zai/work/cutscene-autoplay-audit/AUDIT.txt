@@ -1,0 +1,61 @@
+Native cutscene text auto-advance audit (read-only)
+
+Goal: expose the game's native Auto-Advance toggle from NpcTalkAuto, without
+blindly clicking every cutscene Talk line or skipping a whole cutscene.
+
+Primary implementation source:
+https://github.com/anti-matt-er/ZQOLSmartAutoAdvance
+Pinned checkout: fd9f184ff385bb3c2659c96ab04c4cbda8b52165
+Local: SmartAutoAdvance/SmartAutoAdvance/ClientFunctions.cs
+Lines 34-36 declare GetAutoAdvance(Agent*) and ToggleAutoAdvance(Agent*, uint,
+bool); lines 80-105 read live state before toggling; lines 163-171 call native
+toggle with pause=0, toggle=true. The existing plugin uses this path to keep
+the game's own voiced/unvoiced text pacing.
+
+Current actual CN executable:
+/Users/twiliminal/ff14/game/ffxiv_dx11.exe
+The upstream GetAutoAdvance signature has zero matches. DO NOT reuse it.
+The upstream ToggleAutoAdvance signature has exactly one .text match:
+48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 49 10 41 0F B6 F0
+File offset: 0xF63CC0; VA: 0x140F648C0 (audit only; runtime must scan).
+
+Current executable disassembly confirms native semantics:
+ - Agent+0x10 is its UIModuleInterface.
+ - Calls UIModuleInterface vtable slot 8 (GetRaptureAtkModule2).
+ - Calls AtkModuleInterface vtable slot 9, index 0x24 = 36,
+   GetNumberArrayData(36).
+ - NumberArrayData+0x28 is IntArray; reads IntArray[2].
+ - pause argument 0 clears bit1; pause argument 1 sets bit1.
+ - toggle true flips bit0; toggle false preserves bit0.
+ - Calls native NumberArrayData setter for index2 and sets UpdateState=2.
+ - Return value has no useful success semantics; do not treat as a boolean ACK.
+
+Exact host-related public source:
+.../work/upstream/FFXIVClientStructs/FFXIVClientStructs/FFXIV/Component/GUI/
+  AtkArrayData.cs:57     NumberArrayType.Talk = 36
+  AtkStage.cs:65-68      GetNumberArrayData(NumberArrayType) public wrapper
+  AtkModuleInterface.cs:15-16 GetNumberArrayData(int), virtual slot9
+  NumberArrayData.cs:7   IntArray offset0x28
+  NumberArrayData.cs     SetValue APIs (do not need to write directly)
+.../Client/UI/Agent/AgentInterface.cs:14 UIModuleInterface offset0x10
+.../Client/UI/UIModuleInterface.cs:19 GetRaptureAtkModule2 virtual slot8
+
+Suggested implementation:
+ - Read public Talk NumberArrayData and check null, Size>2, IntArray!=null.
+ - currentEnabled = (IntArray[2] & 1) != 0.
+ - Resolve the native toggle via the unique verified signature.
+ - Re-fetch AgentCutscene for each dispatch; never retain game pointers.
+ - Only dispatch while in a cutscene with an actual visible/ready Talk window,
+   after checking choice/confirmation blockers.
+ - Call toggle(agent, 0, true) only when desired != currentEnabled, never
+   unconditionally each frame. Re-read the enabled bit afterwards if possible.
+ - Do not clear pause bit repeatedly when choices are open; native owns that.
+ - Preserve the user's previous native state on exit if using temporary ownership.
+
+Important behavior distinction:
+Native auto-advance follows the game's own voiced/unvoiced pacing. The existing
+0.5-second custom interval can continue to govern ordinary dialogue and menu/
+confirmation automation; claiming both fixed 0.5-second cutscene clicks and
+complete uninterrupted voice playback would be inaccurate.
+
+No live memory, DLL, config, keybinding, or game state was changed by this audit.

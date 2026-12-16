@@ -3,6 +3,16 @@
 格式：日期 · 插件 版本 · 改了什么 · 验证程度。
 tag 与版本对应：`visland-v<版本>`、`autocollect-v<版本>`。
 
+## 2026-12-16 · 归档 Codex 时代工作
+
+- 新增 `archive/codex-era/`：从「魔光键影」(KeyboundAuto，2026-10-28) 起的自研成果，共 1819 个文件、约 13 MB。
+  - 补丁程序：NpcTalkAuto、TextAdvance 扩展、Questionable 崩溃规避、BossMod 移动补丁、RSR 汉化、IINACT 读条修复、Tartarus 探测。
+  - 审计与修复记录：黑屏、原生崩溃、确认框、过场自动播放、后台运行、ACT、QST 任务队列、AD 队列、跳过配置等。
+  - 教程：AutoDuty / RSR / Questionable 操作说明；`portable-configs` 配置模板；整合包说明文本。
+- 新增 `tools/archive-import/import_codex.py`（白名单导入，可重复运行）。
+- 入库范围只含自研代码与文档：第三方源码整份拷贝、反编译产物、二进制、构建目录、账号数据均排除（原因见 `archive/codex-era/README.md`）。
+- 无插件代码改动。
+
 ## 2026-12-16 · 仓库整理
 
 - 把分散在 `~/ff14-dev` 的各子项目合并为单一仓库：`plugins/`（插件源码）、`tools/`（数据与路线工具）、`patches/`（补丁与脚本）。

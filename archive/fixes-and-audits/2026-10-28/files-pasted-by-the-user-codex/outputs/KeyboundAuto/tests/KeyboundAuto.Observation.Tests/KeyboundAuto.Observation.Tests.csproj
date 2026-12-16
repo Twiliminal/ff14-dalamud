@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/KeyboundAuto.Core/KeyboundAuto.Core.csproj" />
+    <Compile Include="../../src/KeyboundAuto/Detection/UiSnapshot.cs" Link="Production/UiSnapshot.cs" />
+    <Compile Include="../../src/KeyboundAuto/Detection/IUiSnapshotSource.cs" Link="Production/IUiSnapshotSource.cs" />
+    <Compile Include="../../src/KeyboundAuto/Diagnostics/RuntimeFingerprint.cs" Link="Production/RuntimeFingerprint.cs" />
+    <Compile Include="../../src/KeyboundAuto/Reading/KeyboundObservationReader.cs" Link="Production/KeyboundObservationReader.cs" />
+    <None Update="real-derived-fixture.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

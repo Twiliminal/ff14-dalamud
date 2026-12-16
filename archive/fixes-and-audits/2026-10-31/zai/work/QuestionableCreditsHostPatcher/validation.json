@@ -1,0 +1,26 @@
+{
+  "negative_checks": [
+    {
+      "case": "temporary_ret_mitigation_not_accepted",
+      "passed": true
+    },
+    {
+      "case": "same_output_cannot_overwrite_original",
+      "passed": true
+    },
+    {
+      "case": "wrong_companion_abi",
+      "passed": true
+    }
+  ],
+  "original_input_preserved": true,
+  "rejected_outputs_not_created": true,
+  "host_without_deps_model_preserved": true,
+  "guard_policy_lifetime_tests": "16 groups / 104 assertions",
+  "actual_native_callback_tests": "8 groups / 540 assertions",
+  "native_buffer_writes_detected": false,
+  "original_credits_callbacks_preserved": true,
+  "runtime_verified": false,
+  "all_guard_tests": "24 groups / 644 assertions",
+  "multi_instance_global_log_rate_limit_tested": true
+}

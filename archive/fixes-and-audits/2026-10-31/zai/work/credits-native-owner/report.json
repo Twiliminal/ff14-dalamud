@@ -1,0 +1,41 @@
+{
+  "source": "Read-only exact installed CN executable static analysis; no international address inference",
+  "image_base": "0x140000000",
+  "fault_va": "0x141137e52",
+  "fault_instruction": "48 8b 47 40 : mov rax,[rdi+0x40]",
+  "fault_original_update_start": "0x141137cc0",
+  "unwind_chain": [
+    "0x141137da2",
+    "0x141137ce9",
+    "0x141137cc0"
+  ],
+  "vtable": "0x142208120",
+  "update_virtual_slot": 43,
+  "load_uld_resource_virtual_slot": 46,
+  "load_uld_resource_function": "0x141137f40",
+  "load_uld_name_lea_instruction": "0x141137f46",
+  "uld_resource_name_pointer": "0x1422004e8",
+  "uld_resource_name": "CreditStaff",
+  "conclusion": "The original game Update which crashed is the CreditStaff staff-credits UI resource implementation.",
+  "limit": "Confirms staff-credit UI ownership, not sole responsibility of a particular plugin. Credits-parent teardown before staff-child update is a plausible unsafe path, requiring mitigation/retest.",
+  "update_control_flow": {
+    "state_field": "uint32 at addon+0x238",
+    "state_0": "Only common base update; no credit initialization in Update",
+    "state_1": "Uld readiness loop, then unguarded singleton+0x40 read (recorded fault 141137E52); eventually sets state2",
+    "state_2": "Immediately unguarded singleton+0x40 virtual call at141137D2F..141137D3D; oncompletion sets state3",
+    "state_3": "Calls141139E20; initial singleton nullcheck makes rowcount0, subsequent14113A0D0 also checksnull; ordinaryscroll/cleanup still needed",
+    "state_4": "Calls14113A0D0, which checks singleton and skips datawork onnull",
+    "init": "Separate vslot49 OnSetup141137F60 calls1411399D0, which assumes singletonnonnull and sets state1. Do not freezeallUpdateorRefresh.",
+    "execution_gate": "Update branches past all state logic unless byte(addon+0x1A1)&1 is nonzero"
+  },
+  "suggested_minimum_known_fault_predicate": "Exact CreditStaff vtable/update fingerprint matches, native Flags1A1 bit0 set, state is1or2, and fresh singleton142A99758 value isNULL -> skip only this Update through addon lifecycle PreventOriginalRequested",
+  "guard_limit": "PreUpdate snapshot cannot prove absence of same-thread callback reentrancy between check and originalcall; gameplay verification still required; avoidpromiseperfectfix.",
+  "per_frame_virtuals": {
+    "Draw": "slot44 = 0x140673710, inherited AtkUnitBase generic Uld/UI drawing, no direct reference to credits singleton142A99758",
+    "OnRefresh": "slot51 = 0x140673910, inherited implementation returns true",
+    "OnRequestedUpdate": "slot52 = 0x141138CF0, reads number-array argument index0x49 and updates CreditStaff field0xE0F; no credits singleton read",
+    "Finalizer": "slot42 = 0x141137BD0; slot42 is not Draw",
+    "OnSetup": "slot49 = 0x141137F60 invokes initialization helper1411399D0; distinct from OnRefresh"
+  },
+  "global_listener_assessment": "A global PreUpdate callback with exact unique slot46 loader fingerprint has the same logical target scope while avoiding unknown addon name aliases; it observes all addons and therefore adds dispatch/read overhead. It must return before reading CreditStaff-specific fields unless loader matches."
+}

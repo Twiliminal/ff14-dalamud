@@ -1,0 +1,15 @@
+{
+  "Author": "Local",
+  "Name": "Tartarus 模拟左摇杆",
+  "InternalName": "TartarusAnalog",
+  "AssemblyVersion": "0.1.0.0",
+  "Description": "把本机 Tartarus 摇杆输入传给角色移动。状态命令 /tartarus。",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0,
+  "Punchline": "用 Tartarus 摇杆控制角色移动",
+  "AcceptsFeedback": true
+}

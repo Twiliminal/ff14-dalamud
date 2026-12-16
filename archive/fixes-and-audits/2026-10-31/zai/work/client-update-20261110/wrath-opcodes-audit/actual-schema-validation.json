@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "assertions": 375,
+  "runtime_architecture": "X64",
+  "loaded_actual_installed_wrath_types": true,
+  "typed_game_version": "2026.11.03.0000.0000",
+  "typed_retail_version": "7.58",
+  "typed_only_region": "CN",
+  "server_opcodes": 170,
+  "client_opcodes": 12,
+  "game_or_plugin_constructor_invoked": false,
+  "private_configuration_loaded": false
+}

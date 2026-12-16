@@ -1,0 +1,4 @@
+2026-10-28 21:12:18.694 +08:00 [INF] [LocalPlugin] Loading KeyboundAuto.dll
+2026-10-28 21:12:18.764 +08:00 [INF] [LocalPlugin] Creating plugin instance for KeyboundAuto (async=false)
+2026-10-28 21:12:18.788 +08:00 [INF] [KeyboundAuto] KeyboundAuto 0.1.0 loaded. Automatic input OFF; probe OFF; no game mapping assumed.
+2026-10-28 21:12:18.795 +08:00 [INF] [LocalPlugin] Finished loading KeyboundAuto

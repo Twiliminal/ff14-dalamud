@@ -1,0 +1,42 @@
+{
+  "result": "second sample completed; no further process reads planned",
+  "samples": {
+    "before": "2026-11-11 01:26:47.964 +0800",
+    "second": "2026-11-11 01:33:05.880 +0800"
+  },
+  "target_pid": 96976,
+  "sample_duration_requested_seconds": 2,
+  "no_dump_locals_or_argument_values_collected": true,
+  "process_or_settings_modified": false,
+  "findings": [
+    {
+      "thread": "dxmt-encode-thr / 15023958",
+      "before": "AGX render encoder/context and blit activity present",
+      "second": "AGX render encoder/context and blit activity remains, with multiple changing call sites",
+      "uniformly_blocked_on_one_lock": false
+    },
+    {
+      "thread": "dxmt-finish-thr / 15023959",
+      "before": "waitUntilCompleted native call chain present in 7 of 200 samples",
+      "second": "same waitUntilCompleted call chain present in 24 of 112 samples",
+      "interpretation": "waiting is real, but these are instruction call sites, not a command-buffer object identity; one in-flight buffer or a global GPU deadlock cannot be established"
+    },
+    {
+      "thread": "Windows game thread / 15023498",
+      "before_common_sleep_leaf_samples": 161,
+      "before_total_samples": 200,
+      "second_common_sleep_leaf_samples": 33,
+      "second_total_samples": 112,
+      "second": "many changing Rosetta/game execution addresses; cursor-position calls remain observable",
+      "stuck_at_one_instruction_address_for_entire_second_sample": false
+    },
+    {
+      "thread": "Cocoa main GUI / 15023496",
+      "second": "CFRunLoop/AppKit event processing; no single lock owner cycle demonstrated",
+      "shared_leaf_warning": "the common unknown native syscall leaf also appears on unrelated waiting threads; matching this address does not establish a shared MTL buffer"
+    }
+  ],
+  "conclusion": "The second sample supports a persistent black presentation/output problem with game and encode work still active. It does not support the stronger claim that every frame thread is now permanently waiting on one buffer/lock. It does not prove visible rendering or healthy interactivity.",
+  "detailed_comparison": "game-second-sample-comparison.json",
+  "raw_second_sample": "game-96976-second.sample.txt"
+}

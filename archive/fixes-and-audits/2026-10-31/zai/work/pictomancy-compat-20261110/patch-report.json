@@ -1,0 +1,22 @@
+{
+  "input_sha256": "1cc749feb64ff060296b7823d4f9df56c86722a7bd206daafa28b12966474285",
+  "output_sha256": "fffc1c9082d65911b35cbaff36c782b8da3ee6f2131a348acb3956ba40c96625",
+  "source_sha256": "a58f4a5cd2d200b4b9f3235672795bfd8a451dbd9cdc6052cacd79af245dd70d",
+  "input_methods": 547,
+  "changed_original_methods": [
+    "System.Void Pictomancy.DXDraw.Stroke::.ctor(Pictomancy.DXDraw.RenderContext,System.Int32)"
+  ],
+  "added_methods": [
+    "SharpDX.D3DCompiler.CompilationResult Pictomancy.DXDraw.Stroke::CompileEmbeddedStroke(System.String,System.String,System.String,SharpDX.D3DCompiler.ShaderFlags,SharpDX.D3DCompiler.EffectFlags,System.String,SharpDX.D3DCompiler.SecondaryDataFlags,SharpDX.DataStream)"
+  ],
+  "shader_hashes": {
+    "vs": "8c997ee3747644e364c697b9ac0626605bb62a425cf2554a2c3fcaf4ca8e460f",
+    "gs": "12e9a2f22437b5f66361abc3b78fc366897e7e80513bc5a85dc168e4dfea5a10",
+    "ps": "16fc824fc096d103c57fe450c9dc8098dbb242ccc8cc86637f9685a4b619bf98"
+  },
+  "existing_metadata_resources_references_preserved": true,
+  "input_symbols": true,
+  "output_symbols": true,
+  "shader_creation_test_passed": true,
+  "gameplay_verified": false
+}

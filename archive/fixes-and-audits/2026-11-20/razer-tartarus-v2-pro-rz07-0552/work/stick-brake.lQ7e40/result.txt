@@ -1,0 +1,7 @@
+normal walking, full push, gradual reduction match baseline 3408 samples
+quick return, diagonals, reverse, push again after center OK 24 directions
+held after abrupt slowdown: layer expires, next sample restores analog
+re-push without waiting [(0, -0.0, 0), (1, 1.0, 0), (2, 0.98, 0), (3, 0.79, 0), (4, -0.0, 1), (5, -0.0, 0), (6, 0.21, 0), (7, -0.0, 0)]
+re-push without waiting [(0, -0.0, 0), (1, 1.0, 0), (2, 0.98, 0), (3, 0.77, 0), (4, -0.0, 1), (5, -0.0, 0), (6, 0.82, 0), (7, 0.95, 0), (8, 1.0, 0), (9, -0.0, 0)]
+122 169 190.3ms -> 38.2ms; saved 152.1ms | 268 294 89.8ms -> 41.5ms; saved 48.3ms | 399 413 47.5ms -> 23.7ms; saved 23.8ms | 488 506 62.4ms -> 48.4ms; saved 14.0ms | 622 637 52.0ms -> 41.7ms; saved 10.4ms | changed samples: 72
+median saved 23.82 ms

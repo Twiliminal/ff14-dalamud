@@ -1,0 +1,20 @@
+{
+  "Version": "0.2.0.0",
+  "MainDllSha256": "8d59551c0df5248a24822734d5a9e99f2697a052d43d715fabf4762314b85e4f",
+  "Mvid": "4d1b7ba4-22e0-40d3-b36e-369b72fa1221",
+  "MacOfflineTests": 460,
+  "WineOfflineAndOwnMemoryTests": 483,
+  "StageTime": "2026-10-29T02:46:34.498588+08:00",
+  "InstalledFiles": {
+    "KeyboundAuto.Core.dll": "585c875a3c09d5415ae4b41ab6ce05e2236f5cfd26f52d97aa2bbbd3eec8584a",
+    "KeyboundAuto.deps.json": "b5d22b4547a64150f5f373ef41411a7743be62b995a330366ccfeb70d25802e2",
+    "KeyboundAuto.json": "503b81ac7e0ee550fa90132d5b5f1f9b93f89b8dfa4ffb288aad0b0d43870ec7",
+    "KeyboundAuto.dll": "8d59551c0df5248a24822734d5a9e99f2697a052d43d715fabf4762314b85e4f"
+  },
+  "Method": "Dependencies first, main DLL last, atomic replacements; original four 0.1.2 files and config backed up.",
+  "InGameLoadConfirmed": false,
+  "NewVersionGameAcceptanceConfirmed": false,
+  "DeveloperLocationRegistered": true,
+  "DeveloperLocationEnabledAtCheck": false,
+  "RequiredActivation": "In /xlsettings Experimental Dev Plugin Locations re-enable the existing KeyboundAuto DLL row, save, then /xlenableplugin KeyboundAuto."
+}

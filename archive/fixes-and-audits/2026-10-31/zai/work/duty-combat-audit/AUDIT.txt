@@ -1,0 +1,15 @@
+只读结论（2026-10-31）
+
+22:03:21.957 AutoDuty 开始处理末日树海万相森国，1次BareMode。
+22:03:21.992 Queueing Support。22:03:25.583 进入territory970；25.650排队完成。
+22:03:33.115 Questionable <Stop/ESC pressed> AutoDutyIpc: Calling AutoDuty.Stop。
+22:03:33.153 主线停止并从Automatic切Manual。没有后续AutoDuty路径/战斗推进日志。
+
+当前AutoDuty Profile1配置：DutyModeEnum Support；RotationPlugin RotationSolverReborn；AutoManageRotationPluginState true；AutoManageBossModAISettings true；三项UsingAlternative* false。默认Profile1，无角色覆盖。
+当前BossMod AI.Enabled=false是持久化空闲状态，不应因此常开。AD EnableRotation会启用RSR Auto并设置BossMod AutoDuty Passive预设。
+副本970已有三份路径（Other60步、Tank61步、通用13步），不缺路径。
+
+本机反编译准确命令：/ad start -> Run(Svc.ClientState.TerritoryType,1)，即启动当前已在的副本；/ad resume只在Stage.Paused时生效，对Stop无效。/ad stop执行Stage.Stopped。
+Qst General.UseEscToCancelQuesting当前true；可在通用/界面的“使用ESC取消任务/移动”关闭，避免用ESC关窗口或过场操作时误停主线及AD。
+
+证据：work/autoduty-tutorial/auto-core.cs 约630行命令注册；EnableRotation约2300-2470行；本机pluginConfigs/AutoDuty/AutoDutyConfigV2.json、BossMod.json、Questionable.json、近期dalamud.log。未修改现场。

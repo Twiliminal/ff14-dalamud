@@ -1,0 +1,20 @@
+{
+  "version": 10,
+  "payload": {
+    "BossMod.AI.AIConfig": {
+      "Enabled": false
+    },
+    "BossMod.ZoneModuleConfig": {
+      "EnableQuestBattles": false
+    },
+    "BossMod.BossModuleConfig": {
+      "AllowAutomaticActions": true,
+      "AllowAutomaticInteract": true
+    },
+    "BossMod.Autorotation.AutorotationConfig": {
+      "ClearPresetOnCombatEnd": false,
+      "ClearForceDisableOnCombatEnd": true
+    }
+  },
+  "AssemblyVersion": "7.5.7.5"
+}

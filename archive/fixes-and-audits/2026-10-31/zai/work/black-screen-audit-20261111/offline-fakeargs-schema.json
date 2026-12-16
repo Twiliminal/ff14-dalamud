@@ -1,0 +1,75 @@
+{
+  "status": "draft_only_requires_isolation_review_not_started",
+  "source": "Actual CN 15.0.3.9 Dalamud.Injector.dll Program.ExtractAndInitializeStartInfoFromArguments / ProcessLaunchCommand / AdjustStartInfo",
+  "path_encoding": "Wine command points to the isolated Unix Injector.exe path; injector arguments use explicit Wine Windows paths inside the test root",
+  "launcher_binary": "<ISOLATED_WINE_BIN>/wine64",
+  "argument_vector": [
+    "<ISOLATED_UNIX_HOOKS>/Dalamud.Injector.exe",
+    "launch",
+    "--fake-arguments",
+    "--mode=entrypoint",
+    "--game=<WIN_TEST_GAME>/ffxiv_dx11.exe",
+    "--dalamud-working-directory=<WIN_TEST_HOOKS>",
+    "--dalamud-configuration-path=<WIN_TEST_DATA>/dalamudConfig.json",
+    "--dalamud-plugin-directory=<WIN_TEST_DATA>/installedPlugins",
+    "--dalamud-asset-directory=<WIN_TEST_DATA>/dalamudAssets/117",
+    "--dalamud-temp-directory=<WIN_TEST_TEMP>",
+    "--dalamud-client-language=4",
+    "--dalamud-platform=macOS",
+    "--dalamud-delay-initialize=500",
+    "--launcher-directory=<WIN_TEST_DATA>",
+    "--logpath=<WIN_TEST_LOGS>",
+    "--logname=<CASE_LABEL>"
+  ],
+  "case_switches": {
+    "framework_only": "--no-plugin",
+    "all_plugins": "omit --no-plugin; use a fresh isolated config with all intended plugins wanted"
+  },
+  "optional_switches": {
+    "--no-fix-acl": "Avoid injector ACL fixup, only if needed for isolation; actual files are already private test copies",
+    "--no-wait": "Returns PID before waiting for game-window readiness; default true can instead be bounded by the external harness"
+  },
+  "environment_required": {
+    "WINEPREFIX": "<UNIX_TEST_PREFIX>",
+    "DALAMUD_RUNTIME": "<WIN_TEST_RUNTIME>",
+    "DOTNET_ROOT": "<WIN_TEST_RUNTIME>",
+    "TMPDIR": "<UNIX_TEST_TEMP>",
+    "TEMP": "<WIN_TEST_TEMP>",
+    "TMP": "<WIN_TEST_TEMP>",
+    "HOME": "inherit unchanged"
+  },
+  "environment_wine_settings": "Reuse the already-recorded non-credential Wine/DXMT settings; do not read launcher.ini/auth state for this diagnostic",
+  "start_info_generation": {
+    "GameVersion": "Injector reads only the isolated game/ffxivgame.ver via AdjustStartInfo",
+    "TroubleshootingPackData": "Do not supply --dalamud-tspack-b64; injector generates its fixed empty-data JSON default",
+    "NoLoadPlugins": "Only the explicit --no-plugin case switch",
+    "UserPath": "Prefer a prefix Documents mapping wholly inside the test root; any optional UserPath game argument must contain only an isolated path and no account fields"
+  },
+  "forbidden_inputs": [
+    "real QR/OAuth/SNDA/session tokens",
+    "real game command lines or captured auth args",
+    "real troubleshooting pack",
+    "launcher.ini or account databases",
+    "original HOME redirection",
+    "actual server endpoint overrides",
+    "custom fake identity or entitlement parameters"
+  ],
+  "limits": [
+    "Only the injector builtin fake-argument generator is used; it does not create an authenticated account or establish permission to play.",
+    "Builtin fake arguments set lobby/GM hosts to loopback, but that is not a network sandbox; the separately verified macOS policy must enforce no IP networking.",
+    "The Windows --sandbox AppContainer option does not enforce isolation on macOS; it must not be relied upon.",
+    "launch-test only wraps launch, echoes arguments and waits for Enter to force quit; it is not a rendering self-test.",
+    "CN frontend/SDO compatibility and visual reproduction remain unverified; network-dependent plugin failures in a no-IP sandbox may differ from the real login case."
+  ],
+  "required_preconditions": {
+    "macos_seatbelt_policy_review_and_enforcement_probes_passed": true,
+    "test_game_version": "2026.11.03.0000.0000",
+    "test_game_exe_sha256": "52042b60631cf2c48851b3aaee36e9ec4fedd6d7f2c68f0e9a8c3befb0af9f98",
+    "hooks_version": "15.0.3.9",
+    "hooks_official_manifest_md5": "0743B5C4EE0A8BD989014801447CD106",
+    "runtime_version": "10.0.1",
+    "source_game_and_data_directories_read_only_by_policy": true,
+    "all_ip_network_denied_including_loopback": true,
+    "separate_test_prefix_and_no_existing_real_game": true
+  }
+}

@@ -1,0 +1,26 @@
+NpcTalkAuto 0.1.7 continued background issue — read-only audit
+
+Observed live log (2026-11-01, Asia/Shanghai)
+- 16:13:13.401: version 0.1.7 loaded, interval 0.100000024, both groups enabled.
+- 16:13:13.640 and 16:13:14.254: two cutscene Talk dispatches.
+- 16:13:14.308: the cutscene ended and Questionable moved to quest 4288 sequence 2.
+- 16:13:17.742: background=true.
+- While background stayed true, Questionable completed movement/combat, advanced to sequence 3 at 16:13:50, interacted at 16:13:55, and advanced to sequence 255 at 16:13:59.
+- 16:14:26: interaction for quest completion. Progress did not move again until foreground at 16:14:58.833; next quest appeared at 16:15:00.452.
+- Thus the strongest visible stall is plausibly JournalResult/JournalAccept (quest completion/accept), which NpcTalkAuto intentionally treats as blockers. No post-background cutscene dispatch does not itself prove Talk failed: the previous cutscene had already ended. Ordinary Talk dispatches currently have no log entry.
+
+Source facts
+- ClickTalk returns true after dispatching ReceiveEvent MouseDown/MouseClick/MouseUp. It does not read an acknowledgement or prove a new page appeared.
+- AdvanceScheduler consumes an identity permanently after one dispatch until that identity changes or Reset is called. If the first click only reveals typewriter text or the game ignores the event, it cannot retry that line.
+- TextAdvance's WindowInactive checks in the audited main class only govern held temporary modifier buttons. Current TempEnableButton and TempDisableButton are both zero; no general background-off gate was found there.
+- ECommons' known Talk helper uses the same 3/9/4 event sequence as the plugin.
+- AtkEventType.InputReceived is 12, but there is no verified current-client Talk handler argument contract establishing it as a safe replacement. Do not switch to it by guessing.
+- The game's main loop is demonstrably active in the background; global FPS/input changes are not established as the cause.
+
+Small next step
+1. Log active blocker/status transitions and ordinary Talk dispatches with background state.
+2. Track a dispatched Talk identity until next-frame progression (identity changed or popup closed).
+3. If it remains the same and all fresh readiness/context/menu checks pass, a bounded Talk-only retry after a full interval can cover reveal-only/ignored first clicks. Keep YesNo and list decisions one-shot. This is a code defect worth handling, but actual background success remains unverified.
+4. If blocker is JournalResult/JournalAccept, diagnose TextAdvance/QST task-window handlers separately rather than retrying Talk underneath it.
+
+No live file, settings, input, or game action was changed by this audit.

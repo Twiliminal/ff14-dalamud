@@ -1,0 +1,9 @@
+{
+  "expected_dalamud_selected_and_ready": true,
+  "current_session_update_log": [
+    "2026-11-10 23:08:42.527 +08:00 [INF] [DUPDATE] Starting... (forceProxy: false)",
+    "2026-11-10 23:08:45.568 +08:00 [INF] [DUPDATE] Using release version (15.0.3.9)",
+    "2026-11-10 23:08:45.882 +08:00 [INF] [DUPDATE] Now starting for .NET Runtime 10.0.1",
+    "2026-11-10 23:08:48.718 +08:00 [INF] [DUPDATE] All set for 2026.11.03.0000.0000 with 15.0.3.9(10.0.1, 117)"
+  ]
+}

@@ -1,0 +1,728 @@
+{
+  "before": {
+    "thread_count": 112,
+    "threads": [
+      {
+        "thread": "15023496",
+        "sample_count": 200,
+        "name": "DispatchQueue_1: com.apple.main-thread  (serial)",
+        "leaf_sample_weight": 200,
+        "interesting_frames_max_samples": [
+          {
+            "frame": "CFRunLoopRun  (in CoreFoundation) + 40  [0x7ff81bcd394c]",
+            "max_samples": 200
+          },
+          {
+            "frame": "_CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff81bd29385]",
+            "max_samples": 200
+          },
+          {
+            "frame": "__CFRunLoopRun  (in CoreFoundation) + 920  [0x7ff81bc61abb]",
+            "max_samples": 200
+          },
+          {
+            "frame": "__CFRunLoopDoSources0  (in CoreFoundation) + 203  [0x7ff81bc62de5]",
+            "max_samples": 200
+          },
+          {
+            "frame": "__CFRunLoopDoSource0  (in CoreFoundation) + 157  [0x7ff81bc63031]",
+            "max_samples": 200
+          },
+          {
+            "frame": "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__  (in CoreFoundation) + 17  [0x7ff81bc6308e]",
+            "max_samples": 200
+          },
+          {
+            "frame": "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]  (in AppKit) + 67  [0x7ff8206ef859]",
+            "max_samples": 198
+          },
+          {
+            "frame": "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]  (in AppKit) + 1265  [0x7ff8206efd83]",
+            "max_samples": 198
+          },
+          {
+            "frame": "__CFRunLoopRun  (in CoreFoundation) + 1358  [0x7ff81bc61c71]",
+            "max_samples": 197
+          },
+          {
+            "frame": "__CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff81bc631ca]",
+            "max_samples": 197
+          },
+          {
+            "frame": "mach_msg  (in libsystem_kernel.dylib) + 19  [0x7ff81bb63e56]",
+            "max_samples": 197
+          },
+          {
+            "frame": "mach_msg_overwrite  (in libsystem_kernel.dylib) + 586  [0x7ff81bb6ab66]",
+            "max_samples": 197
+          },
+          {
+            "frame": "mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x7ff81bb71f57]",
+            "max_samples": 197
+          },
+          {
+            "frame": "__OnMainThread_block_invoke  (in winemac.so) + 16  [0x20f577f60]",
+            "max_samples": 1
+          },
+          {
+            "frame": "__macdrv_get_cursor_position_block_invoke  (in winemac.so) + 38  [0x20f572906]",
+            "max_samples": 1
+          },
+          {
+            "frame": "+[NSEvent mouseLocation]  (in AppKit) + 43  [0x7ff81fa73bb6]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[NSApplication(NSEventRouting) sendEvent:]  (in AppKit) + 86  [0x7ff8206ed83a]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[NSApplication(NSEventRouting) sendEvent:]  (in AppKit) + 382  [0x7ff8206ed962]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[NSWindow(NSEventRouting) sendEvent:]  (in AppKit) + 418  [0x7ff81fb95bef]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[NSWindow(NSEventRouting) _reallySendEvent:isDelayedEvent:]  (in AppKit) + 571  [0x7ff81fb96052]",
+            "max_samples": 1
+          }
+        ],
+        "top_leaf_frames": [
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a42b80]",
+            "samples": 197
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8c4107674]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a4af34]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8af3a87e8]",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "thread": "15023498",
+        "sample_count": 200,
+        "name": "",
+        "leaf_sample_weight": 200,
+        "interesting_frames_max_samples": [
+          {
+            "frame": "msync_set_event  (in ntdll.so) + 117  [0x2086a8835]",
+            "max_samples": 6
+          },
+          {
+            "frame": "NtWaitForAlertByThreadId  (in ntdll.so) + 441  [0x2086d7d69]",
+            "max_samples": 1
+          },
+          {
+            "frame": "os_sync_wait_on_address_with_timeout  (in libsystem_platform.dylib) + 129  [0x7ff81bbb3e69]",
+            "max_samples": 1
+          },
+          {
+            "frame": "macdrv_GetCursorPos  (in winemac.so) + 23  [0x20f5963f7]",
+            "max_samples": 1
+          },
+          {
+            "frame": "macdrv_get_cursor_position  (in winemac.so) + 63  [0x20f5728cf]",
+            "max_samples": 1
+          },
+          {
+            "frame": "OnMainThread  (in winemac.so) + 367  [0x20f577eef]",
+            "max_samples": 1
+          },
+          {
+            "frame": "OnMainThread  (in winemac.so) + 234  [0x20f577e6a]",
+            "max_samples": 1
+          },
+          {
+            "frame": "OnMainThreadAsync  (in winemac.so) + 56  [0x20f571f08]",
+            "max_samples": 1
+          },
+          {
+            "frame": "CFRunLoopWakeUp  (in CoreFoundation) + 249  [0x7ff81bc483b7]",
+            "max_samples": 1
+          },
+          {
+            "frame": "mach_msg  (in libsystem_kernel.dylib) + 19  [0x7ff81bb63e56]",
+            "max_samples": 1
+          },
+          {
+            "frame": "mach_msg_overwrite  (in libsystem_kernel.dylib) + 586  [0x7ff81bb6ab66]",
+            "max_samples": 1
+          },
+          {
+            "frame": "mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x7ff81bb71f57]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLBuffer_updateContents  (in winemetal.so) + 63  [0x2127a76ef]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_WMTQueryDisplaySettingForLayer  (in winemetal.so) + 155  [0x2127a749b]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_WMTQueryDisplaySettingForLayer  (in winemetal.so) + 124  [0x2127a747c]",
+            "max_samples": 1
+          }
+        ],
+        "top_leaf_frames": [
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a42b80]",
+            "samples": 161
+          },
+          {
+            "frame": "???  (in Rosetta JIT)  [0x200018118]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in Rosetta JIT)  [0x2044ccbe0]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in Rosetta JIT)  [0x2044fc670]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in Rosetta JIT)  [0x204500cf0]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in Rosetta JIT)  [0x20450a4c0]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in Rosetta JIT)  [0x20450e920]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in Rosetta JIT)  [0x2044e0900]",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "thread": "15023958",
+        "sample_count": 200,
+        "name": "dxmt-encode-thr",
+        "leaf_sample_weight": 200,
+        "interesting_frames_max_samples": [
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 1441  [0x2127a3b61]",
+            "max_samples": 6
+          },
+          {
+            "frame": "-[AGXG16XFamilyCommandBuffer renderCommandEncoderWithDescriptor:]  (in AGXMetalG16X) + 168  [0x21e941738]",
+            "max_samples": 5
+          },
+          {
+            "frame": "-[AGXG16XFamilyRenderContext initWithCommandBuffer:descriptor:subEncoderIndex:framebuffer:]  (in AGXMetalG16X) + 507  [0x21eea7f7b]",
+            "max_samples": 5
+          },
+          {
+            "frame": "-[AGXG16XFamilyRenderContext initWithCommandBuffer:descriptor:subEncoderIndex:framebuffer:]  (in AGXMetalG16X) + 8348  [0x21eea9e1c]",
+            "max_samples": 2
+          },
+          {
+            "frame": "-[AGXG16XFamilyCommandBuffer renderCommandEncoderWithDescriptor:]  (in AGXMetalG16X) + 76  [0x21e9416dc]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[AGXG16XFamilyRenderContext deferredEndEncoding:]  (in AGXMetalG16X) + 827  [0x21eeaad2b]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 369  [0x2127a3731]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 703  [0x2127a387f]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLCommandBuffer_blitCommandEncoder  (in winemetal.so) + 25  [0x2127a3579]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[AGXG16XFamilyCommandBuffer blitCommandEncoderCommon:]  (in AGXMetalG16X) + 449  [0x21e9412e1]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[AGXG16XFamilyBlitContext initWithCommandBuffer:descriptor:]  (in AGXMetalG16X) + 585  [0x21e8fb879]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLRenderCommandEncoder_encodeCommands  (in winemetal.so) + 1407  [0x2127a51af]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[AGXG16XFamilyRenderContext drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:]  (in AGXMetalG16X) + 380  [0x21eeb001c]",
+            "max_samples": 1
+          },
+          {
+            "frame": "AGX::RenderContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::CommandEncoding>::encodeAndEmitRenderState(AGX::HAL200::VertexProgramVariant const*, AGX::HAL200::FragmentProgramVariant const*, AGX::HAL200::FixedLayoutUserArgumentTable*, AGX::HAL200::FixedLayoutUserArgumentTable*, AGX::RenderDirtyBits<AGX::HAL200::Classes>&, bool)  (in AGXMetalG16X) + 8114  [0x21eec9aa2]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[AGXG16XFamilyRenderContext initWithCommandBuffer:descriptor:subEncoderIndex:framebuffer:]  (in AGXMetalG16X) + 197  [0x21eea7e45]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[IOGPUMetalCommandEncoder initWithCommandBuffer:]  (in IOGPU) + 67  [0x7ff91fe14e83]",
+            "max_samples": 1
+          },
+          {
+            "frame": "AGX::RenderContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::CommandEncoding>::beginRenderPass()  (in AGXMetalG16X) + 2819  [0x21eec26e3]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 1454  [0x2127a3b6e]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[MTLRenderPassDescriptorInternal dealloc]  (in Metal) + 28  [0x7ff8285c8376]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[MTLRenderPassColorAttachmentDescriptorArrayInternal dealloc]  (in Metal) + 36  [0x7ff8285c83dc]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[MTLRenderPassColorAttachmentDescriptorInternal dealloc]  (in Metal) + 65  [0x7ff8285c845d]",
+            "max_samples": 1
+          },
+          {
+            "frame": "AGX::RenderContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::CommandEncoding>::beginRenderPass()  (in AGXMetalG16X) + 158  [0x21eec1c7e]",
+            "max_samples": 1
+          },
+          {
+            "frame": "AGX::ContextCommon<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::DataBufferAllocator>::newCommand(unsigned long, bool)  (in AGXMetalG16X) + 245  [0x21e982015]",
+            "max_samples": 1
+          },
+          {
+            "frame": "AGX::RenderContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::CommandEncoding>::beginRenderPass()  (in AGXMetalG16X) + 2797  [0x21eec26cd]",
+            "max_samples": 1
+          }
+        ],
+        "top_leaf_frames": [
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a42b80]",
+            "samples": 177
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a80643c8]",
+            "samples": 5
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a4c1b8]",
+            "samples": 2
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x21feac3b4]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in Rosetta Runtime Routines)  [0x2180081ac]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x21fe73f38]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x21f6e5320]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x21ff488b8]",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "thread": "15023959",
+        "sample_count": 200,
+        "name": "dxmt-finish-thr",
+        "leaf_sample_weight": 200,
+        "interesting_frames_max_samples": [
+          {
+            "frame": "_MTLCommandBuffer_waitUntilCompleted  (in winemetal.so) + 20  [0x2127a2aa4]",
+            "max_samples": 7
+          },
+          {
+            "frame": "-[_MTLCommandBuffer waitUntilCompleted]  (in Metal) + 67  [0x7ff8285cd200]",
+            "max_samples": 7
+          }
+        ],
+        "top_leaf_frames": [
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a42b80]",
+            "samples": 200
+          }
+        ]
+      }
+    ]
+  },
+  "now": {
+    "thread_count": 102,
+    "threads": [
+      {
+        "thread": "15023496",
+        "sample_count": 112,
+        "name": "DispatchQueue_1: com.apple.main-thread  (serial)",
+        "leaf_sample_weight": 112,
+        "interesting_frames_max_samples": [
+          {
+            "frame": "CFRunLoopRun  (in CoreFoundation) + 40  [0x7ff81bcd394c]",
+            "max_samples": 112
+          },
+          {
+            "frame": "_CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x7ff81bd29385]",
+            "max_samples": 112
+          },
+          {
+            "frame": "__CFRunLoopRun  (in CoreFoundation) + 920  [0x7ff81bc61abb]",
+            "max_samples": 112
+          },
+          {
+            "frame": "__CFRunLoopDoSources0  (in CoreFoundation) + 203  [0x7ff81bc62de5]",
+            "max_samples": 112
+          },
+          {
+            "frame": "__CFRunLoopDoSource0  (in CoreFoundation) + 157  [0x7ff81bc63031]",
+            "max_samples": 112
+          },
+          {
+            "frame": "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__  (in CoreFoundation) + 17  [0x7ff81bc6308e]",
+            "max_samples": 112
+          },
+          {
+            "frame": "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]  (in AppKit) + 67  [0x7ff8206ef859]",
+            "max_samples": 112
+          },
+          {
+            "frame": "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]  (in AppKit) + 1265  [0x7ff8206efd83]",
+            "max_samples": 112
+          },
+          {
+            "frame": "__CFRunLoopRun  (in CoreFoundation) + 1358  [0x7ff81bc61c71]",
+            "max_samples": 108
+          },
+          {
+            "frame": "__CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff81bc631ca]",
+            "max_samples": 108
+          },
+          {
+            "frame": "mach_msg  (in libsystem_kernel.dylib) + 19  [0x7ff81bb63e56]",
+            "max_samples": 108
+          },
+          {
+            "frame": "mach_msg_overwrite  (in libsystem_kernel.dylib) + 586  [0x7ff81bb6ab66]",
+            "max_samples": 108
+          },
+          {
+            "frame": "mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x7ff81bb71f57]",
+            "max_samples": 108
+          },
+          {
+            "frame": "__CFRunLoopRun  (in CoreFoundation) + 1201  [0x7ff81bc61bd4]",
+            "max_samples": 2
+          },
+          {
+            "frame": "__CFRunLoopRun  (in CoreFoundation) + 1127  [0x7ff81bc61b8a]",
+            "max_samples": 1
+          }
+        ],
+        "top_leaf_frames": [
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a42b80]",
+            "samples": 111
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7bc795c]",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "thread": "15023498",
+        "sample_count": 112,
+        "name": "",
+        "leaf_sample_weight": 112,
+        "interesting_frames_max_samples": [
+          {
+            "frame": "msync_set_event  (in ntdll.so) + 117  [0x2086a8835]",
+            "max_samples": 16
+          },
+          {
+            "frame": "NtWaitForMultipleObjects  (in ntdll.so) + 94  [0x2086d567e]",
+            "max_samples": 4
+          },
+          {
+            "frame": "macdrv_GetCursorPos  (in winemac.so) + 23  [0x20f5963f7]",
+            "max_samples": 4
+          },
+          {
+            "frame": "macdrv_get_cursor_position  (in winemac.so) + 63  [0x20f5728cf]",
+            "max_samples": 4
+          },
+          {
+            "frame": "msync_wait_objects  (in ntdll.so) + 2761  [0x2086a9719]",
+            "max_samples": 3
+          },
+          {
+            "frame": "msync_wait_objects  (in ntdll.so) + 2398  [0x2086a95ae]",
+            "max_samples": 2
+          },
+          {
+            "frame": "msync_wait_multiple  (in ntdll.so) + 513  [0x2086a9f91]",
+            "max_samples": 2
+          },
+          {
+            "frame": "OnMainThread  (in winemac.so) + 367  [0x20f577eef]",
+            "max_samples": 2
+          },
+          {
+            "frame": "_WMTQueryDisplaySettingForLayer  (in winemetal.so) + 124  [0x2127a747c]",
+            "max_samples": 2
+          },
+          {
+            "frame": "OnMainThread  (in winemac.so) + 234  [0x20f577e6a]",
+            "max_samples": 1
+          },
+          {
+            "frame": "OnMainThreadAsync  (in winemac.so) + 56  [0x20f571f08]",
+            "max_samples": 1
+          },
+          {
+            "frame": "OnMainThread  (in winemac.so) + 406  [0x20f577f16]",
+            "max_samples": 1
+          },
+          {
+            "frame": "msync_wait_objects  (in ntdll.so) + 151  [0x2086a8ce7]",
+            "max_samples": 1
+          },
+          {
+            "frame": "OnMainThread  (in winemac.so) + 327  [0x20f577ec7]",
+            "max_samples": 1
+          },
+          {
+            "frame": "NtWaitForSingleObject  (in ntdll.so) + 33  [0x2086d4651]",
+            "max_samples": 1
+          },
+          {
+            "frame": "NtWaitForMultipleObjects  (in ntdll.so) + 319  [0x2086d575f]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_WMTQueryDisplaySettingForLayer  (in winemetal.so) + 202  [0x2127a74ca]",
+            "max_samples": 1
+          }
+        ],
+        "top_leaf_frames": [
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a42b80]",
+            "samples": 33
+          },
+          {
+            "frame": "???  (in Rosetta Runtime Routines)  [0x2000131bc]",
+            "samples": 2
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x2087e9124]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x20881097c]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in Rosetta Runtime Routines)  [0x7ff7ffe8392c]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x20cfa80f4]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a84444c4]",
+            "samples": 1
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a8064510]",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "thread": "15023958",
+        "sample_count": 112,
+        "name": "dxmt-encode-thr",
+        "leaf_sample_weight": 112,
+        "interesting_frames_max_samples": [
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 1441  [0x2127a3b61]",
+            "max_samples": 5
+          },
+          {
+            "frame": "-[AGXG16XFamilyCommandBuffer renderCommandEncoderWithDescriptor:]  (in AGXMetalG16X) + 168  [0x21e941738]",
+            "max_samples": 5
+          },
+          {
+            "frame": "-[AGXG16XFamilyRenderContext initWithCommandBuffer:descriptor:subEncoderIndex:framebuffer:]  (in AGXMetalG16X) + 507  [0x21eea7f7b]",
+            "max_samples": 4
+          },
+          {
+            "frame": "-[AGXG16XFamilyRenderContext initWithCommandBuffer:descriptor:subEncoderIndex:framebuffer:]  (in AGXMetalG16X) + 3595  [0x21eea8b8b]",
+            "max_samples": 2
+          },
+          {
+            "frame": "AGX::FramebufferDriverConfig<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses>::FramebufferDriverConfig(MTLRenderPassDescriptorPrivate const*, unsigned int, eAGXLoadStorePatchMode)  (in AGXMetalG16X) + 1209  [0x21ea145c9]",
+            "max_samples": 2
+          },
+          {
+            "frame": "-[AGXG16XFamilyRenderContext initWithCommandBuffer:descriptor:subEncoderIndex:framebuffer:]  (in AGXMetalG16X) + 8348  [0x21eea9e1c]",
+            "max_samples": 2
+          },
+          {
+            "frame": "_MTLCommandEncoder_endEncoding  (in winemetal.so) + 20  [0x2127a3ba4]",
+            "max_samples": 2
+          },
+          {
+            "frame": "AGX::RenderContext<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::CommandEncoding>::beginRenderPass()  (in AGXMetalG16X) + 158  [0x21eec1c7e]",
+            "max_samples": 2
+          },
+          {
+            "frame": "AGX::ContextCommon<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::DataBufferAllocator>::newCommand(unsigned long, bool)  (in AGXMetalG16X) + 156  [0x21e981fbc]",
+            "max_samples": 2
+          },
+          {
+            "frame": "IOGPUMetalCommandBufferStorageBeginSegment  (in IOGPU) + 140  [0x7ff91fe22133]",
+            "max_samples": 2
+          },
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 369  [0x2127a3731]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 499  [0x2127a37b3]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 558  [0x2127a37ee]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 572  [0x2127a37fc]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 1378  [0x2127a3b22]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[AGXG16XFamilyCommandBuffer renderCommandEncoderWithDescriptor:]  (in AGXMetalG16X) + 76  [0x21e9416dc]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLCommandBuffer_renderCommandEncoder  (in winemetal.so) + 1124  [0x2127a3a24]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[MTLRenderPassDescriptorInternal stencilAttachment]  (in Metal) + 32  [0x7ff8285c0d8d]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLRenderCommandEncoder_encodeCommands  (in winemetal.so) + 747  [0x2127a4f1b]",
+            "max_samples": 1
+          },
+          {
+            "frame": "AGX::ContextCommon<AGX::HAL200::Encoders, AGX::HAL200::Classes, AGX::HAL200::ObjClasses, AGX::HAL200::DataBufferAllocator>::useResourceCommon(IOGPUMetalResource*, eAGXAllocationListResourceFlags, eAGXAllocationListResourceFlags)  (in AGXMetalG16X) + 362  [0x21e9818ba]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLRenderCommandEncoder_encodeCommands  (in winemetal.so) + 1236  [0x2127a5104]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[AGXG16XFamilyRenderContext setRenderPipelineState:]  (in AGXMetalG16X) + 41  [0x21eeab099]",
+            "max_samples": 1
+          },
+          {
+            "frame": "_MTLRenderCommandEncoder_encodeCommands  (in winemetal.so) + 1481  [0x2127a51f9]",
+            "max_samples": 1
+          },
+          {
+            "frame": "-[AGXG16XFamilyRenderContext drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:baseVertex:baseInstance:]  (in AGXMetalG16X) + 519  [0x21eeb0b07]",
+            "max_samples": 1
+          }
+        ],
+        "top_leaf_frames": [
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a42b80]",
+            "samples": 68
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a80643c8]",
+            "samples": 5
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a8064474]",
+            "samples": 4
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a4c1b8]",
+            "samples": 3
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a8063d60]",
+            "samples": 3
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a4c210]",
+            "samples": 2
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x21f850324]",
+            "samples": 2
+          },
+          {
+            "frame": "???  (in <unknown binary>)  [0x21fe78bfc]",
+            "samples": 1
+          }
+        ]
+      },
+      {
+        "thread": "15023959",
+        "sample_count": 112,
+        "name": "dxmt-finish-thr",
+        "leaf_sample_weight": 112,
+        "interesting_frames_max_samples": [
+          {
+            "frame": "_MTLCommandBuffer_waitUntilCompleted  (in winemetal.so) + 20  [0x2127a2aa4]",
+            "max_samples": 24
+          },
+          {
+            "frame": "-[_MTLCommandBuffer waitUntilCompleted]  (in Metal) + 67  [0x7ff8285cd200]",
+            "max_samples": 24
+          }
+        ],
+        "top_leaf_frames": [
+          {
+            "frame": "???  (in <unknown binary>)  [0x7ff8a7a42b80]",
+            "samples": 112
+          }
+        ]
+      }
+    ]
+  }
+}

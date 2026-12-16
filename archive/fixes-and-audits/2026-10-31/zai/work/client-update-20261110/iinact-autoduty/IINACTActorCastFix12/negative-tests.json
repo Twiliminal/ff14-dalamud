@@ -1,0 +1,14 @@
+[
+  {
+    "case": "same_input_output",
+    "exit_code": -6,
+    "rejected": true,
+    "unexpected_output_exists": false
+  },
+  {
+    "case": "already_patched_input",
+    "exit_code": -6,
+    "rejected": true,
+    "unexpected_output_exists": false
+  }
+]

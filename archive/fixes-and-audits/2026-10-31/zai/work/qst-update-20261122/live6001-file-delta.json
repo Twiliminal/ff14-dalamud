@@ -1,0 +1,31 @@
+{
+  "original_files": 24,
+  "live_files": 26,
+  "changed": [
+    "Questionable.json",
+    "Questionable.dll"
+  ],
+  "removed": [],
+  "added": [
+    "QuestionableCreditsGuard.deps.json",
+    "QuestionableCreditsGuard.dll"
+  ],
+  "hashes": {
+    "Questionable.dll": {
+      "original": "ab74dbfb463c0332f8fce95747554f66ffe57bf19108f9a7331960dce07e446c",
+      "live": "112d54b5fe0460cc4c41a85f21437c18d0dee0b2898169e42448ae1ed3604f0b"
+    },
+    "Questionable.json": {
+      "original": "4f445405eb8e21c909af49b09cc39fa99e052d2e6201473778723aaf0444cb94",
+      "live": "5909337e8e92d870c248543ec704273a406a38ff510672b3cdeba87e55703a66"
+    },
+    "QuestionableCreditsGuard.deps.json": {
+      "original": null,
+      "live": "945aa4eac5af1fb23176da92ea39f9467f61365434a04e91c53cf76bc5d3c992"
+    },
+    "QuestionableCreditsGuard.dll": {
+      "original": null,
+      "live": "e62aad4adfcecaf38433d58183cedf5345af67129e3edeaea40d452f3fbca534"
+    }
+  }
+}

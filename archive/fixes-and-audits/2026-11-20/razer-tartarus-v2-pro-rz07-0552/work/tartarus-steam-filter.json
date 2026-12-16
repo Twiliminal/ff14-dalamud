@@ -1,0 +1,9 @@
+{
+  "steam_key": "controller_blacklist",
+  "original_value": "",
+  "changed_value": "1532/02eb",
+  "log_inode": 367459,
+  "log_offset": 617762,
+  "original_sha256": "9a7553b86220b40da9b077d23303a05a344dd48ae8c8b7626a957aa8cd3484ac",
+  "changed_sha256": "d5f7a0146c6e90b9f93cce6d69a36e62b85513bf29d4b460c37003e9065107da"
+}

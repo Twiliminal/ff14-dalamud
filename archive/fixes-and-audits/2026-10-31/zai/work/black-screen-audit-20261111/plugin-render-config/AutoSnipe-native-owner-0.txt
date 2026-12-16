@@ -1,0 +1,62 @@
+
+/Users/twiliminal/ff14/game/ffxiv_dx11.exe:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000140001000 <.text>:
+1417a0120: 48 89 5c 24 08              	movq	%rbx, 0x8(%rsp)
+1417a0125: 48 89 6c 24 10              	movq	%rbp, 0x10(%rsp)
+1417a012a: 48 89 74 24 18              	movq	%rsi, 0x18(%rsp)
+1417a012f: 57                          	pushq	%rdi
+1417a0130: 48 83 ec 50                 	subq	$0x50, %rsp
+1417a0134: 48 8b f9                    	movq	%rcx, %rdi
+1417a0137: 48 8d 4c 24 20              	leaq	0x20(%rsp), %rcx
+1417a013c: e8 0f f2 e4 fe              	callq	0x1405ef350 <.text+0x5ee350>
+1417a0141: 48 8b 4c 24 28              	movq	0x28(%rsp), %rcx
+1417a0146: ba 02 00 00 00              	movl	$0x2, %edx
+1417a014b: e8 20 70 15 00              	callq	0x1418f7170 <.text+0x18f6170>
+1417a0150: 48 8d 4c 24 20              	leaq	0x20(%rsp), %rcx
+1417a0155: 48 8b e8                    	movq	%rax, %rbp
+1417a0158: 33 f6                       	xorl	%esi, %esi
+1417a015a: e8 51 bf e4 fe              	callq	0x1405ec0b0 <.text+0x5eb0b0>
+1417a015f: 83 f8 03                    	cmpl	$0x3, %eax
+1417a0162: 7c 10                       	jl	0x1417a0174 <.text+0x179f174>
+1417a0164: 48 8b 4c 24 28              	movq	0x28(%rsp), %rcx
+1417a0169: 8d 56 03                    	leal	0x3(%rsi), %edx
+1417a016c: e8 ff 6f 15 00              	callq	0x1418f7170 <.text+0x18f6170>
+1417a0171: 48 8b f0                    	movq	%rax, %rsi
+1417a0174: 48 8b 7f 08                 	movq	0x8(%rdi), %rdi
+1417a0178: 33 d2                       	xorl	%edx, %edx
+1417a017a: 45 33 c0                    	xorl	%r8d, %r8d
+1417a017d: 8d 4a 10                    	leal	0x10(%rdx), %ecx
+1417a0180: e8 eb f8 8e fe              	callq	0x14008fa70 <.text+0x8ea70>
+1417a0185: 48 8b d8                    	movq	%rax, %rbx
+1417a0188: 48 85 c0                    	testq	%rax, %rax
+1417a018b: 74 28                       	je	0x1417a01b5 <.text+0x179f1b5>
+1417a018d: 80 60 0c fc                 	andb	$-0x4, 0xc(%rax)
+1417a0191: 48 8d 0d 70 80 30 01        	leaq	0x1308070(%rip), %rcx   # 0x142aa8208 <AmdPowerXpressRequestHighPerformance+0x1f6d9c>
+1417a0198: c7 40 08 31 00 00 00        	movl	$0x31, 0x8(%rax)
+1417a019f: 44 8b c6                    	movl	%esi, %r8d
+1417a01a2: 48 8d 05 1f b5 b3 00        	leaq	0xb3b51f(%rip), %rax    # 0x1422db6c8
+1417a01a9: 8b d5                       	movl	%ebp, %edx
+1417a01ab: 48 89 03                    	movq	%rax, (%rbx)
+1417a01ae: e8 0d e5 13 00              	callq	0x1418de6c0 <.text+0x18dd6c0>
+1417a01b3: eb 02                       	jmp	0x1417a01b7 <.text+0x179f1b7>
+1417a01b5: 33 db                       	xorl	%ebx, %ebx
+1417a01b7: 48 8b d3                    	movq	%rbx, %rdx
+1417a01ba: 48 8d 8f 98 00 00 00        	leaq	0x98(%rdi), %rcx
+1417a01c1: e8 ba 61 02 00              	callq	0x1417c6380 <.text+0x17c5380>
+1417a01c6: ba 01 00 00 00              	movl	$0x1, %edx
+1417a01cb: 48 8d 4c 24 20              	leaq	0x20(%rsp), %rcx
+1417a01d0: e8 9b fa e4 fe              	callq	0x1405efc70 <.text+0x5eec70>
+1417a01d5: 48 8d 4c 24 20              	leaq	0x20(%rsp), %rcx
+1417a01da: 8b d8                       	movl	%eax, %ebx
+1417a01dc: e8 9f f1 e4 fe              	callq	0x1405ef380 <.text+0x5ee380>
+1417a01e1: 48 8b 6c 24 68              	movq	0x68(%rsp), %rbp
+1417a01e6: 8b c3                       	movl	%ebx, %eax
+1417a01e8: 48 8b 5c 24 60              	movq	0x60(%rsp), %rbx
+1417a01ed: 48 8b 74 24 70              	movq	0x70(%rsp), %rsi
+1417a01f2: 48 83 c4 50                 	addq	$0x50, %rsp
+1417a01f6: 5f                          	popq	%rdi
+1417a01f7: c3                          	retq
+

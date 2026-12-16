@@ -1,0 +1,86 @@
+{
+  "purpose": "isolated offline test-root configuration only",
+  "copy_tree_target_relative": "settings/pluginConfigs",
+  "existing_live_configuration_written": false,
+  "fresh_runtime_profile_identifiers_generated_by_target": true,
+  "critical_flags": {
+    "Splatoon.RenderEngineKind": 2,
+    "Splatoon.EnabledRenderers": [
+      2
+    ],
+    "Splatoon.DX11EnabledOnMacLinux": false,
+    "Splatoon.UseVfxRendering": false,
+    "Automaton.EnabledTweaks": [
+      "AutoSnipeQuests"
+    ],
+    "Automaton.Commands.DisableRender": false,
+    "PandorasBox.EnabledFeatures": [
+      "ATMSolver"
+    ],
+    "AutoDuty.DisableRenderWhileActive": false,
+    "AutoDuty.ShowMainWindowOnStartup": false,
+    "IINACT.Overlays": []
+  },
+  "excluded_private_or_unneeded_data": [
+    "character bindings/profile GUIDs",
+    "layout/player names and saved personal layouts",
+    "account/session/tokens",
+    "overlay URLs",
+    "TTS caches/logs/replays"
+  ],
+  "scope_limit": "Preserves audited render-critical source switches and sanitized default behavior; not a copy of private user profiles, layouts or automation history.",
+  "files": [
+    {
+      "source": "AutoDuty/AutoDutyConfigV2.json",
+      "sha256": "9be84084b8c9bec427454a467430aacbc948b111b6585e615cb74725a9d6a32d"
+    },
+    {
+      "source": "Automaton/ezAutomaton.yaml",
+      "sha256": "36ef97016494a8124054e24e7c21a0edf2b174fb0e5f8413e34a54982cde1e2d"
+    },
+    {
+      "source": "BossMod.json",
+      "sha256": "3a3f32c5049706f55c4428f134912134920a1cd386f1ce466445495abe89e967"
+    },
+    {
+      "source": "IINACT/RainbowMage.OverlayPlugin.config.json",
+      "sha256": "04403499211fc43a196fe624aeb50691581fe349f738ccc477e1d95cd394dc1e"
+    },
+    {
+      "source": "IINACT.json",
+      "sha256": "523b1b3e0ba83c509c76cdd45c0bae3d0dcb0a0edcffb6b4c9a0a902a0f93a44"
+    },
+    {
+      "source": "Lifestream/DefaultConfig.json",
+      "sha256": "f47255977e059c7eb1dd6e3dc74ee143ffda2e22e1ffe9f71498613720773e4d"
+    },
+    {
+      "source": "NpcTalkAuto.json",
+      "sha256": "51c31075bfb000269ae1268699b0890385941963978dbcb3839f296a9a0377fe"
+    },
+    {
+      "source": "PandorasBox.json",
+      "sha256": "487a726e19b288250d283efb571e78b19982fdd7fdcc50d529291a0a23e68238"
+    },
+    {
+      "source": "Questionable.json",
+      "sha256": "001b2aa16b4593e9dc051011bc3c1c11273a2b21224dbf70b8f14b96f2e8d894"
+    },
+    {
+      "source": "RotationSolver.json",
+      "sha256": "d721c299438d9ff776835158b94f9dccf0ce127f58dafa86f699adfe58ffd198"
+    },
+    {
+      "source": "Splatoon/DefaultConfig.json",
+      "sha256": "bb14ab1a70319122e1888215156057669c22e173020269983fe5e17af76e8c8a"
+    },
+    {
+      "source": "TextAdvance/DefaultConfig.json",
+      "sha256": "26f8b684b3289003e71c1a08554f215eb6396875dc5a4045271021b4570797d9"
+    },
+    {
+      "source": "vnavmesh.json",
+      "sha256": "2f7c62dbeb113c20c3ea393b273678baa0e22df7b8ea7b1939157ff9836b6926"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "mode": "baseline",
+  "counters": {
+    "original_generic_english": 222,
+    "non_generic_native_zh": 222,
+    "format_tokens_preserved": 222,
+    "repeat_cache_stable": 222,
+    "unknown_or_unmapped_enum_fallback": 3
+  }
+}

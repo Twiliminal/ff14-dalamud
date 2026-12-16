@@ -1,0 +1,1399 @@
+{
+  "format_version": 1,
+  "purpose": "sanitized portable configuration and public data snapshot",
+  "config_file_count": 10,
+  "autoduty_route_json_count": 314,
+  "public_questionable_bundle": {
+    "file": "data/Questionable/PathData/bundle.zip",
+    "sha256": "78d60d09b45e5e96361475ea9154ec8e5ca7e7e1a547c60d428aa7ea93af5df7",
+    "crc_verified": true
+  },
+  "excluded_data": [
+    "account and credential stores",
+    "complete source dalamudConfig.json",
+    "Questionable/QuestCompletionLog.json",
+    "vnavmesh/meshcache",
+    "personal character mappings and runtime statistics"
+  ],
+  "cleanup": {
+    "Questionable.json": {
+      "mode": "minimal approved functional template",
+      "omitted": [
+        "role/profile bindings",
+        "personal names",
+        "task and duty filter lists",
+        "window positions",
+        "completion history",
+        "runtime state"
+      ],
+      "reset": [
+        "PluginSetupCompleteVersion=0 to retain target dependency check"
+      ]
+    },
+    "AutoDuty/AutoDutyConfigV2.json": {
+      "removed": [
+        "charByCID",
+        "crucibleByCID",
+        "dutyCountSinceReset",
+        "dutyCountResetDate",
+        "stats",
+        "multibox"
+      ],
+      "cleared": [
+        "profileData[].CIDs"
+      ],
+      "retained": "universal profile, final RotationSolverReborn integration, loop/duty preferences"
+    },
+    "Lifestream/DefaultConfig.json": {
+      "removed": [
+        "ServiceAccounts",
+        "CharaMap",
+        "Favorites",
+        "Hidden",
+        "Renames",
+        "AddressBookFolders",
+        "MultiPathes",
+        "HousePathDatas",
+        "CustomHousePathDatas",
+        "CustomAliases",
+        "TravelBans",
+        "PreferredSharedEstates",
+        "PropertyPrioOverrides",
+        "PublicInstances",
+        "GameVersion"
+      ],
+      "reset": [
+        "UseAutoRetainerAccounts=false"
+      ],
+      "retained": "generic travel and UI behavior only"
+    },
+    "TextAdvance/DefaultConfig.json": {
+      "cleared": [
+        "AutoEnableNames",
+        "TerritoryConditions"
+      ],
+      "reset": [
+        "MainConfig.EnableTalkSkip=false",
+        "MainConfig.EnableCutsceneEsc=false",
+        "MainConfig.EnableCutsceneSkipConfirm=false"
+      ],
+      "reason": "NPC extension owns ordinary timed dialogue; native game owns cutscene dialogue"
+    },
+    "Automaton/ezAutomaton.yaml": {
+      "mode": "minimal approved template",
+      "retained": [
+        "Version=4",
+        "EnabledTweaks=AutoSnipeQuests"
+      ],
+      "omitted": [
+        "unrelated tweak defaults and debug state"
+      ]
+    }
+  },
+  "portable_config_scan": {
+    "absolute_source_paths": 0,
+    "nonempty_forbidden_character_account_bindings": 0
+  },
+  "files": [
+    {
+      "path": "configs/AutoDuty/AutoDutyConfigV2.json",
+      "sha256": "a8679c00220ab82305cb6c7b27328961966e58347e190a3648ab6e3157a7e453"
+    },
+    {
+      "path": "configs/Automaton/ezAutomaton.yaml",
+      "sha256": "830d10c3d6a5e7965322c10f6f40a784f97b34f20512e7eb3737daf221a1fdc6"
+    },
+    {
+      "path": "configs/BossMod.json",
+      "sha256": "3a3f32c5049706f55c4428f134912134920a1cd386f1ce466445495abe89e967"
+    },
+    {
+      "path": "configs/Lifestream/DefaultConfig.json",
+      "sha256": "f47255977e059c7eb1dd6e3dc74ee143ffda2e22e1ffe9f71498613720773e4d"
+    },
+    {
+      "path": "configs/NpcTalkAuto.json",
+      "sha256": "2d4a805b54e1b418e7ee3b9d530fab0d6ec1d04b613f7f356c62220f94114714"
+    },
+    {
+      "path": "configs/PandorasBox.json",
+      "sha256": "487a726e19b288250d283efb571e78b19982fdd7fdcc50d529291a0a23e68238"
+    },
+    {
+      "path": "configs/Questionable.json",
+      "sha256": "5925162127d14c29b819c4a7d71921e0ec6fa0eaea03cfcdcc78b115e8149cf7"
+    },
+    {
+      "path": "configs/RotationSolver.json",
+      "sha256": "d721c299438d9ff776835158b94f9dccf0ce127f58dafa86f699adfe58ffd198"
+    },
+    {
+      "path": "configs/TextAdvance/DefaultConfig.json",
+      "sha256": "7a66cead6cd032ef585895956c6e666768cec9e0a85ea08e4ffce43c60faea3b"
+    },
+    {
+      "path": "configs/vnavmesh.json",
+      "sha256": "2f7c62dbeb113c20c3ea393b273678baa0e22df7b8ea7b1939157ff9836b6926"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1036) Sastasha.json",
+      "sha256": "dce8b0452f75b690f386fedaa32978f3c387d22a2ce06301140a64dcfe237006"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1037) The TamTara Deepcroft.json",
+      "sha256": "58ce3aa85ab27682f972e933925bf9a81f18c20f158ed9ede251c193436fd007"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1038) Copperbell Mines.json",
+      "sha256": "0fde439eeeab6e2582dc9b4e43f3a08501893bd5a01408921c36bc04ae4e0fa7"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1039) The Thousand Maws of TotoRak.json",
+      "sha256": "9a25e2d52547aa1a1ad12f4999c737ad89e19c4b6b31761ca9c69b79e448c90a"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1040) Haukke Manor.json",
+      "sha256": "c69ba19c2bac0e8d12e1c3c598ac8c1f12eac132fb6f37ea777ed6bfaf56e8ca"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1041) Brayflox's Longstop.json",
+      "sha256": "0d9b860c815a24e68b32699ade2e2c7b6aed3e55d14edc91793e90a02dcfd578"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1042) The Stone Vigil.json",
+      "sha256": "58ba02a29f0051bc64a62f9351925459ea6cdd006dfc6fd7819d58005d689a93"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1043) Castrum Meridianum.json",
+      "sha256": "a909274eea36f3c28751fd8e8062c9f6e9e26f8bf680fe120ec8e8d10912a805"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1044) The Praetorium.json",
+      "sha256": "970147fa317a5bea236772b210db42942f3a0e143e542a59f97e089eacf2f6ce"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1045) The Bowl of Embers.json",
+      "sha256": "56f8e35617fbb008019429af098f9bee5bff8fcdc91f8dbfb766dff1cefa24fd"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1046) The Navel.json",
+      "sha256": "0ce5f052adc0942062607f1fc61839b1f6bc0399eb5c341aeead088f122770fd"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1047) The Howling Eye.json",
+      "sha256": "91806527b07df71e91fbdbf0c101ac51e70e6de3348b4de61cb3a0c84fc2d6a8"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1048) The Porta Decumana.json",
+      "sha256": "a3809a4396eda79013a187c53464fd054776842b979f943c259370a04f274718"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1050) Alzadaal's Legacy.json",
+      "sha256": "0a1495df30952ce191123ffa2eb40dbe7369bb17ff70b05b773396099ed07e94"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1054) Aglaia.json",
+      "sha256": "d2860e2efca576a0e83081e38b045c4b4c4b4b62bed9e02c0c91021aa18c13e1"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1062) Snowcloak.json",
+      "sha256": "69eece982b73e6b261e3c1041babd98f0783e64bd3e8a9f8f5be304210feacda"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1063) The Keeper of the Lake.json",
+      "sha256": "055d28b046317102855c119a569ef39ff6185a949edcfc43493598a9bf753c3b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1064) Sohm Al.json",
+      "sha256": "476be02472936a174fab37d86a923ced938b11f060898d52e8a55aabb24d8dcf"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1064) 「Other W2W - タンク以外まとめ」 Sohm Al.json",
+      "sha256": "d825ca70176ba34c2f33cbb1c747568011c7f99770d7d838db61e96a507e8eb4"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1064) 「Tank W2W - タンクまとめ」 Sohm Al.json",
+      "sha256": "e0a891ca7fbb6120497b6310fd910fc84fe079d84dce2d0070b4444518a50d12"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1065) The Aery.json",
+      "sha256": "a6d9c12d701431aafcab06cecf8ca193e3a159e0313c0995f0ebd8bdfc808fe1"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1065) 「Other W2W - タンク以外まとめ」 The Aery.json",
+      "sha256": "a10627b6965a9d7c6b7cd2dd117961e23649a0f5f58ea49e3a02bea2de168fc5"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1065) 「Tank W2W - タンクまとめ」 The Aery.json",
+      "sha256": "bf9694d00b4166db39d7d63a0676b5913b1f6959d54297fbcf33032a8f46e96d"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1066) The Vault.json",
+      "sha256": "b8833cb77d2848e20688c5b5ac4d3fc6e5bc1f5cd45c3b2b5783a92eae82736b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1066) 「Other W2W - タンク以外まとめ」 The Vault.json",
+      "sha256": "9492ef4bc45e17e55a814c19aa4c686ff5d1ce506794dc6941fbfa61272cdbc3"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1066) 「Tank W2W - タンクまとめ」 The Vault.json",
+      "sha256": "fdf7a2c73ec7ca830408cb923e079da30b69ff727ea5698c551a5040c5ebd0f0"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1067) Thornmarch (Hard).json",
+      "sha256": "afae2676e545f4499bdaa7bbf3f4affb23116c96a1ce623b44b2e0f121374810"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 1 - Left.json",
+      "sha256": "5b751d2ca4635252b6a490bc23ba8b62c69e3a0ca448ad06c97068c7b000ef7b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 10 - Middle.json",
+      "sha256": "515dd71714de513513c87eb6c1665e62920a30eb03d1cc2e688cfa5119fbefb2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 11 - Middle.json",
+      "sha256": "5e11c15e4d2fde14c2f089aafb7f8600e6beb866880a8b4cdb6d2c8845619201"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 12 - Right.json",
+      "sha256": "e3361f6ab39c144b43d6fe325e940632e95c60f1b984d305c460ae17f126f3aa"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 2 - Left.json",
+      "sha256": "d95530e2b95660e8e07d80911e589344e96cf0b8d8b45bbd94488e25c651b384"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 3 - Left.json",
+      "sha256": "3b46c12e3adb190aecbbb4b90cc40706083fcdafebbebf444241b5b9315a0180"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 4 - Left.json",
+      "sha256": "6251d150ea62e55b94b2a0c3f542f1ca819508da7c5e371cf500404de8bc37f8"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 5 - Right.json",
+      "sha256": "7b7c6db0dd7c68cccfc81a7ec941d9336158d88a8e3adf0eaba3b72fc0a46e74"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 6 - Right.json",
+      "sha256": "de7e7b5565c159f36d234ed1b472f867f1d01b43459d9b334ba4d4f8070b97fd"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 7 - Right.json",
+      "sha256": "34cbcfde16c1948945455324a550c54d55e55bc0f68c75604e8ae63948bfc603"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 8 - Middle.json",
+      "sha256": "b5e3093408fb8fc976c66841731989f4271b1ad357bdca47a2dc4cde92906447"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1069) The Sil'dihn Subterrane - Exit 9 - Middle.json",
+      "sha256": "36b6c29af50d133e728067ed99c5b4b741b3f92a3a99158b7505643c6296d60c"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1070) The Fell Court of Troia.json",
+      "sha256": "72f4cf95daa6403b6b0b78df0705b143059ab22b5121f0b729ac304fd53ac6cb"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1097) Lapis Manalis.json",
+      "sha256": "da8ef78d6b28b0312fd8e480c01e0cc3d8c6daacfd84e68da67d49a52cc26476"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1109) The Great Gubal Library.json",
+      "sha256": "ef4d42872ae748a166a17237930b7ed9ab3bcf47abd0dfe3f3af976d27f81168"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1109) 「Other W2W - タンク以外まとめ」 The Great Gubal Library.json",
+      "sha256": "c346b532890b37d46763e70666fa66ba20a6786285a13acd3562c3658a463ec5"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1109) 「Tank W2W - タンクまとめ」 The Great Gubal Library.json",
+      "sha256": "52d62ef72589c56d75141e8e5d0a203400863b25462ce1c2249ee061a3916ea2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1110) The Aetherochemical Research Facility.json",
+      "sha256": "b562a96b83c91de1f0de0aa82cca50d40d6c40abb3aeb01a80aff039e6b8835f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1111) The Antitower.json",
+      "sha256": "7a482dd707a5faf7e249f2c518a2da076675abefe01f4c9b14e66332e402ddfa"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1112) Sohr Khai.json",
+      "sha256": "ac89b0753712395b737086fd826742b77ee9dad6bbd607821ef959325de9d6a7"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1113) Xelphatol.json",
+      "sha256": "6f2fa1ba572a461855e5c418846b230e8c122ef3d2428e18f3d257904c01f1e0"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1114) Baelsar's Wall.json",
+      "sha256": "a34cc79720ff4100bf6e17e8adf209829efe20b81459d0490fb11f7d7e680868"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1126) The Aetherfont.json",
+      "sha256": "61b3c3ea501dbf83e4c66fc29c34264a6c2c86b5958b08d7fd7932f399020cae"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1127) React to Attack Markers.json",
+      "sha256": "2342728c55969c5c41cf124f02eb211bd2edc3df975539ef0c866bbbec199a47"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1128) React to Floor Markers.json",
+      "sha256": "3038203f62eaaef769f3cee9b0df16015918a89400daa5c9ab6b14696ad9dd23"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1129) React to Advanced Visual Indicators.json",
+      "sha256": "3038203f62eaaef769f3cee9b0df16015918a89400daa5c9ab6b14696ad9dd23"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 1 - Left.json",
+      "sha256": "c16ac9a6e649b4922f4c9464e3b4466c45f3f0214279ec95d743119b64aeb6bc"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 10 - Right.json",
+      "sha256": "df2e6b9cbc57bb709c1fd98a57fdc54d3cae97ea8f8302217df76a86e6f1d48b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 11 - Right.json",
+      "sha256": "2797f63498aae268042b1504fb71f79e0759dc0c83a0f7f87403c7becb79b734"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 12 - Middle.json",
+      "sha256": "2c4dd04b2ae6def906c8ac862b8f3863d13d02a28a77a13556c711bb15988ce7"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 2 - Left.json",
+      "sha256": "fdf0aa779071e724f241996f2f2188ea87c47763fc80c94c7f63c784a67c8f2e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 3 - Left.json",
+      "sha256": "efe1a372f1fcae41aeea6e5627a7c9f69afd45ecbb385a61fb30b56405ac8ae7"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 4 - Left.json",
+      "sha256": "b29fee4348267ee3eb3725f201cf4c1fc0366dd7256989966585786234f7325b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 5 - Middle.json",
+      "sha256": "a6118bf1f098fdf3e650ea24d3cd8c40f14074f3648bba1575bc93fb8dd2754b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 6 - Middle.json",
+      "sha256": "dc2234d12d6230ea130a5aaa66c84627658d502faf372210ec92bfa07dce7a3f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 7 - Middle.json",
+      "sha256": "94d0642eddeee8b9d56b4368b077e194855d455e1b7d5f589e8b5c98b6cc0d02"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 8 - Right.json",
+      "sha256": "e30e5051cf947201d4f8e0530f917278e43246ba78a21fc9ba4bd813645100f5"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1137) Mount Rokkon - Exit 9 - Right.json",
+      "sha256": "02b03785e4bc900b166d9a883bac8bc1bc20c7955d8bbc4629ae61951ee35692"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1142) The Sirensong Sea.json",
+      "sha256": "7000d20aa8d63e0821802297fc30418275e317edbe8aaee9cc3133378c3ce25d"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1142) 「Other W2W - タンク以外まとめ」 The Sirensong Sea.json",
+      "sha256": "4ab2ec4136dace91c239423cc9943102a7bab77d6986d05c862b46be468fa4e6"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1142) 「Tank W2W - タンクまとめ」 The Sirensong Sea.json",
+      "sha256": "809df5544c8c86a42bbfbc91f9e3500fda4d7bebd7f56b38892077271cf027cb"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1143) Bardam's Mettle.json",
+      "sha256": "ebc23f9afb78cf1f406483c9402b71b357d333ce58e317f1a8f1eb6ec67af3d7"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1143) 「Other W2W - タンク以外まとめ」 Bardam's Mettle.json",
+      "sha256": "5ed4a054293222dc2c4f054b54a78619eb65e972fd66e99a6785772f2b31aa5e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1143) 「Tank W2W - タンクまとめ」 Bardam's Mettle.json",
+      "sha256": "50ef226c1cf02fea5e5b00b7bc9cf69028bac5d3f494b16dcd2d452d96ec766d"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1144) Doma Castle.json",
+      "sha256": "fcf830101f92369a86c29f431262703ccb2a3c9b52e190b3aa80716995829c2d"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1144) 「Other W2W - タンク以外まとめ」 Doma Castle.json",
+      "sha256": "e472424c7499fd001763809d52cc22aece46cae146950e034f551f6cf2bb9df4"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1144) 「Tank W2W - タンクまとめ」 Doma Castle.json",
+      "sha256": "6ff2eced346484f55fc497cff69f1a4950a9f689d2c6322a085fc901526af2ab"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1145) Castrum Abania.json",
+      "sha256": "fdc3e80cd386f8908eabd7785f9d51ce9a5bf8fae4be1da410f205897fe3b4ca"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1145) 「Other W2W - タンク以外まとめ」 Castrum Abania.json",
+      "sha256": "63a9f399d270c3b93f7fd539f1674c34ef8dbceac59e08fa2611280adb1493d1"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1145) 「Tank W2W - タンクまとめ」 Castrum Abania.json",
+      "sha256": "53592cc12a6dd0b7ec705a1a4f15065c43d3dbddcc0e3547eedf3588a651c4cc"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1146) Ala Mhigo.json",
+      "sha256": "eeb18720b624515fb48f6a49ee15243e886c4768e13466914db1f4768844b99e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1164) The Lunar Subterrane.json",
+      "sha256": "0f15836cb36d88ffb0bc3f86a352c62a23a4ded87cb4d57e40d528b393504039"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1167) Ihuykatumu.json",
+      "sha256": "3056a27eb462e9a0f80483f234279225fd5a2adb9d2e1e6c1608e13e26a6cf14"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1167) 「Other - タンク以外」 Ihuykatumu.json",
+      "sha256": "d79ecfb070525ade128f13646310ea6393aa0742129aa786a7c1535aef69bd94"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1167) 「Tank W2W - タンクまとめ」 Ihuykatumu.json",
+      "sha256": "47d516e75f3962b5299a43c60fc8117f82a15d5178820b4bd7925087acee0ec1"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1167) 「W2W-まとめ」 Ihuykatumu.json",
+      "sha256": "dda9e70e1343f7a6b9f4b83ec965c6edf12828f95fc605b6c4088483b854d6a6"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1172) The Drowned City of Skalla.json",
+      "sha256": "0edfe60bd13c61ad3da46ca65cb01f010d40da7ed2bbb9c348a6d3345bca465b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1173) The Burn.json",
+      "sha256": "ea90ccd84b9c4b9dc1aa294b4e214b0237f5c4ab383ed80358e5c0944a883e1a"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1174) The Ghimlyt Dark.json",
+      "sha256": "fe1785151c9a08f853d61d0638f4b520b5c235327a67f150d9579297ce4e85cb"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1176) Aloalo Island - Path 1.json",
+      "sha256": "ade42b3b79eb5b14005c03a06884a3ce8b072118f1c89917b88c6cd3f3c55f7e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1176) Aloalo Island - Path 2.json",
+      "sha256": "d9e11bcf57a47da7fc81e6098795576f5195c8c022b24cd3b8421b8309e1ed8e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1176) Aloalo Island - Path 3.json",
+      "sha256": "3503f8487d2527d694fb109f447885d8f116a86ea8a81c190d19b037c8c8c465"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1176) Aloalo Island - Path 4.json",
+      "sha256": "64cfa4d44a034fbd7e6495d3839a7d513a4e4435c36262ec223b25f1a1cd7438"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1193) Worqor Zormor.json",
+      "sha256": "3808e0286eaaa30355c72ef319ea1e0287b78ba272c281aaacad45bc3358d414"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1193) 「Other - タンク以外」 Worqor Zormor.json",
+      "sha256": "c02a6eba32a42390c56ffe0520f0f36853b10615e123ab953e8f2b585b51b0d1"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1193) 「Tank W2W - タンクまとめ」 Worqor Zormor.json",
+      "sha256": "c74988427b86d800363b206a7c6726f5ed61efb91834c37cc99642608fa17d5d"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1193) 「W2W-まとめ」 Worqor Zormor.json",
+      "sha256": "4f4372976a4da5f739d95249af1290b256b30c2cdb64c97e9b2f46ee56358b0c"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1194) The Skydeep Cenote.json",
+      "sha256": "ca18f8ce4874b2119679b9776fa1f70863d0d08b38b2a7c6d83c2ae8465f27ed"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1194) 「Other - タンク以外」 The Skydeep Cenote.json",
+      "sha256": "40e6ff7621a884071f2e64347b969994e9568ca517a0aebd5eff67e65f526b8a"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1194) 「Tank W2W - タンクまとめ」 The Skydeep Cenote.json",
+      "sha256": "10cbfffbef8976337d71716cc3e2b4c8bf0262ffcd04ef59a4c680692ae25367"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1194) 「W2W-まとめ」 The Skydeep Cenote.json",
+      "sha256": "8889ac1c2ea49a8b33e705641b0434a8958d6348513aafff41fcc138b18aab49"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1195) Worqor Lar Dor.json",
+      "sha256": "761239a6c60cad8f8e9751f95237b6f9fba75fadda39127b3484bfa0404d8b55"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1198) Vanguard.json",
+      "sha256": "c77c166516ef651f30849cf0afcccf75cff57e55354e891572260ef3edd327b1"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1198) 「Other W2W - タンク以外まとめ」 Vanguard.json",
+      "sha256": "321f9f9c428a81c801fb509faa910e17b540ddb7a7247464d65d435451486b65"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1198) 「Tank W2W - タンクまとめ」 Vanguard.json",
+      "sha256": "7cae9d547d916a31a70d99fe78ed178833203dcdd5d77d68e317b4414c3fd03e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1198) 「W2W-まとめ」 Vanguard.json",
+      "sha256": "744e50218704b5b95ac6ee66db99274ede236827739a379496398d9f597cc5dc"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1199) Alexandria.json",
+      "sha256": "3d527e34e6d11f8bb30c47e57facb12c72e5648b580de6d53927eef70e386b5e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1199) 「Other W2W - タンク以外まとめ」 Alexandria.json",
+      "sha256": "d2751fe92a93cd74348fbc224cc907a917b942115993de13c9b37e7e8c34495b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1199) 「Tank W2W - タンクまとめ」 Alexandria.json",
+      "sha256": "d82b1aa627d1cd92a13779f80584bccef69b27c1b37816e3068a5aa30adb6dc8"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1199) 「W2W-まとめ」 Alexandria.json",
+      "sha256": "d747998b19172872b64e84516cd3b740a4be74241ab98d24d785cf0d32b9d6df"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1200) Everkeep.json",
+      "sha256": "5eaf72e1ad7c9d8e4a09d160a6663814505d4d1854bd18d5ffa7fedc3767c7d1"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1202) The Interphos.json",
+      "sha256": "351a225250169bd2dd720717c63b42de4c932ed9927f6943b8538b5ac41945e0"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1208) Origenics.json",
+      "sha256": "53b760bde7addcba929d8231cc942aadf2d8426471b2749320689eec12bea905"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1208) 「Other W2W - タンク以外まとめ」 Origenics.json",
+      "sha256": "768d54fbeeb86c71dedbc1b9479652f987ed32981a6b72cd8d09b96f6cadf60d"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1208) 「Tank W2W - タンクまとめ」 Origenics.json",
+      "sha256": "ae839af51273b47681c7520e13db9a88e99389452fc0f83afeb25f836db49fd0"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1208) 「W2W-まとめ」 Origenics.json",
+      "sha256": "9b0e14015574bd3630a4af02e5922f8e0c659b5389e1ac530f4d0e964d1e298b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1225) AAC Light-heavyweight M1.json",
+      "sha256": "3521bd2e2fdc7b8cca7ba718a1c487c8ca025bd850c7c857d7d9833e30ba9104"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1242) Yuweyawata Field Station.json",
+      "sha256": "c1535090880a60e1fc0416cbdb54a0cb7e4419beda12838d5c75ea871e306560"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1245) Halatali.json",
+      "sha256": "e1825734fddb3ae9081e85a8fc19e1e350a7c93b1629fed6ff2119349e5b4404"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1248) Jeuno The First Walk.json",
+      "sha256": "ad4d02227d1a9bd3be6a0fd2bd1bc49c53e5f34e4b16bd4801a798eb7f089ba5"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1266) The Underkeep.json",
+      "sha256": "e6227ab7b04724c5e34f7d010c16e9726d849c00def9b6c933d44f49d169c925"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1267) The Sunken Temple of Qarn.json",
+      "sha256": "bb2953913327a89b0191bb671910ff0eb14e0e8d72da2faf1f53f30e2971573f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1292) The Meso Terminal.json",
+      "sha256": "3410786eacbdbbb219f60f533885dd34b980197978086473cc3bcd34aacef176"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1303) Cutter's Cry.json",
+      "sha256": "7a5e719049cefd741de69a3ca012b448754f1cdbabd23ccad350e630401e44e3"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1314) Mistwake.json",
+      "sha256": "80c04ffc6b3ced84c01837be0b91d8bca180afc06c1c207fb13ba295d84c391b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1315) The Merchant's Tale.json",
+      "sha256": "e2fcf9db6d53f38f90930dd523d25f8d8cb310482f86f76fc4a18abc19420f97"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1330) Dzemael Darkhold.json",
+      "sha256": "f2e0a3c4f871901ccd9148de6788d7e7e3974225f7d3d5f2646857f71056a47a"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1331) The Aurum Vale.json",
+      "sha256": "e4af7ea0e61be5f45fbab12152cd72ffa33be1daba5bc14f6394c728cb289bf7"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1339) First Board of the Unbroken.json",
+      "sha256": "32a657683e814f442820e889f5c10b119dd75e4b8359de27c354cf25b94dd167"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1340) Second Board of the Unbroken.json",
+      "sha256": "540f561ac0336bc71fc476763ebc44fc16ca16cc6ea8858b06f9a7cbfb579e91"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1341) Third Board of the Unbroken.json",
+      "sha256": "280a1f83748288ceb5ff385ac8293c9bc0b6ad754384e02aa7a129e8aceea007"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1342) First Master's Board.json",
+      "sha256": "f89bfa894adedd098e1efea1186e430d226d2e665497dfbcb307d30c68a4454b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1343) Second Master's Board.json",
+      "sha256": "f0bc5cdda52b80631a62f3321f0f11b15812da5e7ef535419aa915c4f2406ba3"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1345) The Clyteum.json",
+      "sha256": "e6ef045d427ab2efc5cefa90cb2ae84dd951553182c69cc837e55d47dbcf9a3a"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1366) The Dusk Vigil.json",
+      "sha256": "328b949984f7bad0ff3af8ba56a42d5f7a337fc8cc1cc50aa1cf00a77aa95634"
+    },
+    {
+      "path": "data/AutoDuty/paths/(1367) Shisui of the Violet Tides.json",
+      "sha256": "efb37a7ffad90ace098b21a1f59b6c6779e4d596a70a7ba7321c13a1822f48f2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(142) The Dragon's Neck.json",
+      "sha256": "1379c1e7493f6309627985f8fa3112d6ac6e4f7eaa05f225195b7b18e59d8c3b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(151) The World of Darkness.json",
+      "sha256": "4b035ff8cf2f71345f9d57bbc8817b7b9164480f4e5ad4e99a5f0bf117a37fac"
+    },
+    {
+      "path": "data/AutoDuty/paths/(159) The Wanderer's Palace.json",
+      "sha256": "b22fc1df21ce03d8aa54cf367d90a03359ca44f84031fb8d71d6702ae10a1135"
+    },
+    {
+      "path": "data/AutoDuty/paths/(160) Pharos Sirius.json",
+      "sha256": "08dd0dd114ae21a7c2de9c61b79d0496129c344288cc623058ed8cc979eb32b4"
+    },
+    {
+      "path": "data/AutoDuty/paths/(162) Halatali.json",
+      "sha256": "fa0db948cf334e9f10cac51e1496eb39c65d8e2cfd2b07fe44c442d5c72a7516"
+    },
+    {
+      "path": "data/AutoDuty/paths/(163) The Sunken Temple of Qarn.json",
+      "sha256": "a7408d018d5ecd9995b561c67440af3151fcc8d9ce23023df9948e316cc11dd8"
+    },
+    {
+      "path": "data/AutoDuty/paths/(167) Amdapor Keep.json",
+      "sha256": "a90c9fd7a81fe4aef662b678a0651e0b5a60f03c474a4c1714f6e1951673ddd3"
+    },
+    {
+      "path": "data/AutoDuty/paths/(170) Cutter's Cry.json",
+      "sha256": "4a6e1da20e419199df5fd0c49c09b9ffdfdb2140b7818c79499e950079ae9b9f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(171) Dzemael Darkhold.json",
+      "sha256": "baf028121f4a7d66333822193102dd3746c58b4abb4594aa002b3455d1c585be"
+    },
+    {
+      "path": "data/AutoDuty/paths/(172) The Aurum Vale.json",
+      "sha256": "4ef0ae84acead9e8cd7bfdaff1163928130ab37c1f290dd55dee06b5914cd325"
+    },
+    {
+      "path": "data/AutoDuty/paths/(174) The Labyrinth of the Ancients.json",
+      "sha256": "62deabcec4ba5d999167f5142d550c293a27dfe6fdc8fd651e4418eb2f20cbce"
+    },
+    {
+      "path": "data/AutoDuty/paths/(188) The Wanderer's Palace (Hard).json",
+      "sha256": "b1607c8e7d7392f3f47dfd2f09859500520a8f1754a821db772ea244528e62de"
+    },
+    {
+      "path": "data/AutoDuty/paths/(189) Amdapor Keep (Hard).json",
+      "sha256": "f96fdd6da2545206fe37fa2a923e9498a8bf0f08f954ff246d05ac96dbdf6237"
+    },
+    {
+      "path": "data/AutoDuty/paths/(193) The Final Coil of Bahamut - Turn 1.json",
+      "sha256": "46a3c3c1645efb4a0d7b8471bc00be080d7c25ecf36d3c4ae9ae721970c3718a"
+    },
+    {
+      "path": "data/AutoDuty/paths/(194) The Final Coil of Bahamut - Turn 2.json",
+      "sha256": "edd5ec424ba44fc44bcf568119ce5f30c2fd3602d6f428f177439151504a8b09"
+    },
+    {
+      "path": "data/AutoDuty/paths/(195) The Final Coil of Bahamut - Turn 3.json",
+      "sha256": "d885c7eec1530b1b14f5955eafe3cb1073a8d31dea70cc093bd359f232fc1950"
+    },
+    {
+      "path": "data/AutoDuty/paths/(196) The Final Coil of Bahamut - Turn 4.json",
+      "sha256": "cb65b098ad0638217854357db4c6d09f818a97f0efdf0a79fedfde219e162809"
+    },
+    {
+      "path": "data/AutoDuty/paths/(241) The Binding Coil of Bahamut - Turn 1.json",
+      "sha256": "6e270eb1b78ab4fde087aad2f8eb18b6aec4eb21917852c1c7f8d179ad5b8f4e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(242) The Binding Coil of Bahamut - Turn 2.json",
+      "sha256": "41b9832ec260d56b70eda2d187c527197a813c548bfa99a82f7d5d24e46935c7"
+    },
+    {
+      "path": "data/AutoDuty/paths/(243) The Binding Coil of Bahamut - Turn 3.json",
+      "sha256": "1c5cd460d0863076280ab1aba0bab46bcfeefeb9b6883ee4b46dd12307b50a11"
+    },
+    {
+      "path": "data/AutoDuty/paths/(244) The Binding Coil of Bahamut - Turn 4.json",
+      "sha256": "2bd0feea3dbfece20e887af13751acb6d307aae029216e5dc563ffe57a0def61"
+    },
+    {
+      "path": "data/AutoDuty/paths/(245) The Binding Coil of Bahamut - Turn 5.json",
+      "sha256": "6e823d577c84d84378b049c582478e5e314b3a819802b9ba72203d630cf2bec2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(281) The Whorleater (Hard).json",
+      "sha256": "647b591909fa4b2aeb7014333c32382bcd47ac22625dc99a6d1c18614a0ea81f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(292) The Bowl of Embers (Hard).json",
+      "sha256": "56f8e35617fbb008019429af098f9bee5bff8fcdc91f8dbfb766dff1cefa24fd"
+    },
+    {
+      "path": "data/AutoDuty/paths/(293) The Navel (Hard).json",
+      "sha256": "0ce5f052adc0942062607f1fc61839b1f6bc0399eb5c341aeead088f122770fd"
+    },
+    {
+      "path": "data/AutoDuty/paths/(294) The Howling Eye (Hard).json",
+      "sha256": "49f7ea434d2d257846d51e74c9a93c6901ef7f30f51b51c10c5b7fedf2f336d5"
+    },
+    {
+      "path": "data/AutoDuty/paths/(295) The Bowl of Embers (Extreme).json",
+      "sha256": "56f8e35617fbb008019429af098f9bee5bff8fcdc91f8dbfb766dff1cefa24fd"
+    },
+    {
+      "path": "data/AutoDuty/paths/(296) The Navel (Extreme).json",
+      "sha256": "0ce5f052adc0942062607f1fc61839b1f6bc0399eb5c341aeead088f122770fd"
+    },
+    {
+      "path": "data/AutoDuty/paths/(297) The Howling Eye (Extreme).json",
+      "sha256": "78fb261e1cfd55cc929c00d85549da6da3b52f2ca534083813aa8201817b6c0e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(348) The Minstrel's Ballad Ultima's Bane.json",
+      "sha256": "8ef0f72f3425809baf067703848ccf54292a4fe1f7d2927aa5e645907be46128"
+    },
+    {
+      "path": "data/AutoDuty/paths/(349) Copperbell Mines (Hard).json",
+      "sha256": "edaf759582b897f11c58b9c019ce7900591375b43bce1c345785b8b4ec8917ad"
+    },
+    {
+      "path": "data/AutoDuty/paths/(350) Haukke Manor (Hard).json",
+      "sha256": "489517bf308e5fa74d0488b202c4368bee22717930f47013c39092e4a48450dc"
+    },
+    {
+      "path": "data/AutoDuty/paths/(355) The Second Coil of Bahamut - Turn 1.json",
+      "sha256": "4e72e6532388c173e4a901c1e9ea4e37485eeab63c064e1680d639b034c178aa"
+    },
+    {
+      "path": "data/AutoDuty/paths/(356) The Second Coil of Bahamut - Turn 2.json",
+      "sha256": "134b00d1543b0a9907960dc2302775c234826636cf0a1fea3c3f7d20dca5fe42"
+    },
+    {
+      "path": "data/AutoDuty/paths/(357) The Second Coil of Bahamut - Turn 3.json",
+      "sha256": "68e9a757b9e3bb6fd571ea2ea1213f4c5c1f61032f6b8ff2951c0bd90d0981fc"
+    },
+    {
+      "path": "data/AutoDuty/paths/(358) The Second Coil of Bahamut - Turn 4.json",
+      "sha256": "e074bf928505c301c17d08a2c91e87ce811a0a0e9eb89537fcdfb629cf272889"
+    },
+    {
+      "path": "data/AutoDuty/paths/(359) The Whorleater (Extreme).json",
+      "sha256": "647b591909fa4b2aeb7014333c32382bcd47ac22625dc99a6d1c18614a0ea81f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(360) Halatali (Hard).json",
+      "sha256": "74a0a48d68c9db224d91a6aeefbc60d48e7ddbd8ea6409d43170306e3a2009ee"
+    },
+    {
+      "path": "data/AutoDuty/paths/(361) Hullbreaker Isle.json",
+      "sha256": "4409ce4f63e616e70853243085a04eb8cee514caae87747bb70e741e865f580f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(362) Brayflox's Longstop (Hard).json",
+      "sha256": "3bdc0d4192c97ad8368c7b5282aad1244c2c3ed51791249de6cc8277ef0b4e2b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(363) The Lost City of Amdapor.json",
+      "sha256": "857ec5e1be646cdf00ce51028971c6e2bab6554afeb25333748c4fdae322a5f2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(364) Thornmarch (Extreme).json",
+      "sha256": "afae2676e545f4499bdaa7bbf3f4affb23116c96a1ce623b44b2e0f121374810"
+    },
+    {
+      "path": "data/AutoDuty/paths/(365) The Stone Vigil (Hard).json",
+      "sha256": "5593005907d2a38454dd09a3646e52cf6037dfaf7479e79fb16238c46c3870bd"
+    },
+    {
+      "path": "data/AutoDuty/paths/(366) Battle on the Big Bridge.json",
+      "sha256": "cd4ca4b96433cd1067fbf4b7e77e9f314791eb38c12063e8984ba70dcf10eed2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(367) The Sunken Temple of Qarn (Hard).json",
+      "sha256": "345fc8f59601e62bcec6be9c44d60ad518d7e702da4da32de15dd6469e9e2fc6"
+    },
+    {
+      "path": "data/AutoDuty/paths/(368) A Relic Reborn the Chimera.json",
+      "sha256": "1062c83d69ea16f3a41eef945d3600395d824b6658dca754ade5756f93f4a036"
+    },
+    {
+      "path": "data/AutoDuty/paths/(369) A Relic Reborn the Hydra.json",
+      "sha256": "f92c53a9be0db365e74cc8f2e4ebb3b9eb9b7b0a607618751b3e6d67d2ea088b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(373) The Tam–Tara Deepcroft (Hard).json",
+      "sha256": "492283a2bc45133802e3a6b86393eaacd7eb88a8a226bf3e3693a1c6b0a61c4e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(374) The Striking Tree (Hard).json",
+      "sha256": "9f2fbbf7eccd83982c19708639398ab9c4b8c870b3a6fffccab5ec0c606a1b50"
+    },
+    {
+      "path": "data/AutoDuty/paths/(375) The Striking Tree (Extreme).json",
+      "sha256": "9f2fbbf7eccd83982c19708639398ab9c4b8c870b3a6fffccab5ec0c606a1b50"
+    },
+    {
+      "path": "data/AutoDuty/paths/(377) The Akh Afah Amphitheatre (Hard).json",
+      "sha256": "53c99f99f11c6ba6f8d9745d7dcd1f2df741a9ab8a8e68a941ad56428d987caf"
+    },
+    {
+      "path": "data/AutoDuty/paths/(378) The Akh Afah Amphitheatre (Extreme).json",
+      "sha256": "53c99f99f11c6ba6f8d9745d7dcd1f2df741a9ab8a8e68a941ad56428d987caf"
+    },
+    {
+      "path": "data/AutoDuty/paths/(380) The Second Coil of Bahamut (Savage) - Turn 1.json",
+      "sha256": "b70d4b54a759474048d45b16356e0b314d86bb66a5e0abcc3b19e40995986921"
+    },
+    {
+      "path": "data/AutoDuty/paths/(381) The Second Coil of Bahamut (Savage) - Turn 2.json",
+      "sha256": "09bc63c692acca5b90d1143e63b5d9942f4794f72b6282055129a0b18a613893"
+    },
+    {
+      "path": "data/AutoDuty/paths/(382) The Second Coil of Bahamut (Savage) - Turn 3.json",
+      "sha256": "2f39359e8e787bef42f6a0c214023da3b19f1f598d2a9bfc3f667341c2c089ef"
+    },
+    {
+      "path": "data/AutoDuty/paths/(383) The Second Coil of Bahamut (Savage) - Turn 4.json",
+      "sha256": "0382503dac2c32bae077749773fbbd56411b98249e01a7e70b4e4812289020b2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(387) Sastasha (Hard).json",
+      "sha256": "52d0931a02427e36b2397f2a9c89e0855e4167f484cbe82c36b0c0e97791fb55"
+    },
+    {
+      "path": "data/AutoDuty/paths/(394) Urth's Fount.json",
+      "sha256": "7e3007980579363350bea80a433b34ccf5c0b52c6cf3c130c170aff3dd3c395e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(396) Battle in the Big Keep.json",
+      "sha256": "e9f87527a5bff40c3aa0c3a124c6be2d986e49afd05ccceb3abb169fce17c6d0"
+    },
+    {
+      "path": "data/AutoDuty/paths/(420) Neverreap.json",
+      "sha256": "57c9bd2bf4c0dd0bc218d3e0cd5dbc02fb91044a5269b3c64eb0d989579d84a8"
+    },
+    {
+      "path": "data/AutoDuty/paths/(426) The Chrysalis.json",
+      "sha256": "075c772ee236c18c5cc80aa05255a6343b0bb47aa9d83ff968a7b7c5003c04e3"
+    },
+    {
+      "path": "data/AutoDuty/paths/(430) The Fractal Continuum.json",
+      "sha256": "9587db917e9b597ac2199b7b84e0170df7897a84acae9078ad01dbfe1aed39b4"
+    },
+    {
+      "path": "data/AutoDuty/paths/(432) Thok ast Thok (Hard).json",
+      "sha256": "489a7d420956a0fbc58c06ec4fbe39ea63650f49771d772d400a677f9dcc9dfa"
+    },
+    {
+      "path": "data/AutoDuty/paths/(434) The Dusk Vigil.json",
+      "sha256": "47b3ae9207d23fe0ac63ec26ec3a758d9c87c6e3a779357d718d803e1bc4ae5a"
+    },
+    {
+      "path": "data/AutoDuty/paths/(436) The Limitless Blue (Hard).json",
+      "sha256": "80504c47a9324bc584a23d5710602943e0b58747632c2e95db3bc953ebdfc9e6"
+    },
+    {
+      "path": "data/AutoDuty/paths/(437) The Singularity Reactor.json",
+      "sha256": "267c7f3c363abae4e4dbb42599ed993e8054c050c7f3439af28df628dc076ab8"
+    },
+    {
+      "path": "data/AutoDuty/paths/(442) Alexander - The Fist of the Father.json",
+      "sha256": "386a7a8151c0406f2d3db70f028d2386b46904c3ae46c44b0f10016b63c236b9"
+    },
+    {
+      "path": "data/AutoDuty/paths/(443) Alexander - The Cuff of the Father.json",
+      "sha256": "6580fcc5c0cee8dde3cb2a3fcec44531c0bbfca7ddfeefd5d36a44307cb82336"
+    },
+    {
+      "path": "data/AutoDuty/paths/(444) Alexander - The Arm of the Father.json",
+      "sha256": "1eb77230603b69e0bfb17dd29dd397951149438e76786edb6abfef2f0b8cf127"
+    },
+    {
+      "path": "data/AutoDuty/paths/(445) Alexander - The Burden of the Father.json",
+      "sha256": "48ff57589f34ddee1dcbb570340b5fe5b49bce89a4fcb757a818c9b45a18acb9"
+    },
+    {
+      "path": "data/AutoDuty/paths/(446) Thok ast Thok (Extreme).json",
+      "sha256": "9b23ef52dfaeef5ac51cba32ec4639af6b17b9e34c96b5ca85d6b66cbf652154"
+    },
+    {
+      "path": "data/AutoDuty/paths/(447) The Limitless Blue (Extreme).json",
+      "sha256": "ad6908d479c2af1f87bddda9ebfa8c3f20b9e207f6c75cb6f1db185ad8ce7245"
+    },
+    {
+      "path": "data/AutoDuty/paths/(448) The Minstrel's Ballad Thordan's Reign.json",
+      "sha256": "e791a29a719197a277360eeaf0c09d14453440703ecc869eb3ecc00fa3280257"
+    },
+    {
+      "path": "data/AutoDuty/paths/(450) Alexander - The Cuff of the Father (Savage).json",
+      "sha256": "1aaad75b7b5110b8f007670c56133624c270f71694e48c60ac9fc74dc55b6262"
+    },
+    {
+      "path": "data/AutoDuty/paths/(451) Alexander - The arm of the Father (Savage).json",
+      "sha256": "b06a332649d19068e8c62c9243381f637a1250c69aea44f8125ce4a870ec76e3"
+    },
+    {
+      "path": "data/AutoDuty/paths/(510) Pharos Sirius (Hard).json",
+      "sha256": "69f67d7fd7e9375d3e86c5c3246acf682d4ad83a9ac5b053f8d9159822e77f34"
+    },
+    {
+      "path": "data/AutoDuty/paths/(511) Saint Mocianne's Arboretum.json",
+      "sha256": "bf09abab47e9cd8f5fccfc8c69cb995ba984e79377a08779a47262c97bfc9c17"
+    },
+    {
+      "path": "data/AutoDuty/paths/(517) Containment Bay S1T7.json",
+      "sha256": "61206fe8b4a257b9a78c231ee8f181f150e079325396e409c2decbc6f84f5ae9"
+    },
+    {
+      "path": "data/AutoDuty/paths/(519) The Lost City of Amdapor (Hard).json",
+      "sha256": "a49e6df14b1b6d96b983988d4a12771c69b342973ef2064c5eafb30664e22899"
+    },
+    {
+      "path": "data/AutoDuty/paths/(520) Alexander - The Fist of the Son.json",
+      "sha256": "cd6742034776858c17379ba7d9106bbcc1b0dfe80c99a33e81c015c2e0e93c75"
+    },
+    {
+      "path": "data/AutoDuty/paths/(521) Alexander - The Cuff of the Son.json",
+      "sha256": "7464199bdda1fa7da80aaa6de02e29a4a8f93f41d526d7952c9f60de62bcff7e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(522) Alexander - The Arm of the Son.json",
+      "sha256": "87fa6f58eceda3d17178403b3e15ab0efd0c853d28c33ea0e37ae9b89fbeb874"
+    },
+    {
+      "path": "data/AutoDuty/paths/(523) Alexander - The Burden of the Son.json",
+      "sha256": "a4f8dee95ba0d23cb845feee5591a6d779b278b808f3c240d09b2baea09903a0"
+    },
+    {
+      "path": "data/AutoDuty/paths/(524) Containment Bay S1T7 (Extreme).json",
+      "sha256": "6c8edeb8a8d60864bbf08fe539fbc30ce966a53f0a3f261f419dd09a5d015dec"
+    },
+    {
+      "path": "data/AutoDuty/paths/(537) Avoid Area of Effect Attacks.json",
+      "sha256": "c56d33b182d8806af99501b93d31eaa24c999f8e1c06f9a764c61a6bdd6fb61b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(538) Execute a Combo to Increase Enmity.json",
+      "sha256": "16e354ee2100025cca7278b7d69b7b92e9d6e5ea609aa491424e0fc109e83512"
+    },
+    {
+      "path": "data/AutoDuty/paths/(539) Execute a Combo in Battle.json",
+      "sha256": "d9fb40464599529cac53f91d1ea2b38edadc2fa3cfcee09cc37a325940de035c"
+    },
+    {
+      "path": "data/AutoDuty/paths/(540) Accrue Enmity from Multiple Targets.json",
+      "sha256": "2a1f4e0d07656ce3fc995372cf36ba2139a1ddaa916851039209e4d9c4ca9189"
+    },
+    {
+      "path": "data/AutoDuty/paths/(541) Engage Multiple Targets.json",
+      "sha256": "58e837dd121028f73ca678f3ca6631f460a4fc4802adf1477baa79f3fd680860"
+    },
+    {
+      "path": "data/AutoDuty/paths/(542) Execute a Ranged Attack to Increase Enmity.json",
+      "sha256": "2f7a41f64095c949d40db55d29a4554b0865dd6baafc1a9221856d8294e3372d"
+    },
+    {
+      "path": "data/AutoDuty/paths/(543) Engage Enemy Reinforcements.json",
+      "sha256": "0b1cef67260b579f6c736ce5ceb206c3df25b6a3408cc24bf5efcdc8beb5880d"
+    },
+    {
+      "path": "data/AutoDuty/paths/(544) Assist Allies in Defeating a Target.json",
+      "sha256": "1d57b9a2102b66eb46d961dcb646d31f9ee1594f8ed42ef1be682723a30d84cd"
+    },
+    {
+      "path": "data/AutoDuty/paths/(545) Defeat an Occupied Target.json",
+      "sha256": "34c267d202264058868326f4852ce2cc6ba11b25710e0532bfd27d696779bec9"
+    },
+    {
+      "path": "data/AutoDuty/paths/(546) Avoid Engaged Targets.json",
+      "sha256": "cf6fda387e5961972b4c020d3340e6d2acbd3869cd2fb4228a09b9c34e4c43f4"
+    },
+    {
+      "path": "data/AutoDuty/paths/(547) Engage Enemy Reinforcements.json",
+      "sha256": "3ff06c85fd5c2dee45b577a09c5a143874671969caabddcf67b4b14dcf16d485"
+    },
+    {
+      "path": "data/AutoDuty/paths/(548) Interact with the Battlefield.json",
+      "sha256": "7543e140d4bc89da4ec2c8f14bfc3934bc6f63ae389b33e0a219757e6c905cda"
+    },
+    {
+      "path": "data/AutoDuty/paths/(549) Heal an Ally.json",
+      "sha256": "7521001804b67f6ce9f13bae4f7fca5983eb5d589857e2f78c8007a76adacf91"
+    },
+    {
+      "path": "data/AutoDuty/paths/(550) Heal Multiple Allies.json",
+      "sha256": "059466d54423bd297abc8ac22eb32e1e0a066479ec5801a180aafc1829bb46fe"
+    },
+    {
+      "path": "data/AutoDuty/paths/(551) Avoid Engaged Targets.json",
+      "sha256": "f74125d19cdb16bbcf8af36d4f14f8577a30d3469309093b4b4b5db278d3df68"
+    },
+    {
+      "path": "data/AutoDuty/paths/(552) Final Exercise.json",
+      "sha256": "888bb8bb5372ab3152937b2dcd301fe88da5f1046c7916d16ebb5660a6aff013"
+    },
+    {
+      "path": "data/AutoDuty/paths/(557) Hullbreaker Isle (Hard).json",
+      "sha256": "2eb97b8db76b5191b39159ded913bc1e5a8972f28bd0e1395ff66296a7cc9549"
+    },
+    {
+      "path": "data/AutoDuty/paths/(559) The Final Steps of Faith.json",
+      "sha256": "f9b0fb2ea0802f49f98175ac3763b50f5d2cc349daee3c03cf1920f010265fd9"
+    },
+    {
+      "path": "data/AutoDuty/paths/(566) The Minstrel's Ballad Nidhogg's Rage.json",
+      "sha256": "1c607947992eee8041f01186e75649eb20a7b5188fecb00fabc6ca1f2fe5dee7"
+    },
+    {
+      "path": "data/AutoDuty/paths/(576) Containment Bay P1T6.json",
+      "sha256": "b81ef2bf8c577613853fc86e22b49eb0b3c72078583b0c8d55c836391af79599"
+    },
+    {
+      "path": "data/AutoDuty/paths/(577) Containment Bay P1T6 (Extreme).json",
+      "sha256": "1d51df05cd9612eea988dc37d9ec374043fcd75c04757e70b092cffc4f9965ed"
+    },
+    {
+      "path": "data/AutoDuty/paths/(578) The Great Gubal Library (Hard).json",
+      "sha256": "47092101795e61882baf2f56898586b7425178eeab06ef77eb94f5a20de67761"
+    },
+    {
+      "path": "data/AutoDuty/paths/(580) Alexander - The Eyes of the Creator.json",
+      "sha256": "9a012d9c1109505bedf3e66696a7e67c9a9b6f7425402fc32262b0993e9a92a3"
+    },
+    {
+      "path": "data/AutoDuty/paths/(581) Alexander - The Breath of the Creator.json",
+      "sha256": "ab56cec344a7450dccc972aa36d2b4531015a894614990fb61015b21384a7137"
+    },
+    {
+      "path": "data/AutoDuty/paths/(582) Alexander - The Heart of the Creator.json",
+      "sha256": "f9dd4458c1b1e8934c23f8bfa7c9926c4891e262937121b11bce78ce76fb6376"
+    },
+    {
+      "path": "data/AutoDuty/paths/(583) Alexander - The Soul of the Creator.json",
+      "sha256": "287877091f3410ee8e8215c012ddafcfeb460013c7c7eaaa88e6f052bbf0c5a5"
+    },
+    {
+      "path": "data/AutoDuty/paths/(584) Alexander - The Eyes of the Creator (Savage).json",
+      "sha256": "6d216b0947668cc8f658a8cdbebaaffe7c7b50b1199bb0cb795413f344580ccc"
+    },
+    {
+      "path": "data/AutoDuty/paths/(616) Shisui of the Violet Tides.json",
+      "sha256": "c89a8c49449e13cecc22cf06eb8859611c880bf95f72ad7631853e36759ba73a"
+    },
+    {
+      "path": "data/AutoDuty/paths/(617) Sohm Al (Hard).json",
+      "sha256": "25337ea021a1a7efb6ae0e431f7c8daee8481ffc8b0d110bb12b714a75900020"
+    },
+    {
+      "path": "data/AutoDuty/paths/(637) Containment Bay Z1T9.json",
+      "sha256": "3ea9a0442e1b8dc386ef54cbad08ed67f91af139bec5d501d734c9810c8b0f8e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(638) Containment Bay Z1T9 (Extreme).json",
+      "sha256": "23628e96007e425f4cc1d7219a3234ff8125c450876b9f0596b26419ce781692"
+    },
+    {
+      "path": "data/AutoDuty/paths/(662) Kugane Castle.json",
+      "sha256": "35114812f1cc67b5800fb85a18b723c9f0d5dc795230535a7a5dc65f95dba062"
+    },
+    {
+      "path": "data/AutoDuty/paths/(663) The Temple of the Fist.json",
+      "sha256": "36526c72b7a6495c984fa1d7542ce7e9b8976a5245340ea6c86dfc2d9c52f601"
+    },
+    {
+      "path": "data/AutoDuty/paths/(674) The Pool of Tribute.json",
+      "sha256": "545f49fef3ee42122ae0add34356fd7888a60cf279b6925177a904a81f79a00f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(693) Deltascape V3.0.json",
+      "sha256": "56a30b8133cec28059537333e5c4bd610dcc201e9c0aaab3f628dfdc439c3c60"
+    },
+    {
+      "path": "data/AutoDuty/paths/(719) Emanation.json",
+      "sha256": "495a6c7b3537b38da6871a7ca1ba2b6c5b439e4e532fcb9f9769721cda59a8fc"
+    },
+    {
+      "path": "data/AutoDuty/paths/(720) Emanation (Extreme).json",
+      "sha256": "ba817bf648818fe3e03b472a4f2e26357cdc5659e5743164db7d7d5c70496ec6"
+    },
+    {
+      "path": "data/AutoDuty/paths/(742) Hells' Lid.json",
+      "sha256": "c531cf80fcfcf99ae65f6c5e22ee9790d430f412ce2fbcc28f8f0af4e888c279"
+    },
+    {
+      "path": "data/AutoDuty/paths/(743) the Fractal Continuum (Hard).json",
+      "sha256": "483b8a097ab52319dc352b98e498f95ac7be1cfcfa7e2255b8b7bc397e31853e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(748) Sigmascape V1.0.json",
+      "sha256": "fafa73cbe3019c1af063ef4115eaee9ec0c9a50189511260d2ab373eedaebeed"
+    },
+    {
+      "path": "data/AutoDuty/paths/(750) Sigmascape V3.0.json",
+      "sha256": "e90cf840d8d95a2b596251f6c0bbb89a925d72ab57a962266ba9e0273f7a3402"
+    },
+    {
+      "path": "data/AutoDuty/paths/(761) The Great Hunt.json",
+      "sha256": "31dd90772277518eab77b34c8bb07f03e7d1a68ee6b8e16b40f6f35cce3423b0"
+    },
+    {
+      "path": "data/AutoDuty/paths/(762) The Great Hunt (Extreme).json",
+      "sha256": "922624ffde0b6910ec29b9364f1f41610a5fa96959c0c25da1558aeec144e6b5"
+    },
+    {
+      "path": "data/AutoDuty/paths/(768) The Swallow's Compass.json",
+      "sha256": "5c7ffa4402a59b3e4e51a74663752ecc36813f5def7fdca3d483815f526ff59c"
+    },
+    {
+      "path": "data/AutoDuty/paths/(788) 「W2W-まとめ」 Saint Mocianne's Arboretum (Hard).json",
+      "sha256": "fc6443034b319e0180dd00b9a9d9de256303b959845c1aba1b2b3e1bfcd4c194"
+    },
+    {
+      "path": "data/AutoDuty/paths/(798) Alphascape V1.0.json",
+      "sha256": "2685093482d8431e6e52f519565db0a70f8a6cfd61a7526586709afafeb06eb7"
+    },
+    {
+      "path": "data/AutoDuty/paths/(806) Kugane Ohashi.json",
+      "sha256": "1edf971320be20c2eaf8787b865fbe9744c7d1d8f1ffea1af37513b21b5bf926"
+    },
+    {
+      "path": "data/AutoDuty/paths/(821) Dohn Mheg.json",
+      "sha256": "03fd9ba1cf5a6af3ee7e9308a07bc38f667cb99dfdb72cb1b577cb4e74d07669"
+    },
+    {
+      "path": "data/AutoDuty/paths/(821) 「Other - タンク以外」 Dohn Mheg.json",
+      "sha256": "21229e7e8fd1aefdd4ec40c0d0b6a775b710e5915c3a59bcd4259f63f858aaa2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(821) 「Tank W2W - タンクまとめ」 Dohn Mheg.json",
+      "sha256": "461d6d55970e330477e9c07a4e2f26b8df230ca2d296748c23056d75084be4c5"
+    },
+    {
+      "path": "data/AutoDuty/paths/(822) Mt. Gulg.json",
+      "sha256": "10c283e0de7c84f0e2b78a0cf3e8891c401abc119e26959b40f8eecc37681b88"
+    },
+    {
+      "path": "data/AutoDuty/paths/(822) 「Other - タンク以外」 Mt. Gulg.json",
+      "sha256": "7a81618c642a5729d2acb73114fca79592177d06c873f1f285b78c89b0a7d0c9"
+    },
+    {
+      "path": "data/AutoDuty/paths/(822) 「Tank W2W - タンクまとめ」 Mt. Gulg.json",
+      "sha256": "4ba30210839241bf3e174efcc0cfd203c237fe63e7db1838a0898dee3e1d407e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(823) The Qitana Ravel.json",
+      "sha256": "43f404ee7c3d1867473b14efd88b5fd6f566d6151d3af73e82554bf60813e4b2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(823) 「Other - タンク以外」 The Qitana Ravel.json",
+      "sha256": "6a089283f6943877d796686425fa0984b969a24a475c353e01dbd97597bf99f5"
+    },
+    {
+      "path": "data/AutoDuty/paths/(823) 「Tank W2W - タンクまとめ」 The Qitana Ravel.json",
+      "sha256": "d5a109f93695fc807ed2faa788e58eb92b0a57a56bf58c57159ff97ca9731a13"
+    },
+    {
+      "path": "data/AutoDuty/paths/(824) The Wreath of Snakes.json",
+      "sha256": "9f1580311ee801509af6b07f436727538f29009ff461cd8da397ab534b364760"
+    },
+    {
+      "path": "data/AutoDuty/paths/(825) The Wreath of Snakes (Extreme).json",
+      "sha256": "6c2921ec549f792c32e21dafe48b4aa438c98e4bd51a8b732e3b18ef4e06b1c8"
+    },
+    {
+      "path": "data/AutoDuty/paths/(836) Malikah's Well.json",
+      "sha256": "d5effeddf79b7ab794d13b29fd7383182d09788cca474ad2493805b6e179e53f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(836) 「Other - タンク以外」 Malikah's Well.json",
+      "sha256": "904aa79df9f341730dcff5e0f783b0297b4fe99bb79221049ef0a6f7da5f67fe"
+    },
+    {
+      "path": "data/AutoDuty/paths/(836) 「Tank W2W - タンクまとめ」 Malikah's Well.json",
+      "sha256": "8f154a7b9766b07dc66c9be4f227a98e225b319d0739ebfc9e773b6659a8201f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(837) Holminster Switch.json",
+      "sha256": "aa64176208511819bd9334ad1d0c9eb6e08f827b327ae09a087b7d7050eb0b86"
+    },
+    {
+      "path": "data/AutoDuty/paths/(837) 「Other - タンク以外」 Holminster Switch.json",
+      "sha256": "8400ff3c5021fd28a99b44930cb5461600dfdce25e4a3efa57fbb594c542f105"
+    },
+    {
+      "path": "data/AutoDuty/paths/(837) 「Tank W2W - タンクまとめ」 Holminster Switch.json",
+      "sha256": "09f13cb9540379e5910150275e87346b0db5c2a59fd49f81a2b9ed8346798a78"
+    },
+    {
+      "path": "data/AutoDuty/paths/(838) Amaurot.json",
+      "sha256": "4af6107d33109b4ab331e613a4a861ff2e248373fb4d1a2924298a81b7ee9849"
+    },
+    {
+      "path": "data/AutoDuty/paths/(840) The Twinning.json",
+      "sha256": "022ab05d4e08db1353b650cc30a5bd587e92537622f3066d19c1f8cd17d22cde"
+    },
+    {
+      "path": "data/AutoDuty/paths/(841) Akadaemia Anyder.json",
+      "sha256": "a5caee6fc82676c51186b3eacd273ed78bef8d7bbded8685b542c65ebe220830"
+    },
+    {
+      "path": "data/AutoDuty/paths/(845) The Dancing Plague.json",
+      "sha256": "ac6871770e9e3380e2517baa5916c28382c352c4c0cbff134314e64af3425164"
+    },
+    {
+      "path": "data/AutoDuty/paths/(846) The Crown of the Immaculate.json",
+      "sha256": "013f6b0243a88c52f56bae605ec64e4d78859b02b301d6279ebd05e850fd4c3b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(847) The Dying Gasp.json",
+      "sha256": "0b5ef2dacf11e3902bea7ada3ee835ed8c5af7c4c8c834c11257e145a868a0db"
+    },
+    {
+      "path": "data/AutoDuty/paths/(884) The Grand Cosmos.json",
+      "sha256": "2921a501fb3449b0478fbcad5ec3e7cc13ae4ce394cb3f40f1d071e7564b2558"
+    },
+    {
+      "path": "data/AutoDuty/paths/(897) Cinder Drift.json",
+      "sha256": "c085846f18b8d4470ef1830452d014fafe09e293dd412c0759c8684934a86869"
+    },
+    {
+      "path": "data/AutoDuty/paths/(898) Anamnesis Anyder.json",
+      "sha256": "8c08c5474593140009bc6eebc3fe0af3488d33c780cd907c58d69b78559caebb"
+    },
+    {
+      "path": "data/AutoDuty/paths/(916) The Heroes' Gauntlet.json",
+      "sha256": "8aa9ca46b35c8a0910922f4efac5c7aa5d9b425b50268f4ffdaaf89d4befbe20"
+    },
+    {
+      "path": "data/AutoDuty/paths/(933) Matoya's Relict.json",
+      "sha256": "4a46b9aaaed9a262d13b45a74b8aae06dc6eb0ede256bdf9d0d4befb0b4dda1c"
+    },
+    {
+      "path": "data/AutoDuty/paths/(938) Paglth'an.json",
+      "sha256": "1afed0d80f8095a992418f0a887bf09c06c6dd0cdaf40e4a9a597331ee5e049a"
+    },
+    {
+      "path": "data/AutoDuty/paths/(943) Eden's Promise Litany.json",
+      "sha256": "8084dbe0c23873954e3c1bd09a3f6f8b364cfd060216f1e7b68da63c7033bde2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(952) The Tower of Zot.json",
+      "sha256": "b4c4b428b61d9712b6d158fce367ba68d0b2d4bdc71dbcfa21ae0d507eba2f9b"
+    },
+    {
+      "path": "data/AutoDuty/paths/(952) 「Other - タンク以外」 The Tower of Zot.json",
+      "sha256": "0121f19c048ca31ad1ad38376a2bca2d688b59d5a297d254d09b64f222160493"
+    },
+    {
+      "path": "data/AutoDuty/paths/(952) 「Tank W2W - タンクまとめ」 The Tower of Zot.json",
+      "sha256": "3eb6de6953f3badd4f92aa0606882682bdb8b64667fe33149f8874cd9a941af8"
+    },
+    {
+      "path": "data/AutoDuty/paths/(969) The Tower of Babil.json",
+      "sha256": "ac8b8a76777531478c3cb5400ef90ddb9f79ea41979bd658d57ba2d72e5874f2"
+    },
+    {
+      "path": "data/AutoDuty/paths/(969) 「Other - タンク以外」 The Tower of Babil.json",
+      "sha256": "00f2f795d8211ba4c6c0af6ea0d49c3522862635632420628b068c1c909ed8b5"
+    },
+    {
+      "path": "data/AutoDuty/paths/(969) 「Tank W2W - タンクまとめ」 The Tower of Babil.json",
+      "sha256": "3b06724d535ac45ea1e36330a28a7b01d619ffde7839573a9a409813d6d1436a"
+    },
+    {
+      "path": "data/AutoDuty/paths/(970) Vanaspati.json",
+      "sha256": "513641fd94c4ebe1a165d96da5fb74e858be944979761d6433bc6e5035f10cbd"
+    },
+    {
+      "path": "data/AutoDuty/paths/(970) 「Other - タンク以外」 Vanaspati.json",
+      "sha256": "345dfb828da7dda6a03c228ec12b884ae2e98494ee1ec2a4db616db3621697f9"
+    },
+    {
+      "path": "data/AutoDuty/paths/(970) 「Tank W2W - タンクまとめ」 Vanaspati.json",
+      "sha256": "5be792faac0d7b39764f1b3be472a778140332e0eaf2a198318672c72de665c7"
+    },
+    {
+      "path": "data/AutoDuty/paths/(973) The Dead Ends.json",
+      "sha256": "985514d71cc0a4bd64b7a58464611a2a22420c83773040b607cd5719214d2ecf"
+    },
+    {
+      "path": "data/AutoDuty/paths/(974) Ktisis Hyperboreia.json",
+      "sha256": "36f22147e22944f6249652b1856b38a2f16013a8e201539e94a3739e48fb07e3"
+    },
+    {
+      "path": "data/AutoDuty/paths/(974) 「Other - タンク以外」 Ktisis Hyperboreia.json",
+      "sha256": "977e54360d3c997dad1ed9c3d6c7edd0434eb81e87bed970a123725df47c5f7e"
+    },
+    {
+      "path": "data/AutoDuty/paths/(974) 「Tank W2W - タンクまとめ」 Ktisis Hyperboreia.json",
+      "sha256": "3274fabf8889a40e9dfda3492b8fd87aff43882251b34358d8a58b11ba44d4e9"
+    },
+    {
+      "path": "data/AutoDuty/paths/(976) Smileton.json",
+      "sha256": "6586e8526ecb09909c40e3a69d3667c651050f83e65a666be981df2146bdab28"
+    },
+    {
+      "path": "data/AutoDuty/paths/(978) The Aitiascope.json",
+      "sha256": "0eefe819de7b34e634d1832d5ac4e58a99d9af3ae81969f1814d3e4341a4b40f"
+    },
+    {
+      "path": "data/AutoDuty/paths/(978) 「Other - タンク以外」 The Aitiascope.json",
+      "sha256": "195816861237e39977d9b44bd5afc4939480732514d96dca18ca40e67745d9bf"
+    },
+    {
+      "path": "data/AutoDuty/paths/(978) 「Tank W2W - タンクまとめ」 The Aitiascope.json",
+      "sha256": "a4af6d80437ce45af501a12f473c7ee80aef9defd4f519ba0a3ddc1f3992c0a3"
+    },
+    {
+      "path": "data/AutoDuty/paths/(986) The Stigma Dreamscape.json",
+      "sha256": "71646cf0ff1ad744fced8680b3e98d287a36c63cfba21838ce2d1d21a60978ef"
+    },
+    {
+      "path": "data/AutoDuty/paths/(993) The Minstrel's Ballad Zodiark's Fall.json",
+      "sha256": "09336166314e10515df6ac318fd7cd614b75d9646e25ac25bc80766e9468964c"
+    },
+    {
+      "path": "data/AutoDuty/paths/(995) The Mothercrystal.json",
+      "sha256": "8ea132cf0bf50460509e1b0ac7884c10e9dc273babe1c403e0a958374e2fad10"
+    },
+    {
+      "path": "data/Questionable/PathData/bundle.zip",
+      "sha256": "78d60d09b45e5e96361475ea9154ec8e5ca7e7e1a547c60d428aa7ea93af5df7"
+    }
+  ]
+}

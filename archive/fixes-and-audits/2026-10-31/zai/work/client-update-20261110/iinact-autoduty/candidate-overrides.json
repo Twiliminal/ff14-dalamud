@@ -1,0 +1,28 @@
+{
+  "deploy_by_parent_only": true,
+  "overrides": [
+    {
+      "plugin": "IINACT",
+      "version": "2.10.3.12",
+      "input": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/plugins/candidates/IINACT/payload/OverlayPlugin.Core.dll",
+      "input_sha256": "775a08c05358f03e1847f6926c2eb2b7f46b265ba81a694ab4a3d768c6d39f18",
+      "override": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/iinact-autoduty/IINACTActorCastFix12/patched/OverlayPlugin.Core.dll",
+      "override_sha256": "740ff9bc027d15c4aef2de117898c5df9822aef7dcf2fa138b2c54cc07ba59ae",
+      "matching_pdb": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/iinact-autoduty/IINACTActorCastFix12/patched/OverlayPlugin.Core.pdb",
+      "matching_pdb_sha256": "f26a5b26cbe82966a51e862bc7dd61774b91f052676f4c5981619594dc52a11a"
+    },
+    {
+      "plugin": "AutoDuty",
+      "version": "0.0.0.395",
+      "input": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/plugins/candidates/AutoDuty/payload/Pictomancy.dll",
+      "input_sha256": "1cc749feb64ff060296b7823d4f9df56c86722a7bd206daafa28b12966474285",
+      "override": "/Users/twiliminal/Documents/Codex/2026-10-31/zai/work/client-update-20261110/iinact-autoduty/overrides/AutoDuty/Pictomancy.dll",
+      "override_sha256": "fffc1c9082d65911b35cbaff36c782b8da3ee6f2131a348acb3956ba40c96625",
+      "reuse_pixel_tested_exact_renderer": true
+    }
+  ],
+  "preserve_existing_configuration_directory": true,
+  "replace_configuration_with_defaults": false,
+  "copy_old_FFXIV_ACT_plugin_binaries_into_new_IINACT_folder": false,
+  "IINACT_parser_dependency_note": "Candidate release fetches CN FFXIV_ACT_Plugin dependencies on startup. Do not merge stale parser binaries from the old version; inspect resulting parser version and new-game logs."
+}

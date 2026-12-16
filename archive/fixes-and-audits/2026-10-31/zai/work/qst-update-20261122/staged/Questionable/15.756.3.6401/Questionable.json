@@ -1,0 +1,21 @@
+{
+  "Author": "liza, qstxiv, & various contributors & QianChangUwU(国服特化)",
+  "Name": "Questionable",
+  "InternalName": "Questionable",
+  "AssemblyVersion": "15.756.3.6401",
+  "Description": "一个小小的任务助手插件，能在可能的情况下自动为你完成任务。使用导航网格自动行走到所有任务路径点，并尝试沿途自动完成所有步骤（不包括副本、单人职责和战斗）。\n\n并非所有任务都受支持，请查看GitHub仓库获取最新列表。\n\n所需插件：vnavmesh、TextAdvance、Lifestream",
+  "ApplicableVersion": "any",
+  "RepoUrl": "https://github.com/QianChangUwU/Questionable",
+  "Tags": [
+    "quests",
+    "msq"
+  ],
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0,
+  "IconUrl": "https://puni.sh/api/plugins/icon/94",
+  "Punchline": "一个小小的任务助手插件。",
+  "AcceptsFeedback": true
+}

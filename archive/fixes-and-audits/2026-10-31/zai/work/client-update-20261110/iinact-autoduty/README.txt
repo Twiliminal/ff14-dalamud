@@ -1,0 +1,29 @@
+IINACT12 与 AutoDuty395 更新候选（仅暂存，未部署）
+
+一、IINACT 2.10.3.12
+基于此版本原始 OverlayPlugin.Core.dll 严格SHA775a08c05358f03e1847f6926c2eb2b7f46b265ba81a694ab4a3d768c6d39f18重做局部补丁，未沿用旧版本DLL。
+补丁740ff9bc027d15c4aef2de117898c5df9822aef7dcf2fa138b2c54cc07ba59ae；匹配PDB f26a5b26cbe82966a51e862bc7dd61774b91f052676f4c5981619594dc52a11a。
+1925个旧方法只改变ActorCastExtraPacket.ToString的Rotation读取，新增一个局部helper。旧metadata/resources/references/外置PDB保留。
+国服float方向按位读取低16位；ushort保持原行为。实际未改原DLL与序列化补丁DLL均由x64运行时/Rosetta直接执行，7组131305断言通过（两组全65536值、真实旋转词、特殊float/格式/非法类型）。
+同路径和已修输入拒绝测试通过。部署必须将DLL和匹配PDB成对复制。
+新版本原包没有FFXIV_ACT_Plugin主/Memory/Resource等动态依赖，应让其新版FetchDependencies获取正确国服依赖，不能把旧版本解析器合并进去当新版。真正解析新游戏仍要观察首次加载日志。
+
+二、AutoDuty 0.0.0.395
+原包Pictomancy SHA与已验证原版完全一致1cc749feb64ff060296b7823d4f9df56c86722a7bd206daafa28b12966474285；6个SharpDX依赖也与已做同DXMT离屏像素测试的依赖逐字节一致。
+可复用fffc1c9082d65911b35cbaff36c782b8da3ee6f2131a348acb3956ba40c96625描边兼容修复，已暂存overrides/AutoDuty/Pictomancy.dll。
+
+配置契约
+使用未修改的395 DLL、新Dalamud15.0.3.9依赖、真实只读GameData（默认sheet checksum校验），模拟未登录状态，在独立进程实际deserialize→Init→选择原默认profile→serialize。
+为避免游戏进程依赖，Data服务只读本机GameData，日志/Framework为测试服务；Framework排队动作不执行，FFXIVClientStructs玩家槽指向本测试进程分配的空槽。没有游戏进程内存访问/修改。
+原1个profile完整保留；原profile.Config所有旧token没有缺失/变化（含选路、BossMod、自动吃物品、修理NPC与41%阈值、循环前/循环间启用状态）。Init自动补GUID且可按原默认名选择。
+唯一顶层键更名crucibleByCID→crucibleConfigByCID；本机旧字典为空，因此无数据损失。其他电脑若旧字典非空需另做映射。
+现有AutoDutyConfigV2真实文件SHA保持310dcc7b02f3e72e41f46e1959d2a75aae9c6510a3a2c4f6f511f70a9de40f0c，从未写入。
+314个现有路线文件基线保留，updatePathsOnStartup=false；源码dev模式尊重此值，startup路径更新器会跳过下载。部署保留原配置目录和dev注册方式，勿拿包内默认配置覆盖。
+
+BossMod契约
+实际ECommons消费端与当前7.5.7.5提供端的10个使用端点名称/签名匹配。
+395新增6条基本配置命令，使用真实Core的独立内存ConfigRoot进行query→set→readback→restore，全部通过。没有读写用户BossMod配置，也未调用真实IPC总线或自动战斗。
+旧subscriber方法和352一致，除了新增SetBasicSettings。
+
+candidate-overrides.json给出父代理部署时的精确源/目标hash映射；validation-summary.json与各测试报告给出证据。
+仅配置/契约/局部DLL回归，未声称新客户端中的自动修理、吃物品、战斗或统计已经实战验证。

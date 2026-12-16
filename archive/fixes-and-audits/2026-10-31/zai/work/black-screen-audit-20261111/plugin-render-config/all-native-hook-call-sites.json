@@ -1,0 +1,548 @@
+[
+  {
+    "plugin": "vnavmesh",
+    "assembly": "vnavmesh.dll",
+    "caller": "System.Void Navmesh.Render.RenderContext::Execute()",
+    "opcode": "callvirt",
+    "callee": "System.Void SharpDX.Direct3D11.DeviceContext::ClearState()"
+  },
+  {
+    "plugin": "vnavmesh",
+    "assembly": "vnavmesh.dll",
+    "caller": "System.Void Navmesh.Render.RenderTarget::Bind(Navmesh.Render.RenderContext)",
+    "opcode": "callvirt",
+    "callee": "System.Void SharpDX.Direct3D11.DeviceContext::ClearRenderTargetView(SharpDX.Direct3D11.RenderTargetView,SharpDX.Mathematics.Interop.RawColor4)"
+  },
+  {
+    "plugin": "vnavmesh",
+    "assembly": "vnavmesh.dll",
+    "caller": "System.Void Navmesh.Render.RenderTarget::Bind(Navmesh.Render.RenderContext)",
+    "opcode": "callvirt",
+    "callee": "System.Void SharpDX.Direct3D11.DeviceContext::ClearDepthStencilView(SharpDX.Direct3D11.DepthStencilView,SharpDX.Direct3D11.DepthStencilClearFlags,System.Single,System.Byte)"
+  },
+  {
+    "plugin": "vnavmesh",
+    "assembly": "vnavmesh.dll",
+    "caller": "System.Void Navmesh.Debug.DebugGameCollision::.ctor(Navmesh.Debug.DebugDrawer)",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CNavmesh.Debug.DebugGameCollision/RaycastDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "AutoDuty",
+    "assembly": "AutoDuty.dll",
+    "caller": "System.Void AutoDuty.AutoDuty::.ctor()",
+    "opcode": "call",
+    "callee": "Pictomancy.PctContext Pictomancy.PctService::Initialize(Dalamud.Plugin.IDalamudPluginInterface,Pictomancy.PctOptions)"
+  },
+  {
+    "plugin": "AutoDuty",
+    "assembly": "AutoDuty.dll",
+    "caller": "System.Void AutoDuty.External.InstanceContentCrucible::.cctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromSignature\u003CAutoDuty.External.InstanceContentCrucible/UseItemDelegate\u003E(System.String,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "BossMod",
+    "assembly": "BossMod.dll",
+    "caller": "System.Void BossMod.Camera::.ctor(Dalamud.Plugin.IDalamudPluginInterface)",
+    "opcode": "call",
+    "callee": "Pictomancy.PctContext Pictomancy.PctService::Initialize(Dalamud.Plugin.IDalamudPluginInterface,Pictomancy.PctOptions)"
+  },
+  {
+    "plugin": "BossMod",
+    "assembly": "BossMod.dll",
+    "caller": "System.Void BossMod.HookAddress\u00601::.ctor(System.IntPtr,T,System.Boolean)",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CT\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "BossMod",
+    "assembly": "BossMod.dll",
+    "caller": "System.Void BossMod.ReplayVisualization.ColumnEnemyDetails::DrawColumnToggle(BossMod.ReplayVisualization.IToggleableColumn,System.String)",
+    "opcode": "callvirt",
+    "callee": "System.Void BossMod.ReplayVisualization.IToggleableColumn::set_Visible(System.Boolean)"
+  },
+  {
+    "plugin": "BossMod",
+    "assembly": "BossMod.dll",
+    "caller": "System.Void BossMod.ReplayVisualization.ColumnPlayerDetails::DrawResourceColumnToggle(BossMod.ReplayVisualization.IToggleableColumn,System.String)",
+    "opcode": "callvirt",
+    "callee": "System.Void BossMod.ReplayVisualization.IToggleableColumn::set_Visible(System.Boolean)"
+  },
+  {
+    "plugin": "Questionable",
+    "assembly": "Questionable.dll",
+    "caller": "System.Void Questionable.Configuration::ActivateForCharacter(System.String)",
+    "opcode": "call",
+    "callee": "System.Void Questionable.Configuration::ApplyPatches(System.String,System.Collections.Generic.Dictionary\u00602\u003CSystem.String,Newtonsoft.Json.Linq.JObject\u003E)"
+  },
+  {
+    "plugin": "Questionable",
+    "assembly": "Questionable.dll",
+    "caller": "System.Void Questionable.Configuration::ActivateProfile(System.String)",
+    "opcode": "call",
+    "callee": "System.Void Questionable.Configuration::ApplyPatches(System.String,System.Collections.Generic.Dictionary\u00602\u003CSystem.String,Newtonsoft.Json.Linq.JObject\u003E)"
+  },
+  {
+    "plugin": "Questionable",
+    "assembly": "Questionable.dll",
+    "caller": "System.Void Questionable.Controller.InterruptHandler::.ctor(Dalamud.Plugin.Services.IGameInteropProvider,Dalamud.Plugin.Services.IClientState,Dalamud.Plugin.Services.IObjectTable,Questionable.Data.TerritoryData,Dalamud.Plugin.Services.IFramework,Microsoft.Extensions.Logging.ILogger\u00601\u003CQuestionable.Controller.InterruptHandler\u003E)",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CQuestionable.Controller.InterruptHandler/ProcessActionEffect\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "PandorasBox",
+    "assembly": "PandorasBox.dll",
+    "caller": "Dalamud.Hooking.Hook\u00601\u003CT\u003E PandorasBox.Features.BaseFeature::HookFromVTable(System.IntPtr,System.Int32,T)",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CT\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "PandorasBox",
+    "assembly": "PandorasBox.dll",
+    "caller": "System.Void PandorasBox.Features.CoordsToMapLink::Enable()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromSignature\u003CPandorasBox.Features.CoordsToMapLink/ParseMessageDelegate\u003E(System.String,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "PandorasBox",
+    "assembly": "PandorasBox.dll",
+    "caller": "System.Void PandorasBox.Features.UI.Desynth::Enable()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.UI.AddonSalvageItemSelector/Delegates/PopulateSalvageItemListItem\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "PandorasBox",
+    "assembly": "PandorasBox.dll",
+    "caller": "System.Void PandorasBox.Features.UI.PartyFinderShowMore::Enable()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromSignature\u003CPandorasBox.Features.UI.PartyFinderShowMore/PartyFinderDelegate\u003E(System.String,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "PandorasBox",
+    "assembly": "PandorasBox.dll",
+    "caller": "System.Void PandorasBox.Features.Other.AfkDummyReset::Enable()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CPandorasBox.Features.Other.AfkDummyReset/UseActionDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "PandorasBox",
+    "assembly": "PandorasBox.dll",
+    "caller": "System.Void PandorasBox.Features.Other.PandoraGathering::Enable()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.UI.AddonGathering/Delegates/NotifyQuickGatherState\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "PandorasBox",
+    "assembly": "PandorasBox.dll",
+    "caller": "System.Void PandorasBox.Features.Actions.HotbarMapDecipher::Enable()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CPandorasBox.Features.Actions.HotbarMapDecipher/UseActionDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.AchievementTracker::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Game.UI.Achievement/Delegates/ReceiveAchievementProgress\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.AutoBusy::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Game.ActionManager/Delegates/UseAction\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.AutoBusy::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Network.PacketDispatcher/Delegates/HandleActorControlPacket\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.AutoBusy::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.AutoBusy/Character_CompleteCastDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.AutoInvite::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureLogModule/Delegates/AddMsgSourceEntry\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.AutoSnipeQuests::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.AutoSnipeQuests/EnqueueSnipeTaskDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.Commands::OnCommmandNoRender(System.String,System.String)",
+    "opcode": "ldflda",
+    "callee": "System.Boolean FFXIVClientStructs.FFXIV.Client.Graphics.Render.Manager::Is3DRenderingDisabled"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.InstantLogout::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Component.Shell.ShellCommandModule/Delegates/ExecuteCommandInner\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.InstantLogout::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.InstantLogout/ExecuteMainCommandDelegate\u003E(System.Void*,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.InstantReturn::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.UI.Agent.AgentReturn/Delegates/Return\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.MaxGCRank::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Game.UI.PlayerState/Delegates/GetGrandCompanyRank\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.NoFailFollowQuests::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.NoFailFollowQuests/FollowTargetRecastDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.PreventConfirmTargetingChat::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Component.GUI.AtkModule/Delegates/HandleInput\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.SkipCutscenes::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.SkipCutscenes/ContentDirector_IsPlayCutsceneDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.SkipCutscenes::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.SkipCutscenes/MassivePcContentDirector_IsPlayCutsceneDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.SkipCutscenes::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.SkipCutscenes/GoldSaucerDirector_IsPlayCutsceneDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.SkipCutscenes::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.SkipCutscenes/CustomTalk_IsPlayCutsceneContentDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.SkipCutscenes::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.SkipCutscenes/EventSceneModuleUsualImpl_PlayCutSceneDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.SkipCutscenes::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.SkipCutscenes/IsEnterTerritoryEventLoginDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tweaks.SkipCutscenes::SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tweaks.SkipCutscenes/PlayFeedBuddySceneDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Automaton",
+    "assembly": "Automaton.dll",
+    "caller": "System.Void ComplexTweaks.Tasks.LoopMelding::clib.Services.IAutoTaskHooks.SetupHooks()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CComplexTweaks.Tasks.LoopMelding/ReceiveAchievementProgressDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "IINACT",
+    "assembly": "IINACT.dll",
+    "caller": "System.Void IINACT.Network.ZoneDownHookManager::.ctor(Dalamud.Plugin.Services.INotificationManager,Dalamud.Plugin.Services.IGameInteropProvider)",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CIINACT.Network.ZoneDownHookManager/DownPrototype\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Splatoon",
+    "assembly": "Splatoon.dll",
+    "caller": "System.Void Splatoon.RenderEngines.DirectX11.DirectX11Scene::.ctor(Splatoon.RenderEngines.DirectX11.DirectX11Renderer)",
+    "opcode": "call",
+    "callee": "System.Void Pictomancy.PictoService::Initialize(Dalamud.Plugin.IDalamudPluginInterface)"
+  },
+  {
+    "plugin": "Splatoon",
+    "assembly": "Splatoon.dll",
+    "caller": "System.Void Splatoon.Memory.AttachedInfo::Dispose()",
+    "opcode": "ldsfld",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003CSplatoon.Memory.AttachedInfo/ActorVfxCreateDelegate2\u003E Splatoon.Memory.AttachedInfo::ActorVfxCreateHook"
+  },
+  {
+    "plugin": "Splatoon",
+    "assembly": "Splatoon.dll",
+    "caller": "System.Void Splatoon.Memory.AttachedInfo::Dispose()",
+    "opcode": "ldsfld",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003CSplatoon.Memory.AttachedInfo/ActorVfxCreateDelegate2\u003E Splatoon.Memory.AttachedInfo::ActorVfxCreateHook"
+  },
+  {
+    "plugin": "Splatoon",
+    "assembly": "Splatoon.dll",
+    "caller": "System.IntPtr Splatoon.Memory.AttachedInfo::ActorVfxNewHandler(System.Char*,System.IntPtr,System.IntPtr,System.Single,System.Char,System.UInt16,System.Char)",
+    "opcode": "ldsfld",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003CSplatoon.Memory.AttachedInfo/ActorVfxCreateDelegate2\u003E Splatoon.Memory.AttachedInfo::ActorVfxCreateHook"
+  },
+  {
+    "plugin": "Splatoon",
+    "assembly": "Splatoon.dll",
+    "caller": "System.Void Splatoon.Memory.AttachedInfo/\u003C\u003Ec::\u003CInit\u003Eb__9_0()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CSplatoon.Memory.AttachedInfo/GameObject_ctor\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Splatoon",
+    "assembly": "Splatoon.dll",
+    "caller": "System.Void Splatoon.Memory.AttachedInfo/\u003C\u003Ec::\u003CInit\u003Eb__9_1()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CSplatoon.Memory.AttachedInfo/ActorVfxCreateDelegate2\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "Splatoon",
+    "assembly": "Splatoon.dll",
+    "caller": "System.Void Splatoon.Memory.AttachedInfo/\u003C\u003Ec::\u003CInit\u003Eb__9_1()",
+    "opcode": "stsfld",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003CSplatoon.Memory.AttachedInfo/ActorVfxCreateDelegate2\u003E Splatoon.Memory.AttachedInfo::ActorVfxCreateHook"
+  },
+  {
+    "plugin": "Splatoon",
+    "assembly": "Splatoon.dll",
+    "caller": "System.Void Splatoon.Memory.AttachedInfo/\u003C\u003Ec::\u003CInit\u003Eb__9_1()",
+    "opcode": "ldsfld",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003CSplatoon.Memory.AttachedInfo/ActorVfxCreateDelegate2\u003E Splatoon.Memory.AttachedInfo::ActorVfxCreateHook"
+  },
+  {
+    "plugin": "Splatoon",
+    "assembly": "Splatoon.dll",
+    "caller": "System.Void Splatoon.Memory.ObjectEffectProcessor::.ctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Game.Object.EventObject/Delegates/PlayAnimation\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "PalacePal",
+    "assembly": "PalacePal.dll",
+    "caller": "Dalamud.Hooking.Hook\u00601\u003CPal.Client.DependencyInjection.GameHooks/ActorVfxCreateDelegate\u003E Pal.Client.DependencyInjection.GameHooks::get_ActorVfxCreateHook()",
+    "opcode": "ldfld",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003CPal.Client.DependencyInjection.GameHooks/ActorVfxCreateDelegate\u003E Pal.Client.DependencyInjection.GameHooks::\u003CActorVfxCreateHook\u003Ek__BackingField"
+  },
+  {
+    "plugin": "PalacePal",
+    "assembly": "PalacePal.dll",
+    "caller": "System.Void modreq(System.Runtime.CompilerServices.IsExternalInit) Pal.Client.DependencyInjection.GameHooks::set_ActorVfxCreateHook(Dalamud.Hooking.Hook\u00601\u003CPal.Client.DependencyInjection.GameHooks/ActorVfxCreateDelegate\u003E)",
+    "opcode": "stfld",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003CPal.Client.DependencyInjection.GameHooks/ActorVfxCreateDelegate\u003E Pal.Client.DependencyInjection.GameHooks::\u003CActorVfxCreateHook\u003Ek__BackingField"
+  },
+  {
+    "plugin": "PalacePal",
+    "assembly": "PalacePal.dll",
+    "caller": "System.Void Pal.Client.DependencyInjection.GameHooks::.ctor(Microsoft.Extensions.Logging.ILogger\u00601\u003CPal.Client.DependencyInjection.GameHooks\u003E,Dalamud.Plugin.Services.IObjectTable,Pal.Client.Floors.TerritoryState,Pal.Client.Floors.FrameworkService)",
+    "opcode": "call",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003CPal.Client.DependencyInjection.GameHooks/ActorVfxCreateDelegate\u003E Pal.Client.DependencyInjection.GameHooks::get_ActorVfxCreateHook()"
+  },
+  {
+    "plugin": "PalacePal",
+    "assembly": "PalacePal.dll",
+    "caller": "System.IntPtr Pal.Client.DependencyInjection.GameHooks::ActorVfxCreate(System.Char*,System.IntPtr,System.IntPtr,System.Single,System.Char,System.UInt16,System.Char)",
+    "opcode": "call",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003CPal.Client.DependencyInjection.GameHooks/ActorVfxCreateDelegate\u003E Pal.Client.DependencyInjection.GameHooks::get_ActorVfxCreateHook()"
+  },
+  {
+    "plugin": "PalacePal",
+    "assembly": "PalacePal.dll",
+    "caller": "System.Void Pal.Client.DependencyInjection.GameHooks::Dispose()",
+    "opcode": "call",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003CPal.Client.DependencyInjection.GameHooks/ActorVfxCreateDelegate\u003E Pal.Client.DependencyInjection.GameHooks::get_ActorVfxCreateHook()"
+  },
+  {
+    "plugin": "NecroLens",
+    "assembly": "NecroLens.dll",
+    "caller": "System.Void NecroLens.Service.DeepDungeonService::.ctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CNecroLens.Service.DeepDungeonService/ActorControlSelfDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "NecroLens",
+    "assembly": "NecroLens.dll",
+    "caller": "System.Void NecroLens.Service.DeepDungeonService::.ctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CNecroLens.Service.DeepDungeonService/SystemLogMessageDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Native.CustomActionManager::.ctor(Dalamud.Plugin.Services.ISigScanner,Dalamud.Plugin.Services.IGameInteropProvider,Dalamud.Plugin.Services.ITextureProvider,Dalamud.Plugin.Services.IFramework)",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CWrathCombo.Native.CustomActionManager/GetActionRowDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Native.CustomActionManager::.ctor(Dalamud.Plugin.Services.ISigScanner,Dalamud.Plugin.Services.IGameInteropProvider,Dalamud.Plugin.Services.ITextureProvider,Dalamud.Plugin.Services.IFramework)",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureHotbarModule/HotbarSlot/Delegates/IsSlotUsable\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Native.CustomActionManager::.ctor(Dalamud.Plugin.Services.ISigScanner,Dalamud.Plugin.Services.IGameInteropProvider,Dalamud.Plugin.Services.ITextureProvider,Dalamud.Plugin.Services.IFramework)",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CWrathCombo.Native.CustomActionManager/LoadIconDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Native.CustomActionManager::.ctor(Dalamud.Plugin.Services.ISigScanner,Dalamud.Plugin.Services.IGameInteropProvider,Dalamud.Plugin.Services.ITextureProvider,Dalamud.Plugin.Services.IFramework)",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CWrathCombo.Native.CustomActionManager/GetActionRowTransientDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Native.CustomActionManager::.ctor(Dalamud.Plugin.Services.ISigScanner,Dalamud.Plugin.Services.IGameInteropProvider,Dalamud.Plugin.Services.ITextureProvider,Dalamud.Plugin.Services.IFramework)",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CWrathCombo.Native.CustomActionManager/FormatNameDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Data.ActionWatching::.cctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Game.Character.ActionEffectHandler/Delegates/Receive\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Data.ActionWatching::.cctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromSignature\u003CWrathCombo.Data.ActionWatching/SendActionDelegate\u003E(System.String,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Data.ActionWatching::.cctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Game.ActionManager/Delegates/UseAction\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Data.ActionWatching::.cctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Game.ActionManager/Delegates/UseActionLocation\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Data.ActionWatching::.cctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Game.ActionManager/Delegates/IsActionOffCooldown\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Data.ActionWatching::.cctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Network.PacketDispatcher/Delegates/HandleActorControlPacket\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Data.ActionWatching::.cctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Network.PacketDispatcher/Delegates/OnReceivePacket\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Core.ActionReplacer::.ctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CWrathCombo.Core.ActionReplacer/GetActionDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "WrathCombo",
+    "assembly": "WrathCombo.dll",
+    "caller": "System.Void WrathCombo.Core.ActionReplacer::.ctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CWrathCombo.Core.ActionReplacer/IsActionReplaceableDelegate\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "GlamourLog",
+    "assembly": "GlamourLog.dll",
+    "caller": "System.Void GlamourLog.LogWindow::OnHide(FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase*)",
+    "opcode": "callvirt",
+    "callee": "System.Void KamiToolKit.ContextMenu.ContextMenu::Clear()"
+  },
+  {
+    "plugin": "GlamourLog",
+    "assembly": "GlamourLog.dll",
+    "caller": "System.Void GlamourLog.Windows.ContextMenus.PieceContextMenu::Open(KamiToolKit.BaseTypes.NativeAddon,System.UInt32,KamiToolKit.ContextMenu.ContextMenu)",
+    "opcode": "callvirt",
+    "callee": "System.Void KamiToolKit.ContextMenu.ContextMenu::Clear()"
+  },
+  {
+    "plugin": "GlamourLog",
+    "assembly": "GlamourLog.dll",
+    "caller": "System.Void GlamourLog.Windows.ContextMenus.SetContextMenu::Open(KamiToolKit.BaseTypes.NativeAddon,GlamourLog.GlamourSet,KamiToolKit.ContextMenu.ContextMenu)",
+    "opcode": "callvirt",
+    "callee": "System.Void KamiToolKit.ContextMenu.ContextMenu::Clear()"
+  },
+  {
+    "plugin": "GlamourLog",
+    "assembly": "GlamourLog.dll",
+    "caller": "System.Void GlamourLog.Windows.ContextMenus.SourceContextMenu::Open(KamiToolKit.BaseTypes.NativeAddon,System.UInt32,System.Nullable\u00601\u003CGlamourLog.SourceNavigateTarget\u003E,KamiToolKit.ContextMenu.ContextMenu)",
+    "opcode": "callvirt",
+    "callee": "System.Void KamiToolKit.ContextMenu.ContextMenu::Clear()"
+  },
+  {
+    "plugin": "GlamourLog",
+    "assembly": "GlamourLog.dll",
+    "caller": "System.Void GlamourLog.Tweaks.PrismBox.CrystallizeListHandler::.ctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.UI.Agent.AgentMiragePrismPrismBox/Delegates/PopulateCrystallizeAndFireRefresh\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  },
+  {
+    "plugin": "GlamourLog",
+    "assembly": "GlamourLog.dll",
+    "caller": "System.Void GlamourLog.Services.UnobtainableService::.ctor()",
+    "opcode": "callvirt",
+    "callee": "Dalamud.Hooking.Hook\u00601\u003C!!0\u003E Dalamud.Plugin.Services.IGameInteropProvider::HookFromAddress\u003CFFXIVClientStructs.FFXIV.Client.Network.PacketDispatcher/Delegates/HandleAchievementsPacket\u003E(System.IntPtr,!!0,Dalamud.Plugin.Services.IGameInteropProvider/HookBackend)"
+  }
+]

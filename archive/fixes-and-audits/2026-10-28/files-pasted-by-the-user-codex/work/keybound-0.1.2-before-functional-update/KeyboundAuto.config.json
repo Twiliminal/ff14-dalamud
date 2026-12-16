@@ -1,0 +1,7 @@
+{
+  "$type": "KeyboundAuto.Configuration, KeyboundAuto",
+  "Version": 1,
+  "CharacterIntervalMs": 100,
+  "Region": "CN",
+  "AutomaticDiagnostics": true
+}

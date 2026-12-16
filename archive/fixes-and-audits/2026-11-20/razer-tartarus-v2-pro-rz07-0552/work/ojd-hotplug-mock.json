@@ -1,0 +1,1 @@
+{"failStart": true, "session": "Active", "commands": [["service", "stop"], ["service", "start"]], "service": "Stopped"}

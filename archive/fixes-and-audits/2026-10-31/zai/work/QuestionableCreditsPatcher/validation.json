@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "case": "wrong_fingerprint",
+      "passed": true,
+      "exit_code": -6
+    },
+    {
+      "case": "same_input_output",
+      "passed": true,
+      "exit_code": -6
+    }
+  ],
+  "input_preserved": true,
+  "rejected_output_not_created": true,
+  "serialized_patch_checked": true,
+  "method_scope": "3 handlers only; every other method/signature/type/field/reference unchanged",
+  "native_calls_remaining_in_handlers": 0,
+  "pdb_preserved_and_target_handler_sequence_points_cleared": true,
+  "in_game_verified": false
+}

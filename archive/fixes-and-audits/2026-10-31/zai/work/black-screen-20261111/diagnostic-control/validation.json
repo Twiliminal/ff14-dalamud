@@ -1,0 +1,33 @@
+{
+  "status": "candidate_only_not_registered_or_started",
+  "dalamud_sdk_package": "15.0.0",
+  "actual_compilation_reference_version": "15.0.3.9",
+  "actual_dalamud_reference_sha256": "c38dd69fdacad747bf195ff0f2c3c1f55bd2119a8452092b6cef096e113bfa6b",
+  "build_warnings": 0,
+  "build_errors": 0,
+  "policy_tests": {
+    "result": "PASS",
+    "assertions": 123,
+    "allowlisted_plugins": 21,
+    "normal_official_temporary_commands_only": true,
+    "no_game_services_used": true,
+    "all_write_roots_temporary": true,
+    "live_touched": false
+  },
+  "payload_sha256": {
+    "DiagnosticControl.deps.json": "fdcd0cc0593e973fe5900d8ae4565e9b73a798fe1c57e48fc563e254c148815b",
+    "DiagnosticControl.json": "814d69c22e3b41a55c5ad20f897197ed3f5dfe2b6f76512324ac0fa92c627a73",
+    "DiagnosticControl.dll": "7b34b824f3dca0597a97ffed6c428c5cad431b51626bb1e6477ea003c461ad83"
+  },
+  "official_commands": [
+    "/xlenableplugintemp \"<allowlisted InternalName>\"",
+    "/xldisableplugintemp \"<allowlisted InternalName>\""
+  ],
+  "requires_both_test_scope_markers": true,
+  "private_source_configuration_copied": false,
+  "game_or_launcher_started_by_this_agent": false,
+  "live_configuration_modified": false,
+  "compiled_dll_has_local_username": false,
+  "render_config_mirror_files": 13,
+  "unload_observation_limit": "IsLoaded=false is a public observation, not proof of complete disposal; use official loader log as well"
+}

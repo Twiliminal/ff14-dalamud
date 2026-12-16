@@ -1,0 +1,7 @@
+{
+  "Version": 1,
+  "AdvanceNpcDialogue": true,
+  "SelectFirstCutsceneChoice": true,
+  "IntervalSeconds": 1.0,
+  "ShowDuringCutscenes": true
+}

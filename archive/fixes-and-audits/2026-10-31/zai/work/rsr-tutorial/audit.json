@@ -1,0 +1,28 @@
+{
+  "internal_name": "RotationSolver",
+  "display_name": "Rotation Solver Reborn",
+  "version": "7.5.6.11",
+  "api": 15,
+  "main_dll": "RotationSolver/7.5.6.11/RotationSolver.dll",
+  "config_relative": "pluginConfigs/RotationSolver.json",
+  "config_version": 12,
+  "state_runtime_defaults_off": true,
+  "commands": [
+    "/rotation Auto",
+    "/rotation Manual",
+    "/rotation Off",
+    "/rotation Settings"
+  ],
+  "targeting_low_hp_enum": 3,
+  "configs_type": "RotationSolver.Basic.Configuration.Configs, RotationSolver.Basic",
+  "condition_boolean_shape": {
+    "Value": "bool",
+    "Enable": false,
+    "Disable": false
+  },
+  "autoduty_rotation_plugin_enum": 1,
+  "questionable_combat_module_enum": 3,
+  "tutorial_first_load_note": "Teleport once after first load if not taking effect",
+  "runtime_verified": false,
+  "read_only_audit": true
+}

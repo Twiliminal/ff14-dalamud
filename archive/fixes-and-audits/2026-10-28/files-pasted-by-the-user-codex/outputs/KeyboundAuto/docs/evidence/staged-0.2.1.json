@@ -1,0 +1,20 @@
+{
+  "Version": "0.2.1.0",
+  "Author": "踢嗷嗷",
+  "DescriptionZh": "狒山词霸！魔光键影自动打字！",
+  "DescriptionEn": "FFXIV Wordmaster! Auto-typing for Keybound Brawler!",
+  "DllSha256": "cf72684b515162a5d8b7959e9c5305f9192d2a649e3a236cced72185a2702431",
+  "Mvid": "83e93468-ce59-4a4c-a792-9e2032b617db",
+  "IconSize": [
+    256,
+    256
+  ],
+  "IconSha256": "cad0a1410ff5d85d72ebb39e01005ad88b80e4c123faf479526066272465da33",
+  "MacChecks": 464,
+  "WineChecks": 487,
+  "RuntimeFix": "Read FieldOffsetAttribute metadata instead of Marshal.OffsetOf for the large AtkStage type.",
+  "StageTime": "2026-10-29T03:09:16.917747+08:00",
+  "GameLoadConfirmed": false,
+  "GameplayConfirmed": false,
+  "AfkBehaviorChanged": false
+}
