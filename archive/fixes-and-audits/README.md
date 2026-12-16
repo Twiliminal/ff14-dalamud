@@ -1,10 +1,10 @@
-# Codex 时代归档（2026-10 起的 FF14 工作）
+# 补丁、审计记录与教程（2026-10 起）
 
-这里是从「打磨光键影」（KeyKing / KeyboundAuto）开始，到卫月插件修修补补期间，**我们自己写的**源码、报告、教程和配置。
+这里是从「魔光键影」（KeyKing / KeyboundAuto）开始，到卫月插件维护期间写作的源码、报告、教程和配置。
 
-原始目录仍在 `~/Documents/Codex/`，本目录由 `tools/archive-import/import_codex.py` 生成，可重复运行（已存在的文件不覆盖）。
+原始文件仍在原工作目录，本目录由 `tools/archive-import/import_archive.py` 生成，可重复运行（已存在的文件不覆盖）。
 
-## 时间线（对应 Codex 会话）
+## 时间线
 
 | 日期 | 会话 | 产出（本归档内） |
 |---|---|---|
@@ -41,7 +41,7 @@
 
 **教程与配置**
 
-- `autoduty-tutorial`、`rsr-tutorial`、`questionable-tutorial`：给其他 Codex / 人看的操作说明。
+- `autoduty-tutorial`、`rsr-tutorial`、`questionable-tutorial`：操作说明。
 - `portable-configs`：去掉个人信息的插件配置模板。
 - `2026-10-31/zai/outputs/`：整合包说明（`2026-11-11_v15.0.3.9.txt` 等）与 QST 蓝色任务清单。
 
@@ -56,14 +56,14 @@
 | `gearsets`、`backups`、`launcher*`、`dalamud` | 账号数据 / 官方组件拷贝，含个人配置 |
 | 音频与游戏素材（`audio-switch-20261111` 等大目录） | 素材文件，非代码 |
 
-需要原始文件时去 `~/Documents/Codex/` 对应日期目录找；这些目录不随仓库发布。
+需要原始文件时去本地工作目录对应日期目录找；这些目录不随仓库发布。
 
 ## 重新导入
 
 ```bash
 cd tools/archive-import
-python3 import_codex.py --dry-run   # 看会收多少
-python3 import_codex.py             # 复制（已存在的不覆盖）
+python3 import_archive.py --dry-run   # 看会收多少
+python3 import_archive.py             # 复制（已存在的不覆盖）
 ```
 
 ## 归档规模

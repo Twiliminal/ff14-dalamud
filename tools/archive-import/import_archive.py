@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 Codex 时代的 FF14 工作成果导入仓库 archive/codex-era/。
+"""把本地工作目录里的 FF14 补丁、审计记录与教程导入仓库 archive/fixes-and-audits/。
 
 范围：从「魔光键影」(KeyKing / KeyboundAuto，2026-10-28) 开始，到 2026-12 的所有
 **我们自己写的**东西：补丁程序源码、审计报告、教程、配置模板、路线与脚本。
@@ -11,14 +11,14 @@
 - 游戏本体与 Wine 前缀
 
 用法：
-    python3 import_codex.py --dry-run
-    python3 import_codex.py
+    python3 import_archive.py --dry-run
+    python3 import_archive.py
 """
 import os, sys, shutil, fnmatch
 
 SRC = os.path.expanduser("~/Documents/Codex")
 HERE = os.path.dirname(os.path.abspath(__file__))
-DST = os.path.normpath(os.path.join(HERE, "..", "..", "archive", "codex-era"))
+DST = os.path.normpath(os.path.join(HERE, "..", "..", "archive", "fixes-and-audits"))
 
 # 白名单：相对 ~/Documents/Codex 的目录（只收这些目录里的文件）
 ALLOW = [

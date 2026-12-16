@@ -9,14 +9,14 @@ tag 与版本对应：`visland-v<版本>`、`autocollect-v<版本>`。
 - 源码包为上游 `MeowZWR/IINACT` tag `v2.10.4.3` 应用 `MobDataRefresh.patch`，含子模块，已在本机编译验证（0 错误）。
 - 按上游 GPL-3.0 同时提供修改后的完整源码；仓库树内仍只放补丁与脚本。
 
-## 2026-12-16 · 归档 Codex 时代工作
+## 2026-12-16 · 归档补丁、审计记录与教程
 
-- 新增 `archive/codex-era/`：从「魔光键影」(KeyboundAuto，2026-10-28) 起的自研成果，共 1819 个文件、约 13 MB。
+- 新增 `archive/fixes-and-audits/`：从「魔光键影」(KeyboundAuto，2026-10-28) 起的补丁程序、审计记录与教程，共 1819 个文件、约 13 MB。
   - 补丁程序：NpcTalkAuto、TextAdvance 扩展、Questionable 崩溃规避、BossMod 移动补丁、RSR 汉化、IINACT 读条修复、Tartarus 探测。
   - 审计与修复记录：黑屏、原生崩溃、确认框、过场自动播放、后台运行、ACT、QST 任务队列、AD 队列、跳过配置等。
   - 教程：AutoDuty / RSR / Questionable 操作说明；`portable-configs` 配置模板；整合包说明文本。
-- 新增 `tools/archive-import/import_codex.py`（白名单导入，可重复运行）。
-- 入库范围只含自研代码与文档：第三方源码整份拷贝、反编译产物、二进制、构建目录、账号数据均排除（原因见 `archive/codex-era/README.md`）。
+- 新增 `tools/archive-import/import_archive.py`（白名单导入，可重复运行）。
+- 入库范围只含自研代码与文档：第三方源码整份拷贝、反编译产物、二进制、构建目录、账号数据均排除（原因见 `archive/fixes-and-audits/README.md`）。
 - 无插件代码改动。
 
 ## 2026-12-16 · 仓库整理
