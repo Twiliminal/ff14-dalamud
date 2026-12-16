@@ -17,6 +17,8 @@ plugins/
 tools/
   gamesheet-dumper/   游戏表（Excel）与结构体字段导出工具，用来查无人岛流程、FATE、物品 id 等
   routes/             无人岛采集路线抓取 / 翻译 / 去重脚本，以及生成的路线数据
+  sync/               本机同步：对比仓库版本与已装版本，--apply 自动编译部署
+  issue-report/       一键收集排查报告（版本 + 日志摘要），贴到 Issue 用
 patches/
   iinact-mobdata/     IINACT 主线程卡死修复（MobDataRefresh），含补丁与安装/回滚脚本
   sonar/              Sonar 配置补丁脚本（大型 FATE 全服播报）
@@ -32,7 +34,7 @@ _backup/              旧版 dll 备份（不入库）
 
 | 插件 | 版本 | 说明 |
 |---|---|---|
-| Visland（无人岛） | `0.0.0.160` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
+| Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
 | AutoCollect | `1.7.5` | 一键练级（采矿/园艺/钓鱼/生产）、宇宙探索、装备补全、自动换职业、卡死自救 |
 
 > 已安装位置：`~/.xlcore_cn/devPlugins/<Name>/<版本>/<Name>.dll`，在游戏内 `/xlsettings` 的「开发插件加载位置」登记。
@@ -62,9 +64,18 @@ cp plugins/auto-collect/bin/Release/AutoCollect.{dll,json,deps.json} \
    ~/.xlcore_cn/devPlugins/AutoCollect/1.7.5/
 ```
 
+## 同步 / 升级到本机
+
+```bash
+git pull --ff-only
+python3 tools/sync/sync_local.py --apply
+```
+
+对比 csproj 的 `<Version>` 与 `~/.xlcore_cn/devPlugins` 里已装的 json 版本；有新版本就编译并部署，卫月会自动重载。只检查不加 `--apply`。
+
 ## 参与维护
 
-- **发现问题**：开 issue，写清插件、版本、卫月版本、复现步骤、`/xllog` 里的相关行。
+- **发现问题**：开 issue，写清插件、版本、复现步骤。推荐先跑 `python3 tools/issue-report/collect.py --plugin <插件> --problem "..."`，把输出贴进去（含版本、环境、日志摘要）。
 - **提交修改**：fork → 改代码 → 按 [AGENTS.md](AGENTS.md) 的规则更新版本号和 CHANGELOG → 提 PR。PR 里请说明改动目的、测试方式（进游戏验证了什么、哪些没验证）。
 - **合并上游**：Visland 是 [awgil/ffxiv_visland](https://github.com/awgil/ffxiv_visland) 的改动分支。合并上游前先读 `UPSTREAM.md`，我们的改动集中在 `Gathering/IslandGuide.cs`、`Gathering/GatherRouteDB.cs`、界面字符串，冲突处理见该文档。
 

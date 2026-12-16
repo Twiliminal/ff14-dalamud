@@ -10,10 +10,25 @@ git tag --sort=-creatordate | head   # 有哪些发布版本
 cat CHANGELOG.md                 # 每个版本的内容
 ```
 
-修改前务必确认：**源码版本 ≥ 已安装版本**。已安装版本看
-`~/.xlcore_cn/devPlugins/<Name>/<ver>/<Name>.json`，或游戏内 `/xlplugins`。
+修改前务必确认：**源码版本 ≥ 已安装版本**。一条命令对比：
+
+```bash
+python3 tools/sync/sync_local.py     # 打印 仓库版本 vs 本地已装版本；过期返回 1
+```
 
 如果源码版本低于已安装版本，说明有人直接改了 dll 或从别处更新过，先在仓库里补记录或问清楚，不要直接覆盖。
+
+### 把新版本同步到本地（升级 / 安装）
+
+```bash
+git pull --ff-only
+python3 tools/sync/sync_local.py --apply   # 过期就自动编译并部署到 ~/.xlcore_cn/devPlugins
+```
+
+- 工具会读各插件 csproj 的 `<Version>` 对比已装 json 的 `AssemblyVersion`，有新版本才构建。
+- 构建用本机 `~/.dotnet/dotnet`，卫月库自动找 `~/.xlcore_cn/dalamud-local/*/Dalamud.dll`。
+- 覆盖到已登记的那个目录（目录名可能是旧版本号），卫月检测到变化会自动重载；**不要让用户退游戏**。
+- 本地比仓库新时不会覆盖，会提示——先查清来源。
 
 ## 2. 构建与部署
 
@@ -61,3 +76,19 @@ cat CHANGELOG.md                 # 每个版本的内容
 - commit 信息用中文，第一行说明改了什么插件、什么问题。
 - **不要提交** `bin/`、`obj/`、`refs/`、`_backup/`、`.DS_Store`、大型导出数据（已在 `.gitignore`）。
 - 涉及游戏行为的改动，在 PR/commit 里写清验证方式与残留风险。
+
+## 8. 排查问题（接到「出 bug 了 / 帮我装」类指令时）
+
+1. **确认版本**：`python3 tools/sync/sync_local.py`；再看 `~/.xlcore_cn/logs/dalamud.log` 里 `Loading dev plugin <name>` 与 `Finished loading <name>`，确认装的是哪个版本、加载成功没有。
+2. **看日志**：日志在 `~/.xlcore_cn/logs/dalamud.log`（可用 `/xllog` 看实时）。搜 `[ERR]` / `Exception` / `HITCH` 和插件名。
+   - `[HITCH] ... > 100ms` 是主线程卡顿，常见根因是 IINACT（见 `patches/iinact-mobdata/`）。
+   - 卫月的 `[ERR]` 里如果提到某插件接口不匹配，通常是版本旧了，查该插件的上游发布。
+3. **看配置**：`~/.xlcore_cn/pluginConfigs/<插件名>.json`（Visland 是 `visland.json` 的 `Payload["visland.Gathering.GatherRouteDB"]`）。配置损坏会表现为插件行为异常。
+4. **代码定位**：`plugins/visland-island/MODIFICATIONS.md` 列了相对上游的改动点；`IslandGuide.cs` 顶部是所有坐标/关键物品常量。
+5. **常见问题**（先查这些再怀疑代码）：
+   - 卫月显示列表有插件但没启动 → 用户没启用（`/xlplugins` 开关）。
+   - 采集路线被建筑挡住 → vnavmesh 地图过期，向导会自动重建；手动重建按钮在「开拓向导」页。
+   - 对话不进 / 选错选项 → 检查 `/npctalk` 设置与 Questionable 的 ESC 选项。
+   - 装完没生效 → 看日志确认新 dll 被加载，必要时让用户在 `/xlplugins` 重载一次（不用退游戏）。
+6. **反馈回仓库**：修复后按第 3 节升版本、写 CHANGELOG、commit、push、打 tag。
+   如果是别人（用户）报告的问题、一时修不了：运行 `python3 tools/issue-report/collect.py --plugin <插件> --problem "<问题>"`，把输出整理成 Issue 提交（或让用户贴到 https://github.com/Twiliminal/ff14-dalamud/issues/new ）。报告里包含版本、环境、相关日志，足够后续接手的人复现。

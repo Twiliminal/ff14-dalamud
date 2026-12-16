@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-12-16 · visland 0.0.0.161
+
+- 版本号写进源码：`visland.csproj` 的 `<Version>` 从 `0.0.0.0` 改为 `0.0.0.161`（此前每次构建都要命令行传 `-p:Version`，仓库里看不出当前版本）。行为与 0.0.0.160 相同。
+- 新增 `tools/sync/sync_local.py`：对比仓库版本与本地已装版本，`--apply` 自动编译并部署。
+- 新增 `tools/issue-report/collect.py`：生成带版本、环境、日志摘要的问题报告。
+- 新增 `.github/` Issue / PR 模板；`AGENTS.md` 补上同步与排查流程。
+- 仅编译通过；同步脚本实测本机两边均为 0.0.0.161。
+
 格式：日期 · 插件 版本 · 改了什么 · 验证程度。
 tag 与版本对应：`visland-v<版本>`、`autocollect-v<版本>`。
 
