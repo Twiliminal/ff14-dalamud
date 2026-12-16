@@ -1,0 +1,153 @@
+--- a/OverlayPlugin.Core/OverlayPlugin.Core.csproj
++++ b/OverlayPlugin.Core/OverlayPlugin.Core.csproj
+@@ -12,7 +12,10 @@
+         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+         <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+-        <Version>0.19.113</Version>
++        <Version>0.19.113.1</Version>
++        <AssemblyVersion>0.19.113.0</AssemblyVersion>
++        <FileVersion>0.19.113.1</FileVersion>
++        <InformationalVersion>0.19.113.1-cn-cast-miniparse</InformationalVersion>
+     </PropertyGroup>
+
+     <PropertyGroup>
+--- a/OverlayPlugin.Core/EventSourceBase.cs
++++ b/OverlayPlugin.Core/EventSourceBase.cs
+@@ -10,7 +10,7 @@
+         public string Name { get; protected set; }
+         protected TinyIoCContainer container;
+         private EventDispatcher dispatcher;
+-        private bool updateRunning = false;
++        private int updateRunning;
+
+         protected Timer timer;
+         protected ILogger logger;
+@@ -38,7 +38,7 @@
+
+         protected void UpdateWrapper(object state)
+         {
+-            if (updateRunning)
++            if (Interlocked.CompareExchange(ref updateRunning, 1, 0) != 0)
+             {
+                 Log(LogLevel.Warning, "Update for {0} took too long, skipping overlapping tick!", this.GetType().Name);
+                 return;
+@@ -46,7 +46,6 @@
+
+             try
+             {
+-                updateRunning = true;
+                 Update();
+             }
+             catch (Exception ex)
+@@ -54,7 +53,7 @@
+                 Log(LogLevel.Error, "Update: {0}", ex);
+             } finally
+             {
+-                updateRunning = false;
++                Volatile.Write(ref updateRunning, 0);
+             }
+         }
+
+--- a/OverlayPlugin.Core/NetworkProcessors/LineActorCastExtra.cs
++++ b/OverlayPlugin.Core/NetworkProcessors/LineActorCastExtra.cs
+@@ -12,6 +12,15 @@
+
+         internal class ActorCastExtraPacket : MachinaPacketWrapper
+         {
++            // The CN schema boxes the rotation word together with its padding as a float.
++            // Keep the wire bits, including headings whose float interpretation is subnormal.
++            private static ushort ReadRotationUInt16(object rotation) => rotation switch
++            {
++                ushort heading => heading,
++                float packed => unchecked((ushort)BitConverter.SingleToInt32Bits(packed)),
++                _ => throw new InvalidCastException("ActorCastExtra Rotation must be boxed UInt16 or Single")
++            };
++
+             public override string ToString(long epoch, uint ActorID)
+             {
+                 UInt16 abilityId = Get<UInt16>("ActionID");
+@@ -24,9 +33,7 @@
+                 float z = FFXIVRepository.ConvertUInt16Coordinate(Get<UInt16>("PosY"));
+                 // for rotation, the packet uses '0' as north, and each increment is 1/65536 of a CCW turn, while
+                 // in-game uses 0=south, pi/2=west, +/-pi=north
+-                // Machina thinks this is a float but that appears to be incorrect, so we have to reinterpret as
+-                // a UInt16
+-                double h = FFXIVRepository.ConvertHeading(Get<UInt16>("Rotation"));
++                double h = FFXIVRepository.ConvertHeading(ReadRotationUInt16(Get<object>("Rotation")));
+
+                 return string.Format(CultureInfo.InvariantCulture,
+                     "{0:X8}|{1:X4}|{2:F3}|{3:F3}|{4:F3}|{5:F3}",
+--- a/OverlayPlugin.Core/EventSources/MiniParseEventSource.cs
++++ b/OverlayPlugin.Core/EventSources/MiniParseEventSource.cs
+@@ -2,7 +2,6 @@
+ using System.Collections.Generic;
+ using System.Diagnostics;
+ using System.Linq;
+-using System.Threading.Tasks;
+ using Advanced_Combat_Tracker;
+ using Newtonsoft.Json.Linq;
+ using RainbowMage.OverlayPlugin.WebSocket;
+@@ -13,6 +12,13 @@
+     {
+         private List<string> importedLogs = new List<string>();
+
++        // Keep sending the usual heartbeat to connected and newly connected overlays.
++        // A short expiry also picks up late corrections to a finished encounter.
++        private const int FinishedRefreshMs = 15000;
++        private (EncounterData Encounter, DateTime LastHostile, string Title, string Sort, bool Desc) finishedKey;
++        private long finishedAt;
++        private JObject finishedData;
++
+         private const string CombatDataEvent = "CombatData";
+         private const string ImportedLogLinesEvent = "ImportedLogLines";
+         private const string BroadcastMessageEvent = "BroadcastMessage";
+@@ -185,11 +191,33 @@
+                     return;
+                 }
+
+-                // There used to be logic here to skip updating if the encounter info hasn't changed, but that's been commented
+-                // out since https://github.com/ngld/OverlayPlugin/commit/a56c44e85f0a5608d4185d67e13690dbad461523
+-                // Probably an unintentional change but it didn't break anything :shrug:
+-
+-                DispatchEvent(this.CreateCombatData());
++                var main = ActGlobals.oFormActMain;
++                var encounter = main.ActiveZone?.ActiveEncounter;
++                if (encounter == null)
++                    return;
++
++                var key = (encounter, main.LastHostileTime, encounter.Title, Config.SortKey, Config.SortDesc);
++                bool active = encounter.Active;
++                if (!active && finishedData != null && finishedKey == key &&
++                    Environment.TickCount64 - finishedAt < FinishedRefreshMs)
++                {
++                    DispatchEvent((JObject)finishedData.DeepClone());
++                    return;
++                }
++
++                finishedKey = default;
++                finishedData = null;
++                var data = CreateCombatData();
++                if (data["type"] == null || !ReferenceEquals(main.ActiveZone?.ActiveEncounter, encounter))
++                    return;
++
++                if (!active && !encounter.Active && (string)data["isActive"] == "false")
++                {
++                    finishedKey = key;
++                    finishedAt = Environment.TickCount64;
++                    finishedData = (JObject)data.DeepClone();
++                }
++                DispatchEvent(data);
+             }
+
+             if (importing && HasSubscriber(ImportedLogLinesEvent))
+@@ -341,7 +369,8 @@
+                 return valueDict;
+             }
+
+-            var combatantList = allies.AsParallel()
++            // The timer already runs on a worker. Do not wait on nested thread-pool work.
++            var combatantList = allies
+                   .Select(combatantData => new KeyValuePair<CombatantData, Dictionary<string, string>>(
+                               combatantData, BuildCombatantDict(combatantData)))
+                   .ToList();

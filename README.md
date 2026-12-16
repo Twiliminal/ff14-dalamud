@@ -20,7 +20,7 @@ tools/
   sync/               本机同步：对比仓库版本与已装版本，--apply 自动编译部署
   issue-report/       一键收集排查报告（版本 + 日志摘要），贴到 Issue 用
 patches/
-  iinact-mobdata/     IINACT 主线程卡死修复（MobDataRefresh），含补丁与安装/回滚脚本
+  iinact-mobdata/     IINACT 主线程读取、国服读条与统计刷新补丁，含安装和回滚说明
   sonar/              Sonar 配置补丁脚本（大型 FATE 全服播报）
   visland-templates/  早期无人岛路线模板、生成脚本、完整改动快照补丁
   fate-watch-draft/   FATE 记录模块草稿（未合入插件）
