@@ -1,14 +1,13 @@
-# FF14 卫月（Dalamud）自用插件与工具
+# Mac 国服 FF14 卫月与登录器
 
-这是一个**公开维护**的仓库：所有我在 FF14 国服（Mac / Wine + XIVLauncher-CN / 卫月 15.x）上改动过的插件源码、补丁和配套工具都放在这里。目标有三条：
+本仓库主要面向 Mac 上的国服 FF14，提供卫月（Dalamud）、登录器（XIVLauncherCN）和插件的更新与修复。
 
-1. **版本可追溯** —— 每个插件有明确版本号（`Plugin.json` / `visland.json` 里的 `AssemblyVersion`），根目录 [CHANGELOG.md](CHANGELOG.md) 记录每个版本改了什么，对应 git tag。
-2. **agent 可直接接手** —— [AGENTS.md](AGENTS.md) 写清了构建、部署、验证、版本号规则；AI agent 读完就能对比源码与已安装版本，继续修改。
-3. **欢迎他人提交修改** —— 见下面「参与维护」。
+[Mac 登录器与卫月](macos/) · [IINACT 下载](https://github.com/Twiliminal/ff14-dalamud/releases/tag/iinact-v2.10.4.3-overlayfix1) · [更新记录](CHANGELOG.md) · [维护说明](AGENTS.md)
 
 ## 目录
 
 ```
+macos/                国服登录器、卫月补丁与版本检查
 plugins/
   visland-island/     无人岛自动化（awgil/ffxiv_visland 的改动分支）
     ├ MODIFICATIONS.md  相对上游的全部改动清单
@@ -32,12 +31,15 @@ _backup/              旧版 dll 备份（不入库）
 
 ## 当前版本
 
-| 插件 | 版本 | 说明 |
+| 组件 | 版本 | 说明 |
 |---|---|---|
+| [XIVLauncherCN](macos/launcher/) | `1.1.2.6` | 国服 V3 差分更新、隐藏窗口渲染修复 |
+| [卫月](macos/) | `15.0.4.0` 补丁 | 更新通道、进入角色后加载插件。不可覆盖 15.0.4.2 |
+| [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 国服读条和统计刷新修复 |
 | Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
 | AutoCollect | `1.7.5` | 一键练级（采矿/园艺/钓鱼/生产）、宇宙探索、装备补全、自动换职业、卡死自救 |
 
-> 已安装位置：`~/.xlcore_cn/devPlugins/<Name>/<版本>/<Name>.dll`，在游戏内 `/xlsettings` 的「开发插件加载位置」登记。
+> Visland 和 AutoCollect 安装位置为 `~/.xlcore_cn/devPlugins/<Name>/<版本>/<Name>.dll`，在游戏内 `/xlsettings` 的「开发插件加载位置」登记。
 
 ## 构建
 

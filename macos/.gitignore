@@ -1,0 +1,8 @@
+__pycache__/
+launcher/V3/mac-vcdiff-cow
+launcher/V3/v3-fixture-*/
+*.dll
+*.pdb
+*.ini
+*.log
+*.app/
