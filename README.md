@@ -19,6 +19,7 @@ tools/
   sync/               本机同步：对比仓库版本与已装版本，--apply 自动编译部署
   issue-report/       一键收集排查报告（版本 + 日志摘要），贴到 Issue 用
 patches/
+  qst-priority/       QST 新接任务置顶、接续和调查员预设
   iinact-mobdata/     IINACT 主线程读取、国服读条与统计刷新补丁，含安装和回滚说明
   sonar/              Sonar 配置补丁脚本（大型 FATE 全服播报）
   visland-templates/  早期无人岛路线模板、生成脚本、完整改动快照补丁
@@ -36,6 +37,7 @@ _backup/              旧版 dll 备份（不入库）
 | [XIVLauncherCN](macos/launcher/) | `1.1.2.6` | 国服 V3 差分更新、隐藏窗口渲染修复 |
 | [卫月](macos/) | `15.0.4.0` 补丁 | 更新通道、进入角色后加载插件。不可覆盖 15.0.4.2 |
 | [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 国服读条和统计刷新修复 |
+| [QstPriority](patches/qst-priority/) | `1.0.1` | 国服 QST 15.756.3.6401 新接任务置顶和接续 |
 | Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
 | AutoCollect | `1.7.5` | 一键练级（采矿/园艺/钓鱼/生产）、宇宙探索、装备补全、自动换职业、卡死自救 |
 
