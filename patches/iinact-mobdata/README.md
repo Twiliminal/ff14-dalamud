@@ -1,6 +1,12 @@
-# IINACT 2.10.4.3 卡顿排查与补丁
+# IINACT 2.10.4.3
 
-本目录有两份独立补丁。已有的 [MobDataRefresh 发布包](https://github.com/Twiliminal/ff14-dalamud/releases/tag/iinact-v2.10.4.3-mobdatafix) 修改 `IINACT.dll`，只包含下文的主线程修复。国服读条和统计刷新另用 [OverlayPluginCore-0.19.113.1.patch](OverlayPluginCore-0.19.113.1.patch)，两者可同时使用。
+[下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · [源码与校验值](https://github.com/Twiliminal/ff14-dalamud/releases/tag/iinact-v2.10.4.3-overlayfix1) · [更新记录](../../CHANGELOG.md)
+
+国服卫月 API 15。包含主线程读取、读条朝向和统计刷新修复。
+
+- **首次安装**　解压整个 ZIP，在 `/xlsettings` 中添加开发插件 `IINACT.dll`，再到 `/xlplugins` 启用。
+- **已装 2.10.4.3**　脱战后停用 IINACT，在 Mac 上运行 `install.command`，再启用。需要回滚时停用插件，运行 `restore.command`。
+- **手动更新**　备份并替换 `IINACT.dll` 和 `OverlayPlugin.Core.dll`，保留配置和其他依赖。不要覆盖其他版本。
 
 ## 国服读条与统计刷新
 
@@ -18,7 +24,7 @@ git apply --check "$patchfile" && git apply "$patchfile" &&
   -p:IncludeSourceRevisionInInformationalVersion=false
 ```
 
-脱战后停用 IINACT，备份安装目录中的 `OverlayPlugin.Core.dll` 和同名 PDB，用 `OverlayPlugin.Core/bin/Release/win-x64/` 下的新文件替换这两个文件，再启用 IINACT。保留原有 `IINACT.dll`、其他依赖和配置。文件版本为 `0.19.113.1`，程序集引用保持 `0.19.113.0`。回滚时停用 IINACT，换回备份的两个文件，再启用。
+单独编译此补丁时，产物位于 `OverlayPlugin.Core/bin/Release/win-x64/`。文件版本为 `0.19.113.1`，程序集引用保持 `0.19.113.0`。
 
 验证时检查新战斗日志中的 `263|` 记录、悬浮窗统计刷新和卫月日志中的 `MiniParseEventSource` 超时。仓库更新 IINACT 时可能覆盖补丁，跨版本须先核对上游实现。
 
@@ -69,65 +75,4 @@ for (var i = 1; i < mobArraySize; i++)          // mobArraySize = 200
 
 游戏主线程上现在只剩一次 1600 字节的托管数组拷贝，HITCH 应该消失。
 
-### 装法（务必在自然中断时做）
-
-**不要在一键练级运行中替换**——IINACT 重新加载会中断当前这一轮。
-
-1. 退出游戏，或者至少在一轮练级结束后、插件全部空闲时。
-2. 备份原文件：
-
-   ```
-   cp ~/.xlcore_cn/installedPlugins/IINACT/2.10.4.3/IINACT.dll ~/.xlcore_cn/installedPlugins/IINACT/2.10.4.3/IINACT.dll.bak
-   ```
-
-3. 拷入新文件：
-
-   ```
-   cp ~/ff14-dev/IINACT-patched/IINACT.dll ~/.xlcore_cn/installedPlugins/IINACT/2.10.4.3/IINACT.dll
-   ```
-
-4. 在 Dalamud 插件列表里重新加载 IINACT（或下次启动游戏自动生效）。
-
-回滚就是把 `.bak` 拷回去。
-
-### 注意
-
-- 这是从 `https://github.com/MeowZWR/IINACT`（国服分支，版本 2.10.4.3）打的补丁，
-  只替换 `IINACT.dll` 一个文件，同目录其他 dll 保持原样。
-- **插件仓库一更新就会覆盖这个文件**，补丁会丢。更新后需要重新打（见下）。
-- 反编译确认过：装机版本的 `MobDataRefresh` 与 `marzent/IINACT` 上游逐字节一致，
-  所以这个补丁对上游同样适用。
-- 不用 IINACT 的时候，关掉它同样能彻底消除这类卡死——AutoCollect 等插件都不依赖它。
-
-### 怎么重新编译
-
-```bash
-git clone https://github.com/MeowZWR/IINACT.git
-cd IINACT
-git submodule update --init --recursive
-git apply ~/ff14-dev/IINACT-patched/MobDataRefresh.patch
-# EdgeTTS 是独立的 submodule，需要手动在 EdgeTTS/EdgeTTS.csproj 的
-# <TargetFramework> 下面加一行 <EnableWindowsTargeting>true</EnableWindowsTargeting>，
-# 否则 macOS 上会报 NETSDK1073。
-~/.dotnet/dotnet build IINACT/IINACT.csproj -c Release \
-  -p:DalamudLibPath="$HOME/.xlcore_cn/dalamud-local/15.0.4.0-character-entry/" --nologo
-```
-
-产物在 `IINACT/bin/Release/win-x64/IINACT.dll`。
-
-### 下载（含 dll 与对应源码）
-
-**https://github.com/Twiliminal/ff14-dalamud/releases/tag/iinact-v2.10.4.3-mobdatafix**
-
-附件含：
-
-| 文件 | 说明 |
-|---|---|
-| `IINACT.dll` | 修复后的插件本体（2.10.4.3，装机实测过的构建） |
-| `iinact-2.10.4.3+mobdatafix-source.tar.gz` | 对应源码：上游 `v2.10.4.3` + 本目录补丁，含子模块 |
-| `MobDataRefresh.patch` | 补丁本身 |
-| `install/restore.{sh,ps1}` | 安装与回滚 |
-| `SHA256SUMS` | 校验值 |
-
-为什么二进制不放仓库树里：IINACT 上游是 **GPL-3.0**，发布修改后的 dll 必须同时提供对应源码。
-放在同一个 Release 下，dll 与源码永远成对，也避免仓库里存二进制。需要自己编译时用上面的源码包，注意 EdgeTTS 子模块要加 `<EnableWindowsTargeting>true</EnableWindowsTargeting>`。
+[首版补丁](https://github.com/Twiliminal/ff14-dalamud/releases/tag/iinact-v2.10.4.3-mobdatafix) 仅包含主线程修复。新版安装包已包含这项修改。

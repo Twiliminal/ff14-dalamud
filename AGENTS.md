@@ -73,7 +73,7 @@ python3 tools/sync/sync_local.py --apply   # 过期就自动编译并部署到 ~
 
 ## 7. 提交
 
-- commit 信息用中文，第一行说明改了什么插件、什么问题。
+- 提交和 Release 标题只写组件名与版本号。修复内容、测试时长、次数和验证结论写入正文或 CHANGELOG。
 - **不要提交** `bin/`、`obj/`、`refs/`、`_backup/`、`.DS_Store`、大型导出数据（已在 `.gitignore`）。
 - 涉及游戏行为的改动，在 PR/commit 里写清验证方式与残留风险。
 

@@ -1,0 +1,16 @@
+IINACT 2.10.4.3 · overlayfix1　国服卫月 API 15
+基于 MeowZWR/IINACT v2.10.4.3 的社区修订版，含主线程读取、国服读条、统计刷新三项修复。
+
+已经安装 2.10.4.3
+1. 脱战后在卫月暂时停用 IINACT，解压整个 ZIP。
+2. Mac 国服默认目录可运行 install.command。也可以在解压目录打开终端，输入 sh install.command。
+   Windows 或自定义路径请手动备份安装目录中的 IINACT.dll 和 OverlayPlugin.Core.dll，再用包内同名文件替换这两项。
+   保留原来的 IINACT.json、其他依赖和设置。其他版本请勿混用。
+3. 在卫月重新启用 IINACT。Mac 脚本安装后如需回滚，停用插件后运行 restore.command。手动安装则换回备份的两个文件。
+
+首次安装
+把整个 ZIP 解压到独立的 IINACT 文件夹，保留其中所有依赖。在游戏内输入 /xlsettings，在开发插件加载位置添加该文件夹中的 IINACT.dll，保存后到 /xlplugins 的开发插件页启用。请勿同时加载两份 IINACT。
+初次加载需联网获取上游解析器。悬浮窗需另行配置。卸载时先停用插件，再移除登记的路径。
+
+若插件仓库更新覆盖了补丁，请先核对版本。不要把旧版 DLL 写入新版目录。
+源代码、实测范围和校验文件见 https://github.com/Twiliminal/ff14-dalamud/releases/tag/iinact-v2.10.4.3-overlayfix1
