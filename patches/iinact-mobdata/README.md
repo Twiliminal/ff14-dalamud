@@ -73,6 +73,6 @@ for (var i = 1; i < mobArraySize; i++)          // mobArraySize = 200
    不重复读内存——否则后台读取量会比原来多一个数量级。
 5. 顺手补了 `Read64()` 返回 0 时的空指针解引用防护（原版会直接 `*null`）。
 
-游戏主线程上现在只剩一次 1600 字节的托管数组拷贝，HITCH 应该消失。
+游戏主线程上现在只剩一次 1600 字节的托管数组拷贝。已在本机验证：装上后连续观察（含 9 小时 53 分钟一轮）未再出现 `MobDataRefresh` 卡顿告警（见 CHANGELOG 2026-12-17）。
 
 [首版补丁](https://github.com/Twiliminal/ff14-dalamud/releases/tag/iinact-v2.10.4.3-mobdatafix) 仅包含主线程修复。新版安装包已包含这项修改。

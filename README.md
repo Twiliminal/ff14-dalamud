@@ -36,12 +36,12 @@ _backup/              旧版 dll 备份（不入库）
 |---|---|---|
 | [XIVLauncherCN](macos/launcher/) | `1.1.2.6` | 国服 V3 差分更新、隐藏窗口渲染修复 |
 | [卫月](macos/) | `15.0.4.0` 补丁 | 更新通道、进入角色后加载插件。不可覆盖 15.0.4.2 |
-| [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 国服读条和统计刷新修复 |
+| [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 主线程卡死、国服读条和统计刷新修复 |
 | [QstPriority](patches/qst-priority/) | `1.0.1` | 国服 QST 15.756.3.6401 新接任务置顶和接续 |
 | Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
-| AutoCollect | `1.7.5` | 一键练级（采矿/园艺/钓鱼/生产）、宇宙探索、装备补全、自动换职业、卡死自救 |
+| AutoCollect | `1.7.5` | 一键练级（采矿/园艺/钓鱼/生产）、宇宙探索、装备补全（非必要不买）、自动换职业、卡死自救 |
 
-> Visland 和 AutoCollect 安装位置为 `~/.xlcore_cn/devPlugins/<Name>/<版本>/<Name>.dll`，在游戏内 `/xlsettings` 的「开发插件加载位置」登记。
+> Visland 和 AutoCollect 装在本机已登记的开发插件目录（`~/.xlcore_cn/devPlugins/visland/0.0.0.154/`、`~/.xlcore_cn/devPlugins/AutoCollect/0.0.1/`；目录名是首次登记时的，版本以同目录 `<Name>.json` 的 `AssemblyVersion` 为准），在游戏内 `/xlsettings` 的「开发插件加载位置」登记。
 
 ## 构建
 
@@ -62,10 +62,11 @@ cd plugins/auto-collect
 部署到卫月（游戏运行中会自动重载）：
 
 ```bash
+# 覆盖到已登记的目录（目录名不是版本号，别新建目录）
 cp plugins/visland-island/ffxiv_visland/bin/Release/visland.{dll,json,deps.json} \
-   ~/.xlcore_cn/devPlugins/visland/0.0.0.160/
+   ~/.xlcore_cn/devPlugins/visland/0.0.0.154/
 cp plugins/auto-collect/bin/Release/AutoCollect.{dll,json,deps.json} \
-   ~/.xlcore_cn/devPlugins/AutoCollect/1.7.5/
+   ~/.xlcore_cn/devPlugins/AutoCollect/0.0.1/
 ```
 
 ## 同步 / 升级到本机

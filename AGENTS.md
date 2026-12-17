@@ -42,9 +42,9 @@ python3 tools/sync/sync_local.py --apply   # 过期就自动编译并部署到 ~
 - `AssemblyVersion` 为四段式，本仓库沿用 `0.0.0.N`（Visland）与 `x.y.z`（AutoCollect）。
 - **每次会让用户感知的行为变化，版本号 +1**（Visland 递增最后一段，AutoCollect 递增 patch 位）。
 - 同时更新：
-  1. `Plugin.json`（AutoCollect）或 csproj 的 `<Version>`（构建会写进 `visland.json`）；
+  1. csproj 的 `<Version>`（构建会写进 `<AssemblyName>.json` 的 `AssemblyVersion`，两个插件都是）；
   2. 根目录 `CHANGELOG.md`（日期 + 版本 + 改了什么 + 是否已验证）；
-  3. 部署目录名（`devPlugins/<Name>/<ver>/`）；
+  3. 部署到已登记目录（`tools/sync/sync_local.py --apply` 会找 `devPlugins/<Name>/*/<Name>.json` 覆盖；目录名是首次登记时的，不随版本改）；
   4. git tag：`visland-v<ver>` / `autocollect-v<ver>`。
 
 ## 4. CHANGELOG 写法

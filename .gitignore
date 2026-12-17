@@ -16,6 +16,10 @@ tools/gamesheet-dumper/refl/obj/
 tools/gamesheet-dumper/mlc/bin/
 tools/gamesheet-dumper/mlc/obj/
 
+# Python 字节码
+__pycache__/
+*.pyc
+
 # macOS
 .DS_Store
 patches/iinact-mobdata/dist/*.dll

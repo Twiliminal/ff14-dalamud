@@ -2,7 +2,7 @@
 
 上游：[awgil/ffxiv_visland](https://github.com/awgil/ffxiv_visland)
 基线：commit `49b1b3e`（2026-11-15，分支 master）
-本分支版本：`0.0.0.160`
+本分支版本：`0.0.0.161`
 
 改动原则：**能放新文件就放新文件**，上游文件只做最小插入，方便合并上游。
 
