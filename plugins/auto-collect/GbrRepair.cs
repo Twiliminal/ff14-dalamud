@@ -55,7 +55,7 @@ internal sealed class GbrRepair {
 
     // 修理 NPC 的候选顺序：当前地图的 → 三大主城的。GBN 登记的坐标不一定是走得过去的位置，
     // 所以第一个走不到就换下一个。
-    private List<object> PickNpcs(uint territory) {
+    internal static List<object> PickNpcs(uint territory) {
         var res = new List<object>();
         var asm = Gbr();
         var list = asm?.GetType("GatherBuddy.Crafting.RepairNPCHelper")?.GetProperty("RepairNPCs", All)?.GetValue(null) as IEnumerable;
@@ -102,7 +102,7 @@ internal sealed class GbrRepair {
         var v = npc.GetType().GetProperty("Position")?.GetValue(npc);
         return v is Vector3 p ? p : Vector3.Zero;
     }
-    private static uint TerrOf(object npc) => Convert.ToUInt32(npc.GetType().GetProperty("TerritoryType")!.GetValue(npc));
+    internal static uint TerrOf(object npc) => Convert.ToUInt32(npc.GetType().GetProperty("TerritoryType")!.GetValue(npc));
 
     public bool Start(uint territory) {
         if (Busy) return true;

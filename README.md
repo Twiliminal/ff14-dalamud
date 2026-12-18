@@ -39,7 +39,7 @@ _backup/              旧版 dll 备份（不入库）
 | [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 主线程卡死、国服读条和统计刷新修复 |
 | [QstPriority](patches/qst-priority/) | `1.0.1` | 国服 QST 15.756.3.6401 新接任务置顶和接续 |
 | Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
-| AutoCollect | `1.7.5` | 一键练级（采矿/园艺/钓鱼/生产）、宇宙探索、装备补全（非必要不买）、自动换职业、卡死自救 |
+| [AutoCollect](plugins/auto-collect/) | `1.8.0` | 一键练级（驯兽师、青魔法师、采集和生产）、CBT 临危受命、BossMod 战斗、背包保护、陆行鸟、耐久修理、野外返回、宇宙探索 |
 
 > Visland 和 AutoCollect 装在本机已登记的开发插件目录（`~/.xlcore_cn/devPlugins/visland/0.0.0.154/`、`~/.xlcore_cn/devPlugins/AutoCollect/0.0.1/`；目录名是首次登记时的，版本以同目录 `<Name>.json` 的 `AssemblyVersion` 为准），在游戏内 `/xlsettings` 的「开发插件加载位置」登记。
 

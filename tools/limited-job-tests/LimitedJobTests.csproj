@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- 隔离条件引用，切换测试模式时不能复用上一种模式的 deps.json。 -->
+    <Mode>offline</Mode>
+    <Mode Condition="'$(DalamudLibPath)' != ''">sheets</Mode>
+    <Mode Condition="'$(DalamudLibPath)' != '' and '$(VNavLibPath)' != ''">mesh</Mode>
+    <OutputPath>bin/$(Configuration)/$(Mode)/</OutputPath>
+    <IntermediateOutputPath>obj/$(Configuration)/$(Mode)/</IntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(DalamudLibPath)' != ''">
+    <DefineConstants>$(DefineConstants);GAME_DATA</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(DalamudLibPath)' != ''">
+    <Compile Include="../../plugins/auto-collect/LimitedJobs/BattleGearSheet.cs" />
+    <Reference Include="Lumina"><HintPath>$(DalamudLibPath)/Lumina.dll</HintPath></Reference>
+    <Reference Include="Lumina.Excel"><HintPath>$(DalamudLibPath)/Lumina.Excel.dll</HintPath></Reference>
+  </ItemGroup>
+  <PropertyGroup Condition="'$(VNavLibPath)' != '' and '$(DalamudLibPath)' != ''">
+    <DefineConstants>$(DefineConstants);NAVMESH_DATA</DefineConstants>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(VNavLibPath)' != '' and '$(DalamudLibPath)' != ''">
+    <Reference Include="vnavmesh"><HintPath>$(VNavLibPath)/vnavmesh.dll</HintPath></Reference>
+    <Reference Include="DotRecast.Core"><HintPath>$(VNavLibPath)/DotRecast.Core.dll</HintPath></Reference>
+    <Reference Include="DotRecast.Detour"><HintPath>$(VNavLibPath)/DotRecast.Detour.dll</HintPath></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../plugins/auto-collect/CraftOrder.cs" />
+    <Compile Include="../../plugins/auto-collect/LimitedJobs/*.cs"
+             Exclude="../../plugins/auto-collect/LimitedJobs/AssistIpc.cs;../../plugins/auto-collect/LimitedJobs/LimitedGame.cs;../../plugins/auto-collect/LimitedJobs/LimitedIpc.cs;../../plugins/auto-collect/LimitedJobs/LimitedController.cs;../../plugins/auto-collect/LimitedJobs/LimitedSupply.cs;../../plugins/auto-collect/LimitedJobs/BattleGearSheet.cs" />
+  </ItemGroup>
+</Project>

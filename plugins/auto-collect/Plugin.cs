@@ -1,3 +1,5 @@
+using AutoCollect.LimitedJobs;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Plugin;
@@ -19,12 +21,14 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
     private readonly IDataManager _data;
     private readonly IClientState _clientState;
     private readonly IPlayerState _player;
+    private readonly ICondition _conditions;
     private readonly IChatGui _chat;
     private readonly IFramework _framework;
     private readonly IPluginLog _log;
     private readonly ICommandManager _cmd;
     private readonly GbrBridge _bridge;
     private readonly CraftLeveling _craft;
+    private readonly LimitedController _limited;
     private GatherLeveling _gatherLevel = null!;
     private JobRotator _rotator = null!;
     private Unstuck _unstuck = null!;
@@ -33,7 +37,7 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
     private readonly GbrRepair _repair;
     private readonly CosmicRepair _cosmicRepair;
     private readonly long _loadedAt = Environment.TickCount64;
-    private bool _depsAutoDone;
+    private bool _depsAutoDone, _limitedChecked;
     private bool _selectLevelTab;
 
     // GBR IPC (enable/disable)
@@ -57,9 +61,9 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
         public uint Quantity = 9999;
     }
 
-    public AutoCollectPlugin(IDalamudPluginInterface pi, IDataManager data, IClientState clientState, IFramework framework, IPluginLog log, ICommandManager cmd, IPlayerState playerState, ICondition condition, IGameGui gameGui, IChatGui chat) {
+    public AutoCollectPlugin(IDalamudPluginInterface pi, IDataManager data, IClientState clientState, IFramework framework, IPluginLog log, ICommandManager cmd, IPlayerState playerState, ICondition condition, IGameGui gameGui, IChatGui chat, IObjectTable objects, IFateTable fates, ITargetManager targets) {
         PluginInterface = pi;
-        _player = playerState; _chat = chat;
+        _player = playerState; _chat = chat; _conditions = condition;
         _chat.ChatMessage += OnChatMessage;
         _config = AutoCollectConfig.Load();
         _pi = pi; _data = data; _clientState = clientState; _framework = framework; _log = log; _cmd = cmd;
@@ -69,6 +73,7 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
         _repair = new GbrRepair(log, clientState, condition);
         _unstuck = new Unstuck(pi, log, condition);
         _cosmicRepair = new CosmicRepair(pi, gameGui, condition, log);
+        _limited = new(pi, data, clientState, playerState, condition, objects, fates, gameGui, _config, log, chat, targets, cmd);
         _craft = new CraftLeveling(log, data, playerState, _gear);
         _rotator = new JobRotator(pi, log, data, playerState, clientState, condition, gameGui);
         _gatherLevel = new GatherLeveling(pi, log, data, playerState, clientState, condition, _bridge, _gear, _repair, _cosmicRepair,
@@ -81,8 +86,17 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
         _clientState.Logout += OnLogout;
         _cmd.AddHandler("/ac", new Dalamud.Game.Command.CommandInfo(OnCommand) { HelpMessage = "一键采集 / 一键制作练级窗口" });
         _cmd.AddHandler("/autocollect", new Dalamud.Game.Command.CommandInfo(OnCommand) { HelpMessage = "一键采集 / 一键制作练级窗口" });
-        _cmd.AddHandler("/level", new Dalamud.Game.Command.CommandInfo((_, _) => { _windowOpen = true; _selectLevelTab = true; }) { HelpMessage = "打开一键练级（采集/钓鱼/生产）" });
+        _cmd.AddHandler("/level", new Dalamud.Game.Command.CommandInfo((_, args) => {
+            if (args.Trim().Equals("stop", StringComparison.OrdinalIgnoreCase)) {
+                if (_limited.Running) _limited.Stop("已手动停止", error: false);
+                return;
+            }
+            _windowOpen = true; _selectLevelTab = true;
+            if (args.Trim().Equals("start", StringComparison.OrdinalIgnoreCase)) _limited.RequestStart();
+        }) { HelpMessage = "一键练级（驯兽师、青魔、采集、制作），/level start 或 stop 开始或停止设限特职练级" });
         _cmd.AddHandler("/craftlevel", new Dalamud.Game.Command.CommandInfo((_, _) => { _windowOpen = true; _selectLevelTab = true; }) { HelpMessage = "打开一键练级" });
+        var version = typeof(AutoCollectPlugin).Assembly.GetName().Version?.ToString(3);
+        _log.Info($"[Limited] AutoCollect {version} · 设限特职练级已就绪 · 陆行鸟{(_config.LimitedChocobo ? "自由战术" : "关闭")} · 默认停止");
         InitGbrIpc();
         _gear.SetEnabled(_config.AutoBuyGear);
         _gatherLevel.PreferDiadem = false;   // 10 级以上只走宇宙探索，空岛不再是个选项
@@ -92,6 +106,8 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
     }
 
     public void Dispose() {
+        WeaponBags.Clear();
+        if (_limited.Running) _limited.Stop("插件已卸载", error: false);
         _chat.ChatMessage -= OnChatMessage;
         _clientState.Logout -= OnLogout;
         if (_running) Stop();
@@ -116,6 +132,8 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
 
     private void OpenMain() => _windowOpen = true;
     private void OnLogout(int type, int code) {
+        WeaponBags.Clear();
+        if (_limited.Running) _limited.Stop("已登出", error: false);
         if (_gatherLevel.Running) _gatherLevel.Stop();
         if (_craft.Running) _craft.Stop();
         if (_running) Stop();
@@ -140,8 +158,37 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
         try { return _gbrIsEnabled?.HasFunction == true; } catch { return false; }
     }
 
+    private bool OtherLevelingBusy => _running || _craft.Running || _gatherLevel.Running || _rotator.Running ||
+        _pendingSwitch != 0 || _gear.Busy || _repair.Busy || _cosmicRepair.Busy;
+
+    private bool WaitForWeapons(long now) {
+        if (!WeaponBags.Pending) return false;
+        string? error;
+        try {
+            bool busy = !_player.IsLoaded || _conditions[ConditionFlag.BetweenAreas] ||
+                _conditions[ConditionFlag.InCombat] || _conditions[ConditionFlag.TradeOpen] ||
+                _conditions[ConditionFlag.Crafting] || _conditions[ConditionFlag.Gathering];
+            error = WeaponBags.Tick(now, busy, _player.IsLoaded ? _player.ClassJob.RowId : 0);
+            if (error == null) {
+                if (WeaponBags.Pending && !busy) _rotator.WaitForWeapons();
+                return WeaponBags.Pending;
+            }
+        } catch (Exception ex) { error = $"无法核实旧武器位置，已暂停。{ex.Message}"; }
+        WeaponBags.Clear();
+        _log.Warning($"[WeaponBags] {error}");
+        if (_limited.Running) _limited.Stop(error);
+        else _chat.PrintError($"[AutoCollect] {error}");
+        if (_gear.Busy) _gear.Cancel();
+        if (_craft.Running) _craft.Stop();
+        if (_gatherLevel.Running) _gatherLevel.Stop();
+        _rotator.Reset();
+        _pendingSwitch = _rotArmedJob = 0;
+        return true;
+    }
+
     private void OnUpdate(IFramework _) {
         var now = Environment.TickCount64;
+        if (WaitForWeapons(now)) return;
         if (now >= _nextGbrCheck) {
             _nextGbrCheck = now + 2000;
             var loaded = GbrLoaded();
@@ -162,6 +209,11 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
             _artisanAutoNext = now + 10000;
             if (ArtisanAuto.EnsureOn(_log) == true || now - _loadedAt > 120000) _artisanAutoDone = true;
         }
+        if (!_limitedChecked && now - _loadedAt >= 2000) {
+            _limitedChecked = true;
+            _limited.CheckStart(OtherLevelingBusy);
+        }
+        if (_limited.Running || _limited.Cleaning) _limited.Update(OtherLevelingBusy);
         _gear.Update();
         _repair.Update();
         _cosmicRepair.Update();
@@ -324,6 +376,13 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
         var gl = _gatherLevel;
         var jobId = gl.Job;
         var level = gl.Level;
+        if (LimitedPlan.Supports(jobId) || _limited.Running) {
+            _limited.Draw(jobId, OtherLevelingBusy);
+            if (_craft.Running || gl.Running) {
+                if (ImGui.Button("停止原有生产或采集##limitedOther")) { _craft.Stop(); gl.Stop(); }
+            }
+            return;
+        }
         var jobName = gl.JobName;
         var (plan, why) = LevelingPlan.Choose(jobId, level, _clientState.TerritoryType);
 
@@ -358,7 +417,7 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
                 }
             }
         } else if (plan == LevelingPlan.Method.NotAJob) {
-            ImGui.TextColored(ImGuiColors.DalamudOrange, "请先切换到 采矿工 / 园艺工 / 捕鱼人 / 制作职业 之一。");
+            ImGui.TextColored(ImGuiColors.DalamudOrange, "请切换到驯兽师、青魔法师、采集或制作职业。");
         } else if (plan == LevelingPlan.Method.NeedSetup) {
             ImGui.TextColored(ImGuiColors.DalamudRed, "还差东西：" + why);
             var miss = MissingDeps(jobId, level);
@@ -500,6 +559,7 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
     private static List<string> NeededDeps(uint jobId, int level) {
         var need = new List<string>();
         var crafter = LevelingPlan.IsCrafter(jobId);
+        if (LimitedPlan.Supports(jobId) && level < LimitedPlan.Cap(jobId)) { need.Add("vnavmesh"); return need; }
         var fisher = jobId == 18;
         if (level >= 100 || (!crafter && !fisher && jobId is not (16 or 17))) return need;
         if (LevelingPlan.WantsCosmic(jobId, level)) {
@@ -584,6 +644,7 @@ public sealed class AutoCollectPlugin : IDalamudPlugin {
     }
 
     private void DrawCollect() {
+        if (_limited.Running) { ImGui.TextWrapped("请先停止设限特职练级"); return; }
 
         var territory = _clientState.TerritoryType;
         var zoneName = _data.GetExcelSheet<TerritoryType>().TryGetRow(territory, out var tz)

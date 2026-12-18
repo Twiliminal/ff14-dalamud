@@ -221,7 +221,8 @@ internal sealed unsafe class JobRotator {
     private bool SwitchTo(uint jobId, int attempt) {
         _cannot = false;
         // 1. 有套装：直接穿，最稳，也顺手把石板/幻化带上
-        if (PlayerGear.FindGearset(jobId) >= 0) {
+        var saved = PlayerGear.FindGearset(jobId);
+        if (saved >= 0 && !PlayerGear.SavedMainInBag(saved)) {
             _dressAfter = false;
             return PlayerGear.WearFor(jobId, out _detail);
         }
@@ -241,6 +242,10 @@ internal sealed unsafe class JobRotator {
     }
 
     // 换职业/换套装时游戏可能弹「要更换职业吗」的确认框，替他点「是」
+    public void WaitForWeapons() {
+        if (Running && _phase == Phase.WaitingSwitch && _player.ClassJob.RowId != _target) ConfirmYesno();
+    }
+
     private void ConfirmYesno() {
         try {
             var addon = (AtkUnitBase*)_gui.GetAddonByName("SelectYesno", 1).Address;
@@ -269,6 +274,7 @@ internal sealed unsafe class JobRotator {
                     _dressAt = now + 300;
                     return false;
                 case 1 or 3:
+                    if (WeaponBags.ForRecommended(re) is { } why) { Status = why; return false; }
                     re->EquipRecommendedGear();
                     _dressStep++;
                     _dressAt = now + 1200;   // 一件件换上要点时间

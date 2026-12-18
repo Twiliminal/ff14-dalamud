@@ -172,12 +172,12 @@ internal sealed unsafe class Unstuck {
         }
     }
 
-    private static void Jump() {
+    internal static bool Jump() {
         try {
             var am = ActionManager.Instance();
-            if (am != null && am->GetActionStatus(ActionType.GeneralAction, 2) == 0)
+            return am != null && am->GetActionStatus(ActionType.GeneralAction, 2) == 0 &&
                 am->UseAction(ActionType.GeneralAction, 2);
-        } catch { }
+        } catch { return false; }
     }
 
     // 停掉当前路径，在身边找一个网格上能站的点（尽量背离下一个路点方向的侧面），走过去

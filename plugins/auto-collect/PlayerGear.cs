@@ -49,15 +49,27 @@ internal static unsafe class PlayerGear {
         return -1;
     }
 
+    // 工具移到普通背包后，原套装可能把主手记成缺失。轮换职业时直接从背包穿回。
+    public static bool SavedMainInBag(int id) {
+        var gs = RaptureGearsetModule.Instance();
+        var set = gs != null && gs->IsValidGearset(id) ? gs->GetGearset(id) : null;
+        if (set == null || (set->Flags & RaptureGearsetModule.GearsetFlag.MainHandMissing) == 0) return false;
+        var item = set->Items[0].ItemId % 1_000_000u;
+        return item > 0 && InNormalBags(item, out _, out _);
+    }
+
     // 切到目标职业的装备：优先装备套装，没有套装就用"推荐装备"
     public static bool WearFor(uint jobId, out string how) {
         how = "";
         try {
             var id = FindGearset(jobId);
             if (id >= 0) {
-                var r = RaptureGearsetModule.Instance()->EquipGearset(id, 0);
+                var sets = RaptureGearsetModule.Instance();
+                if (WeaponBags.ForSet(sets, id) is { } why) { how = why; return false; }
+                var r = sets->EquipGearset(id, 0);
+                if (r != 0) { WeaponBags.Clear(); how = "套装未生效"; return false; }
                 how = $"已换上装备套装 #{id + 1}";
-                return r == 0;
+                return true;
             }
             return WearRecommended(jobId, out how);
         } catch (Exception ex) {
@@ -71,6 +83,12 @@ internal static unsafe class PlayerGear {
         try {
             var re = RecommendEquipModule.Instance();
             if (re != null && re->SetupForClassJob((byte)jobId)) {
+                if (re->IsUpdating) {
+                    WeaponBags.WaitForRecommendation(jobId);
+                    how = "等待推荐装备";
+                    return true;
+                }
+                if (WeaponBags.ForRecommended(re) is { } why) { how = why; return false; }
                 re->EquipRecommendedGear();
                 how = "没有套装，已穿上推荐装备";
                 return true;
@@ -99,16 +117,16 @@ internal static unsafe class PlayerGear {
                     : $"{JobTitle(jobId)}没有能穿的主手武器";
                 return false;
             }
-            // 在普通背包里就先挪进主手兵装库
-            if (!InArmory(id, out var type, out var slot)) {
-                if (!InNormalBags(id, out type, out slot)) { how = "主手武器找不到了"; return false; }
-                MoveIntoArmory(id, 0);
-                if (!InArmory(id, out type, out slot)) { how = "主手兵装库满了，武器挪不进去"; return false; }
+            if (!InArmory(id, out var type, out var slot) && !InNormalBags(id, out type, out slot)) {
+                how = "主手武器找不到了"; return false;
             }
+            if (WeaponBags.ForItem(0, type, slot, id, true) is { } why) { how = why; return false; }
             if (attempt % 2 == 0) {
                 var im = InventoryManager.Instance();
                 if (im == null) { how = "游戏还没准备好"; return false; }
-                im->MoveItemSlot(type, (ushort)slot, InventoryType.EquippedItems, 0, true);
+                if (im->MoveItemSlot(type, (ushort)slot, InventoryType.EquippedItems, 0, true) != 0) {
+                    WeaponBags.Clear(); how = "主手换装未生效"; return false;
+                }
             } else {
                 var ctx = FFXIVClientStructs.FFXIV.Client.UI.Agent.AgentInventoryContext.Instance();
                 if (ctx == null) { how = "游戏还没准备好"; return false; }
@@ -381,6 +399,12 @@ internal static unsafe class PlayerGear {
             }
             return free;
         } catch { return 0; }
+    }
+
+    public static bool IsHqAt(InventoryType type, int index) {
+        if (!ContainerSlots(type, out var bag) || index < 0 || index >= bag->Size) return false;
+        var item = bag->GetInventorySlot(index);
+        return item != null && (item->Flags & InventoryItem.ItemFlags.HighQuality) != 0;
     }
 
     public static int NormalFreeSlots() => NormalBags.Sum(FreeSlots);
@@ -670,7 +694,7 @@ internal static unsafe class PlayerGear {
 // 把装备凑到「这个采集点够用」：先穿背包里更好的，再按每金币提升最多从 NPC 买最少的几件。
 // 够用线是采集物的基础获得力（成功率），有鉴别力门槛时一并算上。
 // 不是"最低装等"，也不是"推荐装备"：只买能把差额补上的那几件，够用就停。
-internal sealed unsafe class GearShop {
+internal sealed unsafe partial class GearShop {
     // 只差一点点就不算不了够：低于够用线的 90% 才值得花钱跑一趟（1417/1424 这种只差 7 点绝不能买）
     private const double CraftBuyLine = 0.9;
     // 两趟 NPC 装备之间至少隔这么多级：一身装备要顶十几级，1~100 全程最多出门 3~4 次
@@ -867,7 +891,6 @@ internal sealed unsafe class GearShop {
             : $"装备平均品级 {ilvl}，共 {n} 件";
     }
 
-    private readonly record struct Opt(uint ItemId, int Slot, int GainG, int GainP, uint Price);
 
     // 背包/兵装库里能提升短板的装备（同栏位、这个职业能穿、等级够），每个栏位最多一件
     private List<(uint Item, int Slot)> BetterInBags(uint jobId, int level, int needG, int needP) {
@@ -1223,7 +1246,7 @@ internal sealed unsafe class GearShop {
         return sum;
     }
 
-    private int _planReach;
+    private long _craftBudget;
     private List<Opt> CraftPlan(uint jobId, int level, bool skipMain, int need, out long cost, out List<string> names) {
         cost = 0;
         names = [];
@@ -1261,39 +1284,18 @@ internal sealed unsafe class GearShop {
             .Where(o => GbrVendor.CanBuy(o.ItemId))
             .OrderBy(o => o.Price / (double)Math.Max(1, o.GainG))
             .ToList();
-        var usedIds = new HashSet<uint>();
-        var chosen = new List<Opt>();
-        var projected = PlayerGear.Craftsmanship;
-        foreach (var o in perSlot) {
-            if (chosen.Count >= MaxCraftItemsPerTrip) break;   // 一趟最多几件，别一口气搬空商店
-            if (projected >= need) break;                      // 已经够用，剩下的钱留着
-            if (cost + o.Price > budget) continue;
-            if (o.Slot is 11 or 12 && usedIds.Contains(o.ItemId) && items.TryGetRow(o.ItemId, out var ring) && ring.IsUnique) continue;
-            chosen.Add(o);
-            usedIds.Add(o.ItemId);
-            cost += o.Price;
-            projected += Math.Max(0, o.GainG);
-            names.Add(items.TryGetRow(o.ItemId, out var n) ? n.Name.ExtractText() : o.ItemId.ToString());
+        int current = PlayerGear.Craftsmanship;
+        var order = PickCraft(perSlot, current, need, budget, MaxCraftItemsPerTrip);
+        var wider = Math.Min(CraftTripBudgetMax, (long)gil * 9 / 10);
+        if (order.Projected < need * CraftBuyLine && wider > budget) {
+            var second = PickCraft(perSlot, current, need, wider, MaxCraftItemsPerTrip);
+            if (second.Projected > order.Projected) order = second;
         }
-        _planReach = projected;
-        // 4 万金买不到够用线：放宽到 7 万再挑一次（仍然是最便宜的组合、够了就停）
-        if (projected < need * CraftBuyLine && budget < CraftTripBudgetMax && gil * 9 / 10 > budget) {
-            var wider = Math.Min(CraftTripBudgetMax, (long)gil * 9 / 10);
-            var usedIds2 = new HashSet<uint>();
-            var chosen2 = new List<Opt>();
-            long cost2 = 0;
-            var names2 = new List<string>();
-            var proj2 = PlayerGear.Craftsmanship;
-            foreach (var o in perSlot) {
-                if (chosen2.Count >= MaxCraftItemsPerTrip || proj2 >= need) break;
-                if (cost2 + o.Price > wider) continue;
-                if (o.Slot is 11 or 12 && usedIds2.Contains(o.ItemId) && items.TryGetRow(o.ItemId, out var ring2) && ring2.IsUnique) continue;
-                chosen2.Add(o); usedIds2.Add(o.ItemId); cost2 += o.Price; proj2 += Math.Max(0, o.GainG);
-                names2.Add(items.TryGetRow(o.ItemId, out var n2) ? n2.Name.ExtractText() : o.ItemId.ToString());
-            }
-            if (proj2 > projected) { cost = cost2; names = names2; _planReach = proj2; return chosen2; }
-        }
-        return chosen;
+        cost = order.Total;
+        _craftBudget = order.Budget;
+        foreach (var o in order.Items)
+            names.Add(items.TryGetRow(o.ItemId, out var name) ? name.Name.ExtractText() : o.ItemId.ToString());
+        return order.Items;
     }
 
     // 生产职业的装备检查。missionActive = ICE 手上还有任务（出门买会把任务放掉，尽量等交完）。
@@ -1408,7 +1410,7 @@ internal sealed unsafe class GearShop {
             return false;
         }
         var reach = c + plan.Sum(o => o.GainG);
-        _log.Info($"[GearShop] lv{level} job{jobId}: 作业精度 {c}/{need}（够用线=建议{PlayerGear.CraftEnough:P0}，一趟预算{CraftTripBudget}）"
+        _log.Info($"[GearShop] lv{level} job{jobId}: 作业精度 {c}/{need}（够用线=建议{PlayerGear.CraftEnough:P0}，本趟可用预算{_craftBudget}）"
                 + $"{(skipMain ? "，主手是宇宙工具" : "")}，买 {plan.Count} 件 → {string.Join("、", names)} ({cost} gil)，买完约 {reach}");
         _job = jobId;
         _pending = plan.Select(o => (o.ItemId, o.Slot)).ToList();
@@ -1825,7 +1827,7 @@ internal sealed unsafe class GearShop {
             foreach (var (id, slot) in _pending)
                 if (!_before.ContainsKey(slot)) _before[slot] = PlayerGear.EquippedId(slot);
             foreach (var x in _pending.Where(x => PlayerGear.EquippedId(x.Slot) == x.Item).ToList()) {
-                if (_before.TryGetValue(x.Slot, out var was) && was != 0 && was != x.Item) _replaced[x.Slot] = was;
+                if (x.Slot > 1 && _before.TryGetValue(x.Slot, out var was) && was != 0 && was != x.Item) _replaced[x.Slot] = was;
                 _before.Remove(x.Slot);
                 _equipFailed.Remove(x.Item);
                 _pending.Remove(x);
@@ -1834,7 +1836,7 @@ internal sealed unsafe class GearShop {
             if (left.Count > 0 && _equipTries < Math.Max(8, _pending.Count * 6)) {
                 _equipTries++;
                 var (id, slot) = left[0];
-                if (!PlayerGear.InArmory(id, out var type, out var bagSlot)) {
+                if (!PlayerGear.InArmory(id, out var type, out var bagSlot) && slot > 1) {
                     if (!FindInBags(id, out type, out bagSlot)) return;
                     // 兵装库这一栏满了 → 拿栏里最差的一件跟背包里的这件换（旧的挪进普通背包，不销毁）
                     if (!PlayerGear.MoveIntoArmory(id, slot)) {
@@ -1855,19 +1857,28 @@ internal sealed unsafe class GearShop {
                     Status = "正在把装备挪进兵装库：" + ItemName(id);
                     return;
                 }
-                // 偶数次用 MoveItemSlot 直接放进这个栏位（两个戒指位靠它区分），
-                // 奇数次用 UseItem 兜底（和游戏里右键装备一致）
+                if (slot < 2) {
+                    if (!FindInBags(id, out type, out bagSlot)) return;
+                    if (WeaponBags.ForItem(slot, type, bagSlot, id) is { } why) { Status = why; return; }
+                }
+                // 奇数次用 MoveItemSlot 直接放进这个栏位（两个戒指位靠它区分），
+                // 偶数次用 UseItem 兜底（和游戏里右键装备一致）
                 if (_equipTries % 2 == 1) {
                     var im = InventoryManager.Instance();
-                    if (im != null) im->MoveItemSlot(type, (ushort)bagSlot, InventoryType.EquippedItems, (ushort)slot, true);
+                    if ((im == null || im->MoveItemSlot(type, (ushort)bagSlot, InventoryType.EquippedItems, (ushort)slot, true) != 0) &&
+                        slot < 2) WeaponBags.Clear();
                 } else {
                     var ctx = FFXIVClientStructs.FFXIV.Client.UI.Agent.AgentInventoryContext.Instance();
-                    if (ctx != null) ctx->UseItem(id, type, (uint)bagSlot, 0);
+                    if (ctx != null) {
+                        var useId = id;
+                        if (slot < 2 && PlayerGear.IsHqAt(type, bagSlot)) useId += 1_000_000;
+                        ctx->UseItem(useId, type, (uint)bagSlot, 0);
+                    } else if (slot < 2) WeaponBags.Clear();
                 }
                 Status = "正在穿：" + ItemName(id);
                 return;
             }
-            // 换下来的旧装备 → 普通背包（优先，留给别的职业）；背包空位不够就留在兵装库，不卖不丢。
+            // 主副手已由 WeaponBags 优先入包，其他装备保留采集物所需空位。
             // 目标是四页普通背包里一个确认为空的格子；下一轮看到那一格里确实是它才算挪好。
             if (_moving is { } mv) {
                 if (PlayerGear.ItemAt(mv.Type, mv.Slot) == mv.Id) {

@@ -40,7 +40,8 @@ python3 tools/sync/sync_local.py --apply   # 过期就自动编译并部署到 ~
 ## 3. 版本号规则
 
 - `AssemblyVersion` 为四段式，本仓库沿用 `0.0.0.N`（Visland）与 `x.y.z`（AutoCollect）。
-- **每次会让用户感知的行为变化，版本号 +1**（Visland 递增最后一段，AutoCollect 递增 patch 位）。
+- Visland 有用户可感知的行为变化时递增最后一段。
+- AutoCollect 独立小修递增第三位。积累多次修复或集中更新功能时，升第二位，第三位归零。同一批调试合并为一次发布，只留一条变更记录和一个版本标签。
 - 同时更新：
   1. csproj 的 `<Version>`（构建会写进 `<AssemblyName>.json` 的 `AssemblyVersion`，两个插件都是）；
   2. 根目录 `CHANGELOG.md`（日期 + 版本 + 改了什么 + 是否已验证）；

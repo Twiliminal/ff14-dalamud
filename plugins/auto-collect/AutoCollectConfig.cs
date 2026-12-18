@@ -8,6 +8,35 @@ namespace AutoCollect;
 public sealed class AutoCollectConfig : IPluginConfiguration {
     public int Version { get; set; } = 1;
 
+    // 设限特职只保留偏好和上次进度。开始、试跑、选怪及导航状态不序列化。
+    public bool LimitedTravel { get; set; } = true;
+    public bool LimitedGear { get; set; } = true;
+    public bool LimitedChocobo { get; set; } = true;
+    // 兼容旧配置。原来启用职业任务会暂停驯兽师买装，升级后不能悄悄恢复花费。
+    public bool BeastQuests { get; set; }
+    public bool? BeastBuy { get; set; }
+    internal bool BuyEnabled(bool beast) => beast ? BeastBuy ?? (LimitedBuy && !BeastQuests) : LimitedBuy;
+    public bool LimitedReturn { get; set; } = true;
+    public bool LimitedRepair { get; set; } = true;
+    public int LimitedThreshold { get; set; } = 40;
+    public bool LimitedBuy { get; set; } = true;
+    public int LimitedBudget { get; set; } = AutoCollect.LimitedJobs.GearPolicy.DefaultBudget;
+    public bool BeastFateOnly { get; set; } = true;
+    public bool BeastCapture { get; set; } = true;
+    public bool BeastTour { get; set; } = true;
+    public bool BeastThenBlue { get; set; } = true;
+    public bool BeastBoards { get; set; } = true;
+    public bool BlueDeepSea { get; set; } = true;
+    public Dictionary<string, LimitedProgress> LimitedJobs { get; set; } = [];
+
+    [Serializable]
+    public sealed class LimitedProgress {
+        public int Level { get; set; }
+        public int Xp { get; set; }
+        public long Gained { get; set; }
+        public int Rounds { get; set; }
+    }
+
     // 「一键练级」页上的开关：插件重载/重开游戏后保持
     public bool AutoBuyGear { get; set; } = true;
     // 生产职业开工前先换上研明威发的宇宙工具（当前等级能穿的最高阶段）。
