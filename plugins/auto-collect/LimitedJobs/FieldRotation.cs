@@ -86,7 +86,8 @@ internal sealed class FieldRotation(IRotationApi api, CbtFate? cbt = null) {
         if (beast)
             modules[Beast] = [
                 new { Track = "Targeting", Option = "Manual" },
-                new { Track = "Resummon", Option = "Disabled" }
+                new { Track = "Resummon", Option = "Disabled" },
+                new { Track = "Preborrow", Option = "Disabled" }
             ];
         else if (IsBlue(mode) && !rsr)
             modules[Blue] = [new { Track = "Targeting", Option = "Manual" }];

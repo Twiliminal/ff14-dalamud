@@ -144,9 +144,13 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
             if (fate.State != FateState.Running || fate.TerritoryType.RowId != 0 && fate.TerritoryType.RowId != f.Zone ||
                 fate.Radius <= 0 || fate.Level == 0 || fate.Progress >= 100) continue;
             var icon = FieldEvent.CombatIcon(fate.MapIconId, fate.IconId);
-            if (icon is not (FieldEvent.Slay or FieldEvent.Boss)) continue;
-            if (icon == FieldEvent.Boss && (!data.GetExcelSheet<Fate>().TryGetRow(fate.FateId, out var row) ||
-                row.SpecialFate || row.AdventEvent || row.MoonFaireEvent || row.MapIcon != FieldEvent.Boss)) continue;
+            if (icon is not (FieldEvent.Slay or FieldEvent.Boss or FieldEvent.Defend)) continue;
+            if (icon != FieldEvent.Slay) {
+                if (!data.GetExcelSheet<Fate>().TryGetRow(fate.FateId, out var row) ||
+                    row.SpecialFate || row.AdventEvent || row.MoonFaireEvent || row.MapIcon != icon) continue;
+                if (icon == FieldEvent.Defend && !FieldEvent.SimpleDefense(row.Rule, row.ReqEventItem.RowId,
+                    row.TurnInEventItem.RowId, row.EventItem.RowId, row.RequiredQuest.RowId)) continue;
+            }
             var center = fate.Position;
             var distance = Vector3.Distance(center, f.Position);
             int participants = 0;

@@ -8,7 +8,10 @@ internal sealed partial class LimitedSession {
     private ushort _fate;
     private bool _participated, _syncRequested;
     private long _fateAt, _syncAt, _settleAt, _withoutEnemy;
-    private int _fateProgress;
+    private int _fateProgress, _regroupProgress;
+    private long _regroupUntil;
+    private bool _regroupPastBlocked;
+    private readonly HashSet<ulong> _nudgedTargets = [];
     private readonly HashSet<ulong> _fateTargets = [];
     private BattleMode _mode;
     private bool InFateBattle => _mode is BattleMode.Fate or BattleMode.FateClose;
@@ -111,7 +114,9 @@ internal sealed partial class LimitedSession {
             _participated = _syncRequested = _closeFate = false;
             _reposition = null;
             _fateTargets.Clear();
-            _fateProgress = -1;
+            _nudgedTargets.Clear();
+            _regroupUntil = 0;
+            _fateProgress = _regroupProgress = -1;
             _settleAt = _withoutEnemy = 0;
             _preferred = 0;
             _game.Note($"前往临危受命 {_fate} · {match.Name}");
@@ -184,7 +189,11 @@ internal sealed partial class LimitedSession {
         Status = $"{site.Name} · {site.Info.Progress}%";
         if (f.Now - _fateAt > 1200000) { EndFate(f, false); return; }
         if (f.InsideFate != _fate) {
-            if (_reposition != null) { _nav.Cancel(); _reposition = null; }
+            if (_reposition != null || _regroupUntil != 0) {
+                _nav.Cancel();
+                _reposition = null;
+                _regroupUntil = 0;
+            }
             if (InFateBattle && !Control(BattleMode.Idle)) return;
             if (f.Combat) {
                 if (!Fight(f, 0)) Stop("前往临危受命途中遇敌");
@@ -219,6 +228,7 @@ internal sealed partial class LimitedSession {
             _fateProgress = site.Info.Progress;
             _withoutEnemy = f.Now;
         }
+        if (Regroup(f, site)) return;
         // 踏入圈边但未看到本场目标时，只走向会场。入场后的选怪、换怪、追击、
         // 输出和避险均由 BossMod 处理，不能与 vnavmesh 同时发移动指令。
         if (!InFateBattle && !_closeFate && !f.Combat && site.Info.Distance > 12 &&
@@ -240,11 +250,13 @@ internal sealed partial class LimitedSession {
                 _withoutEnemy = f.Now;
                 _game.Note($"临危受命 {_fate} · BossMod 目标 {_fateTargets.Count} · 名称编号 {mob.Name} · 距离 {mob.Range(f.Position):F1}m · 进度 {_fateProgress}%");
             }
-            if (_mode == BattleMode.Fate && PursuitStalled(f, mob)) {
-                // CBT 要求独占一个预设。只在脱战时允许 vnavmesh 短途补位，本场只交接一次。
+            // 只在第一次停滞时从 CBT 交给 BossMod。此后换了怪仍允许脱战补位，每个目标限一次。
+            if ((_mode == BattleMode.Fate || (_mode == BattleMode.FateClose && !f.Combat &&
+                mob.Range(f.Position) is > 1.5f and <= 30 && !_nudgedTargets.Contains(mob.Id))) && PursuitStalled(f, mob)) {
                 _closeFate = true;
                 if (!f.Combat && mob.Range(f.Position) > 1.5f && mob.Range(f.Position) <= 30) {
                     if (!Control(BattleMode.Idle)) return;
+                    _nudgedTargets.Add(mob.Id);
                     _reposition = (mob.Id, f.Now + 4500);
                     _game.Note($"临危受命 {_fate} · 静止未接敌，委托 vnavmesh 补位 · 距离 {mob.Range(f.Position):F1}m");
                     if (Reposition(f, site)) return;
@@ -257,6 +269,36 @@ internal sealed partial class LimitedSession {
             _game.Note($"临危受命 {_fate} · 持续未接敌，暂时跳过");
             EndFate(f, false);
         }
+    }
+
+    // 追到圈边并清完一波后，下一波可能已在 BossMod 的选敌范围外。
+    // 只在脱战时回场内。相同进度只试一次，不自行选怪，不重开 CBT 单场任务。
+    private bool Regroup(FieldState f, EventSite site) {
+        if (_regroupUntil == 0) {
+            if (!InFateBattle || f.Combat || f.Jumping || site.Info.Distance <= 12 ||
+                _regroupProgress == _fateProgress || f.Now - _withoutEnemy < 6000 ||
+                (HasFateTarget(f) && f.Now - _withoutEnemy < 11000)) return false;
+            if (!Control(BattleMode.Idle)) return true;
+            _closeFate = true;
+            _regroupProgress = _fateProgress;
+            // 近处仍有怪但 11 秒未接敌时，可能隔着台阶，不能被同一批近处目标立即打断。
+            _regroupPastBlocked = HasFateTarget(f, 12);
+            _regroupUntil = f.Now + 15000;
+            _game.Note($"临危受命 {_fate} · 脱战后回到场内 · 距中心 {site.Info.Distance:F1}m · 进度 {_fateProgress}%");
+        }
+        if (!f.Combat && !f.Jumping && f.Now < _regroupUntil && site.Info.Distance > 10 &&
+            (_regroupPastBlocked || !HasFateTarget(f, 12))) {
+            Status = "回到临危受命场内";
+            var move = _nav.Move(f.Position, site.Center, 9, f.Now,
+                allowed: (from, to) => Vector3.Distance(to, site.Center) <= site.Radius &&
+                    (f.Zone != 154 || FieldFlight.Clear(from, to)));
+            if (move == MoveResult.Waiting) return true;
+            if (move == MoveResult.TakenOver) { Stop("其他脚本接管寻路"); return true; }
+        }
+        _nav.Cancel();
+        _regroupUntil = 0;
+        _withoutEnemy = f.Now;
+        return false;
     }
 
     // 远程怪会停在射程内持续施法。宠物即使还在造成伤害也不能证明角色追上了。
@@ -299,9 +341,9 @@ internal sealed partial class LimitedSession {
         return false;
     }
 
-    private static bool HasFateTarget(FieldState f) {
+    private static bool HasFateTarget(FieldState f, float range = 30) {
         foreach (var mob in f.Targets)
-            if (mob.Fate == f.InsideFate && mob.Range(f.Position) <= 30) return true;
+            if (mob.Fate == f.InsideFate && mob.Range(f.Position) <= range) return true;
         return false;
     }
 

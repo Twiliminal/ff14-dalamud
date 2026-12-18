@@ -86,7 +86,7 @@ internal static partial class Tests {
         Check(fate.Score(7) > (fate with {Distance=300}).Score(7), "short travel first");
         Check((fate with {Bonus=true}).Score(7) > fate.Score(7), "bonus");
         Check((fate with {Players=2}).Score(7) > fate.Score(7), "other participants");
-        foreach (var bad in new[]{fate with {MapIcon=60502,Level=8}, fate with {MapIcon=60504}, fate with {Progress=92},
+        foreach (var bad in new[]{fate with {MapIcon=60502,Level=8}, fate with {MapIcon=60504,Level=8}, fate with {MapIcon=60503}, fate with {MapIcon=60505}, fate with {Progress=92},
                  fate with {Seconds=62, Distance=100}, fate with {Level=10}, fate with {Distance=float.NaN}})
             Check(double.IsNegativeInfinity(bad.Score(7)), $"reject event {bad}");
         Check(new ProgressPoint(10,20).GainedFrom(new(8,100), l=>1000)==1920,"level jumps");

@@ -63,15 +63,16 @@ internal static partial class Tests {
         Check(m.Starts==1 && b.Active().SequenceEqual([CbtFate.Preset]) && rotation.Blocker(43)==null,
             "single active deathmatch owner");
         string? Setting(string module,string track) => b.Overrides.GetValueOrDefault((CbtFate.Preset,module,track));
-        Check(b.Changed==4 && Setting(FieldRotation.Move,"Cast")=="FinishMove","defer horn casts while pursuing");
+        Check(b.Changed==5 && Setting(FieldRotation.Move,"Cast")=="FinishMove","defer horn casts while pursuing");
         Check(Setting(FieldRotation.Pull,"Pull")=="Disabled" && Setting(FieldRotation.Beast,"Targeting")=="Manual",
             "only AutoTarget selects the melee goal, no generic 20m pull");
-        Check(Setting(FieldRotation.Beast,"Resummon")=="Disabled" && Setting(FieldRotation.Beast,"Summon")==null,
+        Check(Setting(FieldRotation.Beast,"Resummon")=="Disabled" && Setting(FieldRotation.Beast,"Preborrow")=="Disabled" &&
+            Setting(FieldRotation.Beast,"Summon")==null,
             "prevent idle pet refresh without turning off normal summons");
         b.Overrides[(CbtFate.Preset,FieldRotation.Targeting,"MaxTargets")]="2";
         s.Stop("manual");s.Stop("double click");
         Check(b.Overrides.Count==1 && Setting(FieldRotation.Targeting,"MaxTargets")=="2",
-            "only remove the four leased options, keep CBT pull size");
+            "only remove the leased options, keep CBT pull size");
         Check(!m.Enabled && !m.Running && m.Stops==1 && !w.CbtActive && b.Active().Count==0,
             "one stop, restore initially disabled module");
 
@@ -209,7 +210,69 @@ internal static partial class Tests {
             s.Stop("end");
         }
 
-        foreach (var track in new[]{"Cast","Targeting","Resummon","Pull"}) {
+        // 同一场第二只卡在高差处。不能重复开 CBT，也不能把第二只错当作已经补过位。
+        s=Begin();s.Tick(f);
+        for(int i=0;i<=25;i++) s.Tick(Slope(i));
+        s.Tick(Slope(26) with {Combat=true});
+        var second=onSlope with {Id=19};
+        for(int i=27;i<=52;i++) s.Tick(Slope(i) with {Selected=19,Targets=[second]});
+        Check(w.Walking && w.Actions.Count(a=>a=="walk")==2 && m.Starts==1 && m.Stops==1,
+            "independent reposition on a second blocked ledge");
+        s.Tick(Slope(53) with {Combat=true,Selected=19,Targets=[second]});
+        for(int i=54;i<=83;i++)s.Tick(Slope(i));
+        Check(!w.Walking && w.Actions.Count(a=>a=="walk")==2 && w.ActiveMode==BattleMode.FateClose,
+            "returning to the same target does not loop");
+        s.Stop("end");
+
+        // 南部林区「刀刃上的过路费」进度 68%，脱战后距中心约 47m。
+        var edgeSite=Site(16,21,x:47);
+        edgeSite=edgeSite with {Info=edgeSite.Info with {Progress=68}};
+        var edge=next with {Events=[edgeSite],Combat=false,Selected=0,Targets=[]};
+        foreach (var outcome in new[]{"engage","target","arrive","timeout","over","manual","detour","close"}) {
+            s=Begin(); s.Tick(f);
+            if(outcome=="close") {
+                w.InRange=false;
+                for(int i=0;i<=12;i++)s.Tick(Ranged(i));
+            }
+            if(outcome=="detour") w.FindPath=(from,to,_)=>Task.FromResult(new List<System.Numerics.Vector3>{from,new(-8,0,0),to});
+            var quiet=edge with {Now=f.Now+5000};
+            s.Tick(quiet);s.Tick(quiet with {Now=quiet.Now+5900});
+            Check(!w.Walking && w.ActiveMode!=BattleMode.Idle,"no movement between quick waves "+outcome);
+            s.Tick(quiet with {Now=quiet.Now+6100});s.Tick(quiet with {Now=quiet.Now+6400});
+            Check(m.Starts==1 && m.Stops==1 && (outcome=="detour"
+                ? !w.Walking && w.ActiveMode==BattleMode.FateClose
+                : w.Walking && w.End==edgeSite.Center && w.ActiveMode==BattleMode.Idle),"release before returning "+outcome);
+            var done=quiet with {Now=quiet.Now+7100};
+            if(outcome=="manual") s.Stop("manual");
+            else s.Tick(outcome switch {
+                "engage"=>done with {Combat=true},
+                "target"=>done with {Targets=[Mob(8,80,16,55,8)]},
+                "arrive" or "close"=>done with {Position=new(46,0,0),Events=[edgeSite with {Info=edgeSite.Info with {Distance=1}}]},
+                "over"=>done with {Events=[],InsideFate=0},
+                _=>done with {Now=quiet.Now+22000}
+            });
+            Check(!w.Walking && m.Starts==1 && (outcome is "manual" or "over" || w.ActiveMode==BattleMode.FateClose),
+                "bounded center recovery "+outcome);
+            if(outcome=="timeout") {
+                s.Tick(quiet with {Now=quiet.Now+34000});s.Tick(quiet with {Now=quiet.Now+34500});
+                Check(!w.Walking && w.Actions.Count(a=>a=="walk")==1,"one return per progress value");
+            }
+            s.Stop("end");
+        }
+
+        s=Begin();s.Tick(f);
+        var blocked=edge with {Targets=[Mob(7,82,16,55,5.5f)]};
+        s.Tick(blocked);
+        s.Tick(blocked with {Now=blocked.Now+10300});
+        Check(!w.Walking && w.CbtActive,"allow a short delay for nearby spawns");
+        s.Tick(blocked with {Now=blocked.Now+11100});
+        s.Tick(blocked with {Now=blocked.Now+11350});
+        Check(w.Walking && w.End==edgeSite.Center,"nearby but unreachable actors do not cancel the return");
+        s.Tick(blocked with {Now=blocked.Now+11600,Combat=true});
+        Check(!w.Walking && w.ActiveMode==BattleMode.FateClose,"stop returning when the player is attacked");
+        s.Stop("end");
+
+        foreach (var track in new[]{"Cast","Targeting","Resummon","Preborrow","Pull"}) {
             s=Begin();b.RejectTrack=track;s.Tick(f);s.Tick(next);
             Check(!w.CbtActive && !m.Running && m.Stops==1 && b.Overrides.Count==0 && b.Modules().Contains(FieldRotation.Beast),
                 "partial melee options roll back on rejected "+track);
@@ -219,7 +282,7 @@ internal static partial class Tests {
         time+=9000;s.Tick(next with {Now=time});b.Deactivate(CbtFate.Preset);time+=400;s.Tick(next with {Now=time});
         Check(m.Running && b.Overrides.Count==0,"temporary loss releases settings");
         b.Activate(CbtFate.Preset);s.Tick(next with {Now=time+500});
-        Check(m.Starts==1 && b.Overrides.Count==4,"reapply on reactivation without a second CBT task");
+        Check(m.Starts==1 && b.Overrides.Count==5,"reapply on reactivation without a second CBT task");
         s.Stop("end");
         s=Begin();m.PartialStart=true;s.Tick(f);
         Check(!m.Running && !w.CbtActive && m.Stops==1 && b.Modules().Contains(FieldRotation.Beast),"no task after dispatch, reset stale running flag");

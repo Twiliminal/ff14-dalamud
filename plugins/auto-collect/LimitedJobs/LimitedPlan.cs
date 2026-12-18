@@ -17,21 +17,25 @@ internal readonly record struct Camp(uint Territory, uint Aetheryte, string Name
 
 internal readonly record struct FieldEvent(ushort Id, int Level, int MaxLevel, long Seconds,
     int Progress, float Distance, bool Bonus, uint MapIcon, int Players = 0) {
-    internal const uint Slay = 60501, Boss = 60502;
+    internal const uint Slay = 60501, Boss = 60502, Defend = 60504;
     internal static uint CombatIcon(uint map, uint icon) => map != 0 ? map : icon switch {
-        60721 => Slay, 60722 => Boss, _ => 0
+        60721 => Slay, 60722 => Boss, 60724 => Defend, _ => 0
     };
 
-    // 首领限同级及以下，优先歼灭。保留路程和剩余时间的限制。
+    // 国服防卫战为规则 4，护送为规则 3。仅参加不要求物品和任务前置的普通防卫战。
+    internal static bool SimpleDefense(uint rule, uint required, uint turnIn, uint eventItem, uint quest) =>
+        rule == 4 && required == 0 && turnIn == 0 && eventItem == 0 && quest == 0;
+
+    // 首领和防卫限同级及以下，优先歼灭。保留路程和剩余时间的限制。
     internal double Score(int level) {
         // 出生地图最低的歼灭战是 3 级。只对这两场新手歼灭战放宽 1 级的上限。
-        int ceiling = MapIcon == Boss ? level :
+        int ceiling = MapIcon is Boss or Defend ? level :
             level == 1 && Id is 183 or 227 && Level == 3 ? 3 : level + 1;
-        if (Id == 0 || MapIcon is not (Slay or Boss) || Level < 1 || MaxLevel < Level ||
+        if (Id == 0 || MapIcon is not (Slay or Boss or Defend) || Level < 1 || MaxLevel < Level ||
             Level > ceiling || Level < level - 7 || Progress is < 0 or >= 92 ||
             !float.IsFinite(Distance) || Distance < 0 || Seconds < 60 + Distance / 5)
             return double.NegativeInfinity;
-        return (Bonus ? 35 : 0) - (MapIcon == Boss ? 18 : 0) + Math.Min(Players, 4) * 4 - Math.Abs(Level - level) * 7
+        return (Bonus ? 35 : 0) - (MapIcon switch { Boss => 18, Defend => 12, _ => 0 }) + Math.Min(Players, 4) * 4 - Math.Abs(Level - level) * 7
             - Distance / 18 - Math.Max(0, Progress - 50) * 0.6 - (MaxLevel < level ? 5 : 0);
     }
 }

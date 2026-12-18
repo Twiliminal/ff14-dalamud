@@ -56,6 +56,8 @@ internal static partial class Tests {
             Check(boss.Modules().Contains(FieldRotation.Beast)==(mode is BattleMode.Beast or BattleMode.Fate),$"BST rotation {mode}");
             Check(boss.Read(boss.Active().Single())!.Contains("\"Track\":\"Resummon\",\"Option\":\"Disabled\"")==
                 (mode is BattleMode.Beast or BattleMode.Fate),"only BST disables out-of-combat resummon "+mode);
+            Check(boss.Read(boss.Active().Single())!.Contains("\"Track\":\"Preborrow\",\"Option\":\"Disabled\"")==
+                (mode is BattleMode.Beast or BattleMode.Fate),"only BST disables pre-borrow "+mode);
             Check(boss.RsrOn==(mode==BattleMode.Blue),$"only external blue rotation {mode}");
             if (mode==BattleMode.Fate)
                 Check(boss.Data[boss.Active()[0]].Contains("\"FATE\"") &&

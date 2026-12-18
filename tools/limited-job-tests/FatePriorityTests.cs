@@ -8,15 +8,31 @@ internal static partial class Tests {
         var s = w.Begin(f,settings);
         var boss = Site(20,25,218,60502);
         var slay = Site(20,25,152,60501);
-        Check(FieldEvent.CombatIcon(0,60722)==60502 && FieldEvent.CombatIcon(60504,60721)==60504 &&
+        Check(FieldEvent.CombatIcon(0,60722)==60502 && FieldEvent.CombatIcon(60505,60721)==60505 &&
             FieldEvent.CombatIcon(0,60721)==60501, "match CN combat icons without promoting escorts");
         Check(boss.Info.Score(21)>double.NegativeInfinity && boss.Info.Score(21)<slay.Info.Score(21),
             "a normal boss is eligible below the player and a similar slay wins");
         Check(double.IsNegativeInfinity(boss.Info.Score(19)) && double.IsNegativeInfinity(boss.Info.Score(28))
             && double.IsNegativeInfinity((boss.Info with {Progress=96}).Score(21)), "overlevel, underlevel and nearly done boss excluded");
 
+        var defend = Site(22,27,166,60504);
+        Check(FieldEvent.CombatIcon(0,60724)==60504 && double.IsFinite(defend.Info.Score(22)) &&
+            defend.Info.Score(22)<Site(22,27).Info.Score(22) && double.IsNegativeInfinity(defend.Info.Score(21)),
+            "eligible defense without taking priority over an equivalent slay");
+        Check(FieldEvent.SimpleDefense(4,0,0,0,0) && !FieldEvent.SimpleDefense(3,0,0,0,0) &&
+            !FieldEvent.SimpleDefense(4,1,0,0,0) && !FieldEvent.SimpleDefense(4,0,1,0,0) &&
+            !FieldEvent.SimpleDefense(4,0,0,1,0) && !FieldEvent.SimpleDefense(4,0,0,0,1),
+            "exclude escort, items and quest requirements");
+        var pub=Start(22,43,153) with { Events=[defend, Site(23,28,153,60502),Site(21,26,217,60505)],
+            InsideFate=166,Targets=[Mob(10,37,22,166)] };
+        var scene=new World();
+        var site=scene.Begin(pub,settings);
+        site.Tick(pub);
+        Sequence(scene,"South Shroud active defense is not discarded as an escort","Fate");
+        site.Stop("test");
+
         // 东部林区的野怪、未收录图鉴和非战斗 FATE 同时存在。等待超过 15 分钟也不巡逻。
-        var idle = f with { Events=[Site(21,26,143,60504), Site(41,46,691,60502),Site(23,28,213,60501)] };
+        var idle = f with { Events=[Site(21,26,217,60505), Site(41,46,691,60502),Site(23,28,213,60501)] };
         w.CanTravel=false;
         for (int i=0;i<=960;i++) s.Tick(idle with {Now=f.Now+i*1000});
         Check(s.Running && s.Status.Contains("等待适级") && w.Notes.Count<20, "idle time doesn't trip no-XP guard or flood logs");

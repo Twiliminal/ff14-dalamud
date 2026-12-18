@@ -89,6 +89,8 @@ internal sealed class CbtFate(IRotationApi boss, Func<ICbtModule?> connect, Func
         (FieldRotation.Beast, "Targeting", "Manual"),
         // 阻止两只怪之间主动回收再召唤。战斗中失去魔兽时仍由原循环补召。
         (FieldRotation.Beast, "Resummon", "Disabled"),
+        // 战前借用在国服可能持续返回 572，占据最高优先级。保留正常战斗中的魔兽操作。
+        (FieldRotation.Beast, "Preborrow", "Disabled"),
         (FieldRotation.Pull, "Pull", "Disabled")
     ];
     private int _applied;

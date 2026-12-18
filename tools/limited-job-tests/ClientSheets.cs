@@ -72,6 +72,12 @@ internal static partial class Tests {
         Check(fate.GetRow(120).MapIcon==60501 && fate.GetRow(123).MapIcon==60502,"FATE map icons");
         Check(fate.GetRow(152).Icon==60721 && fate.GetRow(218).Icon==60722 &&
             !fate.GetRow(218).SpecialFate && fate.GetRow(218).ClassJobLevel==20, "CN normal FATE and boss icons");
+        var pub=fate.GetRow(166);
+        Check(pub.ClassJobLevel==22 && pub.MapIcon==60504 && pub.Icon==60724 &&
+            FieldEvent.SimpleDefense(pub.Rule,pub.ReqEventItem.RowId,pub.TurnInEventItem.RowId,
+                pub.EventItem.RowId,pub.RequiredQuest.RowId),"CN active defense at Buscarron's Druthers");
+        Check(fate.GetRow(217).Rule==3 && fate.GetRow(217).MapIcon==60505 &&
+            fate.GetRow(172).Rule==2 && fate.GetRow(172).MapIcon==60503,"CN escort and item delivery icons");
         // 用客户端地图绑定的活动位置验证每个练级段。只核对可能刷新的种类，不假设服务器此刻在刷新。
         var eventLocations=fate.Where(x=>x.Location!=0 && !x.SpecialFate && !x.AdventEvent && !x.MoonFaireEvent)
             .ToLookup(x=>x.Location);
@@ -80,6 +86,8 @@ internal static partial class Tests {
             var file=gd.GetFile<Lumina.Data.Files.LgbFile>("bg/"+bg[..(bg.LastIndexOf('/')+1)]+"planevent.lgb")
                 ?? throw new InvalidDataException(bg);
             var possible=file.Layers.SelectMany(x=>x.InstanceObjects).SelectMany(x=>eventLocations[x.InstanceId])
+                .Where(x=>x.MapIcon!=FieldEvent.Defend || FieldEvent.SimpleDefense(x.Rule,x.ReqEventItem.RowId,
+                    x.TurnInEventItem.RowId,x.EventItem.RowId,x.RequiredQuest.RowId))
                 .Select(x=>new FieldEvent((ushort)x.RowId,x.ClassJobLevel,x.ClassJobLevelMax,600,0,250,false,
                     FieldEvent.CombatIcon(x.MapIcon,x.Icon))).ToArray();
             foreach(int lv in group)
