@@ -56,48 +56,7 @@ internal sealed partial class LimitedSession {
     private ProgressPoint _beforeEnemy;
     private uint _preferred;
 
-    private long _nextFateNote, _waitingSince;
-    private bool _useSouthShroud;
-    internal Camp BeastDestination(FieldState f) {
-        if (!WaitForFates(f)) return LimitedPlan.BeastCamp(f.Level);
-        if (f.Level is >= 20 and <= 22 && (_useSouthShroud || f.Zone == 153)) return LimitedPlan.FateCamp(23);
-        return LimitedPlan.FateCamp(f.Level);
-    }
-
-    private void WaitForEvent(FieldState f, Camp camp) {
-        if (f.Zone != camp.Territory) {
-            _waitingSince = 0;
-            InCampZone(f, camp);
-            return;
-        }
-        _nav.Cancel();
-        // 等待刷新不计为卡住。恢复、修理和停止仍走原流程。
-        _lastGain = f.Now;
-        if (_waitingSince == 0) _waitingSince = f.Now;
-        if (f.Level is >= 20 and <= 22 && f.Zone == 153) _useSouthShroud = true;
-        // 东部林区经常只剩 40 级以上的场次。只往下一段地图走一次，补给或复活后也不折返。
-        if (f.Zone == 152 && f.Level is >= 20 and <= 22 && !_useSouthShroud &&
-            f.Now - _waitingSince >= 180000 && _options.Travel && !Trial && _teleports < 24) {
-            var south = LimitedPlan.FateCamp(23);
-            if (_game.Unlocked(south.Aetheryte)) {
-                _useSouthShroud = true;
-                _waitingSince = _nextFateNote = 0;
-                _game.Note("东部林区 3 分钟无适级 FATE，转至南部林区");
-                InCampZone(f, south);
-                return;
-            }
-        }
-        Status = LowBag(f) ? $"背包仅余 {f.FreeBagSlots} 格 · 等待 FATE，不刷野怪"
-            : "等待适级 FATE · 不刷野怪";
-        if (f.Now >= _nextFateNote) {
-            _nextFateNote = f.Now + 60000;
-            _game.Note($"{Status} · 区域 {f.Zone} · Lv{f.Level} · 战斗型 {f.Events.Count} 场 · 背包余 {f.FreeBagSlots} 格");
-        }
-    }
-    private bool WaitForFates(FieldState f) =>
-        Job == LimitedPlan.Bst && (_options.FateOnly || LowBag(f));
-
-    private void RunBeast(FieldState f) {
+    private EventSite? BestFate(FieldState f) {
         EventSite? best = null;
         var score = double.NegativeInfinity;
         foreach (var ev in f.Events) {
@@ -105,9 +64,13 @@ internal sealed partial class LimitedSession {
             var value = ev.Info.Score(f.Level);
             if (value > score) { best = ev; score = value; }
         }
-        if (best is { } match) {
+        return best;
+    }
+
+    private void RunBeast(FieldState f) {
+        if (BestFate(f) is { } match) {
             _nav.Cancel();
-            _nextFateNote = _waitingSince = 0;
+            _nextFateNote = _emptySince = 0;
             _fate = match.Info.Id;
             _tripTried = false;
             _fateAt = f.Now;
@@ -124,10 +87,13 @@ internal sealed partial class LimitedSession {
             return;
         }
 
+        var camp = BeastDestination(f);
+        if (ScoutForFate(f, camp)) return;
+
         if (_options.Boards && !_nav.Owned && f.Level >= 30) {
             bool Eligible(Board b, bool unlocked) => b.Missing(f.Level, f.ItemLevel, f.Pets, unlocked) == null;
             var candidate = _rates.Choose(Eligible(Board.First, f.CanFirst), Eligible(Board.Second, f.CanSecond));
-            if (candidate is { } board && (f.Zone == 148 || _options.Travel && _game.Unlocked(3))) {
+            if (candidate is { } board && (f.Zone == 148 || TravelAvailable && !TravelCooling(f.Now) && _game.Unlocked(3))) {
                 // 先检查 AD 路径，再由本次练级负责跨图和传送计数。只在中央林区交给 AD。
                 if (f.Zone != 148) {
                     if (_board.CanPrepare(board))
@@ -150,12 +116,15 @@ internal sealed partial class LimitedSession {
             }
         }
 
-        var camp = BeastDestination(f);
+        camp = NearbyHunt(f, camp) ?? camp;
         if (WaitForFates(f)) {
             WaitForEvent(f, camp);
             return;
         }
-        _waitingSince = 0;
+        if (_options.ScoutFates && f.Zone == camp.Territory && f.Now >= _nextFateNote) {
+            _nextFateNote = f.Now + 120000;
+            _game.Note($"{camp.Name}无适级 FATE · 空档打怪 · Lv{f.Level} · 背包余 {f.FreeBagSlots} 格");
+        }
         // 同图有可捕获的新种类就先拿下，异图不专程去抓一只已经收录的怪。
         if (_options.Capture && f.Pets >= 0 && f.Pets < 20 && VisitSpecies(f)) return;
         if (!InCampZone(f, camp)) return;

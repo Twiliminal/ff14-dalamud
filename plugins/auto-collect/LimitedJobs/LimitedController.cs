@@ -33,7 +33,7 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
         config.BeastBoards, config.BlueDeepSea, config.BeastTour && config.LimitedTravel && config.BeastCapture, trial,
         config.LimitedRepair, config.LimitedThreshold,
         config.BuyEnabled(player.ClassJob.RowId == LimitedPlan.Bst) && config.LimitedGear && config.LimitedTravel,
-        config.LimitedBudget, config.LimitedChocobo, config.LimitedReturn, config.BeastFateOnly);
+        config.LimitedBudget, config.LimitedChocobo, config.LimitedReturn, config.BeastFateOnly, config.BeastScoutFates);
 
     private void SaveProgress(long now) {
         if (_run is not { } s || s.Character == 0 || s.Last.Level < 1) return;
@@ -74,7 +74,7 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                 issue = LimitedSession.StartIssue(f, Settings(false), _game, _ipc);
             }
             if (job == LimitedPlan.Bst)
-                log.Info($"[Limited] 驯兽师 Lv{f.Level} · 背包空 {f.FreeBagSlots} 格 · 等 FATE 不刷野怪 {config.BeastFateOnly} · 图鉴 {f.Pets} · CBT {_ipc.CbtState()} · 耐久 {f.Wear.Percent}%");
+                log.Info($"[Limited] 驯兽师 Lv{f.Level} · 背包空 {f.FreeBagSlots} 格 · FATE 空档打怪 {!config.BeastFateOnly} · 图鉴 {f.Pets} · CBT {_ipc.CbtState()} · 耐久 {f.Wear.Percent}%");
             log.Info($"[Limited] 职业 {job} · 启动检查 {issue ?? "通过"} · Wrath {_ipc.WrathInfo} · 导航就绪 {_ipc.Available && _ipc.Ready}");
         } catch (Exception ex) { log.Info($"[Limited] 暂无法预检。{ex.Message}"); }
     }
@@ -231,9 +231,9 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
 
             bool deep = !bst && LimitedPlan.DeepSea(f.Level, config.BlueDeepSea, true);
             var camp = bst
-                ? _run?.BeastDestination(f) ?? (config.BeastFateOnly ? LimitedPlan.FateCamp(f.Level) : LimitedPlan.BeastCamp(f.Level))
+                ? _run?.BeastDestination(f) ?? LimitedPlan.FateCamp(f.Level)
                 : deep ? LimitedPlan.Tempest : LimitedPlan.BlueCamp(f.Level);
-            string mode = bst ? (_ipc.CbtActive ? "CBT 正在打临危受命" : config.BeastFateOnly ? "临危受命 · 不刷野怪" : "优先临危受命") : deep ? "催眠水蛭，牵引冰海天使" : "自动战斗 · 同级野怪";
+            string mode = bst ? (_ipc.CbtActive ? "CBT 正在打临危受命" : config.BeastFateOnly ? "临危受命 · 不刷野怪" : "优先 FATE · 空档打怪") : deep ? "催眠水蛭，牵引冰海天使" : "自动战斗 · 同级野怪";
             ImGui.TextWrapped($"{mode} · {camp.Label}");
             if (f.Wear.Raw >= 0) {
                 var repair = $"{f.Wear.Slot}耐久最低 {f.Wear.Percent}%   ·   NPC 修理约 {f.Wear.Estimated:N0} 金币";
@@ -319,7 +319,9 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                     ImGui.TextDisabled("两职业共用，最多 500 金币。传送和修理另计");
                 }
                 if (bst) {
-                    changed |= Toggle("等 FATE 时不刷野怪", config.BeastFateOnly, v => config.BeastFateOnly = v);
+                    using (ImRaii.Disabled(!config.LimitedTravel))
+                        changed |= Toggle("自动换图找适级 FATE", config.BeastScoutFates, v => config.BeastScoutFates = v);
+                    changed |= Toggle("没有适级 FATE 时打怪", !config.BeastFateOnly, v => config.BeastFateOnly = !v);
                     using (ImRaii.Disabled(config.BeastFateOnly)) {
                         changed |= Toggle("顺路捕获未收录的魔兽", config.BeastCapture, v => config.BeastCapture = v);
                         using (ImRaii.Disabled(!config.LimitedTravel || !config.BeastCapture))

@@ -20,7 +20,10 @@ internal sealed partial class LimitedSession {
     private uint _zone;
     private uint _travelZone;
     private long _travelAt;
+    private const int MaxTeleports = 24;
     private int _gearLevel, _teleports;
+    private bool TravelAvailable => _options.Travel && _teleports < MaxTeleports;
+    private bool TravelCooling(long now) => _travelAt != 0 && now - _travelAt < 45000;
     private int _badPaths;
     private Vector3? _landing, _transit;
     private long _flightInterrupted, _mountReadyAt, _lastJump;
@@ -183,6 +186,8 @@ internal sealed partial class LimitedSession {
             if (_travelZone != f.Zone) { Stop("已手动切换地图"); return; }
             _zone = f.Zone;
             _travelZone = 0;
+            if (_scoutPending) _huntZone = f.Zone;
+            _scoutPending = false;
             _nextMount = _retryFlightAt = 0;
             _mountReadyAt = f.Now + 1600;
             _blockedSince = 0;
@@ -193,7 +198,12 @@ internal sealed partial class LimitedSession {
         }
         if (_travelZone != 0) {
             Status = "等待传送完成";
-            if (f.Now - _travelAt > 30000 || f.Combat) Stop("传送未完成，请检查传送条件");
+            if (f.Now - _travelAt > 30000 || f.Combat) {
+                if (!_scoutPending) { Stop("传送未完成，请检查传送条件"); return; }
+                _travelZone = 0;
+                _scoutPending = false;
+                _game.Note("查找 FATE 的传送被中断，继续本图练级");
+            }
             return;
         }
         if (ObserveTrip(f)) return;
@@ -232,6 +242,12 @@ internal sealed partial class LimitedSession {
             f.Wear.Raw >= 0 && f.Wear.Low(_options.Threshold) && OwnedDue(f) && PrepareEquipment(f, true)) return;
         if (!f.Combat && CheckWear(f)) return;
         if (_fate != 0) { ContinueFate(f); return; }
+        if (Job == LimitedPlan.Bst && _enemy != 0 && !_struck && !f.Combat && BestFate(f) != null) {
+            // 尚未开战时可以直接改道；已经开战则等脱战和经验结算。
+            _nav.Cancel();
+            ClearTarget();
+            if (!Running) return;
+        }
         if (_enemy != 0 || f.Combat) { Fight(f, 0); return; }
         if (f.Hp < 0.72f) { _nav.Cancel(); Status = "脱战恢复体力"; return; }
 
@@ -276,18 +292,23 @@ internal sealed partial class LimitedSession {
             Stop($"请前往{camp.Label}，或开启已解锁地点的传送");
             return false;
         }
-        if (_teleports >= 24) { Stop("本次已用完 24 次传送额度"); return false; }
-        if (_travelAt != 0 && f.Now - _travelAt < 45000) {
+        if (_teleports >= MaxTeleports) { Stop($"本次已用完 {MaxTeleports} 次传送额度"); return false; }
+        if (TravelCooling(f.Now)) {
             Status = $"等待下一次传送 · {camp.Name}";
             return false;
         }
         if (Dismount(f)) return false;
-        if (!_game.Teleport(camp.Aetheryte)) { Stop($"无法传送，请前往{camp.Label}"); return false; }
+        if (!BeginTravel(f, camp)) Stop($"无法传送，请前往{camp.Label}");
+        return false;
+    }
+
+    private bool BeginTravel(FieldState f, Camp camp) {
+        if (!_game.Teleport(camp.Aetheryte)) return false;
         _teleports++;
         _travelZone = camp.Territory;
         _travelAt = f.Now;
         Status = $"前往{camp.Name}";
-        return false;
+        return true;
     }
 
     private bool Dismount(FieldState f) {

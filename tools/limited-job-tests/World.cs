@@ -37,8 +37,10 @@ internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSuppl
     public Vector3? LastPoint() => End;
     public void Stop() { Actions.Add("stop"); Walking = false; }
     public bool CanTravel { get; set; } = true;
-    public bool Unlocked(uint aetheryte) => CanTravel;
-    public bool Teleport(uint aetheryte) { Actions.Add($"tp{aetheryte}"); return true; }
+    public uint LockedCrystal { get; set; }
+    public bool Unlocked(uint aetheryte) => CanTravel && aetheryte!=LockedCrystal;
+    public bool TeleportOK { get; set; } = true;
+    public bool Teleport(uint aetheryte) { Actions.Add($"tp{aetheryte}"); return TeleportOK; }
     public bool Sync(ushort fateId) { Actions.Add($"sync{fateId}"); return true; }
     public bool CastOK { get; set; } = true;
     public bool InRange = true;

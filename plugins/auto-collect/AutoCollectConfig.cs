@@ -21,7 +21,8 @@ public sealed class AutoCollectConfig : IPluginConfiguration {
     public int LimitedThreshold { get; set; } = 40;
     public bool LimitedBuy { get; set; } = true;
     public int LimitedBudget { get; set; } = AutoCollect.LimitedJobs.GearPolicy.DefaultBudget;
-    public bool BeastFateOnly { get; set; } = true;
+    public bool BeastScoutFates { get; set; } = true;
+    public bool BeastFateOnly { get; set; }
     public bool BeastCapture { get; set; } = true;
     public bool BeastTour { get; set; } = true;
     public bool BeastThenBlue { get; set; } = true;

@@ -29,6 +29,7 @@ internal sealed partial class LimitedSession {
             _downSince = _blockedSince = _nextAction = _travelAt = _noVictimSince = 0;
             _zone = f.Zone;
             _travelZone = 0;
+            _scoutPending = false;
             _nextMount = 0;
             _currentCamp = _return = null;
             _gearLevel = 0;

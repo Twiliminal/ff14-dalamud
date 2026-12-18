@@ -69,7 +69,7 @@ internal sealed record FieldState {
 
 internal readonly record struct Options(bool Travel, bool Gear, bool Capture, bool Boards, bool DeepSea, bool Tour = false, bool Trial = false,
     bool Repair = false, int Threshold = 40, bool Buy = false, int Budget = GearPolicy.DefaultBudget, bool Chocobo = false,
-    bool ReturnHome = false, bool FateOnly = false);
+    bool ReturnHome = false, bool FateOnly = false, bool ScoutFates = false);
 internal enum EquipResult { Ready, Changed, Pending, Blocked }
 
 internal interface IFieldGame {

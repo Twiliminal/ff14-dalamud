@@ -19,7 +19,7 @@ internal sealed partial class LimitedSession {
     private Camp FieldCamp(FieldState f) => Job == LimitedPlan.Bst ? BeastDestination(f) :
         DeepRoute(f) ? LimitedPlan.Tempest : LimitedPlan.BlueCamp(f.Level);
 
-    private bool CanReturn(FieldState f) => _options.Travel && _teleports < 24 && _game.Unlocked(FieldCamp(f).Aetheryte);
+    private bool CanReturn(FieldState f) => TravelAvailable && _game.Unlocked(FieldCamp(f).Aetheryte);
 
     private bool CheckWear(FieldState f) {
         var w = f.Wear;

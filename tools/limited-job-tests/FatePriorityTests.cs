@@ -81,18 +81,18 @@ internal static partial class Tests {
         Check(w.ActiveMode==BattleMode.Blue,"BLU leveling not affected by BST preference");
         foreach(var lev in new[]{20,21,22}) {
             var east=Start(lev,43,152) with {FreeBagSlots=18,Events=[Site(49,50,620)],Targets=[Mob(4,3,lev)]};
-            w=new();s=w.Begin(east,settings);
-            s.Tick(east);s.Tick(east with {Now=east.Now+179999});
+            w=new();s=w.Begin(east,settings with {ScoutFates=true});
+            s.Tick(east);s.Tick(east with {Now=east.Now+4999});
             Sequence(w,"do not change zones early");
-            s.Tick(east with {Now=east.Now+180000});
-            Sequence(w,"one way to south shroud after three quiet minutes","tp5");
+            s.Tick(east with {Now=east.Now+5000});
+            Sequence(w,"scout south shroud after event sync","tp5");
             var south=east with {Zone=153,Now=east.Now+190000};
-            s.Tick(south);s.Tick(south with {Now=east.Now+410000});
+            s.Tick(south);s.Tick(south with {Now=east.Now+292000});
             Sequence(w,"do not loop between aetherytes","tp5");
-            s.Tick(south with {Now=east.Now+411000,Events=[Site(21,26,167)],InsideFate=167});
+            s.Tick(south with {Now=east.Now+293000,Events=[Site(21,26,167)],InsideFate=167});
             Check(s.Running && w.ActiveMode==BattleMode.Fate,"acquire event on alternate map");
             foreach(var o in new[]{settings with {Travel=false},settings with {Trial=true}}) {
-                w=new();s=w.Begin(east,o);
+                w=new();s=w.Begin(east,o with {ScoutFates=true});
                 s.Tick(east);s.Tick(east with {Now=east.Now+240000});
                 Sequence(w,"travel disabled or trial disables alternate zone");
             }

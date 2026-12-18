@@ -47,8 +47,8 @@ internal sealed partial class LimitedSession {
                     (f.Known & (1UL << entry.Species)) != 0) continue;
                 var remote = entry.Site.Territory != f.Zone;
                 // 顺路捕获只走当前图，勾选补图鉴才为缺少的种类传送。先把同一区域搜完。
-                if (remote && (!_options.Tour || !_options.Travel || f.Level < 3 || !_game.Unlocked(entry.Site.Aetheryte) ||
-                    _travelAt > 0 && f.Now - _travelAt < 45000)) continue;
+                if (remote && (!_options.Tour || !TravelAvailable || f.Level < 3 || !_game.Unlocked(entry.Site.Aetheryte) ||
+                    TravelCooling(f.Now))) continue;
                 var above = entry.Site.Position;
                 var d = remote ? 5000 + entry.Species : Vector2.Distance(
                     new(f.Position.X, f.Position.Z), new(above.X, above.Z));

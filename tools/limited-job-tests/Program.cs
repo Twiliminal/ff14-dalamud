@@ -37,6 +37,7 @@ internal static partial class Tests {
         Safety();
         Flight();
         FatePriority();
+        FateSearch();
         Timing();
         Continuation();
         CompanionTests();

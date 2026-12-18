@@ -52,6 +52,8 @@ internal static partial class Tests {
             Check(Sheet<XBMPet>().HasRow((uint)s.Species),$"pet species {s.Species}");
         }
         var camps=Enumerable.Range(1,49).Select(LimitedPlan.BeastCamp)
+            .Concat(Enumerable.Range(1,49).Select(LimitedPlan.FateCamp))
+            .Concat(Enumerable.Range(1,49).Select(LimitedPlan.AlternateFateCamp))
             .Concat(Enumerable.Range(1,79).Select(LimitedPlan.BlueCamp))
             .Concat(LimitedPlan.Wild.Select(s=>s.Site)).Append(LimitedPlan.Tempest);
         foreach(var c in camps.Distinct()) {
@@ -81,7 +83,9 @@ internal static partial class Tests {
         // 用客户端地图绑定的活动位置验证每个练级段。只核对可能刷新的种类，不假设服务器此刻在刷新。
         var eventLocations=fate.Where(x=>x.Location!=0 && !x.SpecialFate && !x.AdventEvent && !x.MoonFaireEvent)
             .ToLookup(x=>x.Location);
-        foreach(var group in Enumerable.Range(1,49).GroupBy(lv=>LimitedPlan.FateCamp(lv).Territory)) {
+        foreach(var group in Enumerable.Range(1,49).SelectMany(lv=>new[]{
+            (lv,camp:LimitedPlan.FateCamp(lv)),(lv,camp:LimitedPlan.AlternateFateCamp(lv))
+        }).GroupBy(p=>p.camp.Territory,p=>p.lv)) {
             var bg=Sheet<TerritoryType>().GetRow(group.Key).Bg.ExtractText();
             var file=gd.GetFile<Lumina.Data.Files.LgbFile>("bg/"+bg[..(bg.LastIndexOf('/')+1)]+"planevent.lgb")
                 ?? throw new InvalidDataException(bg);
@@ -92,8 +96,6 @@ internal static partial class Tests {
                     FieldEvent.CombatIcon(x.MapIcon,x.Icon))).ToArray();
             foreach(int lv in group)
                 Check(possible.Any(ev=>double.IsFinite(ev.Score(lv))),$"eligible FATE in {group.Key} at level {lv}");
-            if(group.Key==153) foreach(int lv in new[]{20,21,22})
-                Check(possible.Any(ev=>double.IsFinite(ev.Score(lv))),$"alternate region at level {lv}");
         }
         Console.WriteLine($"Chinese client sheets checked · {_checks} assertions");
 #if NAVMESH_DATA
