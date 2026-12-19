@@ -191,7 +191,22 @@ internal sealed partial class LimitedSession {
             Hold(f.Now, "补给暂停中，等待上岸", DiveLimitMs);
             return;
         }
-        if (f.Diving || f.Flying && _landing == null) { Stop("请先落地再继续"); return; }
+        if (f.Diving) { Stop("请先落地再继续"); return; }
+        if (f.Flying && _landing == null) {
+            // 角色处于飞行状态但本插件没有进行中的降落（例如 CBT 交还控制、飞行状态晚到或残留）：
+            // 不再停止练级，直接原地发起降落，之后交给 ContinueFlight / CheckLanding 确认与备用落点。
+            _nav.Cancel();
+            WaitingForLanding = false;
+            _landing = f.Position;
+            _flightFrom = f.Position;
+            _transit = null;
+            _flightInterrupted = 0;
+            _changedLanding = _retriedLanding = _waitingForDismount = false;
+            _landingSince = f.Now;
+            if (!f.Busy && !f.Casting) _game.Land();
+            Status = "确认飞行状态，正在请求降落";
+            return;
+        }
         if (f.Zone != _zone) {
             if (_travelZone != f.Zone) {
                 // 补给挂起时，GBR 已发出的传送可能在挂起后才落地：接受新地图，稍后返回练级营地。

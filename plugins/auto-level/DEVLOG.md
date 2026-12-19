@@ -1,5 +1,14 @@
 # AutoLevel 开发日志（原 AutoCollect）
 
+## 2026-12-19 · 1.9.5
+
+**实机：东萨纳兰 19:07:42 飞行状态下提示「请先落地再继续」结束练级（1.9.4）。**
+
+- `Tick` 中 `if (f.Diving || f.Flying && _landing == null) Stop("请先落地再继续")` 把「没有进行中的降落」的飞行状态当成终止条件。检查触发时刚打完一场野外怪，上一段没有发起自己的飞行，飞行标记仍在。
+- 修复：`Flying && _landing == null` 时不再停止，而是 `_nav.Cancel()`，把 `_landing = _flightFrom = f.Position`、清 `_transit` / `_waitingForDismount`、`_landingSince = f.Now` 并请求 `_game.Land()`，之后由 `ContinueFlight` / `CheckLanding` 确认、重试和选备用落点。降不下来只会进入 `WaitForLanding` 等待手动落地，不会结束练级。`Diving` 仍停止（不在本次范围）。
+- 测试：`LandingRecoveryTests` 增加飞行残留用例（请求降落、滞空重试、落地后不停止）；`Program.Safety` 的停止清单把 `Flying=true` 换成 `Diving=true`。
+- 验证：离线 2,504 项通过，Release 构建通过。已部署待热加载，未实机复测。
+
 ## 2026-12-19 · 1.9.4
 
 **实机：修理确认框被误判「提示或金额不符」，练级终止（1.9.3 日志 18:42:02）。**

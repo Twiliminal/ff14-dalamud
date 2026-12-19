@@ -246,7 +246,7 @@ internal static partial class Tests {
     private static void Safety() {
         var f=Start();
         foreach(var stop in new[]{f with {Character=77}, f with {Job=36}, f with {Bound=true}, f with {WaitingDuty=true},
-            f with {Dead=true}, f with {Hp=0}, f with {Flying=true}, f with {Progress=new(50,0)}, f with {Now=f.Now+910000}}) {
+            f with {Dead=true}, f with {Hp=0}, f with {Diving=true}, f with {Progress=new(50,0)}, f with {Now=f.Now+910000}}) {
             var w=new World();
             var s=w.Begin(f);
             s.Tick(stop);

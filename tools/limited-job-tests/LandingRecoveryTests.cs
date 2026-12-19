@@ -62,6 +62,26 @@ internal static partial class Tests {
         s.Tick(start with {Now=back.Now+8000, Mounted=false, Position=floor});
         Check(s.Running && w.ActiveMode==BattleMode.Beast && w.Actions.Last()=="Beast@9","continue to level on return to camp");
 
+        // 飞行中没有进行中的降落（状态抖动 / 残留）：原地请求降落，不再「请先落地再继续」停止。
+        {
+            var ground = Start(20,43,152) with { Position=floor, Mounted=true, CanFly=true, Events=[], Targets=[] };
+            var w2 = new World();
+            var s2 = w2.Begin(ground, new(true,false,false,false,false));
+            s2.Tick(ground);
+            var up = ground with { Now=ground.Now+2000, Flying=true, Position=floor+4*Vector3.UnitY, Targets=[] };
+            s2.Tick(up);
+            s2.Tick(ground with { Now=ground.Now+2300, Position=floor, Mounted=false, Targets=[] });
+            var orphan = up with { Now=ground.Now+3000 };
+            int before = w2.Actions.Count(x=>x=="land");
+            s2.Tick(orphan);
+            Check(s2.Running && w2.Actions.Count(x=>x=="land")>before && !s2.Status.Contains("请先落地"), "orphan flight requests landing instead of stopping");
+            for (var ms=3300; ms<12000 && w2.Actions.Count(x=>x=="land")<before+2; ms+=300) s2.Tick(orphan with { Now=ground.Now+ms });
+            Check(s2.Running && w2.Actions.Count(x=>x=="land")>=before+2, "retry landing while still airborne");
+            var down = ground with { Now=ground.Now+12500, Flying=false, Position=floor, Targets=[] };
+            s2.Tick(down); s2.Tick(down with { Now=down.Now+300 });
+            Check(s2.Running && !s2.Status.Contains("请先落地"), "no stop after recovery");
+        }
+
         (w,s)=Arrive();
         s.Tick(ko with { Flying=true, Mounted=true });
         s.Tick(ko with { Now=ko.Now+1900 });
