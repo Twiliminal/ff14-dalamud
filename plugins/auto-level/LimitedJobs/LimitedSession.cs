@@ -21,6 +21,8 @@ internal sealed partial class LimitedSession {
     private uint _travelZone;
     private long _travelAt;
     private bool _travelWait;
+    // 传送中遇到战斗标记：先挂起观察，可能已经传走（标记抖动）；稳定脱战后仍在原地才作废重试。
+    private bool _travelPaused;
     private const int MaxTeleports = 24;
     private int _gearLevel, _teleports;
     private bool TravelAvailable => _options.Travel && _teleports < MaxTeleports;
@@ -220,6 +222,8 @@ internal sealed partial class LimitedSession {
             }
             _zone = f.Zone;
             _travelZone = 0;
+            _travelPaused = false;
+            _travelWait = false;
             if (_scoutPending) _huntZone = f.Zone;
             _scoutPending = false;
             _nextMount = _retryFlightAt = 0;
@@ -231,26 +235,36 @@ internal sealed partial class LimitedSession {
             _badPaths = 0;
         }
         if (_travelZone != 0) {
-            Status = "等待传送完成";
-            if (f.Combat) {
-                // 传送会被受击打断，战斗标记也可能抖动。只作废本次尝试，不结束练级。
-                bool scout = _scoutPending;
-                _travelZone = 0;
-                _scoutPending = false;
-                if (_teleports > 0) _teleports--;
+            if (_travelPaused) {
+                // 传送被战斗标记打断后继续等待：真的传走会在上面的换图分支被接受；
+                // 还在原地且稳定脱战，才作废本次并交给 InCampZone 重试。战斗中不拦着，让 Fight 处理已接敌目标。
+                Status = _scoutPending ? "查找 FATE 的传送被打断，脱战后回本图练级" : "传送被战斗打断，脱战后重新传送";
+                if (!f.Combat && Calm(f)) {
+                    _travelZone = 0;
+                    _travelPaused = false;
+                    if (_scoutPending) {
+                        _scoutPending = false;
+                        _game.Note("查找 FATE 的传送被中断，继续本图练级");
+                    } else if (_teleports > 0) _teleports--;
+                }
+                if (!f.Combat) return;
+            } else if (f.Combat) {
+                _travelPaused = true;
                 _travelAt = 0;
                 _travelWait = true;
-                Status = scout ? "查找 FATE 的传送被中断，继续本图练级" : "传送被战斗打断，脱战后重新传送";
+                Status = _scoutPending ? "查找 FATE 的传送被打断，脱战后回本图练级" : "传送被战斗打断，脱战后重新传送";
                 _game.Note(Status);
                 return;
+            } else {
+                Status = "等待传送完成";
+                if (f.Now - _travelAt > 30000) {
+                    if (!_scoutPending) { Stop("传送未完成，请检查传送条件"); return; }
+                    _travelZone = 0;
+                    _scoutPending = false;
+                    _game.Note("查找 FATE 的传送被中断，继续本图练级");
+                }
+                return;
             }
-            if (f.Now - _travelAt > 30000) {
-                if (!_scoutPending) { Stop("传送未完成，请检查传送条件"); return; }
-                _travelZone = 0;
-                _scoutPending = false;
-                _game.Note("查找 FATE 的传送被中断，继续本图练级");
-            }
-            return;
         }
         if (ObserveTrip(f)) return;
         if (_nav.External) { Stop("其他脚本接管寻路"); return; }

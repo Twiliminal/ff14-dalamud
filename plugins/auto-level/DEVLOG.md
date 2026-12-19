@@ -1,5 +1,14 @@
 # AutoLevel 开发日志（原 AutoCollect）
 
+## 2026-12-19 · 1.9.7
+
+**实机：19:46:29「传送被战斗打断」后 5 秒上传送到达，被误判「已手动切换地图」终止（1.9.6）。**
+
+- 1.9.1 的打断分支立刻清掉 `_travelZone` 并退回次数；如果实际传送已经发出并到达，下一帧换图检查发现 `_travelZone != f.Zone` 且不在补给挂起，直接 `Stop("已手动切换地图")`。
+- 修复：打断时保留 `_travelZone`，只记 `_travelPaused` 和 `_travelWait`，清 `_travelAt`。之后：到达目标地图走换图分支接受并清 `_travelPaused/_travelWait`；仍在原地且 `Calm(f)` 才作废本次（找 FATE 回本图，否则退次数交给 `InCampZone` 重试）；战斗中不 return，让 `Fight` 处理接敌。换图接受时不再重复扣次数。
+- 测试：`TravelResumeTests` 更新重传时序，并新增 `TravelArriveAfterInterrupt`（打断后到达被接受、不重传）。
+- 验证：离线 2,507 项通过，Release 构建通过。
+
 ## 2026-12-19 · 1.9.6
 
 **「等待落地」期间改为自动重试降落，并能强制落地。**
