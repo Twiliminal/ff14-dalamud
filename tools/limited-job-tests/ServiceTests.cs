@@ -8,6 +8,50 @@ internal static partial class Tests {
         bool owned=false;
         LimitedVendor Make(FakeManager g) => new(g,One,(shop,id)=>shop==262200 && id==Hat.Id,id=>owned,_=>{});
         ServiceResult Tick(LimitedVendor v) => v.Poll(f,()=>false,()=>null);
+        var config=global::GatherBuddy.GatherBuddy.Config;
+        var route=(global::GatherBuddy.RouteOptions)config.AutoGatherConfig!;
+        foreach(var original in new[]{false,true}) {
+            route.ForceWalking=original;
+            var g=new FakeManager();
+            var v=Make(g);
+            Check(Tick(v).State==ServiceState.Waiting && g.GroundAtStart==true && route.ForceWalking,
+                "no flight when starting a merchant order");
+            g.RunningListId=null;
+            owned=true;
+            Check(Tick(v).State==ServiceState.Finished && g.GroundAtCleanup==original && route.ForceWalking==original,
+                "restore flight preference before saving the cleaned list");
+            owned=false;
+        }
+        route.ForceWalking=false;
+        {
+            var g=new FakeManager {Scenario="throw"};
+            var v=Make(g);
+            try { Tick(v); Check(false,"start must fail"); }
+            catch(System.Reflection.TargetInvocationException) { Check(!route.ForceWalking,"throw restores flight preference"); }
+            v.Cancel();
+            config.AutoGatherConfig=new object();
+            g=new FakeManager();
+            v=Make(g);
+            Check(Tick(v).State==ServiceState.Failed && g.Starts==0,"no flight fallback on unsupported vendor options");
+            v.Cancel();
+            config.AutoGatherConfig=route;
+        }
+        {
+            var g=new FakeManager();
+            var v=Make(g);
+            Tick(v);
+            var different=new global::GatherBuddy.RouteOptions { ForceWalking=true };
+            config.AutoGatherConfig=different;
+            v.Cancel();
+            Check(!route.ForceWalking && different.ForceWalking,"do not overwrite reloaded vendor configuration");
+            config.AutoGatherConfig=route;
+            foreach (var away in new[]{f with {Flying=true}, f with {Diving=true}, f with {Mounted=true}}) {
+                g=new FakeManager();
+                v=Make(g);
+                Check(v.Poll(away,()=>false,()=>null).State==ServiceState.Failed &&
+                    g.Inits==0 && !route.ForceWalking,"only start ground orders while dismounted and on land");
+            }
+        }
         foreach(var issue in new[]{"extra","no-route","currency","disabled","repeated","switch","other","expensive",
             "moved","lost","npc","rejected","quest","owned"}) {
             var g=new FakeManager{Scenario=issue};
@@ -69,6 +113,7 @@ internal static partial class Tests {
                 result=v.Poll(f with {Now=f.Now+6000},()=>false,()=>null);
             }
             v.Cancel();
+            Check(!route.ForceWalking,"always restore routing on "+race);
             Check(g.Stops==(race=="cancel"?1:0) && g.Starts==1,"no foreign stop "+race);
             Check(race=="cancel" || result.State==ServiceState.Failed,"stop on transfer/loss "+race);
             if(g.IsBusy) {

@@ -51,18 +51,21 @@ internal sealed class CbtFlight(Func<object?> current, object task, Action cance
 
 internal sealed partial class LimitedSession {
     private IFateTrip? _trip;
-    private bool _tripTried;
+    private bool _tripTried, _observedTripRoute, _blockedTakeoff;
+    private bool SameFlightRoute => _landing is { } goal && _path.Walking &&
+        _path.LastPoint() is { } end && Vector3.DistanceSquared(end, goal) < .5f;
     private Vector3 _tripLast;
-    private long _tripMotion, _tripCancelled;
+    private long _tripMotion, _tripCancelled, _airborneAt;
 
     private bool TryCbtFlight(FieldState f, Vector3 destination) {
         if (_tripTried || _fate == 0 || Job != LimitedPlan.Bst || _transit != null || _enemy != 0) return false;
         _tripTried = true;
         _trip = Assist.FlyToFate(destination);
         if (_trip == null) return false;
+        _observedTripRoute = _blockedTakeoff = false;
         _tripLast = f.Position;
         _tripMotion = f.Now;
-        _tripCancelled = 0;
+        _tripCancelled = _airborneAt = 0;
         Status = "CBT 飞往临危受命";
         _game.Note($"临危受命 {_fate} · CBT 负责本次飞行与降落");
         return true;
@@ -84,7 +87,16 @@ internal sealed partial class LimitedSession {
             return true;
         }
         if (state == TripState.Finished) {
+            // CBT 取消和 vnavmesh 重试可能相差几帧。只收尾本次任务运行期间见过的同一终点。
+            if (_tripCancelled != 0 && _observedTripRoute) {
+                if (_path.Busy && f.Now - _tripCancelled < 2000) return true;
+                if (SameFlightRoute) _path.Stop();
+            }
             _trip = null;
+            if (_blockedTakeoff && !_path.Walking && !_path.Busy) {
+                RecoverTakeoff(f);
+                return true;
+            }
             if (f.Flying) {
                 _game.Note("CBT 已交还控制，交给 vnavmesh 确认落地");
             } else {
@@ -105,7 +117,15 @@ internal sealed partial class LimitedSession {
             _tripLast = f.Position;
             _tripMotion = f.Now;
         }
-        if (f.Now - _tripMotion > 8500 || f.Now - _fateAt > 240000 ||
+        // 召唤坐骑及起跳前的等待不计入滞空。正常飞行不逐帧请求完整的路径点列表。
+        if (!f.Flying) _airborneAt = 0;
+        else if (_airborneAt == 0) _airborneAt = f.Now;
+        var still = f.Now - Math.Max(_tripMotion, _airborneAt);
+        bool probe = NearTakeoff(f) && still > 1350;
+        bool following = (probe || f.Now - _tripMotion > 8500) && SameFlightRoute;
+        _observedTripRoute |= following;
+        _blockedTakeoff = probe && (following || still > 8500);
+        if (_blockedTakeoff || f.Now - _tripMotion > 8500 || f.Now - _fateAt > 240000 ||
             !f.Flying && (f.Combat || !f.Busy && !f.Events.Any(e => e.Info.Id == _fate))) {
             _tripCancelled = f.Now;
             _trip.Cancel();

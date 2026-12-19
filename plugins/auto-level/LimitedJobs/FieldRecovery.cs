@@ -73,6 +73,7 @@ internal sealed partial class LimitedSession {
             if (_fate != 0) _badFates[_fate] = f.Now + 600000;
             _fate = 0;
             ClearFlight();
+            _departure = null;
             _blockedSince = 0;
             if (_specimen is { } specimen) _visited.Add(specimen.Species);
             _pair = null;

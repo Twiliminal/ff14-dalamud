@@ -1,5 +1,7 @@
 #if NAVMESH_DATA
 using AutoLevel.LimitedJobs;
+using DotRecast.Core.Numerics;
+using DotRecast.Detour;
 using Lumina;
 using Lumina.Excel.Sheets;
 using Navmesh;
@@ -25,6 +27,35 @@ internal static partial class Tests {
             input.BaseStream.Position = 0;
             var query = new NavmeshQuery(Navmesh.Navmesh.Deserialize(input, customVersion));
             maps++;
+            if (region.Key == 153) {
+                // 南部林区杂用商人至液化现象。检查真实地面网格上是否存在可达出口。
+                var vendor = new Vector3(-167.12083f,9.869229f,-75.724495f);
+                var fate = new Vector3(-105.413f,.25f,422.5815f);
+                // 直接用 Detour 验证地面路径。角色应站在可交互位置，摊位中心只有靠近距离要求。
+                bool HasPath(Vector3 from, Vector3 to, bool interact=false) {
+                    var a = query.FindNearestMeshPoly(from,3,3,false);
+                    var b = query.FindNearestMeshPoly(to,3,3,false);
+                    if (a==0 || b==0) return false;
+                    var path = new List<long>();
+                    query.MeshQuery.FindPath(a,b,new RcVec3f(from.X,from.Y,from.Z),new RcVec3f(to.X,to.Y,to.Z),
+                        new DtQueryDefaultFilter(),ref path,new DtFindPathOption(DtDefaultQueryHeuristic.Default,0,0));
+                    if (path.Count==0 || path[0]!=a) return false;
+                    if (path[^1]==b) return true;
+                    return interact && query.FindNearestPointOnMeshPoly(to,path[^1]) is { } end &&
+                        MathF.Abs(end.Y-to.Y)<=2 && new Vector2(end.X-to.X,end.Z-to.Z).LengthSquared()<=25;
+                }
+                var respawn = new Vector3(-229.9895f,21.523434f,362.17532f);
+                var stall = new Vector3(-163.625f,10,-79.375f);
+                var approach = new Vector3(-169.92998f,9.845551f,-73.264404f);
+                Check(HasPath(respawn,stall,interact:true), "the cached merchant position can be approached within GBR interaction range");
+                Check(HasPath(respawn,approach) && HasPath(approach,vendor) && HasPath(respawn,vendor),
+                    "South Shroud ground routes reach the observed approach and actual purchase position");
+                var exits = Enumerable.Range(0,8).Select(i => GroundDeparture.Candidate(vendor,fate,i,
+                    (p,xz,y) => query.FindNearestPointOnMesh(p,xz,y,false)))
+                    .Where(p => p.HasValue && HasPath(vendor,p.Value)).ToArray();
+                Check(exits.Length>0, "South Shroud merchant has a complete ground departure");
+                Console.WriteLine($"South Shroud merchant · {exits.Length} reachable exits, first {exits.FirstOrDefault()}");
+            }
             if (region.Key == 138) {
                 // 决战德内维尔。卡在原牛攻击边缘的实际位置与斜坡上目标的最终位置。
                 var from = new Vector3(439.48f,-3.94f,224.16f);

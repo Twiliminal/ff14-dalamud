@@ -222,6 +222,10 @@ internal sealed partial class LimitedSession {
             Status = "确认飞行状态，正在请求降落";
             return;
         }
+        if (_departure != null && !_departure.Nearby(f)) {
+            _departure = null;
+            _nav.Cancel();
+        }
         if (f.Zone != _zone) {
             if (_travelZone != f.Zone) {
                 // 补给挂起时，GBR 已发出的传送可能在挂起后才落地：接受新地图，稍后返回练级营地。
@@ -416,6 +420,13 @@ internal sealed partial class LimitedSession {
         float distance = Vector3.Distance(f.Position, point);
         if (distance <= radius) { _nav.Cancel(); _badPaths = 0; return MoveResult.Arrived; }
         bool travel = !f.Combat && !f.Casting && !f.Busy && (allowMount || chase) && _mode == BattleMode.Idle;
+        if (_departure != null && travel) {
+            if (Dismount(f)) return MoveResult.Waiting;
+            Status = "沿地面离开后继续赶路";
+            var exit = _departure.Move(f, point, radius, _path, _nav);
+            if (exit == MoveResult.TakenOver) Stop("其他脚本接管寻路");
+            return exit;
+        }
         bool stuck = travel && _nav.Stalled(f.Position, f.Now);
         bool fly = travel && f.CanFly && (!_nav.Owned || stuck) &&
             (f.Now >= _retryFlightAt || Vector3.DistanceSquared(_failedFlight, point) > 100) &&
@@ -538,6 +549,10 @@ internal sealed partial class LimitedSession {
         }
         // 暂停跟随以后只看实际飞行状态，不因降落时的少量漂移重复飞整段航路。
         if (_landingSince != 0) { CheckLanding(f, point); return; }
+        if (_nav.Stalled(f.Position, f.Now)) {
+            if (NearTakeoff(f)) { RecoverTakeoff(f); return; }
+            if (_departure != null && _changedLanding) { WaitForLanding("返回起飞点受阻"); return; }
+        }
         Status = "飞往目标附近";
         var result = _nav.Move(f.Position, point, 2.1f, f.Now, true, via: _transit,
             allowed: _transit.HasValue ? FieldFlight.Clear : null);

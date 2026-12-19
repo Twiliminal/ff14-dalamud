@@ -26,6 +26,30 @@ internal sealed class LimitedVendor(object manager, Basket basket, Func<uint,uin
     private bool Own => _id != Guid.Empty && Get(manager, "RunningListId") is Guid id && id == _id;
     private bool Ready(string type,string prop) =>
         _type.Assembly.GetType("GatherBuddy.Vulcan.Vendors." + type)?.GetProperty(prop,Static)?.GetValue(null) is true;
+    // GBR 的 ForceWalking 只禁止商人导航选择飞行路线。不要切换游戏的走跑模式。
+    // 报价及删单都会保存 GBR 配置，所以只在临时清单执行期间借用，恢复后再删单。
+    private Action? _restoreRoute;
+    private static object? RouteOptions(Assembly assembly) {
+        var config = assembly.GetType("GatherBuddy.GatherBuddy")?.GetProperty("Config", Static)?.GetValue(null);
+        return config?.GetType().GetProperty("AutoGatherConfig")?.GetValue(config);
+    }
+    private bool UseGroundRoute() {
+        var options = RouteOptions(_type.Assembly);
+        var flag = options?.GetType().GetProperty("ForceWalking");
+        if (flag?.PropertyType != typeof(bool) || !flag.CanRead || !flag.CanWrite ||
+            flag.GetValue(options) is not bool original) return false;
+        if (original) return true;
+        _restoreRoute = () => {
+            if (flag.GetValue(options) is true) flag.SetValue(options, false);
+        };
+        flag.SetValue(options, true);
+        return flag.GetValue(options) is true;
+    }
+    private void RestoreRoute() {
+        _restoreRoute?.Invoke();
+        _restoreRoute = null;
+    }
+
     public bool PendingCleanup => _id != Guid.Empty;
     public string? Begin() {
         if (Busy) return "GBR 正在处理其他采购";
@@ -66,18 +90,31 @@ internal sealed class LimitedVendor(object manager, Basket basket, Func<uint,uin
         var count = _type.GetMethod("TrySetTargets")!.Invoke(manager,[_id, requests, false, false, false]);
         if (count is not int n || n != requests.Count || !Validate(created)) return "商店、价格、库存或路线变更，未下单";
         if (Busy) return "GBR 的其他采购已开始";
+        if (!UseGroundRoute()) return "GBR 不支持地面采购，本次未下单";
         var result = _type.GetMethod("Start")!.Invoke(manager,[_id,null])?.ToString();
         if (result != "Started") return $"未能启动本次购买（{result}）";
         _started = true;
-        note($"采购 {string.Join("、",basket.Lines.Select(x=>x.Offer.Name))}，总价 {basket.Price:N0} 金币");
+        note($"地面采购 {string.Join("、",basket.Lines.Select(x=>x.Offer.Name))}，总价 {basket.Price:N0} 金币");
         return null;
     }
 
     public ServiceResult Poll(FieldState f, Func<bool> menu, Func<string?> recheck) {
+        bool navigating = false;
+        try {
+            var result = PollOrder(f, menu, recheck);
+            navigating = result.State == ServiceState.Waiting && _started && Busy && Own;
+            return result;
+        } finally {
+            if (!navigating) RestoreRoute();
+        }
+    }
+
+    private ServiceResult PollOrder(FieldState f, Func<bool> menu, Func<string?> recheck) {
         static ServiceResult Wait(string text) => new(ServiceState.Waiting,text);
         static ServiceResult Fail(string text) => new(ServiceState.Failed,text);
         if (!_started) {
-            if (Busy || menu() || f.Busy || f.Casting || f.Mounted) return Fail("商店或其他脚本占用，未购买");
+            if (Busy || menu() || f.Busy || f.Casting || f.Mounted || f.Flying || f.Diving)
+                return Fail("角色未落地或商店正被占用，未购买");
             if (_wait == 0) _wait = f.Now;
             if (f.Now - _wait > 45000) return Fail("GBR 商店或路线数据加载超时");
             if (!Ready("VendorShopResolver","IsInitialized") || !Ready("VendorNpcLocationCache","IsInitialized")) {
@@ -100,6 +137,7 @@ internal sealed class LimitedVendor(object manager, Basket basket, Func<uint,uin
             }
             return Wait($"正在购买 {basket.Lines.Length} 件防具 · {basket.Price:N0} 金币");
         }
+        RestoreRoute();
         if (_settle == 0) _settle = f.Now;
         foreach (var l in basket.Lines)
             if (!have(l.Offer.Id)) return f.Now-_settle < 5000 ? Wait("等待防具入库") :
@@ -113,11 +151,13 @@ internal sealed class LimitedVendor(object manager, Basket basket, Func<uint,uin
     public bool Cleanup() {
         if (_id == Guid.Empty) return true;
         if (Busy || Own) return false;
+        RestoreRoute();
         if (_type.GetMethod("DeleteList")!.Invoke(manager,[_id]) is not true) return false;
         _id = Guid.Empty;
         return true;
     }
     public void Cancel() {
+        RestoreRoute();
         if (Own) _type.GetMethod("Stop", Type.EmptyTypes)!.Invoke(manager,null);
         Cleanup();
     }

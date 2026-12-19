@@ -253,7 +253,7 @@ internal sealed partial class LimitedSession {
         _serviceWait = _serviceResume = false;
         _game.Note(Status);
         _blockedSince = 0;
-        if (bought) _gearLevel = 0;
+        if (bought) LeaveMerchant(f);
         LeaveServiceZone(f);
         _currentCamp = null;
         _floors.Clear();
@@ -311,7 +311,7 @@ internal sealed partial class LimitedSession {
             _order = _order with { Lines = arrived };
             _buyWait = false;
             _blockedSince = 0;
-            _gearLevel = 0;
+            LeaveMerchant(f);
             Status = unpaid > 0 ? $"部分防具已入库，正在换装；未入库部分已退回 {unpaid:N0} 金币额度" : "采购已成交，防具已入库，正在换装";
             _game.Note(Status);
             return true;

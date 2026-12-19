@@ -1,4 +1,15 @@
 // 在独立测试程序集模拟 GBR 对外接口，不实例化游戏或真实插件。
+namespace GatherBuddy {
+    internal static class GatherBuddy {
+        public static Settings Config { get; } = new();
+    }
+    internal sealed class Settings {
+        public object? AutoGatherConfig { get; set; } = new RouteOptions();
+    }
+    internal sealed class RouteOptions {
+        public bool ForceWalking { get; set; }
+    }
+}
 namespace GatherBuddy.Vulcan.Vendors {
     internal static class VendorAutomationRequirements { public static bool IsAvailable {get; set;} = true; }
     internal static class VendorShopResolver { public static bool IsInitialized {get; set;} = true; }
@@ -16,6 +27,9 @@ namespace GatherBuddy.Vulcan.Vendors {
         public bool IsBusy => RunningListId != null;
         public string Scenario = "ok";
         public int Starts, Stops, Deletes, Inits;
+        public bool? GroundAtStart, GroundAtCleanup;
+        private static bool? Ground =>
+            (global::GatherBuddy.GatherBuddy.Config.AutoGatherConfig as RouteOptions)?.ForceWalking;
         public static int Caches;
         public uint Quantity = 1;
         private static void EnsureVendorCachesAvailable() { ++Caches; }
@@ -44,6 +58,8 @@ namespace GatherBuddy.Vulcan.Vendors {
         public string Start(Guid? id,object? constraints) {
             if(id!=Order.Id || constraints!=null) throw new InvalidOperationException();
             ++Starts;
+            GroundAtStart=Ground;
+            if(Scenario=="throw") throw new InvalidOperationException("start failed");
             if(Scenario=="race") { RunningListId=Guid.NewGuid(); return "AlreadyRunning"; }
             RunningListId=id;
             return "Started";
@@ -54,6 +70,7 @@ namespace GatherBuddy.Vulcan.Vendors {
         }
         public bool DeleteList(Guid id) {
             if(IsBusy || id!=Order.Id) throw new InvalidOperationException("foreign delete");
+            GroundAtCleanup=Ground;
             ++Deletes; return true;
         }
     }
