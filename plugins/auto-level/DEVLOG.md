@@ -1,5 +1,14 @@
 # AutoLevel 开发日志（原 AutoCollect）
 
+## 2026-12-19 · 1.9.1
+
+**预先修掉 1.9.0 记下的同类问题：传送被战斗打断终止练级。**
+
+- `LimitedSession.Tick` 的 `_travelZone` 分支原来在 `f.Combat` 时 `Stop("传送未完成")`（找 FATE 的传送除外）。传送读条被受击打断属于瞬时中断（AGENTS.md §5.1），现在作废本次尝试：清 `_travelZone` / `_scoutPending`，退回 `_teleports`，清 `_travelAt` 让冷却不再挡住重试，记 `_travelWait`。之后 `Fight` 照常处理已接敌目标或委托 BossMod。
+- `InCampZone` 在重新 `BeginTravel` 前要求 `Calm(f)`（连续 2 秒脱战，与修理恢复共用 `_calmSince`）。超过 30 秒仍未到达的非找图传送仍停止。倒地复活时清 `_travelWait`。
+- 新增 `tools/limited-job-tests/TravelResumeTests.cs`：驯兽师 Lv30 发出传送 → 受击 → 32 秒战斗期间不重复传送 → 脱战不足 2 秒不传送 → 2.3 秒后重新传送 → 到达营地继续练级。修复前该文件 6 项失败。
+- 验证：离线 2,459 项通过，Release 构建通过。未进游戏验证。
+
 ## 2026-12-19 · 1.9.0
 
 **已修复 1.8.2 的「修理途中遇敌终止练级」，并改名为 AutoLevel。**
@@ -33,7 +42,7 @@
 
 - 离线：`dotnet run -c Release` 2,452 项通过；`AutoLevel.csproj` Release 构建通过（1 个既有警告 CS8604）。
 - 未进游戏验证：修理挂起/恢复、付款后不重复点击、倒地返回、配置迁移后的插件加载。
-- 同类待观察：`LimitedSession.Tick` 的 `_travelZone` 分支在 `f.Combat` 时仍会 `Stop("传送未完成")`（非找 FATE 的传送被打断）。没有实测数据前未改动，若复现按 §5.1 的「瞬时中断」方式处理。
+- 同类问题：`LimitedSession.Tick` 的 `_travelZone` 分支在 `f.Combat` 时仍会 `Stop("传送未完成")`（非找 FATE 的传送被打断）。已于 1.9.1 修复。
 
 ## 2026-12-19 · 1.8.2（已于 1.9.0 修复）
 

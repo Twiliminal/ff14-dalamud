@@ -5,7 +5,7 @@
     <Platforms>x64</Platforms>
     <RootNamespace>AutoLevel</RootNamespace>
     <AssemblyName>AutoLevel</AssemblyName>
-    <Version>1.9.0</Version>
+    <Version>1.9.1</Version>
     <Name>AutoLevel</Name>
     <Author>踢嗷嗷</Author>
     <Description>一键练级（驯兽师、青魔法师、采矿/园艺/钓鱼/生产 10 级起全走宇宙探索，自动升级研明威宇宙工具、生产按作业精度补 NPC 装备，练满自动换下一个生产职业）+ 固定采集。原名 AutoCollect，功能已以一键练级为主。缺插件会提示并一键启用。</Description>

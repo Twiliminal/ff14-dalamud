@@ -20,6 +20,7 @@ internal sealed partial class LimitedSession {
     private uint _zone;
     private uint _travelZone;
     private long _travelAt;
+    private bool _travelWait;
     private const int MaxTeleports = 24;
     private int _gearLevel, _teleports;
     private bool TravelAvailable => _options.Travel && _teleports < MaxTeleports;
@@ -201,7 +202,19 @@ internal sealed partial class LimitedSession {
         }
         if (_travelZone != 0) {
             Status = "等待传送完成";
-            if (f.Now - _travelAt > 30000 || f.Combat) {
+            if (f.Combat) {
+                // 传送会被受击打断，战斗标记也可能抖动。只作废本次尝试，不结束练级。
+                bool scout = _scoutPending;
+                _travelZone = 0;
+                _scoutPending = false;
+                if (_teleports > 0) _teleports--;
+                _travelAt = 0;
+                _travelWait = true;
+                Status = scout ? "查找 FATE 的传送被中断，继续本图练级" : "传送被战斗打断，脱战后重新传送";
+                _game.Note(Status);
+                return;
+            }
+            if (f.Now - _travelAt > 30000) {
                 if (!_scoutPending) { Stop("传送未完成，请检查传送条件"); return; }
                 _travelZone = 0;
                 _scoutPending = false;
@@ -296,6 +309,13 @@ internal sealed partial class LimitedSession {
             return false;
         }
         if (_teleports >= MaxTeleports) { Stop($"本次已用完 {MaxTeleports} 次传送额度"); return false; }
+        if (_travelWait) {
+            if (!Calm(f)) {
+                Status = "已脱战，确认稳定后继续传送";
+                return false;
+            }
+            _travelWait = false;
+        }
         if (TravelCooling(f.Now)) {
             Status = $"等待下一次传送 · {camp.Name}";
             return false;

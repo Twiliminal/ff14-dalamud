@@ -50,6 +50,7 @@ internal static partial class Tests {
         VendorFlow();
         RepairFlow();
         SupplyResume();
+        TravelResume();
         foreach (var failure in Failures) Console.WriteLine("FAIL " + failure);
         Console.WriteLine($"{_checks-Failures.Count}/{_checks} checks passed");
         return Failures.Count == 0 ? 0 : 1;
