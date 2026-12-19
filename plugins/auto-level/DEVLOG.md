@@ -1,5 +1,17 @@
 # AutoLevel 开发日志（原 AutoCollect）
 
+## 2026-12-19 · 1.9.2
+
+**采购遇敌也改为挂起恢复；补给途中换图不再误停。**
+
+- `PollService` 遇敌不再区分修理和采购：都调用 `Suspend`（采购时 `LimitedGame.Cancel` 停掉 GBR 临时清单）。采购保留 `_order` 和预留额度，记 `_buyWait`。
+- `ResumePurchase`（`Tick` 中位于换装 / 耐久检查之前）：稳定脱战（`Calm`）后用新接口 `IFieldSupply.Owns` 核对每件防具。全部已有 → `_gearLevel = 0`，由 `PrepareEquipment` 换装并按原逻辑核对 `Equipped`；全部没有 → `PurchaseBudget.Release` 退回额度、清 `_order`，`_buyRetry` 下一帧重新 `TryEmergency`（`Quote` 会排除已有和已穿的部位）；部分有 → 停止。`IFieldSupply.Cleaning` 为真（GBR 临时清单未删）时 `Hold` 等待。`MaxBuyBreaks = 3`，第 3 次打断后本次练级不再购买。`_buyWait/_buyRetry` 期间 `CheckWear`、`PrepareEquipment` 直接返回，避免误判「未穿上」或同时发起修理。
+- 倒地（开启返回）时若有采购单，改为 `_buyWait`，复活后照样核对背包。
+- `LeaveServiceZone`：补给挂起或完成时若 `f.Zone != _zone`，接受当前地图并设 `_return`。`Tick` 的换图检查在 `ServicePaused`（`_serviceWait/_serviceResume/_buyWait/_buyRetry`）时同样接受，覆盖「挂起后 GBR 已发出的传送才落地」。这是 1.9.0 修理挂起遗留的同类问题。
+- 新增 `tools/limited-job-tests/PurchaseResumeTests.cs`（未成交重买一次、已成交只换装、清单收尾等待、3 次后放弃、倒地复活核对、异地挂起修理、迟到的传送落地）；`SupplyResumeTests` 的采购用例改为断言挂起。
+- 仍会停止的：补给途中潜水（位置异常）、部分防具入库（无法判断）、换装后未穿上（不会重复购买）。
+- 验证：离线 2,489 项通过，Release 构建通过。未进游戏验证。
+
 ## 2026-12-19 · 1.9.1
 
 **预先修掉 1.9.0 记下的同类问题：传送被战斗打断终止练级。**

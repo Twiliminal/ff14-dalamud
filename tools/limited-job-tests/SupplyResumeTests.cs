@@ -97,7 +97,7 @@ internal static partial class Tests {
             Check(w.Actions.Count(x => x == "repair") == 1, "never order a second repair");
         }
 
-        // 5. 采购和潜水仍停止；手动停止、换角色、其他插件接管后保持停止。
+        // 5. 采购遇敌挂起（详见 PurchaseResumeTests）；潜水仍停止；手动停止、换角色、其他插件接管后保持停止。
         {
             var w = new World { Plan = One, Next = done };
             var s = new LimitedSession(w, w, w, f, Care, new PurchaseBudget(500));
@@ -105,7 +105,7 @@ internal static partial class Tests {
             s.Tick(last);
             Check(s.Servicing && s.Remaining == 217, "emergency purchase started");
             s.Tick(last with { Now = last.Now + 100, Combat = true });
-            Check(!s.Running && s.Status.Contains("购买") && w.Actions.Last() == "cancelService", "purchase stops on combat");
+            Check(s.Running && !s.Servicing && s.Remaining == 217 && w.Actions.Last() == "suspendService", "purchase suspends on combat (see PurchaseResume)");
         }
         {
             var w = new World();

@@ -15,6 +15,10 @@ internal sealed partial class LimitedSession {
     private const long CalmMs = 2000;
     private long _serviceAt, _noWearSince, _calmSince;
     private bool _serviceWait, _serviceResume;
+    // 采购被战斗或倒地打断：_buyWait 等稳定脱战后核对背包；_buyRetry 表示确认未成交、准备重新报价。
+    private bool _buyWait, _buyRetry;
+    private int _buyBreaks;
+    private const int MaxBuyBreaks = 3;
     private Basket? _order;
     private Camp? _return;
 
@@ -36,6 +40,7 @@ internal sealed partial class LimitedSession {
             return true;
         }
         _noWearSince = 0;
+        if (_buyWait || _buyRetry) return false;
         if (_serviceResume) {
             // 已请求付款的修理被战斗打断：不重新下单，稳定脱战后只继续确认或收尾。
             if (!Calm(f)) {
@@ -78,6 +83,7 @@ internal sealed partial class LimitedSession {
     private bool OwnedDue(FieldState f) => _gearLevel == 0 || f.Level >= _nextOwned;
 
     private bool PrepareEquipment(FieldState f, bool beforeRepair = false) {
+        if (_buyWait || _buyRetry) return false;
         bool buy = _options.Buy && !Trial && Remaining > 0 && !(Job == LimitedPlan.Blu && DeepRoute(f));
         bool emergency = !beforeRepair && _strain.Recheck && !_checkedEmergency;
         if ((_options.Gear || buy) && (OwnedDue(f) || emergency)) {
@@ -138,8 +144,7 @@ internal sealed partial class LimitedSession {
     private void PollService(FieldState f) {
         if (f.Diving) { Stop("补给途中潜水，请检查角色位置"); return; }
         if (f.Combat) {
-            // 购买仍按原样停止；只有修理在遇敌时挂起，保留练级会话，脱战后重新读取耐久。
-            if (_order != null) { Stop("购买途中遇敌，请检查角色位置"); return; }
+            // 修理和购买遇敌都只挂起本次补给，保留练级会话；只处理已接敌目标，稳定脱战后再判断。
             var pause = ServicePause.Restart;
             try { pause = _supply!.Suspend(f); }
             catch (Exception ex) {
@@ -147,10 +152,17 @@ internal sealed partial class LimitedSession {
                 try { _supply!.Cancel(); } catch (Exception inner) { _game.Note($"补给收尾失败。{inner.Message}"); }
             }
             Servicing = false;
-            _serviceResume = pause == ServicePause.Resume;
-            _serviceWait = true;
             _calmSince = 0;
-            Status = _serviceResume ? "修理确认被战斗打断，脱战后继续" : "修理途中遇敌，脱战后重新检查耐久";
+            LeaveServiceZone(f);
+            if (_order != null) {
+                // 不重复下单：保留预留额度，脱战后按背包判断是否已成交。
+                _buyWait = true;
+                Status = "购买途中遇敌，脱战后核对背包，不会重复下单";
+            } else {
+                _serviceResume = pause == ServicePause.Resume;
+                _serviceWait = true;
+                Status = _serviceResume ? "修理确认被战斗打断，脱战后继续" : "修理途中遇敌，脱战后重新检查耐久";
+            }
             _game.Note(Status);
             return;
         }
@@ -169,13 +181,72 @@ internal sealed partial class LimitedSession {
         _game.Note(Status);
         _blockedSince = 0;
         if (bought) _gearLevel = 0;
-        if (f.Zone != _zone) _return = FieldCamp(f);
-        _zone = f.Zone;
+        LeaveServiceZone(f);
         _currentCamp = null;
         _floors.Clear();
         _ignore.Clear();
         _badPaths = 0;
         _searchAt = _atCamp = 0;
         _nextAction = f.Now + 600;
+    }
+
+    private bool ServicePaused => _serviceWait || _serviceResume || _buyWait || _buyRetry;
+
+    // 补给（GBR 寻路、传送）可能把角色带到别的地图。接受当前地图，之后再回练级营地，而不是当成手动切图。
+    private void LeaveServiceZone(FieldState f) {
+        if (f.Zone == _zone) return;
+        _return = FieldCamp(f);
+        _zone = f.Zone;
+        _currentCamp = null;
+        _floors.Clear();
+        _ignore.Clear();
+        _badPaths = 0;
+    }
+
+    // 被打断的采购：稳定脱战后按背包判断。已入库就照常换装；完全没入库才退回额度、重新报价（报价会排除已有和已穿的部位）。
+    private bool ResumePurchase(FieldState f) {
+        if (_buyRetry) {
+            if (_nav.Owned) { _nav.Cancel(); return true; }
+            if (Dismount(f)) return true;
+            _buyRetry = false;
+            Status = "重新核对防具缺口";
+            if (_supply != null) TryEmergency(f, _supply);
+            return true;
+        }
+        if (!_buyWait) return false;
+        if (_order == null || _supply == null) { _buyWait = false; return false; }
+        if (!Calm(f)) {
+            if (_enemy != 0) return false;
+            Status = "已脱战，确认稳定后核对背包";
+            return true;
+        }
+        int missing = 0;
+        foreach (var line in _order.Lines)
+            if (!_supply.Owns(line.Offer)) missing++;
+        if (missing == 0) {
+            _buyWait = false;
+            _blockedSince = 0;
+            _gearLevel = 0;
+            Status = "采购已成交，防具已入库，正在换装";
+            _game.Note(Status);
+            return true;
+        }
+        if (missing != _order.Lines.Length) {
+            Stop("部分防具未入库，请检查背包，不会重复购买");
+            return true;
+        }
+        if (_supply.Cleaning) { Hold(f.Now, "等待上次采购清单收尾"); return true; }
+        _buyWait = false;
+        _blockedSince = 0;
+        _budget.Release(_order);
+        _order = null;
+        if (++_buyBreaks >= MaxBuyBreaks) {
+            Detail = $"补装被打断 {MaxBuyBreaks} 次，本次练级不再购买，优先选择较弱目标";
+            _game.Note(Detail);
+            return false;
+        }
+        _buyRetry = true;
+        _game.Note("采购未成交，背包没有新防具，已退回额度，重新核对后补买");
+        return true;
     }
 }

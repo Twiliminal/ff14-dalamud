@@ -69,6 +69,9 @@ internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSuppl
     public ServicePause Suspend(FieldState f) { Actions.Add("suspendService"); return SuspendResult; }
     public void Cancel() { Actions.Add("cancelService"); }
     public bool Equipped(Armor item) { Actions.Add($"wear{item.Id}"); return Worn; }
+    public bool Bought;
+    public bool Owns(Armor item) { Actions.Add($"own{item.Id}"); return Bought; }
+    public bool Cleaning { get; set; }
     public int XpToNext(int level) => level * 100;
     public void Note(string message) => Notes.Add(message);
 

@@ -132,6 +132,8 @@ internal sealed class PurchaseBudget(int amount) {
         if (plan.Price <= 0 || plan.Price > Left) throw new InvalidOperationException("采购预算异常");
         Left -= plan.Price;
     }
+    // 只在核实背包里没有本次防具（即没有成交）时退回预留额度。
+    public void Release(Basket plan) => Left = Math.Min(GearPolicy.Maximum, Left + Math.Max(0, plan.Price));
 }
 
 internal enum ServiceState { Waiting, Finished, Failed }
@@ -148,4 +150,8 @@ internal interface IFieldSupply {
     ServicePause Suspend(FieldState f);
     void Cancel();
     bool Equipped(Armor item);
+    // 身上、背包或兵装库已有该防具（用于判断被打断的采购是否已成交）。
+    bool Owns(Armor item);
+    // 上次采购的 GBR 临时清单仍在收尾，此时不能重新下单。
+    bool Cleaning { get; }
 }

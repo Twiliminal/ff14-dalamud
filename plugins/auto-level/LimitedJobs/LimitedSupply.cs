@@ -123,6 +123,7 @@ internal sealed unsafe partial class LimitedGame {
             inv->GetInventoryItemCount(id, true, true, true) > 0);
     }
     public bool Equipped(Armor item) => PlayerGear.EquippedId(item.Slot) == item.Id;
+    public bool Owns(Armor item) => Have(item.Id) || Equipped(item);
 
     private bool ShopHas(uint shop, uint id) {
         var shops = data.GetSubrowExcelSheet<GilShopItem>();

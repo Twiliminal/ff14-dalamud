@@ -101,10 +101,10 @@ internal sealed partial class LimitedSession {
         catch (Exception ex) { _game.Note($"解除战斗托管失败。{ex.Message}"); }
         try { _nav.Cancel(); }
         catch (Exception ex) { _game.Note($"停止寻路时接口不可用。{ex.Message}"); }
-        try { if (Servicing || _serviceWait || _serviceResume) _supply?.Cancel(); }
+        try { if (Servicing || ServicePaused) _supply?.Cancel(); }
         catch (Exception ex) { _game.Note($"补给收尾失败。{ex.Message}"); }
         Servicing = false;
-        _serviceWait = _serviceResume = false;
+        _serviceWait = _serviceResume = _buyWait = _buyRetry = false;
         try { _board.Cancel(); }
         catch (Exception ex) { _game.Note($"AD 收尾失败。{ex.Message}"); }
         _game.Note($"{reason}，角色 Lv{Last.Level}，本次 +{TotalXp} 经验");
@@ -187,7 +187,11 @@ internal sealed partial class LimitedSession {
         if (Servicing) { PollService(f); return; }
         if (f.Diving || f.Flying && _landing == null) { Stop("请先落地再继续"); return; }
         if (f.Zone != _zone) {
-            if (_travelZone != f.Zone) { Stop("已手动切换地图"); return; }
+            if (_travelZone != f.Zone) {
+                // 补给挂起时，GBR 已发出的传送可能在挂起后才落地：接受新地图，稍后返回练级营地。
+                if (!ServicePaused) { Stop("已手动切换地图"); return; }
+                LeaveServiceZone(f);
+            }
             _zone = f.Zone;
             _travelZone = 0;
             if (_scoutPending) _huntZone = f.Zone;
@@ -254,6 +258,7 @@ internal sealed partial class LimitedSession {
             return;
         }
         // 开始时或恰好有库存解锁时，先换现成装备，避免为马上换下的装备支付修理费。
+        if (!f.Combat && ResumePurchase(f)) return;
         if (!f.Combat && _enemy == 0 && _fate == 0 && _options.Gear && _options.Repair && !Trial &&
             f.Wear.Raw >= 0 && f.Wear.Low(_options.Threshold) && OwnedDue(f) && PrepareEquipment(f, true)) return;
         if (!f.Combat && CheckWear(f)) return;

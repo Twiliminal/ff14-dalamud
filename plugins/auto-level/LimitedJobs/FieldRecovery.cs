@@ -54,12 +54,13 @@ internal sealed partial class LimitedSession {
             Stop("角色已倒下，已停止");
             return true;
         }
-        if (Servicing || _serviceWait || _serviceResume) {
-            // 倒地优先走返回点：只收尾本次补给，不清除练级会话。
+        if (Servicing || _serviceWait || _serviceResume || _buyRetry) {
+            // 倒地优先走返回点：只收尾本次补给，不清除练级会话。采购单保留，复活后按背包核对，不重复下单。
             try { _supply?.Cancel(); }
             catch (Exception ex) { _game.Note($"补给收尾失败。{ex.Message}"); }
             Servicing = false;
-            _serviceWait = _serviceResume = false;
+            _serviceWait = _serviceResume = _buyRetry = false;
+            if (_order != null) _buyWait = true;
             if (_downSince == 0) _game.Note("倒地，已取消本次补给");
         }
         if (_downSince == 0) {
