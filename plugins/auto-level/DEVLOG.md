@@ -1,5 +1,13 @@
 # AutoLevel 开发日志（原 AutoCollect）
 
+## 2026-12-19 · 1.9.6
+
+**「等待落地」期间改为自动重试降落，并能强制落地。**
+
+- 原来 `ContinueFlight` 在 `WaitingForLanding && f.Flying` 时直接 return，只能等玩家手动落地。新增 `RetryLanding(f)`：由 `WaitForLanding` 重置 `_waitRetryAt` / `_waitRetries`；滞空时每 `WaitRetryMs = 6000` 毫秒重试，角色忙或读条时延后 1 秒。前 2 次把降落点设为当前位置并调用 `_game.Land()`（走 `CheckLanding` / 备用落点）；第 3 次起在骑着坐骑时 `_game.Ride(false)` 下坐骑强制落地，之后每 12 秒重试。落地后由原有 `!f.Flying` 分支清状态并写「已确认落地，继续练级」。`ClearFlight` 同时清 `_waitRetryAt` / `_waitRetries`。
+- 测试：`LandingRecoveryTests` 两处按住场景更新为新的动作序列（两次重传降落 → 下坐骑强制落地 → 12 秒重试）。
+- 验证：离线 2,504 项通过，Release 构建通过。未进游戏验证。
+
 ## 2026-12-19 · 1.9.5
 
 **实机：东萨纳兰 19:07:42 飞行状态下提示「请先落地再继续」结束练级（1.9.4）。**

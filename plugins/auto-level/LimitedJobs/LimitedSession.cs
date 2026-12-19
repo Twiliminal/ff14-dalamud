@@ -38,6 +38,11 @@ internal sealed partial class LimitedSession {
     private const int ReserveSlots = 5;
     private static bool LowBag(FieldState f) => f.FreeBagSlots is >= 0 and <= ReserveSlots;
     private long _landingSince;
+    // 等待手动落地期间仍定时自动重试：先重新请求降落，多次无效后下坐骑强制落地。
+    private long _waitRetryAt;
+    private int _waitRetries;
+    private const int WaitDismountAfter = 3;
+    private const long WaitRetryMs = 6000;
     private bool _retriedLanding, _changedLanding;
     private readonly Dictionary<ulong, long> _ignore = [];
     private readonly Dictionary<ushort, long> _badFates = [];
@@ -434,6 +439,8 @@ internal sealed partial class LimitedSession {
         _landing = _transit = null;
         _flightInterrupted = _landingSince = 0;
         _changedLanding = _retriedLanding = WaitingForLanding = false;
+        _waitRetryAt = 0;
+        _waitRetries = 0;
         _dismountAttempts = 0;
         _waitingForDismount = false;
     }
@@ -444,12 +451,34 @@ internal sealed partial class LimitedSession {
         // 原目标的无伤害计时不跨越滞空期，落地后重新选择实际攻击者。
         if (_enemy != 0) ClearTarget();
         WaitingForLanding = true;
-        Status = $"{reason}，请手动落地，落地后自动继续";
+        _waitRetryAt = 0;
+        _waitRetries = 0;
+        Status = $"{reason}，稍后自动重新降落";
+    }
+
+    // 滞空等待时每 WaitRetryMs 重试一次：前几次重新请求降落，仍无效则下坐骑强制落地。
+    private void RetryLanding(FieldState f) {
+        if (f.Now < _waitRetryAt) return;
+        if (f.Busy || f.Casting) { _waitRetryAt = f.Now + 1000; return; }
+        _waitRetryAt = f.Now + (_waitRetries >= WaitDismountAfter ? WaitRetryMs * 2 : WaitRetryMs);
+        if (++_waitRetries >= WaitDismountAfter && f.Mounted) {
+            _game.Ride(false);
+            Status = "多次请求降落无效，已下坐骑强制落地";
+            _game.Note(Status);
+            return;
+        }
+        _landing = f.Position;
+        _flightFrom = f.Position;
+        _transit = null;
+        _changedLanding = _retriedLanding = false;
+        _landingSince = f.Now;
+        _game.Land();
+        Status = $"重新请求降落（第 {_waitRetries} 次）";
     }
 
     private void ContinueFlight(FieldState f) {
         if (_landing is not { } point) return;
-        if (WaitingForLanding && f.Flying) return;
+        if (WaitingForLanding && f.Flying) { RetryLanding(f); return; }
         if (!f.Flying && (WaitingForLanding || !f.Mounted || f.Combat || _landingSince != 0 || _changedLanding)) {
             _nav.Cancel();
             if (WaitingForLanding || _changedLanding) {

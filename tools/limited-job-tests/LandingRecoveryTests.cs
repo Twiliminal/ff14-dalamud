@@ -44,7 +44,9 @@ internal static partial class Tests {
         var (w,s)=Arrive();
         for (var ms=7600;ms<74000;ms+=300) s.Tick(air with {Now=start.Now+ms});
         Check(s.Running && s.WaitingForLanding,"retain death checks while hovering for over one minute");
-        Sequence(w,"no flight or action spam during hold","fly","stop","land","land");
+        // 旧版只等待手动落地；现在先每 6 秒重新请求降落两次，再下坐骑强制落地，之后每 12 秒重试。
+        Sequence(w,"periodic landing retry then forced dismount while hovering",
+            "fly","stop","land","land","land","land","down","down","down","down","down","down");
         s.Tick(contact);
         s.Tick(contact with { Now=contact.Now+300 });
         Check(!s.WaitingForLanding && s.Running && w.ActiveMode==BattleMode.Beast &&
@@ -127,7 +129,7 @@ internal static partial class Tests {
         s.Tick(air with {Now=start.Now+12900,Position=swap+Vector3.UnitY});
         s.Tick(air with {Now=start.Now+60000,Position=swap+Vector3.UnitY});
         Check(s.Running && s.WaitingForLanding && !w.Walking,"no more than one alternative approach");
-        Sequence(w,"no additional attempts after both sites fail","fly","stop","land","land","fly","stop","land","land");
+        Sequence(w,"no more flight after both sites fail; later only landing retry","fly","stop","land","land","fly","stop","land","land","land");
 
         (w,s)=Arrive(terrain:true);
         s.Tick(air with {Now=start.Now+7600,Combat=true});
