@@ -11,6 +11,7 @@ internal sealed partial class LimitedSession {
     private int _fateProgress, _regroupProgress;
     private long _regroupUntil;
     private bool _regroupPastBlocked;
+    private int _noDamageTries;
     private readonly HashSet<ulong> _nudgedTargets = [];
     private readonly HashSet<ulong> _fateTargets = [];
     private BattleMode _mode;
@@ -165,7 +166,10 @@ internal sealed partial class LimitedSession {
             }
             if (InFateBattle && !Control(BattleMode.Idle)) return;
             if (f.Combat) {
-                if (!Fight(f, 0)) Stop("前往临危受命途中遇敌");
+                if (!Fight(f, 0)) {
+                    // 战斗中不拦着：交给 Fight / BossMod 处理，脱战后重新判断。
+                    if (!f.Busy) DelegateEngagement();
+                }
                 return;
             }
             if (site.Info.Seconds < 20 + site.Info.Distance / 7 ||
@@ -408,8 +412,15 @@ internal sealed partial class LimitedSession {
                 if (Running) DelegateEngagement();
                 return true;
             }
-            if (f.Combat || !bst && _struck) Stop("攻击没有进展，请检查技能和装备");
-            else if (!bst && !_struck) Stop("无法使用水炮，请检查是否已设置该技能");
+            if (!bst && !_struck && !_options.Trial) {
+                // 青魔没有打出水炮：这是设置问题，多次仍无效才停止。
+                if (++_noDamageTries >= 3) Stop("无法使用水炮，请检查是否已设置该技能");
+            } else if (!bst && !_struck && _options.Trial) {
+                Stop("无法使用水炮，请检查是否已设置该技能");
+            } else {
+                _noDamageTries = 0;
+                _game.Note("目标长时间没有进展，已忽略，改为寻找其他目标");
+            }
             ClearTarget();
             return true;
         }

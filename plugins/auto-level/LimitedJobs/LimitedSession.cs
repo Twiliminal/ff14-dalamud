@@ -122,13 +122,17 @@ internal sealed partial class LimitedSession {
         LeaveCbtEvent();
         ReleaseTrip();
         if (_nav.Owned) _nav.Cancel();
-        Hold(now, "正在切换地图", 90000);
+        Hold(now, "正在切换地图", 90000, notify: false);
     }
 
-    private void Hold(long now, string reason, long timeout = 30000) {
+    private void Hold(long now, string reason, long timeout = 30000, bool notify = true) {
         if (_blockedSince == 0) _blockedSince = now;
-        if (now - _blockedSince >= timeout) Stop($"{reason}，等待超时");
-        else Status = reason;
+        if (now - _blockedSince >= timeout) {
+            // 等待类中断（角色忙、寻路地图未就绪、切图读条）超时只重新计时并提示，不结束练级。
+            _blockedSince = now;
+            if (notify) _game.Note($"{reason}（继续等待）");
+        }
+        Status = reason;
     }
 
     public void Tick(FieldState f) {
@@ -198,7 +202,11 @@ internal sealed partial class LimitedSession {
             Hold(f.Now, "补给暂停中，等待上岸", DiveLimitMs);
             return;
         }
-        if (f.Diving) { Stop("请先落地再继续"); return; }
+        if (f.Diving) {
+            if (_nav.Owned) _nav.Cancel();
+            Hold(f.Now, "角色在水下，等待上岸后继续", DiveLimitMs, notify: false);
+            return;
+        }
         if (f.Flying && _landing == null) {
             // 角色处于飞行状态但本插件没有进行中的降落（例如 CBT 交还控制、飞行状态晚到或残留）：
             // 不再停止练级，直接原地发起降落，之后交给 ContinueFlight / CheckLanding 确认与备用落点。
@@ -258,10 +266,14 @@ internal sealed partial class LimitedSession {
             } else {
                 Status = "等待传送完成";
                 if (f.Now - _travelAt > 30000) {
-                    if (!_scoutPending) { Stop("传送未完成，请检查传送条件"); return; }
+                    bool scout = _scoutPending;
                     _travelZone = 0;
                     _scoutPending = false;
-                    _game.Note("查找 FATE 的传送被中断，继续本图练级");
+                    if (!scout && _teleports > 0) _teleports--;
+                    _travelAt = 0;
+                    _travelWait = true;
+                    _game.Note(scout ? "查找 FATE 的传送被中断，继续本图练级" : "传送未完成，放弃本次后继续练级");
+                    return;
                 }
                 return;
             }
@@ -366,7 +378,11 @@ internal sealed partial class LimitedSession {
             return false;
         }
         if (Dismount(f)) return false;
-        if (!BeginTravel(f, camp)) Stop($"无法传送，请前往{camp.Label}");
+        if (!BeginTravel(f, camp)) {
+            _travelWait = true;
+            _calmSince = 0;
+            Status = $"暂时无法传送，稍后重试 · {camp.Name}";
+        }
         return false;
     }
 
@@ -443,7 +459,12 @@ internal sealed partial class LimitedSession {
         }
         var result = _nav.Move(f.Position, point, radius, f.Now, chase: chase);
         if (result == MoveResult.TakenOver) Stop("其他脚本接管寻路");
-        if (result == MoveResult.Failed && ++_badPaths >= 3) Stop("连续三次寻路失败，请检查地形");
+        if (result == MoveResult.Failed && ++_badPaths >= 3) {
+            // vnavmesh 暂时给不出路径：清零后短暂等待再试，不算终止。
+            if (_badPaths == 3) _game.Note("暂时找不到路径，稍后重试");
+            if (_badPaths >= 6) _badPaths = 0;
+            _nextAction = f.Now + 1500;
+        }
         if (result == MoveResult.Arrived) _badPaths = 0;
         return result;
     }
@@ -587,7 +608,14 @@ internal sealed partial class LimitedSession {
             _currentCamp = camp;
             _atCamp = 0;
             _patrol = 0;
-            if (!Ground(camp, out _campPosition)) { Stop($"营地不可达，请检查{camp.Label}"); return; }
+            if (!Ground(camp, out _campPosition)) {
+                _floors.Clear();
+                if (_badPaths++ == 0) _game.Note($"暂时无法定位{camp.Label}营地，稍后重试");
+                if (_badPaths >= 6) _badPaths = 0;
+                _currentCamp = null;
+                Hold(f.Now, "等待可到达的营地位置", 5000);
+                return;
+            }
         }
         Status = $"搜索目标 · {camp.Label}";
         if (Approach(f, _campPosition, 12) is MoveResult.Failed or MoveResult.Arrived && Running) {

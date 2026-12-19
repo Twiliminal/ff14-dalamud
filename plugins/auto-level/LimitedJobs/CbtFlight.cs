@@ -94,7 +94,11 @@ internal sealed partial class LimitedSession {
             return true;
         }
         if (_tripCancelled != 0) {
-            if (f.Now - _tripCancelled > 3000) Stop("CBT 未释放本次移动，已停止练级");
+            if (f.Now - _tripCancelled > 3000) {
+                // CBT 迟迟不交还控制：不再等待，直接丢弃本次移动继续练级。
+                _trip = null;
+                _game.Note("CBT 未及时释放本次移动，已放弃并继续练级");
+            }
             return true;
         }
         if (Vector3.DistanceSquared(f.Position,_tripLast) > 1) {

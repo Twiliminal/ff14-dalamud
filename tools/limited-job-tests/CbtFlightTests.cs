@@ -70,7 +70,7 @@ internal static partial class Tests {
         (w,s,trip)=Begin();
         s.Tick(f with {Now=f.Now+8900});
         s.Tick(f with {Now=f.Now+12300});
-        Check(!s.Running && trip.Stops==1 && w.Actions.Count==1,"no duplicate start if CBT cannot stop");
+        Check(s.Running && trip.Stops==1 && w.Actions.Count==1,"abandon trip if CBT cannot stop");
 
         (w,s,trip)=Begin();
         trip.State=TripState.Finished;

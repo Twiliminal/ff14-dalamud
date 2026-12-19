@@ -107,7 +107,7 @@ internal static partial class Tests {
             s.Tick(f with {Wear=Wear.Unknown});
             Check(s.Running && w.Actions.Count==0,"wait for equipment after zoning");
             s.Tick(f with {Wear=Wear.Unknown,Now=f.Now+6000});
-            Check(!s.Running && w.Actions.Count==0,"fail closed on unloaded equipment");
+            Check(s.Running && w.Actions.Count==0 && w.Notes.Any(n=>n.Contains("装备耐久")),"warn instead of stopping on unloaded equipment");
         }
         {
             var f2=Start(65,36) with {Water=false};
@@ -154,15 +154,23 @@ internal static partial class Tests {
                 "do not repair replaced weapon");
         }
         // 遇敌不再终止会话（见 SupplyResume）；其余中断条件仍必须停止并取消补给。
-        foreach(var scenario in new[]{"foreign","changed","timeout","broken","dead","duty","error"}) {
+        foreach(var scenario in new[]{"foreign","changed","dead","duty","error"}) {
             var w=new World{Next=done}; var s=w.Begin(low,Care);
             s.Tick(low); s.Tick(low);
             s.Tick(scenario switch {
-                "foreign"=>f with {Character=8}, "changed"=>f with {Job=36}, "timeout"=>f with {Now=f.Now+360001},
-                "broken"=>low, "dead"=>f with {Dead=true}, "duty"=>f with {WaitingDuty=true},
+                "foreign"=>f with {Character=8}, "changed"=>f with {Job=36},
+                "dead"=>f with {Dead=true}, "duty"=>f with {WaitingDuty=true},
                 _=>f with {Bound=true}
             });
             Check(!s.Running && w.Actions.Last()=="cancelService","repair stop "+scenario);
+        }
+        {
+            var w=new World{Next=done}; var s=w.Begin(low,Care);
+            s.Tick(low); s.Tick(low);
+            s.Tick(f with {Now=f.Now+360001});
+            Check(s.Running && w.Actions.Last()=="cancelService","repair timeout retries");
+            s.Tick(f with {Now=f.Now+362000});
+            Check(s.Running,"repair retry keeps running");
         }
         {
             var w=new World{Plan=One,Next=done}; var ledger=new PurchaseBudget(500);

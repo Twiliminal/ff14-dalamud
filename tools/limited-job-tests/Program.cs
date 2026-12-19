@@ -173,7 +173,7 @@ internal static partial class Tests {
         s.Tick(f with {Now=f.Now+1500});
         Sequence(w,"single teleport","tp11");
         s.Tick(f with {Now=f.Now+33000});
-        Check(!s.Running && s.Status.Contains("传送"),"travel timeout");
+        Check(s.Running && w.Notes.Any(n=>n.Contains("传送未完成")),"travel timeout recovers");
         w=new();
         f=Start(5);
         s=w.Begin(f,All with {Gear=false,Capture=false,Travel=false});
@@ -247,13 +247,20 @@ internal static partial class Tests {
     private static void Safety() {
         var f=Start();
         foreach(var stop in new[]{f with {Character=77}, f with {Job=36}, f with {Bound=true}, f with {WaitingDuty=true},
-            f with {Dead=true}, f with {Hp=0}, f with {Diving=true}, f with {Progress=new(50,0)}, f with {Now=f.Now+910000}}) {
+            f with {Dead=true}, f with {Hp=0}, f with {Progress=new(50,0)}, f with {Now=f.Now+910000}}) {
             var w=new World();
             var s=w.Begin(f);
             s.Tick(stop);
             s.Tick(f);
             Check(!s.Running,"stop on "+s.Status);
             Sequence(w,"no action after stop");
+        }
+        {
+            var w=new World(); var s=w.Begin(f);
+            s.Tick(f with {Diving=true});
+            Check(s.Running && s.Status.Contains("水下"),"diving waits instead of stopping");
+            s.Tick(f with {Now=f.Now+2300});
+            Check(s.Running && w.Actions.Count>0,"resume after surfacing");
         }
         foreach(var invalid in new[]{Start(100,27),Start(50),Start(80,36),f with {Character=0},f with {Combat=true},
             f with {Busy=true},f with {Casting=true},f with {Bound=true}}) {

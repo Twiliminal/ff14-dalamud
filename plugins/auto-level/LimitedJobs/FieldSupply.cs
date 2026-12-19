@@ -16,6 +16,8 @@ internal sealed partial class LimitedSession {
     private const long CalmMs = 2000;
     private long _serviceAt, _noWearSince, _calmSince;
     private bool _serviceWait, _serviceResume;
+    private bool _warnedWear;
+    private int _serviceFailures;
     // 采购被战斗或倒地打断：_buyWait 等稳定脱战后核对背包；_buyRetry 表示确认未成交、准备重新报价。
     private bool _buyWait, _buyRetry;
     private int _buyBreaks;
@@ -44,10 +46,15 @@ internal sealed partial class LimitedSession {
             _nav.Cancel();
             if (_noWearSince == 0) _noWearSince = f.Now;
             Status = "等待装备和耐久数据";
-            if (f.Now - _noWearSince > 5000) Stop("无法核实当前装备耐久，已停止");
+            if (f.Now - _noWearSince > 5000) {
+                // 耐久数据暂不可用（换装、读图延迟）：提示一次后继续等，数据恢复后照常检查。
+                if (!_warnedWear) { _warnedWear = true; _game.Note("暂时无法读取装备耐久，继续练级并在可读后检查"); }
+                _noWearSince = f.Now;
+            }
             return true;
         }
         _noWearSince = 0;
+        _warnedWear = false;
         if (_buyWait || _buyRetry) return false;
         if (_serviceResume) {
             // 已请求付款的修理被战斗打断：不重新下单，稳定脱战后只继续确认或收尾。
@@ -197,11 +204,22 @@ internal sealed partial class LimitedSession {
             _game.Note(Status);
             return;
         }
-        if (f.Now - _serviceAt > 360000) { Stop("补给超时，请检查商店或修理窗口"); return; }
+        if (f.Now - _serviceAt > 360000) {
+            // 补给太久没结果：收尾本次，退回之前的状态重新判断，不终止练级。
+            _game.Note("补给超时，重新检查后重试");
+            RestartService(f);
+            return;
+        }
         var result = _supply!.Poll(f);
         Status = result.Message;
-        if (result.State == ServiceState.Waiting) return;
-        if (result.State == ServiceState.Failed) { Stop(Status); return; }
+        if (result.State == ServiceState.Waiting) { _serviceFailures = 0; return; }
+        if (result.State == ServiceState.Failed) {
+            if (++_serviceFailures >= 3) { Stop(Status); return; }
+            _game.Note($"{Status}，稍后重试（第 {_serviceFailures} 次）");
+            RestartService(f);
+            return;
+        }
+        _serviceFailures = 0;
         bool bought = _order != null;
         if (!bought && (f.Wear.Raw < 0 || f.Wear.Low(_options.Threshold))) {
             Stop("修理后耐久仍不足，已停止"); return;
@@ -222,6 +240,16 @@ internal sealed partial class LimitedSession {
     }
 
     private bool ServicePaused => _serviceWait || _serviceResume || _buyWait || _buyRetry;
+
+    // 补给失败或超时：停止本次补给，修理回退为稳定脱战后重试，采购回退为核对背包（已买不再买）。
+    private void RestartService(FieldState f) {
+        try { _supply?.Cancel(); }
+        catch (Exception ex) { _game.Note($"补给收尾失败。{ex.Message}"); }
+        Servicing = false;
+        _calmSince = 0;
+        if (_order != null) _buyWait = true;
+        else { _serviceWait = true; _serviceResume = false; }
+    }
 
     // 补给（GBR 寻路、传送）可能把角色带到别的地图。接受当前地图，之后再回练级营地，而不是当成手动切图。
     private void LeaveServiceZone(FieldState f) {

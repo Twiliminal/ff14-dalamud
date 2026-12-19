@@ -37,9 +37,9 @@ internal static partial class Tests {
             s = w.Begin(f);
             s.Loading(f.Now);
             s.Loading(f.Now+92000);
+            Check(s.Running && s.Status.Contains("切换地图") && w.Actions.Count==0,"loading keeps waiting");
             s.Tick(f);
-            Check(!s.Running && s.Status.Contains("超时"),"loading timeout");
-            Sequence(w,"no action after loading timeout");
+            Check(s.Running,"resume after loading");
         }
         var world = new World();
         var frame = Start() with { Targets=[Mob() with {Hp=.51f}] };
