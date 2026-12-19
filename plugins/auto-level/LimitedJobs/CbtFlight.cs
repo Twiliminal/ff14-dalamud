@@ -51,9 +51,23 @@ internal sealed class CbtFlight(Func<object?> current, object task, Action cance
 
 internal sealed partial class LimitedSession {
     private IFateTrip? _trip;
-    private bool _tripTried, _observedTripRoute, _blockedTakeoff;
-    private bool SameFlightRoute => _landing is { } goal && _path.Walking &&
-        _path.LastPoint() is { } end && Vector3.DistanceSquared(end, goal) < .5f;
+    private bool _tripTried, _observedTripRoute, _blockedTakeoff, _tripStuck, _tripComputing;
+    private long _tripQueryAt;
+    private const long FlightQueryLimit = 35000;
+    private Vector3? _tripEndpoint;
+    // CBT 允许落点偏差 2 米。交还控制后只能收回先前见过的同一终点，或迟到且精确命中的路线。
+    private bool SameFlightRoute {
+        get {
+            if (_landing is not { } goal || !_path.Walking || _path.LastPoint() is not { } end) return false;
+            if (_tripEndpoint is { } seen) return Vector3.DistanceSquared(end,seen) < .5f;
+            if (_tripCancelled == 0 && _trip?.State == TripState.Flying &&
+                Vector3.DistanceSquared(end,goal) <= 4f) {
+                _tripEndpoint = end;
+                return true;
+            }
+            return Vector3.DistanceSquared(end,goal) < .5f;
+        }
+    }
     private Vector3 _tripLast;
     private long _tripMotion, _tripCancelled, _airborneAt;
 
@@ -62,13 +76,23 @@ internal sealed partial class LimitedSession {
         _tripTried = true;
         _trip = Assist.FlyToFate(destination);
         if (_trip == null) return false;
-        _observedTripRoute = _blockedTakeoff = false;
+        _observedTripRoute = _blockedTakeoff = _tripStuck = _tripComputing = false;
+        _tripQueryAt = 0;
+        _tripEndpoint = null;
         _tripLast = f.Position;
         _tripMotion = f.Now;
         _tripCancelled = _airborneAt = 0;
         Status = "CBT 飞往临危受命";
         _game.Note($"临危受命 {_fate} · CBT 负责本次飞行与降落");
         return true;
+    }
+
+    // vnavmesh 的全局取消会同时中断其他插件。仅在刚撤销自己的请求时保留该请求的终点。
+    private void EscapePendingTrip(FieldState f) {
+        var end = _tripEndpoint ?? _landing;
+        _trip = null;
+        BeginEscape(f,"飞行路线长时间未就绪");
+        if (_escape != null) _escape.PendingEnd = end;
     }
 
     private void ReleaseTrip() {
@@ -87,12 +111,23 @@ internal sealed partial class LimitedSession {
             return true;
         }
         if (state == TripState.Finished) {
-            // CBT 取消和 vnavmesh 重试可能相差几帧。只收尾本次任务运行期间见过的同一终点。
-            if (_tripCancelled != 0 && _observedTripRoute) {
-                if (_path.Busy && f.Now - _tripCancelled < 2000) return true;
+            // CBT 可能先于 vnavmesh 退出。保留原任务引用和目标，直到自己的在途结果交还。
+            if (_tripComputing || _tripCancelled != 0 && (_observedTripRoute || _tripStuck)) {
+                if (_path.Busy) {
+                    if (AutoReturn && (_tripComputing && f.Now - _tripQueryAt >= FlightQueryLimit ||
+                        _tripCancelled != 0 && f.Now - _tripCancelled >= 3000)) {
+                        if (SameFlightRoute) _path.Stop();
+                        EscapePendingTrip(f);
+                    } else Status = "等待本次寻路完成";
+                    return true;
+                }
                 if (SameFlightRoute) _path.Stop();
             }
             _trip = null;
+            if (AutoReturn && _tripStuck && !_path.Walking) {
+                BeginEscape(f,"飞行路线停滞");
+                return true;
+            }
             if (_blockedTakeoff && !_path.Walking && !_path.Busy) {
                 RecoverTakeoff(f);
                 return true;
@@ -107,13 +142,32 @@ internal sealed partial class LimitedSession {
         }
         if (_tripCancelled != 0) {
             if (f.Now - _tripCancelled > 3000) {
-                // CBT 迟迟不交还控制：不再等待，直接丢弃本次移动继续练级。
-                _trip = null;
-                _game.Note("CBT 未及时释放本次移动，已放弃并继续练级");
+                // 取消后可能只有残留导航还在跟随，不接管新任务。
+                if (SameFlightRoute && !_path.Busy) _path.Stop();
+                if (AutoReturn && !_path.Walking && _path.Busy && (_tripStuck || _blockedTakeoff)) {
+                    EscapePendingTrip(f);
+                } else if (!_path.Walking && !_path.Busy) {
+                    _trip = null;
+                    if (AutoReturn && (_tripStuck || _blockedTakeoff)) BeginEscape(f,"CBT 移动未正常结束");
+                } else Status = "等待本次导航释放";
             }
             return true;
         }
-        if (Vector3.DistanceSquared(f.Position,_tripLast) > 1) {
+        // 初次规划可能超过 15 秒。计算阶段独立计时，只有交还可走路线后才开始计移动超时。
+        // 已经起飞时的反复重算不重置停滞计时。
+        if (_path.Busy && !_path.Walking && !f.Flying && !f.Combat) {
+            if (!_tripComputing) _tripQueryAt = f.Now;
+            _tripComputing = true;
+            if (f.Now-_tripQueryAt < FlightQueryLimit && f.Now-_fateAt < 240000) {
+                Status = "CBT 正在计算飞行路线";
+                return true;
+            }
+        } else if (_tripComputing) {
+            _tripComputing = false;
+            _tripMotion = f.Now;
+            _observedTripRoute |= SameFlightRoute;
+        }
+        if (Vector3.DistanceSquared(f.Position,_tripLast) > 16) {
             _tripLast = f.Position;
             _tripMotion = f.Now;
         }
@@ -121,11 +175,14 @@ internal sealed partial class LimitedSession {
         if (!f.Flying) _airborneAt = 0;
         else if (_airborneAt == 0) _airborneAt = f.Now;
         var still = f.Now - Math.Max(_tripMotion, _airborneAt);
-        bool probe = NearTakeoff(f) && still > 1350;
+        bool probe = f.Flying && !f.Combat && !f.Casting && !f.Busy && still > 1350;
         bool following = (probe || f.Now - _tripMotion > 8500) && SameFlightRoute;
         _observedTripRoute |= following;
-        _blockedTakeoff = probe && (following || still > 8500);
-        if (_blockedTakeoff || f.Now - _tripMotion > 8500 || f.Now - _fateAt > 240000 ||
+        _blockedTakeoff = probe && NearTakeoff(f) && (following || still > 8500);
+        bool wall = AutoReturn && probe && following && _landing is { } point &&
+            Vector3.DistanceSquared(f.Position,point) > 6*6;
+        _tripStuck = !_blockedTakeoff && !f.Combat && (wall || f.Now-_tripMotion>8500 || f.Now-_fateAt>240000);
+        if (_blockedTakeoff || _tripStuck || f.Now - _tripMotion > 8500 || f.Now - _fateAt > 240000 ||
             !f.Flying && (f.Combat || !f.Busy && !f.Events.Any(e => e.Info.Id == _fate))) {
             _tripCancelled = f.Now;
             _trip.Cancel();

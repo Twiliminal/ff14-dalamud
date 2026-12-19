@@ -311,7 +311,7 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                     config.LimitedTravel = v;
                     if (!v) config.BeastBuy = config.LimitedBuy = false;
                 });
-                changed |= Toggle("倒地后返回并继续练级", config.LimitedReturn, v => config.LimitedReturn = v);
+                changed |= Toggle("卡住或倒地后返回并继续练级", config.LimitedReturn, v => config.LimitedReturn = v);
                 changed |= Toggle("自动陆行鸟（自由战术、自动续时）", config.LimitedChocobo, v => config.LimitedChocobo = v);
                 if (config.LimitedChocobo) {
                     if (f.Companion && float.IsFinite(f.CompanionSeconds)) {

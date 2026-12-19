@@ -19,6 +19,7 @@ internal sealed class FieldRepair(Assembly assembly, bool self, bool travel, int
     private bool _requested, _repaired;
     // Navigate：尚未请求付款（可安全重新开始）；Pay：已请求付款（只继续确认，不重复付款）；
     // Done：耐久已恢复或步骤完成（只收尾关闭窗口）。
+    public bool OwnsRoute => Phase == RepairPhase.Navigate && _owned != null && ReferenceEquals(_owned, _nav?.GetValue(null));
     public RepairPhase Phase => _step >= _steps.Length || _repaired ? RepairPhase.Done :
         _requested ? RepairPhase.Pay : RepairPhase.Navigate;
     private readonly string[] _steps = self

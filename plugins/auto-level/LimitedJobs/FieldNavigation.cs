@@ -30,6 +30,9 @@ internal sealed class FieldNavigation(IFieldPath path) {
     private bool _walking;
     private Task<List<Vector3>>? _cancelled;
     public bool Owned => _task != null || _walking;
+    // 跟随已停、后台又开始求路时，有可能是 vnavmesh 自行重试了刚才的路线。
+    public Vector3? PendingRetry => _walking && !path.Walking && path.Busy ? _end : null;
+    public bool Planning => _task is { IsCompleted:false };
     public bool External => _walking ? path.Walking && !OurDestination() :
         path.Walking || (_task == null && _cancelled is not { IsCompleted: false } && path.Busy);
 
@@ -88,7 +91,7 @@ internal sealed class FieldNavigation(IFieldPath path) {
             Query(from, via ?? to, fly);
         }
         if (_task == null || _started == now) return MoveResult.Waiting;
-        if (now - _started > 15000 || _task.IsCanceled || _task.IsFaulted) {
+        if (now - _started > 35000 || _task.IsCanceled || _task.IsFaulted) {
             return Reset(MoveResult.Failed);
         } else if (_task.IsCompletedSuccessfully) {
             var route = _task.Result;

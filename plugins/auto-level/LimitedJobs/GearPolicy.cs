@@ -158,7 +158,8 @@ internal readonly record struct ServiceResult(ServiceState State, string Message
 internal enum ServicePause { Restart, Resume }
 internal interface IFieldSupply {
     Basket Quote(uint job, int level, bool afterDeaths);
-    // null 代表已接管。任何失败均停止当前练级，不自动重新下单。
+    // 仅跟踪本轮实际发出的补给导航，付款和其他插件的导航不能强制中断。
+    bool OwnsSupplyRoute { get; }
     string? Repair(FieldState f, bool travel);
     string? Buy(Basket plan);
     ServiceResult Poll(FieldState f);

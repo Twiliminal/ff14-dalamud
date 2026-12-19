@@ -80,6 +80,8 @@ internal interface IFieldGame {
     bool Cast(uint action, ulong target);
     bool Select(ulong target);
     ReturnRequest ReturnHome();
+    RecallRequest RecallHome();
+    ReturnRequest ConfirmRecall();
     bool Ride(bool mount);
     BirdResult OrderBird(BirdAction action);
     bool Land();

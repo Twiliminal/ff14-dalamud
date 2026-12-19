@@ -70,7 +70,9 @@ internal static partial class Tests {
             var third = up with {Now=up.Now+235000,Dead=true,Hp=0};
             s.Tick(third);
             s.Tick(up with {Now=third.Now+11000});
-            Check(!s.Running && s.Status.Contains("倒地三次"),"third death safety still pauses");
+            s.Tick(up with {Now=third.Now+22000,Progress=new(32,810)});
+            Check(s.Running && s.TotalXp==800 && w.Actions.Count(a=>a=="buy844")==1,
+                "third revival resumes experience without another order");
         }
         foreach (var scenario in new[]{"sufficient","owned","coffer","poor","full","armory","rejected","disabled","trial","expired","capped","noTravel"}) {
             var w=new World {Plan=order,Next=done};
@@ -129,7 +131,7 @@ internal static partial class Tests {
             var s=w.Begin(blue,care with {DeepSea=sea});
             var up=Pair(w,s,blue);
             s.Tick(up);
-            Check(sea ? !s.Running && w.QuoteCauses.Count==0 : s.Running && w.QuoteCauses.SequenceEqual([true]),
+            Check(sea ? s.Running && w.QuoteCauses.Count==0 : s.Running && w.QuoteCauses.SequenceEqual([true]),
                 $"blue mage two deaths sea={sea}, {s.Status}");
         }
     }

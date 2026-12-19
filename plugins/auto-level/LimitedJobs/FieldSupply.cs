@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Numerics;
 
 namespace AutoLevel.LimitedJobs;
 
@@ -35,7 +36,10 @@ internal sealed partial class LimitedSession {
     private int _equipTries;
     private const int MaxEquipTries = 3;
     private const long EquipRetryMs = 3000;
-    // 补给路线可能经过水下（GBR/vnavmesh 飞行寻路）。只在长时间不上岸时停止。
+    private long _supplyStill, _nextRepair;
+    private uint _supplyZone;
+    private Vector3 _supplyAnchor;
+    // 补给可以短时经过水下。没有开启返回的单轮仍保留原有上限。
     private long _divingSince;
     private const long DiveLimitMs = 120000;
     private Basket? _order;
@@ -79,7 +83,16 @@ internal sealed partial class LimitedSession {
             _game.Note(Status);
             return true;
         }
-        if (!w.Low(_options.Threshold)) { _serviceWait = false; return false; }
+        if (!w.Low(_options.Threshold)) {
+            _nextRepair = _serviceFailures = 0;
+            _serviceWait = false;
+            return false;
+        }
+        if (f.Now < _nextRepair && !_serviceResume) {
+            if (_enemy != 0) return false;
+            Status = "等待修理条件恢复，稍后重新核对耐久";
+            return true;
+        }
         if (_serviceWait) {
             if (!Calm(f)) {
                 if (_enemy != 0) return false;
@@ -100,7 +113,10 @@ internal sealed partial class LimitedSession {
         _serviceAt = f.Now;
         Status = $"{w.Slot}耐久 {w.Percent}%，开始修理";
         _game.Note(Status);
-        if (_supply.Repair(f, CanReturn(f)) is { } error) Stop(error);
+        if (_supply.Repair(f, CanReturn(f)) is { } error) {
+            if (AutoReturn) DeferService(f,error,false);
+            else Stop(error);
+        }
         return true;
     }
 
@@ -200,10 +216,41 @@ internal sealed partial class LimitedSession {
         _game.Note(Status);
     }
 
+    // 付款阶段只等回读。导航阶段只收回自己的任务，保留采购清单，返回后先查库存和耐久。
+    private void DeferService(FieldState f,string reason,bool recall) {
+        RestartService(f);
+        _supplyStill = _divingSince = 0;
+        if (_order == null) _nextRepair = f.Now + (recall ? 8000 : 20000);
+        if (recall) BeginEscape(f,reason);
+        else {
+            Status = $"{reason}，稍后重新核对";
+            _game.Note(Status);
+        }
+    }
+
+    private bool SupplyStalled(FieldState f) {
+        if (!AutoReturn || f.Combat || f.Casting || f.Busy || !f.Flying && !_path.Walking ||
+            _path.Busy || _supply?.OwnsSupplyRoute != true) {
+            _supplyStill = 0;
+            return false;
+        }
+        if (_supplyStill == 0 || _supplyZone != f.Zone || Vector3.DistanceSquared(_supplyAnchor,f.Position) > 16) {
+            _supplyAnchor = f.Position;
+            _supplyZone = f.Zone;
+            _supplyStill = f.Now;
+        }
+        return f.Now - _supplyStill >= 8500;
+    }
+
     private void PollService(FieldState f) {
+        if (SupplyStalled(f)) { DeferService(f,"补给路线受阻",true); return; }
         if (f.Diving && !f.Combat) {
             if (_divingSince == 0) { _divingSince = f.Now; _game.Note("补给路线经过水下，继续等待上岸"); }
-            if (f.Now - _divingSince > DiveLimitMs) { Stop("补给途中潜水超过 2 分钟没有上岸，请检查角色位置"); return; }
+            if (f.Now - _divingSince > DiveLimitMs) {
+                if (AutoReturn) DeferService(f,"补给途中长时间未上岸",true);
+                else Stop("补给途中潜水超过 2 分钟没有上岸，请检查角色位置");
+                return;
+            }
         } else _divingSince = 0;
         if (f.Combat) {
             // 修理和购买遇敌都只挂起本次补给，保留练级会话；只处理已接敌目标，稳定脱战后再判断。
@@ -230,23 +277,29 @@ internal sealed partial class LimitedSession {
         }
         if (f.Now - _serviceAt > 360000) {
             // 补给太久没结果：收尾本次，退回之前的状态重新判断，不终止练级。
-            _game.Note("补给超时，重新检查后重试");
-            RestartService(f);
+            if (AutoReturn) DeferService(f,"补给超时",_supply?.OwnsSupplyRoute == true);
+            else RestartService(f);
             return;
         }
         var result = _supply!.Poll(f);
         Status = result.Message;
-        if (result.State == ServiceState.Waiting) { _serviceFailures = 0; return; }
+        if (result.State == ServiceState.Waiting) return;
         if (result.State == ServiceState.Failed) {
+            if (AutoReturn) {
+                DeferService(f,Status,_supply.OwnsSupplyRoute);
+                return;
+            }
             if (++_serviceFailures >= 3) { Stop(Status); return; }
             _game.Note($"{Status}，稍后重试（第 {_serviceFailures} 次）");
             RestartService(f);
             return;
         }
-        _serviceFailures = 0;
+        _supplyStill = _serviceFailures = 0;
         bool bought = _order != null;
         if (!bought && (f.Wear.Raw < 0 || f.Wear.Low(_options.Threshold))) {
-            Stop("修理后耐久仍不足，已停止"); return;
+            if (AutoReturn) DeferService(f,"修理后耐久尚未恢复",false);
+            else Stop("修理后耐久仍不足，已停止");
+            return;
         }
         if (f.Busy || f.Casting || f.Flying || f.Diving) return;
         Servicing = false;

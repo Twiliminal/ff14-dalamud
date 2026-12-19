@@ -211,7 +211,7 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
 
     public bool Teleport(uint aetheryte) {
         var tp = Telepo.Instance();
-        return tp != null && Unlocked(aetheryte) && tp->Teleport(aetheryte, 0);
+        return tp != null && !MenuOpen() && Unlocked(aetheryte) && tp->Teleport(aetheryte, 0);
     }
 
     public bool Sync(ushort fateId) {
@@ -282,6 +282,27 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
             am->GetActionStatus(ActionType.GeneralAction, 23) == 0 && am->UseAction(ActionType.GeneralAction, 23);
     }
 
+    // 活着时使用通用技能 8「返回」。这一请求与倒地复活是两个独立的流程。
+    public RecallRequest RecallHome() {
+        if (Loading || client.IsPvP || Occupied || MenuOpen() || flags[ConditionFlag.InCombat] ||
+            flags[ConditionFlag.Unconscious] || flags[ConditionFlag.Casting] || flags[ConditionFlag.BoundByDuty] ||
+            flags[ConditionFlag.BoundByDuty56] || flags[ConditionFlag.BoundByDuty95] || !LimitedPlan.Supports(player.ClassJob.RowId))
+            return RecallRequest.Busy;
+        var am = ActionManager.Instance();
+        if (am == null) return RecallRequest.Busy;
+        if (am->GetActionStatus(ActionType.GeneralAction,8) != 0) return RecallRequest.Unavailable;
+        return am->UseAction(ActionType.GeneralAction,8) ? RecallRequest.Sent : RecallRequest.Busy;
+    }
+
+    public ReturnRequest ConfirmRecall() {
+        if (Loading || client.IsPvP || flags[ConditionFlag.InCombat] || flags[ConditionFlag.Unconscious] ||
+            flags[ConditionFlag.BoundByDuty] || flags[ConditionFlag.BoundByDuty56] || flags[ConditionFlag.BoundByDuty95] ||
+            Prompt() is not { } prompt) return ReturnRequest.Waiting;
+        var home = player.HomeAetheryte.ValueNullable?.PlaceName.ValueNullable?.Name.ExtractText();
+        if (!ReturnPrompt.MatchesRecall(prompt,home)) return ReturnRequest.OtherDialog;
+        return ClickReturn();
+    }
+
     public ReturnRequest ReturnHome() {
         if (Loading || client.IsPvP || !LimitedPlan.Supports(player.ClassJob.RowId) ||
             !flags[ConditionFlag.Unconscious] || objects.LocalPlayer is not { IsDead:true, CurrentHp:0 } ||
@@ -290,10 +311,14 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
         var agent = FFXIVClientStructs.FFXIV.Client.UI.Agent.AgentRevive.Instance();
         if (agent == null || agent->State is ReviveState.Reviving) return ReturnRequest.Waiting;
         if (agent->ResurrectionTimeLeft > 0 && !Empty(agent->ResurrectingPlayerId)) return ReturnRequest.RaiseOffered;
+        if (Prompt() is not { } prompt) return ReturnRequest.Waiting;
+        if (!ReturnPrompt.Matches(prompt)) return ReturnRequest.OtherDialog;
+        return ClickReturn();
+    }
+    private ReturnRequest ClickReturn() {
         var box = (FFXIVClientStructs.FFXIV.Client.UI.AddonSelectYesno*)gui.GetAddonByName("SelectYesno",1).Address;
         if (box == null || !box->IsVisible || !box->IsReady || box->YesButton == null ||
             box->YesButton->OwnerNode == null || !box->YesButton->IsEnabled) return ReturnRequest.Waiting;
-        if (Prompt() is not { } prompt || !ReturnPrompt.Matches(prompt)) return ReturnRequest.OtherDialog;
         var value = new FFXIVClientStructs.FFXIV.Component.GUI.AtkValue();
         value.SetInt(0);
         box->FireCallback(1, &value, true);

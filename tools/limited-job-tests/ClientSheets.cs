@@ -40,6 +40,12 @@ internal static partial class Tests {
         var prompt=Sheet<Addon>().GetRow(111).Text.ExtractText();
         Check(ReturnPrompt.Matches(prompt+"加雷马"), "KO prompt from CN client: "+prompt);
         var ga=Sheet<GeneralAction>();
+        Check(ga.GetRow(8).Name.ExtractText()=="返回","CN recall action");
+        var recall=Sheet<Addon>().GetRow(196).Text.ExtractText();
+        Check(ReturnPrompt.MatchesRecall(Sheet<Addon>().GetRow(117).Text.ExtractText(),null) &&
+            ReturnPrompt.MatchesRecall(recall.Replace("到吗","到加雷马吗"),"加雷马") &&
+            !ReturnPrompt.MatchesRecall(Sheet<Addon>().GetRow(102303).Text.ExtractText(),"加雷马"),
+            "CN recall confirmation excludes changing the home crystal");
         Check(ga.GetRow(2).Name.ExtractText()=="跳跃",$"jump action {ga.GetRow(2).Name.ExtractText()}");
         Check(ga.GetRow(9).Name.ExtractText()=="随机坐骑" && ga.GetRow(23).Name.ExtractText()=="跳下","mount actions");
         foreach(var (id,name) in new (uint,string)[]{(3,"睡眠"),(4626,"待捕获"),(1975,"巨大化"),(1976,"最大化"),(2280,"巨大化"),(2281,"最大化")})

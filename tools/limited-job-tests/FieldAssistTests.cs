@@ -182,14 +182,21 @@ internal static partial class Tests {
             s.Tick(dead with {Bound=true});
             Check(!s.Running && !w.Actions.Contains("return"),"no duty return");
             w=new();s=w.Begin(f,opt);
+            w.Response=ReturnRequest.OtherDialog;
             s.Tick(dead);s.Tick(dead with {Now=dead.Now+92000});
-            Check(!s.Running && !w.Actions.Contains("return"),"no delayed confirmation");
+            Check(s.Running && !w.Notes.Contains("已确认返回点"),"wait past 90s, never accept an unrelated prompt");
+            w.Response=ReturnRequest.Sent;
+            s.Tick(dead with {Now=dead.Now+93000});
+            s.Tick(dead with {Now=dead.Now+94000});
+            Check(s.Running && w.Notes.Count(x=>x=="已确认返回点")==1,"late matching death prompt only once");
             w=new();s=w.Begin(f,opt);
             for (int n=0;n<3;n++) {
                 var at=dead.Now+n*40000;
                 s.Tick(dead with {Now=at});s.Tick(dead with {Now=at+2200});s.Tick(f with {Now=at+10000});
             }
-            Check(!s.Running && w.Actions.Count(t=>t=="return")==3,"no repeated death loop");
+            s.Tick(f with {Now=dead.Now+103000,Progress=new(f.Level,30)});
+            Check(s.Running && w.Actions.Count(t=>t=="return")==3 && s.TotalXp==20,
+                "three returns followed by renewed experience");
         }
     }
 }

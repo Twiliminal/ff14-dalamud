@@ -71,7 +71,9 @@ internal static partial class Tests {
             s.Tick(down with {Now=f.Now+38000});
             s.Tick(down with {Now=f.Now+40000});
             s.Tick(back with {Now=f.Now+49000});
-            Check(!s.Running && s.Status.Contains("两次") && w.Actions.Last()=="return","pause safely after the second Tempest death");
+            Check(s.Running && w.Actions.Last()=="return","recover after the second Tempest death");
+            s.Tick(back with {Now=f.Now+60000});
+            Check(s.Running && w.Actions.Count(a=>a=="tp147")==2,"return safely to the Tempest after backoff");
         }
         foreach(var lv in new[]{5,8,16,18,22,30,40,49}) {
             var f=Start(lv,43,LimitedPlan.BeastCamp(lv).Territory) with {Pets=20,Events=[Site(lv,lv+5)], InsideFate=55};

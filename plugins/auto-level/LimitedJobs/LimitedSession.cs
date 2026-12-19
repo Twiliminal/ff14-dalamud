@@ -24,6 +24,7 @@ internal sealed partial class LimitedSession {
     // 传送中遇到战斗标记：先挂起观察，可能已经传走（标记抖动）；稳定脱战后仍在原地才作废重试。
     private bool _travelPaused;
     private const int MaxTeleports = 24;
+    private uint _waitingCamp;
     private int _gearLevel, _teleports;
     private bool TravelAvailable => _options.Travel && _teleports < MaxTeleports;
     private bool TravelCooling(long now) => _travelAt != 0 && now - _travelAt < 45000;
@@ -40,10 +41,10 @@ internal sealed partial class LimitedSession {
     private const int ReserveSlots = 5;
     private static bool LowBag(FieldState f) => f.FreeBagSlots is >= 0 and <= ReserveSlots;
     private long _landingSince;
-    // 等待手动落地期间仍定时自动重试：先重新请求降落，多次无效后下坐骑强制落地。
+    // 未能落地时继续确认真实骑乘状态。
     private long _waitRetryAt;
     private int _waitRetries;
-    private const int WaitDismountAfter = 3;
+    private const int SlowRetryAfter = 3;
     private const long WaitRetryMs = 6000;
     private bool _retriedLanding, _changedLanding;
     private readonly Dictionary<ulong, long> _ignore = [];
@@ -81,14 +82,17 @@ internal sealed partial class LimitedSession {
         _last = _roundBase = start.Progress;
         _lastGain = _roundAt = _started = start.Now;
         if (StartIssue(start, options, game, path) is { } reason) Stop(reason, start.Level >= Cap);
-        else _game.Note($"开始职业 {Job}，Lv{start.Level} → {Cap}");
+        else {
+            _game.Note($"开始职业 {Job}，Lv{start.Level} → {Cap}");
+            if (start.Flying && !start.Dead) BeginEscape(start,"启动时仍在空中");
+        }
     }
 
     internal static string? StartIssue(FieldState start, Options options, IFieldGame game, IFieldPath path) {
         if (!LimitedPlan.Supports(start.Job) || start.Level < 1 || start.Character == 0) return "尚未取得角色信息";
         if (start.Level >= LimitedPlan.Cap(start.Job)) return "已达等级上限";
         bool returnOnly = start.Dead && start.Hp == 0 && options.ReturnHome && !options.Trial;
-        if (start.Bound || start.WaitingDuty || start.Flying || start.Diving || start.Casting ||
+        if (start.Bound || start.WaitingDuty || start.Flying && (!options.ReturnHome || options.Trial) || start.Diving || start.Casting ||
             !returnOnly && (start.Combat || start.Busy || start.Dead)) return "请在副本外、脱战并落地后开始";
         if (start.Job == LimitedPlan.Blu && start.Companion && !options.Chocobo &&
             LimitedPlan.DeepSea(start.Level, options.DeepSea,
@@ -119,6 +123,8 @@ internal sealed partial class LimitedSession {
 
     public void Loading(long now) {
         if (!Running) return;
+        if (_escape is { Stage: not EscapeStage.Ready } e) e.Loading = true;
+        _motionSince = 0;
         LeaveCbtEvent();
         ReleaseTrip();
         if (_nav.Owned) _nav.Cancel();
@@ -172,10 +178,15 @@ internal sealed partial class LimitedSession {
             _blockedSince = 0;
             return;
         }
+        if (_escape != null && !f.Bound && !f.WaitingDuty) {
+            if (f.Level >= Cap) { Complete(); return; }
+            ContinueEscape(f, _escape);
+            return;
+        }
         if (Engaged) {
             if (f.Combat) {
                 if (f.Bound || f.WaitingDuty) { Stop("正在排本或已进入其他副本"); return; }
-                if (f.Now - _lastGain > 900000) { Stop("持续战斗且未获得经验，已停止"); return; }
+                if (!AutoReturn && f.Now - _lastGain > 900000) { Stop("持续战斗且未获得经验，已停止"); return; }
                 if (!f.Busy) DelegateEngagement();
                 return;
             }
@@ -184,9 +195,13 @@ internal sealed partial class LimitedSession {
         }
         if (!f.Combat) _noVictimSince = 0;
         if (_seaInterrupted != 0) {
-            if (f.Bound || f.WaitingDuty || _nav.External) { Stop("黑风海已交还控制"); return; }
+            if (f.Bound || f.WaitingDuty || _nav.External && !AutoReturn) { Stop("黑风海已交还控制"); return; }
+            if (_nav.External) { Status = "等待其他导航释放后继续"; return; }
             if (f.Combat) {
-                if (f.Now - _seaInterrupted > 90000) Stop("黑风海未能脱战，已停止引怪");
+                if (f.Now - _seaInterrupted > 90000) {
+                    if (AutoReturn) Status = "等待脱战或倒地返回";
+                    else Stop("黑风海未能脱战，已停止引怪");
+                }
                 return;
             }
             _seaInterrupted = 0;
@@ -227,13 +242,13 @@ internal sealed partial class LimitedSession {
             _nav.Cancel();
         }
         if (f.Zone != _zone) {
-            if (_travelZone != f.Zone) {
+            if (_travelZone != f.Zone && _waitingCamp != f.Zone) {
                 // 补给挂起时，GBR 已发出的传送可能在挂起后才落地：接受新地图，稍后返回练级营地。
                 if (!ServicePaused) { Stop("已手动切换地图"); return; }
                 LeaveServiceZone(f);
             }
             _zone = f.Zone;
-            _travelZone = 0;
+            _waitingCamp = _travelZone = 0;
             _travelPaused = false;
             _travelWait = false;
             if (_scoutPending) _huntZone = f.Zone;
@@ -283,8 +298,23 @@ internal sealed partial class LimitedSession {
             }
         }
         if (ObserveTrip(f)) return;
-        if (_nav.External) { Stop("其他脚本接管寻路"); return; }
-        if (_waitingForDismount) return;
+        if (_nav.External) {
+            YieldRoute(f);
+            return;
+        }
+        if (AutoReturn && !f.Combat && !f.Busy && !f.Casting && _nav.PendingRetry is { } retry) {
+            BeginEscape(f,"寻路受阻并反复重算");
+            if (_escape != null) _escape.PendingEnd = retry;
+            return;
+        }
+        if (WatchMovement(f)) return;
+        if (_waitingForDismount) {
+            if (f.Combat && AutoReturn && !f.Busy && !f.Casting && f.Now >= _nextAction) {
+                _game.Ride(false);
+                _nextAction = f.Now + 3000;
+            }
+            return;
+        }
         if (_landing != null && (WaitingForLanding || _path.Ready)) { ContinueFlight(f); return; }
         if (_lastJump != 0 && f.Now - _lastJump < 1400 && f.Jumping && _nav.Owned && _path.Ready && !f.Combat)
             return;
@@ -299,7 +329,12 @@ internal sealed partial class LimitedSession {
             return;
         }
         _blockedSince = 0;
-        if (f.Now - _lastGain > 900000) { Stop("15 分钟没有角色经验，已停止"); return; }
+        if (f.Now - _lastGain > 900000) {
+            if (!AutoReturn) { Stop("15 分钟没有角色经验，已停止"); return; }
+            if (f.Combat) DelegateEngagement();
+            else BeginEscape(f,"长时间没有获得经验");
+            return;
+        }
         _strain.Observe(f, _wanted || (Job == LimitedPlan.Blu && DeepRoute(f)),
             _struck && _enemy != 0 ? f.Get(_enemy) : null);
         if (f.Casting || f.Now < _nextAction) return;
@@ -357,7 +392,10 @@ internal sealed partial class LimitedSession {
         _roundBase = f.Progress;
         _roundAt = f.Now;
         Rounds++;
-        if (_rates.DryRounds >= 2) Stop("连续两轮未获得角色经验，已停止");
+        if (_rates.DryRounds >= 2) {
+            if (AutoReturn) BeginEscape(f,"连续两轮未获得经验");
+            else Stop("连续两轮未获得角色经验，已停止");
+        }
         else if (f.Level >= Cap) Complete();
         else if (_options.Trial) Stop($"试跑结束，角色获得 {amount:N0} 经验", completed: true);
     }
@@ -366,10 +404,19 @@ internal sealed partial class LimitedSession {
         if (f.Zone == camp.Territory) return true;
         _nav.Cancel();
         if (!_options.Travel || !_game.Unlocked(camp.Aetheryte)) {
-            Stop($"请前往{camp.Label}，或开启已解锁地点的传送");
+            var reason = $"请前往{camp.Label}，或开启已解锁地点的传送";
+            if (AutoReturn) { _waitingCamp = camp.Territory; Hold(f.Now,reason); }
+            else Stop(reason);
             return false;
         }
-        if (_teleports >= MaxTeleports) { Stop($"本次已用完 {MaxTeleports} 次传送额度"); return false; }
+        if (_teleports >= MaxTeleports) {
+            if (AutoReturn) {
+                _waitingCamp = camp.Territory;
+                Hold(f.Now,$"已用完 {MaxTeleports} 次传送额度，抵达{camp.Label}后继续");
+            } else Stop($"本次已用完 {MaxTeleports} 次传送额度");
+            return false;
+        }
+        _waitingCamp = 0;
         if (_travelWait) {
             if (!Calm(f)) {
                 Status = "已脱战，确认稳定后继续传送";
@@ -406,7 +453,7 @@ internal sealed partial class LimitedSession {
         if (_dismountAttempts >= 3) {
             if (_enemy != 0) ClearTarget();
             _waitingForDismount = true;
-            Status = "无法自动下坐骑，手动下坐骑后继续练级";
+            Status = AutoReturn ? "下坐骑受阻，准备返回" : "无法自动下坐骑，手动下坐骑后继续练级";
             return true;
         }
         _dismountAttempts++;
@@ -424,7 +471,7 @@ internal sealed partial class LimitedSession {
             if (Dismount(f)) return MoveResult.Waiting;
             Status = "沿地面离开后继续赶路";
             var exit = _departure.Move(f, point, radius, _path, _nav);
-            if (exit == MoveResult.TakenOver) Stop("其他脚本接管寻路");
+            if (exit == MoveResult.TakenOver) YieldRoute(f);
             return exit;
         }
         bool stuck = travel && _nav.Stalled(f.Position, f.Now);
@@ -469,11 +516,17 @@ internal sealed partial class LimitedSession {
             }
         }
         var result = _nav.Move(f.Position, point, radius, f.Now, chase: chase);
-        if (result == MoveResult.TakenOver) Stop("其他脚本接管寻路");
+        if (result == MoveResult.TakenOver) YieldRoute(f);
         if (result == MoveResult.Failed && ++_badPaths >= 3) {
             // vnavmesh 暂时给不出路径：清零后短暂等待再试，不算终止。
             if (_badPaths == 3) _game.Note("暂时找不到路径，稍后重试");
-            if (_badPaths >= 6) _badPaths = 0;
+            if (_badPaths >= 6) {
+                _badPaths = 0;
+                if (AutoReturn && !f.Combat) {
+                    BeginEscape(f,"连续寻路失败");
+                    return MoveResult.Waiting;
+                }
+            }
             _nextAction = f.Now + 1500;
         }
         if (result == MoveResult.Arrived) _badPaths = 0;
@@ -502,17 +555,12 @@ internal sealed partial class LimitedSession {
         Status = $"{reason}，稍后自动重新降落";
     }
 
-    // 滞空等待时每 WaitRetryMs 重试一次：前几次重新请求降落，仍无效则下坐骑强制落地。
+    // 飞行时只能请求降落。未开启返回或角色仍在战斗中时，逐渐放慢重试。
     private void RetryLanding(FieldState f) {
         if (f.Now < _waitRetryAt) return;
         if (f.Busy || f.Casting) { _waitRetryAt = f.Now + 1000; return; }
-        _waitRetryAt = f.Now + (_waitRetries >= WaitDismountAfter ? WaitRetryMs * 2 : WaitRetryMs);
-        if (++_waitRetries >= WaitDismountAfter && f.Mounted) {
-            _game.Ride(false);
-            Status = "多次请求降落无效，已下坐骑强制落地";
-            _game.Note(Status);
-            return;
-        }
+        _waitRetryAt = f.Now + (_waitRetries >= SlowRetryAfter ? WaitRetryMs * 2 : WaitRetryMs);
+        _waitRetries++;
         _landing = f.Position;
         _flightFrom = f.Position;
         _transit = null;
@@ -552,11 +600,16 @@ internal sealed partial class LimitedSession {
         if (_nav.Stalled(f.Position, f.Now)) {
             if (NearTakeoff(f)) { RecoverTakeoff(f); return; }
             if (_departure != null && _changedLanding) { WaitForLanding("返回起飞点受阻"); return; }
+            if (AutoReturn && f.Flying && !f.Combat && !f.Busy && !f.Casting &&
+                Vector3.DistanceSquared(point, f.Position) > 4*4) {
+                BeginEscape(f,"飞行受阻");
+                return;
+            }
         }
         Status = "飞往目标附近";
         var result = _nav.Move(f.Position, point, 2.1f, f.Now, true, via: _transit,
             allowed: _transit.HasValue ? FieldFlight.Clear : null);
-        if (result == MoveResult.TakenOver) { Stop("其他脚本接管飞行"); return; }
+        if (result == MoveResult.TakenOver) { YieldRoute(f); return; }
         if (result == MoveResult.Waiting) return;
         if (!f.Flying) {
             if (result == MoveResult.Failed && _transit.HasValue) {
@@ -626,7 +679,11 @@ internal sealed partial class LimitedSession {
             if (!Ground(camp, out _campPosition)) {
                 _floors.Clear();
                 if (_badPaths++ == 0) _game.Note($"暂时无法定位{camp.Label}营地，稍后重试");
-                if (_badPaths >= 6) _badPaths = 0;
+                if (_badPaths >= 6) {
+                    _badPaths = 0;
+                    if (AutoReturn) { BeginEscape(f,"无法定位练级营地"); return; }
+                }
+                _nextAction = f.Now + 1500;
                 _currentCamp = null;
                 Hold(f.Now, "等待可到达的营地位置", 5000);
                 return;

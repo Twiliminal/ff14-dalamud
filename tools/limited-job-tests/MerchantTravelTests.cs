@@ -81,7 +81,7 @@ internal static partial class Tests {
             s.Tick(air with {Now=f.Now+2500});
             s.Tick(air with {Now=f.Now+2700});
             if (foreign) {
-                Check(!s.Running && w.Walking && !w.Actions.Contains("stop"),"leave foreign flight running");
+                Check(s.Running && w.Walking && !w.Actions.Contains("stop"),"leave foreign flight running");
                 continue;
             }
             s.Tick(air with {Now=f.Now+2900});

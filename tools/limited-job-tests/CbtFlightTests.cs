@@ -66,7 +66,7 @@ internal static partial class Tests {
         Check(trip.Stops==1 && s.Running && w.Actions.Count==1,"wait for actual release before fallback");
         trip.State=TripState.Finished;
         foreach (var t in new[]{10400,10800,11200})s.Tick(air with {Now=f.Now+t});
-        Sequence(w,"resume with native mesh after interrupted CBT flight","CBT","fly");
+        Sequence(w,"return after interrupted CBT flight","CBT","recall","confirmRecall");
         (w,s,trip)=Begin();
         s.Tick(f with {Now=f.Now+8900});
         s.Tick(f with {Now=f.Now+12300});

@@ -39,7 +39,7 @@ internal sealed partial class LimitedSession {
     private void InterruptSea(FieldState f, string reason) {
         if (!Running) return;
         if (!f.Combat || !_options.ReturnHome || f.Zone != LimitedPlan.Tempest.Territory) {
-            Stop(reason);
+            RecoverRoute(f,reason);
             return;
         }
         _nav.Cancel();
@@ -88,7 +88,7 @@ internal sealed partial class LimitedSession {
         var result = _bird.Withdraw(f, _game);
         if (result == Recall.Clear) return false;
         if (result == Recall.Failed) {
-            if (f.Mounted) { Stop("无法下坐骑，未前往黑风海"); return true; }
+            if (f.Mounted) { RecoverRoute(f,"无法下坐骑，未前往黑风海"); return true; }
             _withdrawWait = f.Now;
             Status = "等待陆行鸟离开后继续黑风海";
             _game.Note(Status);
@@ -111,16 +111,16 @@ internal sealed partial class LimitedSession {
         if (!InCampZone(f, sea)) return;
         if (LimitedPlan.FindPair(f, id => _fed.GetValueOrDefault(id), id => _ignore.GetValueOrDefault(id) > f.Now)
             is not { } found) {
-            if (!Ground(sea, out var spot)) { Stop("鳍人潮池以北不可达"); return; }
+            if (!Ground(sea, out var spot)) { RecoverRoute(f,"鳍人潮池以北不可达"); return; }
             if (Vector3.Distance(spot, f.Position) > 45) {
                 Status = "前往黑风海 · 鳍人潮池以北";
-                if (Approach(f, spot, 40) == MoveResult.Failed && Running) Stop("无法到达黑风海搜索点");
+                if (Approach(f, spot, 40) == MoveResult.Failed && Running) RecoverRoute(f,"无法到达黑风海搜索点");
                 return;
             }
             _nav.Cancel();
             if (_searchAt == 0) _searchAt = f.Now;
             Status = "等待安全的冰海天使与水蛭";
-            if (f.Now - _searchAt > 120000) Stop("附近没有安全目标，请调整位置");
+            if (f.Now - _searchAt > 120000) RecoverRoute(f,"附近没有安全目标，请调整位置");
             return;
         }
         _nav.Cancel();
@@ -221,13 +221,13 @@ internal sealed partial class LimitedSession {
             }
             _nav.Cancel();
             if (f.Now - _settledAt < (gained && leech == null ? 1800 : 5500)) return true;
-            if (leech != null && gained) { Stop("水蛭仍在，无法确认经验来源"); return true; }
+            if (leech != null && gained) { RecoverRoute(f,"水蛭仍在，无法确认经验来源"); return true; }
             _ignore[p.Leech] = f.Now + 30000;
             _ignore[p.Angel] = f.Now + 10000;
             _pair = null;
             _blueFailures = gained ? 0 : _blueFailures + 1;
             Finish(f);
-            if (_blueFailures == 2) Stop("连续两轮吞食未获得角色经验");
+            if (_blueFailures == 2) RecoverRoute(f,"连续两轮吞食未获得角色经验");
             else if (Running) Detail = gained ? "已确认角色获得经验" : "本轮无经验，换一组目标";
         }
         return true;

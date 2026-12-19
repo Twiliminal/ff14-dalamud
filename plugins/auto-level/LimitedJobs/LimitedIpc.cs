@@ -12,6 +12,8 @@ namespace AutoLevel.LimitedJobs;
 internal sealed partial class LimitedIpc(IDalamudPluginInterface pi) : IFieldPath, IBoardService, IFieldAssist, IRotationApi {
     private readonly ICallGateSubscriber<bool> _ready = pi.GetIpcSubscriber<bool>("vnavmesh.Nav.IsReady");
     private readonly ICallGateSubscriber<bool> _busy = pi.GetIpcSubscriber<bool>("vnavmesh.Nav.PathfindInProgress");
+    // SimpleMove 在后台计算返回后，要等下一帧才会把路径交给 FollowPath。
+    private readonly ICallGateSubscriber<bool> _queued = pi.GetIpcSubscriber<bool>("vnavmesh.SimpleMove.PathfindInProgress");
     private readonly ICallGateSubscriber<bool> _walking = pi.GetIpcSubscriber<bool>("vnavmesh.Path.IsRunning");
     private readonly ICallGateSubscriber<Vector3, float, float, Vector3?> _floor =
         pi.GetIpcSubscriber<Vector3, float, float, Vector3?>("vnavmesh.Query.Mesh.NearestPointReachable");
@@ -28,7 +30,7 @@ internal sealed partial class LimitedIpc(IDalamudPluginInterface pi) : IFieldPat
     public bool Available => _ready.HasFunction && _busy.HasFunction && _walking.HasFunction &&
         _floor.HasFunction && _find.HasFunction && _waypoints.HasFunction && _walk.HasAction && _stop.HasAction;
     public bool Ready => _ready.InvokeFunc();
-    public bool Busy => _busy.InvokeFunc();
+    public bool Busy => _busy.InvokeFunc() || _queued.HasFunction && _queued.InvokeFunc();
     public bool Walking => _walking.InvokeFunc();
     public Vector3? FloorBelow(Vector3 point, float halfExtent) => _below.HasFunction
         ? _below.InvokeFunc(point, false, halfExtent) : null;

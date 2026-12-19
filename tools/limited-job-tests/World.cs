@@ -19,6 +19,10 @@ internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSuppl
     }
     public void EndControl() { Rotation?.Release(); Releases++; ActiveMode=BattleMode.Idle; }
     public ReturnRequest Response=ReturnRequest.Sent;
+    public RecallRequest RecallResult = RecallRequest.Sent;
+    public ReturnRequest ConfirmResult = ReturnRequest.Sent;
+    public RecallRequest RecallHome() { Actions.Add("recall"); return RecallResult; }
+    public ReturnRequest ConfirmRecall() { Actions.Add("confirmRecall"); return ConfirmResult; }
     public ReturnRequest ReturnHome() { Actions.Add("return");return Response; }
     public List<string> Actions { get; } = [];
     public List<string> Notes { get; } = [];
@@ -60,6 +64,7 @@ internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSuppl
     public void ResetGear() => ++GearResets;
     public EquipResult Upgrade(long now, uint job) { Actions.Add($"gear{job}"); return GearResult; }
     public Basket Plan = new([],12);
+    public bool OwnsSupplyRoute { get; set; }
     public string? Issue;
     public bool Worn = true;
     public ServiceResult Next = new(ServiceState.Waiting, "running");

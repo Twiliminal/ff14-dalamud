@@ -266,7 +266,7 @@ internal sealed partial class LimitedSession {
                 allowed: (from, to) => Vector3.Distance(to, site.Center) <= site.Radius &&
                     (f.Zone != 154 || FieldFlight.Clear(from, to)));
             if (move == MoveResult.Waiting) return true;
-            if (move == MoveResult.TakenOver) { Stop("其他脚本接管寻路"); return true; }
+            if (move == MoveResult.TakenOver) { YieldRoute(f); return true; }
         }
         _nav.Cancel();
         _regroupUntil = 0;
@@ -307,7 +307,7 @@ internal sealed partial class LimitedSession {
                 allowed: (from, to) => Vector3.Distance(to, site.Center) <= site.Radius &&
                     (f.Zone != 154 || FieldFlight.Clear(from, to)));
             if (move == MoveResult.Waiting) return true;
-            if (move == MoveResult.TakenOver) { Stop("其他脚本接管寻路"); return true; }
+            if (move == MoveResult.TakenOver) { YieldRoute(f); return true; }
         }
         _nav.Cancel();
         _reposition = null;

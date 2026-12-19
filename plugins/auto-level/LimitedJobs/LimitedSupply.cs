@@ -16,6 +16,7 @@ internal sealed unsafe partial class LimitedGame {
     private LimitedVendor? _cleanup;
     private long _cleanupAt;
     public bool Cleaning => _cleanup != null;
+    public bool OwnsSupplyRoute => !MenuOpen() && (_fix?.OwnsRoute == true || _vendor?.OwnsRoute == true);
     public void ClearFinished(long now) {
         if (_cleanup == null || now < _cleanupAt) return;
         _cleanupAt = now + 2000;

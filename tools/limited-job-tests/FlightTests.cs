@@ -6,6 +6,7 @@ internal static partial class Tests {
         LandingRecovery();
         CbtTravel();
         MerchantTravel();
+        RouteRecovery();
         CbtFlightContract();
         var w = new World();
         var f = Start(7) with {Mounted=true,CanFly=true,Events=[Site(7,12,x:110)]};

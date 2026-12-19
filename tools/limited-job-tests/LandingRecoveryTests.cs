@@ -42,11 +42,12 @@ internal static partial class Tests {
             "do not ascend toward a different floor");
 
         var (w,s)=Arrive();
-        for (var ms=7600;ms<74000;ms+=300) s.Tick(air with {Now=start.Now+ms});
-        Check(s.Running && s.WaitingForLanding,"retain death checks while hovering for over one minute");
-        // 旧版只等待手动落地；现在先每 6 秒重新请求降落两次，再下坐骑强制落地，之后每 12 秒重试。
-        Sequence(w,"periodic landing retry then forced dismount while hovering",
-            "fly","stop","land","land","land","land","down","down","down","down","down","down");
+        for (var ms=7600;ms<14000;ms+=300) s.Tick(air with {Now=start.Now+ms});
+        Check(s.Running && !s.WaitingForLanding,"hovering switches to recall without ending the session");
+        Sequence(w,"unconfirmed landing requests recall, never dismounts in flight",
+            "fly","stop","land","land","land","recall","confirmRecall");
+        s.Loading(start.Now+15000);
+        s.Tick(start with {Now=start.Now+16500,Mounted=false,Position=floor,Targets=[]});
         s.Tick(contact);
         s.Tick(contact with { Now=contact.Now+300 });
         Check(!s.WaitingForLanding && s.Running && w.ActiveMode==BattleMode.Beast &&
@@ -107,17 +108,20 @@ internal static partial class Tests {
         s.Tick(mounted);
         w.DismountOK=false;
         for (int t=300;t<17000;t+=300) s.Tick(mounted with {Now=mounted.Now+t});
-        Check(s.Running && s.MountWarning && w.Actions.Count(x=>x=="down")==3,
-            "bounded dismount even on peaceful ground, retain death checks");
+        Check(s.Running && w.Actions.Count(x=>x=="recall")==1 && w.Actions.Count(x=>x=="down")==3,
+            "three unsuccessful dismounts request one recall, keep death recovery active");
         s.Tick(ko);s.Tick(ko with {Now=ko.Now+2100});s.Tick(back);s.Tick(back with {Now=back.Now+500});
         Check(!s.MountWarning && s.Running && w.Actions.Count(x=>x=="return")==1 && w.Actions.Last()=="tp4",
             "KO clears dismount hold, returns and resumes");
         (w,s)=Arrive();
         s.Tick(mounted);
         for (int t=300;t<6500;t+=300) s.Tick(mounted with {Now=mounted.Now+t});
-        Check(s.MountWarning && w.Actions.Count(x=>x=="down")==3,"successful dispatch alone never proves dismount");
+        Check(s.Running && w.Actions.Count(x=>x=="recall")==1 && w.Actions.Count(x=>x=="down")==3,
+            "successful dispatch alone never proves dismount");
+        s.Loading(mounted.Now+12000);
+        s.Tick(mounted with {Now=mounted.Now+19000,Mounted=false,Targets=[]});
         s.Tick(contact);
-        Check(!s.MountWarning && w.ActiveMode==BattleMode.Beast,"manual dismount resumes combat");
+        Check(!s.MountWarning && w.ActiveMode==BattleMode.Beast,"automatic recall resumes combat");
 
         (w,s)=Arrive(terrain:true);
         s.Tick(air with {Now=start.Now+7600});s.Tick(air with {Now=start.Now+7900});
@@ -128,8 +132,8 @@ internal static partial class Tests {
         s.Tick(air with {Now=start.Now+10700,Position=swap+Vector3.UnitY});
         s.Tick(air with {Now=start.Now+12900,Position=swap+Vector3.UnitY});
         s.Tick(air with {Now=start.Now+60000,Position=swap+Vector3.UnitY});
-        Check(s.Running && s.WaitingForLanding && !w.Walking,"no more than one alternative approach");
-        Sequence(w,"no more flight after both sites fail; later only landing retry","fly","stop","land","land","fly","stop","land","land","land");
+        Check(s.Running && !s.WaitingForLanding && !w.Walking,"no more than one alternative approach");
+        Sequence(w,"return after both sites fail","fly","stop","land","land","fly","stop","land","land","recall");
 
         (w,s)=Arrive(terrain:true);
         s.Tick(air with {Now=start.Now+7600,Combat=true});
@@ -153,7 +157,10 @@ internal static partial class Tests {
         (w,s)=Arrive();
         w.Walking=true;w.End=new(100,20,3);
         s.Tick(air with {Now=start.Now+8000});
-        Check(!s.Running && w.Walking,"external control still ends the run");
+        Check(s.Running && w.Walking && !w.Actions.Contains("recall"),"yield to external navigation without stealing");
+        w.Walking=false;
+        s.Tick(contact);s.Tick(contact with {Now=contact.Now+300});
+        Check(s.Running && w.ActiveMode==BattleMode.Beast,"resume when external navigation ends");
         (w,s)=Arrive();
         s.Stop("手动停止");s.Tick(contact);s.Tick(ko);s.Tick(ko with {Now=ko.Now+2000});s.Tick(back);
         Check(!s.Running && !w.Actions.Contains("return") && !w.Actions.Contains("tp4"),"manual stop cannot restart");

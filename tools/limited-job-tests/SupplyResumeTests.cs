@@ -97,7 +97,51 @@ internal static partial class Tests {
             Check(w.Actions.Count(x => x == "repair") == 1, "never order a second repair");
         }
 
-        // 5. 采购遇敌挂起（详见 PurchaseResumeTests）；潜水仍停止；手动停止、换角色、其他插件接管后保持停止。
+        // 有返回保护时，补给导航遇阻先返回，确认耐久和库存后才继续。付款或非本次导航不能误触。
+        foreach (var mode in new[]{"wall","dive","busy","other","paid","purchase"}) {
+            var w=new World {OwnsSupplyRoute=mode!="other",Plan=One};
+            bool buying=mode=="purchase";
+            var s=w.Begin(buying ? f : low,(buying ? Care : opt) with {ReturnHome=true});
+            var before=buying ? Danger(s,f) : low;
+            s.Tick(before);
+            Check(s.Servicing,"service began before recovery "+mode);
+            var stuck = before with {Mounted=mode!="dive",Flying=mode!="dive",Diving=mode=="dive"};
+            if (mode=="busy") w.Busy=true;
+            if (mode=="paid") {
+                w.OwnsSupplyRoute=false;
+                w.Next=new(ServiceState.Failed,"修理等待回读");
+                stuck=before;
+            }
+            s.Tick(stuck with {Now=before.Now+500});
+            var at=before.Now+(mode=="dive" ? 122000 : 10000);
+            s.Tick(stuck with {Now=at});
+            s.Tick(stuck with {Now=at+500});
+            if (mode is "other" or "busy") {
+                Check(s.Servicing && s.Running && !w.Actions.Contains("cancelService") && !w.Actions.Contains("recall"),
+                    "no false recall on a foreign route or a long query "+mode);
+                continue;
+            }
+            if (mode=="paid") {
+                Check(s.Running && !s.Servicing && w.Actions.Count(a=>a=="repair")==1 && !w.Actions.Contains("recall"),
+                    "uncertain payment gets a delay, no immediate second request or recall");
+            } else {
+                Check(s.Running && !s.Servicing && w.Actions.Count(a=>a=="cancelService")==1 &&
+                    w.Actions.Count(a=>a=="recall")==1, "cancel only the stalled service and recall "+mode);
+                s.Loading(at+1000);
+            }
+            w.Bought=buying;
+            var back=before with {Wear=Full,Targets=[Mob(26,37,10)]};
+            s.Tick(back with {Now=at+5000});
+            s.Tick(back with {Now=at+9000});
+            s.Tick(back with {Now=at+11500});
+            var next=back with {Targets=[Mob(26,37,10)],Now=at+26000};
+            s.Tick(next);s.Tick(next with {Now=next.Now+400});
+            s.Tick(next with {Now=next.Now+4500,Progress=new(10,5000),Targets=[]});
+            Check(s.Running && s.TotalXp>0 && w.Actions.Contains("Beast@26") &&
+                (buying ? w.Actions.Count(a=>a=="buy283")==1 && w.Actions.Contains("wear2662") : w.Actions.Count(a=>a=="repair")==1),
+                $"gain after {mode}, no duplicate request [{s.Status}: {string.Join(",",w.Actions)}]");
+        }
+        // 5. 未选返回时保留原有边界。
         {
             var w = new World { Plan = One, Next = done };
             var s = new LimitedSession(w, w, w, f, Care, new PurchaseBudget(500));

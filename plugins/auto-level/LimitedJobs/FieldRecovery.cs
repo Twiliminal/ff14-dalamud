@@ -4,7 +4,16 @@ namespace AutoLevel.LimitedJobs;
 
 internal enum ReturnRequest { Waiting, Sent, OtherDialog, RaiseOffered }
 
+internal enum RecallRequest { Sent, Unavailable, Busy }
+
 internal static class ReturnPrompt {
+    // 国服 Addon 117、196。仅在本轮已成功请求返回且起初没有对话框时调用。
+    internal static bool MatchesRecall(string prompt, string? home) {
+        var text = prompt.Replace("\r","").Replace("\n","").Trim();
+        return text == "要返回吗？" || !string.IsNullOrWhiteSpace(home) &&
+            (text == $"要返回到{home}吗？" || text == $"要返回到「{home}」吗？");
+    }
+
     // 国服 Addon 111。确认整段和动态返回点，不能误点复活邀请、设置返回点或普通旅行窗口。
     public static bool Matches(string text) {
         const string prefix = "陷入无法战斗状态。要传送到返回点吗？当前返回点：";
@@ -15,20 +24,18 @@ internal static class ReturnPrompt {
 }
 
 internal sealed partial class LimitedSession {
-    private long _downSince, _recentDeath;
+    private long _downSince, _recentDeath, _sentReviveAt;
     private int _deaths;
     private bool _requestedReturn;
     private bool Recover(FieldState f) {
         if (!f.Dead && f.Hp > 0) {
             if (_downSince == 0) return false;
-            if (_pauseOnReturn) { Stop("黑风海 10 分钟内倒地两次，已返回并暂停，未转刷普通野怪"); return true; }
-            if (_deaths >= 3) { Stop("短时间内倒地三次，已返回并暂停练级"); return true; }
-            if (f.Bound || f.WaitingDuty || _nav.External) { Stop("返回时已有其他任务接管"); return true; }
-            if (f.Now - _downSince > 150000) { Stop("复活后未能恢复练级"); return true; }
+            if (f.Bound || f.WaitingDuty) { Stop("返回时已有其他任务接管"); return true; }
+            if (_nav.External) { Status="复活后等待其他寻路释放"; return true; }
             if (f.Busy || f.Casting || !f.Combat && f.Hp < .72f) { Status = "复活后恢复体力"; return true; }
             _downSince = _blockedSince = _nextAction = _travelAt = _noVictimSince = 0;
             _zone = f.Zone;
-            _travelZone = 0;
+            _waitingCamp = _travelZone = 0;
             _scoutPending = false;
             _travelWait = false;
             _travelPaused = false;
@@ -38,6 +45,14 @@ internal sealed partial class LimitedSession {
             _game.ResetGear();
             _gearLevel = 0;
             if (_deaths == 2) QueueDeathReview(f);
+            if (_deaths >= 3 || _pauseOnReturn) {
+                _deaths = 0;
+                _recentDeath = 0;
+                _nextAction = f.Now + 10000;
+                _nextScout = 0;
+                _pauseOnReturn = false;
+                _game.Note("近期多次倒地，恢复后重新选目标，保留练级会话");
+            }
             _specimen = null;
             _preferred = 0;
             _searchSince = _searchAt = _atCamp = 0;
@@ -69,6 +84,8 @@ internal sealed partial class LimitedSession {
             if (_downSince == 0) _game.Note("倒地，已取消本次补给");
         }
         if (_downSince == 0) {
+            _escape = null;
+            _motionSince = 0;
             _nav.Cancel();
             if (_fate != 0) _badFates[_fate] = f.Now + 600000;
             _fate = 0;
@@ -86,13 +103,14 @@ internal sealed partial class LimitedSession {
             _recentDeath = f.Now;
             _game.Note($"野外倒地 · 等待返回点确认，近期第 {_deaths} 次");
         }
-        if (f.Now - _downSince > 90000) { Stop("等待复活超时，未重复确认"); return true; }
-        if (_requestedReturn) { Status = "等待返回点载入"; return true; }
+        // 已发出但仍倒地时只在 30 秒后重查同一个国服返回点窗口；读图、复活邀请和其他确认均跳过。
+        if (_requestedReturn && f.Now - _sentReviveAt < 30000) { Status = "等待返回点载入"; return true; }
         Status = "倒地 · 等待返回点确认";
         if (f.Now - _downSince < 1600) return true;
         switch (_game.ReturnHome()) {
             case ReturnRequest.Sent:
                 _requestedReturn = true;
+                _sentReviveAt = f.Now;
                 _game.Note("已确认返回点");
                 break;
             case ReturnRequest.OtherDialog:

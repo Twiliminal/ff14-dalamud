@@ -23,6 +23,7 @@ internal sealed class LimitedVendor(object manager, Basket basket, Func<uint,uin
         throw new MissingMemberException(o.GetType().Name, member)).GetValue(o);
     private static uint Number(object o, string member) => Get(o, member) is uint n ? n : throw new InvalidCastException(member);
     private bool Busy => Get(manager, "IsBusy") is not false;
+    public bool OwnsRoute => _started && Busy && Own;
     private bool Own => _id != Guid.Empty && Get(manager, "RunningListId") is Guid id && id == _id;
     private bool Ready(string type,string prop) =>
         _type.Assembly.GetType("GatherBuddy.Vulcan.Vendors." + type)?.GetProperty(prop,Static)?.GetValue(null) is true;

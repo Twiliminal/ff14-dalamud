@@ -71,6 +71,7 @@ internal sealed class RunRates {
     private readonly Dictionary<uint, (long Exp, long Ms)> _samples = [];
     private readonly HashSet<uint> _failed = [];
     public int DryRounds { get; private set; }
+    public void ResetDryRounds() => DryRounds=0;
 
     public void Record(uint board, long xp, long ms) {
         if (xp <= 0) {
