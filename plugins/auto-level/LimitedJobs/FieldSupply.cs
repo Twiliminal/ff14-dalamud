@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace AutoLevel.LimitedJobs;
 
@@ -19,6 +20,13 @@ internal sealed partial class LimitedSession {
     private bool _buyWait, _buyRetry;
     private int _buyBreaks;
     private const int MaxBuyBreaks = 3;
+    // 换装失败（被占用、未生效、买到的防具没穿上）先间隔重试，仍不行就保留现有装备继续练级。
+    private int _equipTries;
+    private const int MaxEquipTries = 3;
+    private const long EquipRetryMs = 3000;
+    // 补给路线可能经过水下（GBR/vnavmesh 飞行寻路）。只在长时间不上岸时停止。
+    private long _divingSince;
+    private const long DiveLimitMs = 120000;
     private Basket? _order;
     private Camp? _return;
 
@@ -93,20 +101,21 @@ internal sealed partial class LimitedSession {
             var result = _game.Upgrade(f.Now, Job);
             if (result == EquipResult.Pending) return true;
             if (result == EquipResult.Blocked) {
-                Stop(_game.GearNote ?? "换装未确认，保留现有装备，暂停练级");
+                RetryEquipment(f, _game.GearNote ?? "换装未确认");
                 return true;
             }
-            _gearLevel = f.Level;
-            _nextOwned = _game.NextOwnedLevel > f.Level ? _game.NextOwnedLevel : int.MaxValue;
             if (_order != null) {
                 foreach (var line in _order.Lines) {
                     if (_supply?.Equipped(line.Offer) == true) continue;
-                    Stop($"未穿上{line.Offer.Name}，请检查背包，不会重复购买");
+                    RetryEquipment(f, $"未穿上{line.Offer.Name}");
                     return true;
                 }
                 _game.Note("已穿上应急防具");
                 _order = null;
             }
+            _equipTries = 0;
+            _gearLevel = f.Level;
+            _nextOwned = _game.NextOwnedLevel > f.Level ? _game.NextOwnedLevel : int.MaxValue;
             if (_game.GearNote is { } hint) Detail = hint;
             if (result == EquipResult.Changed) {
                 _strain.Reset();
@@ -127,6 +136,25 @@ internal sealed partial class LimitedSession {
         return false;
     }
 
+    // _gearLevel 保持不变，下次仍会重新换装；连续失败后放弃本级换装，保留现有装备继续练级，下一级再试。
+    private void RetryEquipment(FieldState f, string why) {
+        if (++_equipTries < MaxEquipTries) {
+            Status = $"{why}，{EquipRetryMs / 1000} 秒后重试换装";
+            _nextAction = f.Now + EquipRetryMs;
+            return;
+        }
+        _equipTries = 0;
+        _gearLevel = f.Level;
+        _nextOwned = f.Level + 1;
+        _checkedEmergency = true;   // 穿不上就不再为同一缺口花钱
+        _strain.Reset();
+        bool paid = _order != null;
+        _order = null;
+        Detail = paid ? $"{why}，已买的防具留在背包，不会重复购买；保留现有装备继续练级" :
+            $"{why}，保留现有装备继续练级，升级后再试";
+        _game.Note(Detail);
+    }
+
     private void TryEmergency(FieldState f, IFieldSupply supply) {
         var plan = supply.Quote(Job, f.Level);
         if (plan.Check(f.Wear.Gil, Remaining) is { } reason) { Stop(reason); return; }
@@ -142,7 +170,10 @@ internal sealed partial class LimitedSession {
     }
 
     private void PollService(FieldState f) {
-        if (f.Diving) { Stop("补给途中潜水，请检查角色位置"); return; }
+        if (f.Diving && !f.Combat) {
+            if (_divingSince == 0) { _divingSince = f.Now; _game.Note("补给路线经过水下，继续等待上岸"); }
+            if (f.Now - _divingSince > DiveLimitMs) { Stop("补给途中潜水超过 2 分钟没有上岸，请检查角色位置"); return; }
+        } else _divingSince = 0;
         if (f.Combat) {
             // 修理和购买遇敌都只挂起本次补给，保留练级会话；只处理已接敌目标，稳定脱战后再判断。
             var pause = ServicePause.Restart;
@@ -175,7 +206,7 @@ internal sealed partial class LimitedSession {
         if (!bought && (f.Wear.Raw < 0 || f.Wear.Low(_options.Threshold))) {
             Stop("修理后耐久仍不足，已停止"); return;
         }
-        if (f.Busy || f.Casting || f.Flying) return;
+        if (f.Busy || f.Casting || f.Flying || f.Diving) return;
         Servicing = false;
         _serviceWait = _serviceResume = false;
         _game.Note(Status);
@@ -220,19 +251,17 @@ internal sealed partial class LimitedSession {
             Status = "已脱战，确认稳定后核对背包";
             return true;
         }
-        int missing = 0;
-        foreach (var line in _order.Lines)
-            if (!_supply.Owns(line.Offer)) missing++;
-        if (missing == 0) {
+        var arrived = _order.Lines.Where(line => _supply.Owns(line.Offer)).ToArray();
+        if (arrived.Length > 0) {
+            // 已入库的照常换装；未入库的部分退回额度，不补买（无法判断是否还在路上）。
+            int unpaid = _order.Lines.Where(line => !arrived.Contains(line)).Sum(line => line.Offer.Cost);
+            if (unpaid > 0) _budget.Release(unpaid);
+            _order = _order with { Lines = arrived };
             _buyWait = false;
             _blockedSince = 0;
             _gearLevel = 0;
-            Status = "采购已成交，防具已入库，正在换装";
+            Status = unpaid > 0 ? $"部分防具已入库，正在换装；未入库部分已退回 {unpaid:N0} 金币额度" : "采购已成交，防具已入库，正在换装";
             _game.Note(Status);
-            return true;
-        }
-        if (missing != _order.Lines.Length) {
-            Stop("部分防具未入库，请检查背包，不会重复购买");
             return true;
         }
         if (_supply.Cleaning) { Hold(f.Now, "等待上次采购清单收尾"); return true; }

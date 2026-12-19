@@ -1,5 +1,15 @@
 # AutoLevel 开发日志（原 AutoCollect）
 
+## 2026-12-19 · 1.9.3
+
+**把 1.9.2 仍会停止的三种补给情况改成有限等待后恢复。**
+
+- 潜水：`PollService` 不再 `f.Diving` 即停。`_divingSince` 记录潜水起点，补给继续推进（完成收尾时也等 `!f.Diving`）；超过 `DiveLimitMs = 120000` 才停止。挂起（`ServicePaused`）时 `Tick` 在水下不停止，有战斗就 `DelegateEngagement`，用 `Hold(..., DiveLimitMs)` 等上岸。
+- 换装失败：`RetryEquipment`。`Upgrade` 返回 `Blocked`、或采购后 `Equipped` 仍为假时，`_nextAction = f.Now + 3000` 重试，最多 `MaxEquipTries = 3` 次；仍失败则把 `_gearLevel = f.Level`、`_nextOwned = f.Level + 1`、`_checkedEmergency = true`，保留现有装备继续练级，已买的防具留在背包不重买。
+- 部分入库：`ResumePurchase` 按每件 `Owns` 拆开；已入库的行组成新 `_order` 走换装，未入库部分 `PurchaseBudget.Release(price)` 退回额度，不补买。
+- 测试：`SupplyResumeTests` 潜水用例改为等待并在 2 分钟后停止；`CareTests` 的 `missing` / `blocked` 改为继续练级且不二次下单；`PurchaseResumeTests` 增加换装重试后放弃继续练级。
+- 验证：离线 2,496 项通过，Release 构建通过。未进游戏验证。
+
 ## 2026-12-19 · 1.9.2
 
 **采购遇敌也改为挂起恢复；补给途中换图不再误停。**

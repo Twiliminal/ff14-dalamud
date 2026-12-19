@@ -133,7 +133,8 @@ internal sealed class PurchaseBudget(int amount) {
         Left -= plan.Price;
     }
     // 只在核实背包里没有本次防具（即没有成交）时退回预留额度。
-    public void Release(Basket plan) => Left = Math.Min(GearPolicy.Maximum, Left + Math.Max(0, plan.Price));
+    public void Release(Basket plan) => Release(plan.Price);
+    public void Release(int price) => Left = Math.Min(GearPolicy.Maximum, Left + Math.Max(0, price));
 }
 
 internal enum ServiceState { Waiting, Finished, Failed }

@@ -110,7 +110,26 @@ internal static partial class Tests {
             Check(s.Running && s.Servicing && w.Actions.Count(a => a == "repair") == 2, "restart repair where we are");
         }
 
-        // 6. 挂起后 GBR 已发出的传送才落地：同样接受。
+        // 6. 部分入库：已入库的照常换装，未入库的退回额度，不补买；没穿上重试后保留现有装备继续练级。
+        {
+            var w = new World { Plan = One, Next = waiting, Bought = true, Worn = false };
+            var s = new LimitedSession(w, w, w, f, Care, new PurchaseBudget(500));
+            var last = Danger(s, f);
+            s.Tick(last);
+            var calm = Interrupt(s, w, last, 9);
+            s.Tick(calm with { Now = calm.Now + 2300 });
+            Check(s.Running && s.Status.Contains("已入库"), "partial or full arrival equips");
+            s.Tick(calm with { Now = calm.Now + 2600 });
+            s.Tick(calm with { Now = calm.Now + 2700 });
+            Check(s.Running && s.Status.Contains("未穿上") && s.Remaining == 217, "equip retry keeps state");
+            s.Tick(calm with { Now = calm.Now + 5700 });
+            s.Tick(calm with { Now = calm.Now + 8700 });
+            s.Tick(calm with { Now = calm.Now + 8800 });
+            Check(s.Running && !s.Servicing && s.Remaining == 217 && w.Actions.Count(a => a == "buy283") == 1 &&
+                  s.Detail.Contains("不会重复购买"), "give up equip after retries, keep leveling, never reorder");
+        }
+
+        // 7. 挂起后 GBR 已发出的传送才落地：同样接受。
         {
             var low = f with { Wear = Low };
             var w = new World();

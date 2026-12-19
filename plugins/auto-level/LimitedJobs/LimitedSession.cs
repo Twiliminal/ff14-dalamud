@@ -185,6 +185,12 @@ internal sealed partial class LimitedSession {
         if (f.Level >= Cap) { Complete(); return; }
         if (f.Bound || f.WaitingDuty) { Stop("正在排本或已进入其他副本"); return; }
         if (Servicing) { PollService(f); return; }
+        if (f.Diving && ServicePaused) {
+            // 补给在水下被打断：先交给 BossMod 处理接敌，等上岸后再恢复补给。
+            if (f.Combat && !f.Busy) DelegateEngagement();
+            Hold(f.Now, "补给暂停中，等待上岸", DiveLimitMs);
+            return;
+        }
         if (f.Diving || f.Flying && _landing == null) { Stop("请先落地再继续"); return; }
         if (f.Zone != _zone) {
             if (_travelZone != f.Zone) {

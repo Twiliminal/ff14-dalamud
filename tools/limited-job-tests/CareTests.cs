@@ -184,7 +184,8 @@ internal static partial class Tests {
             if(scenario=="missing") w.Worn=false;
             if(scenario=="blocked") w.GearResult=EquipResult.Blocked;
             for(int i=1;i<=6;i++) s.Tick(last with {Now=last.Now+i*1000});
-            Check(!s.Running && w.Actions.Count(x=>x=="buy283")== (scenario is "missing" or "blocked" or "service"?1:0),
+            bool recover = scenario is "missing" or "blocked";
+            Check(s.Running == recover && w.Actions.Count(x=>x=="buy283")== (scenario is "missing" or "blocked" or "service"?1:0),
                 "no second order after "+scenario);
         }
         foreach (var scenario in new[]{"trial","sea","early","disabled"}) {

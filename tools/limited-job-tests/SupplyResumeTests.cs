@@ -112,7 +112,9 @@ internal static partial class Tests {
             var s = w.Begin(low, opt);
             s.Tick(low);
             s.Tick(low with { Now = low.Now + 300, Diving = true });
-            Check(!s.Running && s.Status.Contains("潜水") && w.Actions.Last() == "cancelService", "diving still stops service");
+            Check(s.Running && s.Servicing, "diving waits instead of stopping");
+            s.Tick(low with { Now = low.Now + 130000, Diving = true });
+            Check(!s.Running && s.Status.Contains("潜水") && w.Actions.Last() == "cancelService", "diving over two minutes stops service");
         }
         {
             var w = new World();
