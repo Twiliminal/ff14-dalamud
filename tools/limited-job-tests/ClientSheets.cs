@@ -1,5 +1,5 @@
 #if GAME_DATA
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 using Lumina;
 using Lumina.Data;
 using Lumina.Excel.Sheets;

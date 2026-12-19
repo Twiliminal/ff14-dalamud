@@ -1,6 +1,6 @@
 # 设限特职练级离线检查
 
-本目录直接编译 [AutoCollect 的练级代码](../../plugins/auto-collect/LimitedJobs/)，用可控的角色状态、技能、寻路和 AutoDuty 应答模拟一轮或连续升级。不会启动游戏、登录账号、修改队列或执行真实动作。
+本目录直接编译 [AutoLevel 的练级代码](../../plugins/auto-level/LimitedJobs/)，用可控的角色状态、技能、寻路和 AutoDuty 应答模拟一轮或连续升级。不会启动游戏、登录账号、修改队列或执行真实动作。
 
 ## 基础检查
 

@@ -1,0 +1,151 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace AutoLevel.LimitedJobs;
+
+internal readonly record struct Wear(int Raw, int Estimated, long Gil, string Slot, int WeaponLevel = 0, uint Item = 0) {
+    internal const int Full = 30000;
+    internal int Percent => Raw / 300;
+    internal static int At(int limit) => (limit == 0 ? 40 : Math.Clamp(limit, 10, 80)) * 300;
+    internal bool Low(int limit) => Raw <= At(limit);
+    internal static int Estimate(int condition, int zeroCost) =>
+        checked((int)(((long)(Full - Math.Clamp(condition, 0, Full)) * zeroCost + Full - 1) / Full));
+    internal static readonly Wear Unknown = new(-1, 0, 0, "");
+}
+
+// 以最低耐久的同一件装备为样本。换件、修理或最差部位变化后，重新观察。
+internal sealed class WearTrend {
+    private Wear _first = Wear.Unknown, _last = Wear.Unknown;
+    private int _round, _drops;
+    public int? Left { get; private set; }
+
+    public void Observe(Wear current, int round, int threshold) {
+        if (current.Raw < 0 || _last.Raw < 0 || current.Raw > _last.Raw ||
+            current.Item != _last.Item || current.Slot != _last.Slot || current.Low(threshold)) {
+            _round = round;
+            _drops = 0;
+            _first = _last = current;
+            Left = null;
+            return;
+        }
+        if (current.Raw < _last.Raw) ++_drops;
+        _last = current;
+        int used = _first.Raw - current.Raw, completed = round - _round;
+        // 少于三轮、两次损耗或一个百分点时不外推。
+        if (completed >= 3 && _drops >= 2 && used >= 300)
+            Left = (int)Math.Min(int.MaxValue, (long)(current.Raw - Wear.At(threshold)) * completed / used);
+    }
+}
+
+internal readonly record struct Armor(int Slot, uint Id, int Level, int ItemLevel, int Main, int Vitality,
+    int Defense, int Cost, string Name);
+internal readonly record struct Gap(Armor Offer, int Free);
+internal sealed record Basket(Gap[] Lines, int Bags, string? Problem = null) {
+    public int Price => Lines.Sum(x => x.Offer.Cost);
+    public static Basket Invalid(string reason) => new([], 0, reason);
+    public string? Check(long gil, int left) {
+        if (Problem != null || Lines.Length == 0) return Problem;
+        if (Lines.Length != 1 || Lines[0].Offer is not { Id: > 0, Cost: > 0 and <= GearPolicy.Maximum, Main: > 0, Vitality: > 0 } ||
+            !GearPolicy.BodySlot(Lines[0].Offer.Slot)) return "仅允许应急补一件缺失防具";
+        foreach (var line in Lines)
+            if (line.Free <= 0) return $"{line.Offer.Name} 对应兵装库已满，暂停购买";
+        if (Bags < Lines.Length + 2) return $"买 {Lines.Length} 件需背包空 {Lines.Length + 2} 格，现有 {Bags} 格，旧装已保留";
+        if (Price > left) return $"补装需 {Price:N0}，本次买装额度还剩 {left:N0} 金币";
+        if (gil < Price + GearPolicy.Reserve) return $"补装需 {Price:N0}，还需预留 {GearPolicy.Reserve:N0} 金币";
+        return null;
+    }
+}
+
+// 预算仅用于应急补缺，两个职业共用。路费预留不是消费目标。
+internal static class GearPolicy {
+    internal const int Reserve = 3000, DefaultBudget = 500, Maximum = 500;
+    internal static bool BodySlot(int slot) => slot is 2 or 3 or 4 or 6 or 7;
+    internal static readonly int[] Slots = [2, 3, 4, 6, 7];
+    internal static string? WeaponHint(int level, int worn) {
+        var (target, quest) = level switch {
+            >= 40 => (40, "同门较量"), >= 30 => (30, "奇盘上的战斗"), >= 22 => (22, "露流派的驯兽术"),
+            >= 16 => (16, "与魔兽心意相通"), >= 5 => (5, "最初的搭档"), _ => (1, "")
+        };
+        return worn >= target ? null : $"可领取 Lv{target} 斧盾 · {quest}";
+    }
+    // 各栏只选国服普通金币店中提供主属性和耐力的廉价单件。下单前还会查实际价格及库存。
+    internal static ReadOnlySpan<uint> EmergencyIds(uint job) => job switch {
+        LimitedPlan.Bst => [2662,3016,3539,3318,3770],
+        LimitedPlan.Blu => [2661,3015,3538,3316,3769],
+        _ => []
+    };
+    internal static string? Coffer(uint job, int level, Func<uint,bool> have) {
+        if (job != LimitedPlan.Bst) return null;
+        if (level >= 40 && have(52651)) return "兽卫装备箱";
+        if (level >= 30 && have(52650)) return "兽驯装备箱";
+        return have(52649) ? "兽牧装备箱" : null;
+    }
+    internal static bool Starter(uint id, int slot, uint job) =>
+        job == LimitedPlan.Bst && id == (slot switch { 2 => 50727u, 3 => 50728u, 4 => 50729u,
+            6 => 50730u, 7 => 50731u, _ => uint.MaxValue });
+
+    // 空位才考虑购买，普通品质、优质、低装等及待修的现有装备都会阻止采购。
+    internal static bool Need(Armor offer, bool occupied, bool owned) =>
+        !occupied && !owned && BodySlot(offer.Slot) && offer.Id != 0 && offer.Main > 0 &&
+        offer.Vitality > 0 && offer.Defense > 0 && offer.Cost is > 0 and <= Maximum;
+    internal static Basket Cheapest(IEnumerable<Gap> available, int bags) =>
+        new(available.OrderBy(x => x.Offer.Cost).ThenByDescending(x => x.Offer.Defense).Take(1).ToArray(), bags);
+
+    internal static string? RepairBlock(Wear wear, bool self, bool travel) {
+        if (wear.Raw < 0) return "装备耐久暂不可用";
+        if (self) return null;
+        if (wear.Estimated <= 0) return "无法核算修理费";
+        if (wear.Gil < wear.Estimated + (travel ? Reserve : 0)) return "金币不足以支付修理及预留路费";
+        return null;
+    }
+
+    // 高级暗物质能代替低级，先从最高要求往下分配，不能把同一份算给多件装备。
+    internal static bool EnoughMatter(ReadOnlySpan<int> need, ReadOnlySpan<int> stock) {
+        if (need.Length != stock.Length || need.Length < 2 || need[0] != 0) return false;
+        long spare = 0;
+        for (int i = need.Length - 1; i > 0; --i) {
+            if (stock[i] < 0 || need[i] < 0) return false;
+            spare += stock[i] - need[i];
+            if (spare < 0) return false;
+        }
+        return true;
+    }
+
+    // 国服 Addon 860–863。不得确认全分页、交易、其他修理委托等弹窗。
+    internal static bool RepairPrompt(string text, bool self, long maximum) {
+        var s = string.Concat(text.Where(c => !char.IsWhiteSpace(c))).Replace('?', '？');
+        const string a = "要修理当前所有装备吗？", b = "要修理下列装备吗？";
+        if (s.StartsWith(a, StringComparison.Ordinal)) s = s[a.Length..];
+        else if (s.StartsWith(b, StringComparison.Ordinal)) s = s[b.Length..];
+        else return false;
+        if (self) return s.Length == 0 || s.StartsWith("消耗：", StringComparison.Ordinal);
+        if (!s.StartsWith("费用：", StringComparison.Ordinal)) return false;
+        var amount = s[3..].TrimStart('').Replace(",", "").Replace("，", "");
+        return int.TryParse(amount, System.Globalization.NumberStyles.None, null, out var gil) && gil > 0 && gil <= maximum;
+    }
+}
+
+internal sealed class PurchaseBudget(int amount) {
+    public int Left { get; private set; } = Math.Clamp(amount, 0, GearPolicy.Maximum);
+    public void Reserve(Basket plan) {
+        if (plan.Price <= 0 || plan.Price > Left) throw new InvalidOperationException("采购预算异常");
+        Left -= plan.Price;
+    }
+}
+
+internal enum ServiceState { Waiting, Finished, Failed }
+internal readonly record struct ServiceResult(ServiceState State, string Message);
+// Restart：当前补给已取消（导航已停），脱战后重新检查耐久再决定；Resume：已请求付款或已完成，脱战后只继续确认或收尾。
+internal enum ServicePause { Restart, Resume }
+internal interface IFieldSupply {
+    Basket Quote(uint job, int level);
+    // null 代表已接管。任何失败均停止当前练级，不自动重新下单。
+    string? Repair(FieldState f, bool travel);
+    string? Buy(Basket plan);
+    ServiceResult Poll(FieldState f);
+    // 遇敌时挂起本次补给：只停止自己发起的导航，不点击任何确认框。
+    ServicePause Suspend(FieldState f);
+    void Cancel();
+    bool Equipped(Armor item);
+}

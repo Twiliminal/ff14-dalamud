@@ -1,4 +1,4 @@
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 using System.Numerics;
 
 internal static partial class Tests {

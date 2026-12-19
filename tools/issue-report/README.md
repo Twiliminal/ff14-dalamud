@@ -2,7 +2,7 @@
 
 ```bash
 python3 tools/issue-report/collect.py --plugin visland --problem "角色卡在墙边不动"
-python3 tools/issue-report/collect.py --plugin AutoCollect --problem "错位" --lines 400
+python3 tools/issue-report/collect.py --plugin AutoLevel --problem "错位" --lines 400
 ```
 
 输出一份 Markdown：仓库提交、系统版本、已装插件版本、配置路径，以及卫月日志里与该插件相关的行（含 HITCH / 异常）。

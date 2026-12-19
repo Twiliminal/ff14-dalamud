@@ -1,5 +1,5 @@
 using System.Numerics;
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 using clib.TaskSystem;
 
 // 用无副作用的同名测试类型核对 69.237 的方法重载、坐标和传送参数。

@@ -1,5 +1,5 @@
 using System.Numerics;
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 
 internal static partial class Tests {
     private static int _checks;
@@ -49,6 +49,7 @@ internal static partial class Tests {
         GearSessions();
         VendorFlow();
         RepairFlow();
+        SupplyResume();
         foreach (var failure in Failures) Console.WriteLine("FAIL " + failure);
         Console.WriteLine($"{_checks-Failures.Count}/{_checks} checks passed");
         return Failures.Count == 0 ? 0 : 1;

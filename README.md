@@ -12,7 +12,7 @@ plugins/
   visland-island/     无人岛自动化（awgil/ffxiv_visland 的改动分支）
     ├ MODIFICATIONS.md  相对上游的全部改动清单
     └ UPSTREAM.md       上游基线 commit、如何合并上游更新
-  auto-collect/       一键练级 / 一键采集插件（自研，/ac、/level）
+  auto-level/         一键练级 / 固定采集插件（自研，/al、/level，原名 AutoCollect）
 tools/
   gamesheet-dumper/   游戏表（Excel）与结构体字段导出工具，用来查无人岛流程、FATE、物品 id 等
   routes/             无人岛采集路线抓取 / 翻译 / 去重脚本，以及生成的路线数据
@@ -39,9 +39,9 @@ _backup/              旧版 dll 备份（不入库）
 | [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 主线程卡死、国服读条和统计刷新修复 |
 | [QstPriority](patches/qst-priority/) | `1.0.1` | 国服 QST 15.756.3.6401 新接任务置顶和接续 |
 | Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
-| [AutoCollect](plugins/auto-collect/) | `1.8.2` | 一键练级（驯兽师、青魔法师、采集和生产）、跨图找 FATE、空档打怪、CBT 与 BossMod 联动、背包保护、陆行鸟、耐久修理、野外返回、宇宙探索 |
+| [AutoLevel](plugins/auto-level/) | `1.9.0` | 一键练级（驯兽师、青魔法师、采集和生产）、跨图找 FATE、空档打怪、CBT 与 BossMod 联动、背包保护、陆行鸟、耐久修理与遇敌挂起恢复、野外返回、宇宙探索；原名 AutoCollect |
 
-> Visland 和 AutoCollect 装在本机已登记的开发插件目录（`~/.xlcore_cn/devPlugins/visland/0.0.0.154/`、`~/.xlcore_cn/devPlugins/AutoCollect/0.0.1/`；目录名是首次登记时的，版本以同目录 `<Name>.json` 的 `AssemblyVersion` 为准），在游戏内 `/xlsettings` 的「开发插件加载位置」登记。
+> Visland 和 AutoLevel 装在本机已登记的开发插件目录（`~/.xlcore_cn/devPlugins/visland/0.0.0.154/`、`~/.xlcore_cn/devPlugins/AutoLevel/1.9.0/`；目录名是首次登记时的，版本以同目录 `<Name>.json` 的 `AssemblyVersion` 为准），在游戏内 `/xlsettings` 的「开发插件加载位置」登记。
 
 ## 构建
 
@@ -55,8 +55,8 @@ cd plugins/visland-island/ffxiv_visland
 ~/.dotnet/dotnet build visland.csproj -c Release -p:DalamudLibPath="$DALAMUD/"
 
 # 一键练级插件
-cd plugins/auto-collect
-~/.dotnet/dotnet build AutoCollect.csproj -c Release -p:DalamudLibPath="$DALAMUD/"
+cd plugins/auto-level
+~/.dotnet/dotnet build AutoLevel.csproj -c Release -p:DalamudLibPath="$DALAMUD/"
 ```
 
 部署到卫月（游戏运行中会自动重载）：
@@ -65,8 +65,8 @@ cd plugins/auto-collect
 # 覆盖到已登记的目录（目录名不是版本号，别新建目录）
 cp plugins/visland-island/ffxiv_visland/bin/Release/visland.{dll,json,deps.json} \
    ~/.xlcore_cn/devPlugins/visland/0.0.0.154/
-cp plugins/auto-collect/bin/Release/AutoCollect.{dll,json,deps.json} \
-   ~/.xlcore_cn/devPlugins/AutoCollect/0.0.1/
+cp plugins/auto-level/bin/Release/AutoLevel.{dll,json,deps.json} \
+   ~/.xlcore_cn/devPlugins/AutoLevel/1.9.0/
 ```
 
 ## 同步 / 升级到本机

@@ -14,7 +14,7 @@ Dalamud 日志里对应这一行：
 
 一次游戏会话内越来越久（5.9 → 8.8 → 17.8 → 18.4 秒），重开游戏归零，进副本后更容易出现。
 
-**只有 IINACT 一个插件会造成这种量级的卡顿**，AutoCollect / GatherBuddyReborn / Artisan 这些
+**只有 IINACT 一个插件会造成这种量级的卡顿**，AutoLevel / GatherBuddyReborn / Artisan 这些
 最大也就一两百毫秒，不是一个数量级。
 
 ## 为什么

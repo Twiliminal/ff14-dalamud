@@ -1,4 +1,4 @@
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 
 internal static partial class Tests {
     private static readonly Armor Hat = new(2,2662,10,10,1,1,24,283,"青铜角盔");
@@ -40,16 +40,16 @@ internal static partial class Tests {
         Check((One with {Bags=2}).Check(50000,500)!=null && new Basket([new(Hat,0)],12).Check(50000,500)!=null,"bag and box");
         Check(new Basket([new(Hat,2),new(Hat,2)],12).Check(50000,10000)!=null,"duplicate entry");
         Check(new Basket([new(Hat with {Slot=0},3)],12).Check(50000,500)!=null,"no weapons");
-        AutoCollect.GearShop.Opt[] options=[new(1,1,235,0,39744),new(2,1,155,0,28512),
+        AutoLevel.GearShop.Opt[] options=[new(1,1,235,0,39744),new(2,1,155,0,28512),
             new(3,3,80,0,15000),new(4,2,50,0,14000),new(5,4,10,0,1000)];
         foreach (int amount in new[]{1000,28512,30000,40000,50000,70000}) {
-            var cart=AutoCollect.GearShop.PickCraft(options,1296,1899,amount,3);
+            var cart=AutoLevel.GearShop.PickCraft(options,1296,1899,amount,3);
             Check(cart.Items.Count<=3 && cart.Items.Select(x=>x.Slot).Distinct().Count()==cart.Items.Count,
                 "craft unique slot "+amount);
             Check(cart.Total<=amount && cart.Projected==1296+cart.Items.Sum(x=>x.GainG),
                 "craft actual cost "+amount);
         }
-        Check(AutoCollect.GearShop.PickCraft(options,1296,1296,70000,3).Items.Count==0,"craft already adequate");
+        Check(AutoLevel.GearShop.PickCraft(options,1296,1296,70000,3).Items.Count==0,"craft already adequate");
         var trend = new WearTrend();
         foreach (var (round,raw) in new[]{(0,30000),(1,29850),(2,29700)}) {
             trend.Observe(Low with {Raw=raw},round,40);
@@ -145,12 +145,13 @@ internal static partial class Tests {
             Check(s.Running && w.Actions.First()=="gear43" && !w.Actions.Contains("repair"),
                 "do not repair replaced weapon");
         }
-        foreach(var scenario in new[]{"foreign","changed","timeout","broken","dead","duty","combat","error"}) {
+        // 遇敌不再终止会话（见 SupplyResume）；其余中断条件仍必须停止并取消补给。
+        foreach(var scenario in new[]{"foreign","changed","timeout","broken","dead","duty","error"}) {
             var w=new World{Next=done}; var s=w.Begin(low,Care);
             s.Tick(low); s.Tick(low);
             s.Tick(scenario switch {
                 "foreign"=>f with {Character=8}, "changed"=>f with {Job=36}, "timeout"=>f with {Now=f.Now+360001},
-                "broken"=>low, "dead"=>f with {Dead=true}, "duty"=>f with {WaitingDuty=true}, "combat"=>f with {Combat=true},
+                "broken"=>low, "dead"=>f with {Dead=true}, "duty"=>f with {WaitingDuty=true},
                 _=>f with {Bound=true}
             });
             Check(!s.Running && w.Actions.Last()=="cancelService","repair stop "+scenario);

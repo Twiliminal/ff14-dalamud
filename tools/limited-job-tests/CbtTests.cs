@@ -1,4 +1,4 @@
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 
 internal static partial class Tests {
     // 和本机 CBT 的命令契约相同，stop 也会清掉所有激活的 BossMod 预设。

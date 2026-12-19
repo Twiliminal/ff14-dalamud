@@ -39,14 +39,14 @@ python3 tools/sync/sync_local.py --apply   # 过期就自动编译并部署到 ~
 
 ## 3. 版本号规则
 
-- `AssemblyVersion` 为四段式，本仓库沿用 `0.0.0.N`（Visland）与 `x.y.z`（AutoCollect）。
+- `AssemblyVersion` 为四段式，本仓库沿用 `0.0.0.N`（Visland）与 `x.y.z`（AutoLevel）。
 - Visland 有用户可感知的行为变化时递增最后一段。
-- AutoCollect 独立小修递增第三位。积累多次修复或集中更新功能时，升第二位，第三位归零。同一批调试合并为一次发布，只留一条变更记录和一个版本标签。
+- AutoLevel（原 AutoCollect）独立小修递增第三位。积累多次修复或集中更新功能时，升第二位，第三位归零。同一批调试合并为一次发布，只留一条变更记录和一个版本标签。
 - 同时更新：
   1. csproj 的 `<Version>`（构建会写进 `<AssemblyName>.json` 的 `AssemblyVersion`，两个插件都是）；
   2. 根目录 `CHANGELOG.md`（日期 + 版本 + 改了什么 + 是否已验证）；
   3. 部署到已登记目录（`tools/sync/sync_local.py --apply` 会找 `devPlugins/<Name>/*/<Name>.json` 覆盖；目录名是首次登记时的，不随版本改）；
-  4. git tag：`visland-v<ver>` / `autocollect-v<ver>`。
+  4. git tag：`visland-v<ver>` / `autolevel-v<ver>`（1.9.0 之前的历史标签为 `autocollect-v<ver>`）。
 
 ## 4. CHANGELOG 写法
 
@@ -64,6 +64,18 @@ python3 tools/sync/sync_local.py --apply   # 过期就自动编译并部署到 ~
 - 界面文字用中文，但**不要动 ImGui 的 `##`/`###` id 部分**，动了会丢配置绑定。
 - 配置字段只增不改名；旧字段读取时给默认值，保证老配置文件还能用。
 - 无人岛相关常量（NPC 坐标、关键物品、采集点）都写在 `IslandGuide.cs` 顶部，改之前先用 `tools/gamesheet-dumper` 核对游戏数据。
+
+## 5.1 防回归约定（AutoLevel / 设限特职练级）
+
+过去反复出现的故障集中在同一类写法，改 `plugins/auto-level/LimitedJobs/` 时必须遵守：
+
+- **瞬时状态不能直接 `Stop` 整轮会话。** `Combat`、`Diving`、`Busy`、传送延迟等游戏标记会抖动。先区分「瞬时中断」（挂起本次动作、保留会话，等稳定后重新判断）和「终止条件」（手动停止、切角色/职业、排本、倒地且未开返回、其他插件接管寻路）。新增 `Stop(...)` 前先问：这个状态 2 秒后会不会自己消失？
+- **多步外部流程要显式建模阶段。** 例如修理分 `Navigate` / `Pay` / `Done`（见 `FieldRepair.Phase`）：导航阶段可取消后重来；已请求付款阶段只能继续确认或收尾，不能重新下单；已完成阶段只关闭窗口。有副作用的步骤（付款、点确认框、下单）必须有「不重复执行」的守卫。
+- **不接管别人的导航和确认框。** 只停止自己发起的导航（`ReferenceEquals` 校验所有权），只确认自己发起且金额/文案校验通过的弹窗。
+- **错误文本区分具体条件**（潜水 / 购买遇敌 / 修理遇敌 各写各的），不要合并成一条让人猜的提示。
+- **测试断言写用户可见结果**：会话是否存活、是否重复付款、是否重新获得经验、是否回到练级；不要只断言当前实现的动作序列。DEVLOG 里的时间线必须回放成 `World` 用例（参考 `tools/limited-job-tests/SupplyResumeTests.cs`）。
+- **反射其他插件的私有成员前先检查存在性**，失败要返回可读原因而不是抛异常；调用 GBR / CBT / BossMod / vnavmesh 的代码只做委托，不复制它们的逻辑。
+- 改动前先读 `plugins/auto-level/DEVLOG.md` 最新一条；改动后写一条新记录（现象、时间线、根因、验证方式、残留风险）。
 
 ## 6. 已知坑
 

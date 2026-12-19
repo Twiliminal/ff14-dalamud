@@ -3,7 +3,7 @@
 
 用法：
     python3 tools/issue-report/collect.py --plugin visland --problem "角色撞墙不动"
-    python3 tools/issue-report/collect.py --plugin AutoCollect --problem "..." --lines 400
+    python3 tools/issue-report/collect.py --plugin AutoLevel --problem "..." --lines 400
 
 会读取（只读，不改动）：
 - 仓库当前提交 / 各插件仓库版本
@@ -29,7 +29,7 @@ DEV = os.path.join(HOME, ".xlcore_cn", "devPlugins")
 LOGS = os.path.join(HOME, ".xlcore_cn", "logs")
 CONFIGS = os.path.join(HOME, ".xlcore_cn", "pluginConfigs")
 
-PLUGIN_DIRS = {"visland": "visland", "AutoCollect": "AutoCollect"}
+PLUGIN_DIRS = {"visland": "visland", "AutoLevel": "AutoLevel"}
 
 
 def run(cmd):
@@ -65,7 +65,7 @@ def tail_lines(path, n):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--plugin", default="", help="插件名，如 visland / AutoCollect；留空=全部")
+    ap.add_argument("--plugin", default="", help="插件名，如 visland / AutoLevel；留空=全部")
     ap.add_argument("--problem", default="", help="一句话描述问题")
     ap.add_argument("--lines", type=int, default=300, help="日志取最后多少行")
     a = ap.parse_args()

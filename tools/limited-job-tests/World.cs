@@ -1,4 +1,4 @@
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 using System.Numerics;
 
 internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSupply, IFieldAssist {
@@ -65,6 +65,8 @@ internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSuppl
     public string? Repair(FieldState f, bool travel) { Actions.Add(travel ? "repair" : "local"); return Issue; }
     public string? Buy(Basket plan) { Actions.Add($"buy{plan.Price}"); return Issue; }
     public ServiceResult Poll(FieldState f) { Actions.Add("check"); return Next; }
+    public ServicePause SuspendResult = ServicePause.Restart;
+    public ServicePause Suspend(FieldState f) { Actions.Add("suspendService"); return SuspendResult; }
     public void Cancel() { Actions.Add("cancelService"); }
     public bool Equipped(Armor item) { Actions.Add($"wear{item.Id}"); return Worn; }
     public int XpToNext(int level) => level * 100;

@@ -1,4 +1,4 @@
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 
 internal static partial class Tests {
     private static void StartupTests() {

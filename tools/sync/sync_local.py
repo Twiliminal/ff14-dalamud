@@ -33,8 +33,8 @@ DALAMUD_LOCAL = os.path.join(HOME, ".xlcore_cn", "dalamud-local")
 PLUGINS = [
     dict(name="visland", dir="visland", asm="visland",
          csproj="plugins/visland-island/ffxiv_visland/visland.csproj"),
-    dict(name="AutoCollect", dir="AutoCollect", asm="AutoCollect",
-         csproj="plugins/auto-collect/AutoCollect.csproj"),
+    dict(name="AutoLevel", dir="AutoLevel", asm="AutoLevel",
+         csproj="plugins/auto-level/AutoLevel.csproj"),
 ]
 
 

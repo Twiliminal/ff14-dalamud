@@ -24,7 +24,7 @@ FF14 跑在 Mac 上（XIVLauncher-CN，Wine + DXMT，Apple Silicon 经 Rosetta �
 
 按耗时排序列出来。数量级上的异常只有一个：`IINACT.FfxivActPluginWrapper::MobDataRefresh`，
 5.9 / 8.8 / 17.8 / 17.9 / 18.4 秒，同一场会话内递增。其他插件（GatherBuddyReborn、Questionable、
-AutoHook、Lifestream、AutoCollect）最大也就一百到几百毫秒，不是一个量级。
+AutoHook、Lifestream、AutoLevel）最大也就一百到几百毫秒，不是一个量级。
 
 再找「两条日志间隔 > 10 秒、且被一条 HITCH 收尾」的窗口——那是卡死的现场。
 

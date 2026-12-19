@@ -5,7 +5,7 @@
 - 插件：        旧版本：        新版本：
 - [ ] 已更新 `CHANGELOG.md`
 - [ ] 已更新 `README.md` 的「当前版本」表
-- [ ] 已打 tag（`visland-v<ver>` / `autocollect-v<ver>`）
+- [ ] 已打 tag（`visland-v<ver>` / `autolevel-v<ver>`）
 - [ ] commit 里没有 `Co-Authored-By` 等 AI 署名
 
 ## 验证情况

@@ -1,5 +1,5 @@
 #if NAVMESH_DATA
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 using Lumina;
 using Lumina.Excel.Sheets;
 using Navmesh;

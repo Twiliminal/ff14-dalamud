@@ -1,4 +1,4 @@
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 using GatherBuddy.Vulcan.Vendors;
 using Tasks=GatherBuddy.Crafting.CraftingTasks;
 
@@ -119,6 +119,29 @@ internal static partial class Tests {
             Check(r.Poll(f).State==ServiceState.Failed && Tasks.Execution==1,"unrelated modal");
             popup=null;
             Check(r.Poll(f with {Zone=137}).State==ServiceState.Failed,"unexpected map change");
+        }
+        {
+            // 已请求付款后耐久恢复：无论确认框是否还在都不再点击，直接收尾，避免重复付款。
+            popup=null;
+            var r=Make(false);
+            Check(r.Begin(["npc"])==null && r.Phase==RepairPhase.Navigate,"repair phase navigate");
+            ServiceResult result=default;
+            for(int n=0;n<10 && Tasks.Execution==0;++n) {
+                popup=Tasks.Execution==1 ? "要修理下列装备吗？ 费用：\uE049864" : null;
+                result=r.Poll(f with {Now=f.Now+300*n,Wear=Low});
+            }
+            popup="要修理下列装备吗？ 费用：\uE049864";
+            Check(Tasks.Execution==1 && r.Phase==RepairPhase.Pay && result.State==ServiceState.Waiting,"repair phase pay");
+            r.Cancel();
+            result=default;
+            for(int n=0;n<10;++n) {
+                popup=r.Phase==RepairPhase.Pay ? "要修理下列装备吗？ 费用：\uE049864" : null;
+                result=r.Poll(f with {Now=f.Now+3000+300*n,Wear=f.Wear});
+                if(result.State!=ServiceState.Waiting) break;
+            }
+            Check(result.State==ServiceState.Finished && Tasks.Execution==1 && r.Phase==RepairPhase.Done,
+                "no second payment after wear restored");
+            popup=null;
         }
     }
 }

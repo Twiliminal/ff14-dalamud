@@ -16,7 +16,7 @@
     <DefineConstants>$(DefineConstants);GAME_DATA</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(DalamudLibPath)' != ''">
-    <Compile Include="../../plugins/auto-collect/LimitedJobs/BattleGearSheet.cs" />
+    <Compile Include="../../plugins/auto-level/LimitedJobs/BattleGearSheet.cs" />
     <Reference Include="Lumina"><HintPath>$(DalamudLibPath)/Lumina.dll</HintPath></Reference>
     <Reference Include="Lumina.Excel"><HintPath>$(DalamudLibPath)/Lumina.Excel.dll</HintPath></Reference>
   </ItemGroup>
@@ -30,8 +30,8 @@
     <Reference Include="DotRecast.Detour"><HintPath>$(VNavLibPath)/DotRecast.Detour.dll</HintPath></Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../../plugins/auto-collect/CraftOrder.cs" />
-    <Compile Include="../../plugins/auto-collect/LimitedJobs/*.cs"
-             Exclude="../../plugins/auto-collect/LimitedJobs/AssistIpc.cs;../../plugins/auto-collect/LimitedJobs/LimitedGame.cs;../../plugins/auto-collect/LimitedJobs/LimitedIpc.cs;../../plugins/auto-collect/LimitedJobs/LimitedController.cs;../../plugins/auto-collect/LimitedJobs/LimitedSupply.cs;../../plugins/auto-collect/LimitedJobs/BattleGearSheet.cs" />
+    <Compile Include="../../plugins/auto-level/CraftOrder.cs" />
+    <Compile Include="../../plugins/auto-level/LimitedJobs/*.cs"
+             Exclude="../../plugins/auto-level/LimitedJobs/AssistIpc.cs;../../plugins/auto-level/LimitedJobs/LimitedGame.cs;../../plugins/auto-level/LimitedJobs/LimitedIpc.cs;../../plugins/auto-level/LimitedJobs/LimitedController.cs;../../plugins/auto-level/LimitedJobs/LimitedSupply.cs;../../plugins/auto-level/LimitedJobs/BattleGearSheet.cs" />
   </ItemGroup>
 </Project>

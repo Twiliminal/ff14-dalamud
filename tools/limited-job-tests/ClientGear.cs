@@ -1,5 +1,5 @@
 #if GAME_DATA
-using AutoCollect.LimitedJobs;
+using AutoLevel.LimitedJobs;
 using Lumina;
 using Lumina.Excel.Sheets;
 
@@ -74,7 +74,7 @@ internal static partial class Tests {
             if(axe>47470) Check(!available.Contains(axe) && !available.Contains(shield.RowId),$"quest gear excluded {axe}");
         }
         // 两件砂轮机均为副手，使用国服实际价格和作业精度回放生产补装。
-        var wheels = new List<AutoCollect.GearShop.Opt>();
+        var wheels = new List<AutoLevel.GearShop.Opt>();
         foreach (uint id in new uint[]{19583,19520}) {
             var item=items.GetRow(id);
             Check(item.ClassJobCategory.Value.GSM && item.EquipSlotCategory.Value.OffHand>0,"goldsmith wheel "+id);
@@ -82,7 +82,7 @@ internal static partial class Tests {
         }
         Check(wheels.Sum(x=>x.Price)==68256 && wheels.Sum(x=>x.GainG)==390,"unfiltered wheel order");
         foreach (long limit in new long[]{40000,70000}) {
-            var result=AutoCollect.GearShop.PickCraft(wheels,1296,1899,limit,3);
+            var result=AutoLevel.GearShop.PickCraft(wheels,1296,1899,limit,3);
             Check(result.Total==39744 && result.Items.Count==1 && result.Projected==1531,"one offhand "+limit);
         }
         Check(!BattleGearSheet.Fits(items.GetRow(22746),36,0),"never replace cane");
