@@ -213,6 +213,8 @@ public sealed class AutoLevelPlugin : IDalamudPlugin {
         if (!_limitedChecked && now - _loadedAt >= 2000) {
             _limitedChecked = true;
             _limited.CheckStart(OtherLevelingBusy);
+        } else if (_limited.PreviewGearPending) {
+            _limited.PreviewDeathGear(OtherLevelingBusy);
         }
         if (_limited.Running || _limited.Cleaning) _limited.Update(OtherLevelingBusy);
         _gear.Update();

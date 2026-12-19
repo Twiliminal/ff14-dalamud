@@ -39,11 +39,18 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
         if (_run is not { } s || s.Character == 0 || s.Last.Level < 1) return;
         _savedAt = now;
         config.LimitedJobs ??= [];
-        config.LimitedJobs[$"{s.Character}-{s.Job}"] = new() {
-            Level = s.Last.Level, Xp = s.Last.Xp, Gained = s.TotalXp, Rounds = s.Rounds
+        var key = $"{s.Character}-{s.Job}";
+        if (s.Trial && config.LimitedJobs.TryGetValue(key, out var old) && old.ReviewAfterDeaths) return;
+        config.LimitedJobs[key] = new() {
+            Level = s.Last.Level, Xp = s.Last.Xp, Gained = s.TotalXp, Rounds = s.Rounds,
+            ReviewAfterDeaths = s.DeathGearPending
         };
         config.Save();
     }
+
+    private bool ReviewDue(FieldState f) =>
+        config.LimitedJobs?.TryGetValue($"{f.Character}-{f.Job}", out var previous) == true &&
+        previous.ReviewAfterDeaths && previous.Level == f.Level;
 
     private void Report(string message, bool error) {
         if (!_feedback.Set(message, error, Environment.TickCount64)) return;
@@ -62,6 +69,8 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
         else if (_feedback.Text.Length > 0) ImGui.TextWrapped(_feedback.Text);
     }
 
+    internal bool PreviewGearPending { get; private set; }
+
     // 重载后只读检查一次。复用正式开始的检查路径，不启动任务、移动或使用物品。
     public void CheckStart(bool busy) {
         try {
@@ -69,14 +78,31 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                 condition[ConditionFlag.LoggingOut] || !LimitedPlan.Supports(player.ClassJob.RowId)) return;
             var job = player.ClassJob.RowId;
             var f = _game.Read(Environment.TickCount64, false, true);
-            var issue = Blocker(job);
-            if (issue == null) {
-                issue = LimitedSession.StartIssue(f, Settings(false), _game, _ipc);
-            }
+            var settings = Settings(false);
+            var issue = Blocker(job) ?? LimitedSession.StartIssue(f, settings, _game, _ipc);
             if (job == LimitedPlan.Bst)
                 log.Info($"[Limited] 驯兽师 Lv{f.Level} · 背包空 {f.FreeBagSlots} 格 · FATE 空档打怪 {!config.BeastFateOnly} · 图鉴 {f.Pets} · CBT {_ipc.CbtState()} · 耐久 {f.Wear.Percent}%");
+            var budget = settings.Budget == GearPolicy.Unlimited ? "不限" : settings.Budget.ToString();
+            log.Info($"[Limited] 库存换装 {settings.Gear} · 应急补装 {settings.Buy} · 预算 {budget} · 待复查 {ReviewDue(f)}");
             log.Info($"[Limited] 职业 {job} · 启动检查 {issue ?? "通过"} · Wrath {_ipc.WrathInfo} · 导航就绪 {_ipc.Available && _ipc.Ready}");
+            PreviewGearPending = issue == null && !f.Dead && settings.Buy && job == LimitedPlan.Bst && ReviewDue(f);
         } catch (Exception ex) { log.Info($"[Limited] 暂无法预检。{ex.Message}"); }
+    }
+
+    // 首次解析商店候选与插件启动检查分帧执行，预检不启动 GBR，不下单。
+    internal void PreviewDeathGear(bool busy) {
+        PreviewGearPending = false;
+        try {
+            if (Running || busy || !client.IsLoggedIn || client.IsPvP || _game.Loading ||
+                condition[ConditionFlag.LoggingOut] || player.ClassJob.RowId != LimitedPlan.Bst) return;
+            var f = _game.Read(Environment.TickCount64, false, true);
+            var settings = Settings(false);
+            if (!settings.Buy || !ReviewDue(f) || f.Dead || f.Combat || f.Busy || f.Bound) return;
+            var plan = _game.Quote(f.Job, f.Level, afterDeaths:true);
+            var preview = plan.Check(f.Wear.Gil, new PurchaseBudget(settings.Budget).Left) ??
+                (plan.Lines.Length == 0 ? "暂无采购候选" : $"候选 {plan.Lines[0].Offer.Name} · {plan.Price} 金币");
+            log.Info($"[Limited] 装备只读预检 · {preview} · 未下单，开始后先换库存再核对");
+        } catch (Exception ex) { log.Info($"[Limited] 暂无法预检装备。{ex.Message}"); }
     }
 
     public void RequestStart(bool trial = false) {
@@ -175,11 +201,13 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                 _game.ResetGear();
                 var start = _game.Read(now, false);
                 _run = new(_game, _ipc, _ipc, start, Settings(pending.Trial), _budget);
+                if (ReviewDue(start)) _run.QueueDeathReview(start);
                 _feedback.Clear();
                 _savedAt = now;
             } else if (_run != null) {
-                bool waiting = _run.NeedsAttention;
+                bool waiting = _run.NeedsAttention, review = _run.DeathGearPending;
                 _run.Tick(_game.Read(now, _run.OnBoard));
+                if (review != _run.DeathGearPending) SaveProgress(now);
                 if (!waiting && _run.NeedsAttention) Report(_run.Status, true);
                 else if (waiting && !_run.NeedsAttention) _feedback.Clear();
             }
@@ -272,6 +300,7 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                 else if (_feedback.Text.Length > 0) DrawResult();
                 else if (!_ipc.Available) DrawError("需要 vnavmesh");
                 else if (!config.LimitedTravel && f.Zone != camp.Territory) DrawError($"请先到{camp.Name}，或开启跨图传送");
+                if (ReviewDue(f) && config.LimitedGear) ImGui.TextDisabled("上次连续倒地，正式开始时先检查装备");
                 if (config.LimitedJobs != null && config.LimitedJobs.TryGetValue($"{f.Character}-{job}",out var old))
                     ImGui.TextDisabled($"上次 Lv{old.Level} · {old.Rounds} 轮 · +{old.Gained:N0} 经验");
             }
@@ -304,19 +333,19 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                 }
                 if (!config.LimitedRepair) ImGui.TextDisabled("达到阈值时暂停练级");
                 using (ImRaii.Disabled(!config.LimitedTravel))
-                    changed |= Toggle("连续两战低血量才补一件空位", config.BuyEnabled(bst), v => {
+                    changed |= Toggle("两次倒地或连续两战低血量时补装", config.BuyEnabled(bst), v => {
                         if (bst) config.BeastBuy = v;
                         else config.LimitedBuy = v;
                         if (v) config.LimitedGear = true;
                     });
                 if (config.BuyEnabled(bst) && config.LimitedTravel && config.LimitedGear) {
-                    int budget = Math.Clamp(config.LimitedBudget,0,GearPolicy.Maximum);
+                    int budget = config.LimitedBudget;
                     ImGui.SetNextItemWidth(166);
-                    if (ImGui.InputInt("本次买装上限##limitedBudget",ref budget,50,100)) {
+                    if (ImGui.InputInt("买装预算（-1 不限）##limitedBudget",ref budget,50,100)) {
                         changed = true;
-                        config.LimitedBudget = Math.Clamp(budget,0,GearPolicy.Maximum);
+                        config.LimitedBudget = Math.Max(GearPolicy.Unlimited, budget);
                     }
-                    ImGui.TextDisabled("两职业共用，最多 500 金币。传送和修理另计");
+                    ImGui.TextDisabled("优先用库存，每职业最多买一件，预留 3,000 金币");
                 }
                 if (bst) {
                     using (ImRaii.Disabled(!config.LimitedTravel))
@@ -339,7 +368,8 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
             }
             if (deep) ImGui.TextDisabled("黑风海不买防具");
             else if (_run is { } current && config.BuyEnabled(bst) && !current.Trial)
-                ImGui.TextDisabled($"本次剩余买装额度 {current.Remaining:N0} 金币");
+                ImGui.TextDisabled(config.LimitedBudget == GearPolicy.Unlimited ? "买装预算不限，传送和修理另计" :
+                    $"本次剩余买装额度 {current.Remaining:N0} 金币");
             if (config.BuyEnabled(bst) || config.LimitedRepair) ImGui.TextDisabled("试跑不购买、不修理");
             ImGui.Separator();
             if (bst && _run?.OnBoard != true) {

@@ -36,6 +36,8 @@ public sealed class AutoLevelConfig : IPluginConfiguration {
         public int Xp { get; set; }
         public long Gained { get; set; }
         public int Rounds { get; set; }
+        // 仅保存未完成的装备检查，不保存自动启动或交易指令。
+        public bool ReviewAfterDeaths { get; set; }
     }
 
     // 「一键练级」页上的开关：插件重载/重开游戏后保持

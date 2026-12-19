@@ -34,7 +34,10 @@ internal sealed partial class LimitedSession {
             _travelPaused = false;
             _nextMount = 0;
             _currentCamp = _return = null;
+            // 倒地可能打断逐栏换装，复活后从头核对。计数按倒地事件，不按等待复活的帧数。
+            _game.ResetGear();
             _gearLevel = 0;
+            if (_deaths == 2) QueueDeathReview(f);
             _specimen = null;
             _preferred = 0;
             _searchSince = _searchAt = _atCamp = 0;
@@ -46,7 +49,8 @@ internal sealed partial class LimitedSession {
             _badPaths = 0;
             _requestedReturn = false;
             _serviceWait = _serviceResume = false;
-            Status = "已复活，重新检查装备和耐久";
+            Status = DeathGearPending ? "10 分钟内倒地两次，优先核对已有装备，再检查防具缺口" :
+                "已复活，重新检查装备和耐久";
             _game.Note(Status);
             return true;
         }

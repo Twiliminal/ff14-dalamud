@@ -47,6 +47,7 @@ internal static partial class Tests {
         Simulation();
         GearRules();
         GearSessions();
+        DeathGearTests();
         VendorFlow();
         RepairFlow();
         SupplyResume();

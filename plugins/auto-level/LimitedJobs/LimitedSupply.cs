@@ -72,7 +72,7 @@ internal sealed unsafe partial class LimitedGame {
         return GearPolicy.EnoughMatter(need, stock);
     }
 
-    public Basket Quote(uint job, int level) {
+    public Basket Quote(uint job, int level, bool afterDeaths) {
         var inv = InventoryManager.Instance();
         var ids = GearPolicy.EmergencyIds(job);
         if (inv == null || ids.Length != GearPolicy.Slots.Length || player.ClassJob.RowId != job || player.Level != level)
@@ -85,36 +85,54 @@ internal sealed unsafe partial class LimitedGame {
         }
         if (GearPolicy.Coffer(job,level,Have) != null) return new([], PlayerGear.NormalFreeSlots());
         var gear = data.GetExcelSheet<Item>();
-        var lines = new List<Gap>();
+        var gaps = new List<Gap>();
+        var upgrades = new List<Gap>();
         for (int n = 0; n < ids.Length; ++n) {
             int slot = GearPolicy.Slots[n];
             var type = PlayerGear.ArmoryOf(slot);
             var armory = inv->GetInventoryContainer(type);
             var worn = equipped->GetInventorySlot(slot);
             if (armory == null || !armory->IsLoaded || worn == null) return Basket.Invalid("兵装库尚未就绪");
-            if (worn->ItemId != 0) continue;
-            if (!gear.TryGetRow(ids[n], out var item)) return Basket.Invalid("国服装备表变更，暂停购买");
-            if (item.LevelEquip > level) continue;
-            if (!BattleGearSheet.Ordinary(item, slot, job, level)) return Basket.Invalid("国服装备表变更，暂停购买");
-            var offer = BattleGearSheet.Read(item, slot, job);
-            bool covered = Have(offer.Id);
-            for (int b = -1; b < PlayerGear.NormalBags.Length && !covered; ++b) {
+            if (!afterDeaths && worn->ItemId != 0) continue;
+            Armor? current = null;
+            if (worn->ItemId != 0) {
+                if (!gear.TryGetRow(worn->ItemId, out var old)) return Basket.Invalid("无法核对身上防具");
+                current = BattleGearSheet.Read(old,slot,job,(worn->Flags & InventoryItem.ItemFlags.HighQuality) != 0);
+            }
+            var owned = new List<Armor>();
+            for (int b = -1; b < PlayerGear.NormalBags.Length; ++b) {
                 var inventory = b < 0 ? armory : inv->GetInventoryContainer(PlayerGear.NormalBags[b]);
                 if (inventory == null || !inventory->IsLoaded) return Basket.Invalid("库存读取不完整");
                 for (int i = 0; i < inventory->Size; ++i) {
                     var part = inventory->GetInventorySlot(i);
                     if (part == null) return Basket.Invalid("无法核实库存");
                     if (part->ItemId == 0) continue;
-                    if (!gear.TryGetRow(part->ItemId, out var owned)) return Basket.Invalid("背包物品数据异常");
-                    if (owned.LevelEquip <= level && BattleGearSheet.Fits(owned, job, slot)) {
-                        covered = true;
-                        break;
-                    }
+                    if (!gear.TryGetRow(part->ItemId, out var item)) return Basket.Invalid("背包物品数据异常");
+                    if (item.LevelEquip <= level && BattleGearSheet.Fits(item, job, slot))
+                        owned.Add(BattleGearSheet.Read(item,slot,job,(part->Flags & InventoryItem.ItemFlags.HighQuality) != 0));
                 }
             }
-            if (GearPolicy.Need(offer, worn->ItemId != 0, covered)) lines.Add(new(offer, PlayerGear.FreeSlots(type)));
+            if (afterDeaths) {
+                var offers = new List<Armor>();
+                foreach (uint id in GearPolicy.SurvivalIds(job,slot)) {
+                    if (!gear.TryGetRow(id, out var item)) return Basket.Invalid("无法核对商店防具");
+                    if (item.LevelEquip > level) continue;
+                    if (!BattleGearSheet.Ordinary(item,slot,job,level)) return Basket.Invalid("国服装备表变更，跳过购买");
+                    offers.Add(BattleGearSheet.Read(item,slot,job));
+                }
+                if (GearPolicy.SurvivalUpgrade(offers, current, owned) is { } upgrade && !Have(upgrade.Id))
+                    (current == null ? gaps : upgrades).Add(new(upgrade, PlayerGear.FreeSlots(type)));
+            } else {
+                if (!gear.TryGetRow(ids[n], out var item)) return Basket.Invalid("国服装备表变更，暂停购买");
+                if (item.LevelEquip > level) continue;
+                if (!BattleGearSheet.Ordinary(item,slot,job,level)) return Basket.Invalid("国服装备表变更，暂停购买");
+                var offer = BattleGearSheet.Read(item,slot,job);
+                if (GearPolicy.Need(offer, false, owned.Count > 0 || Have(offer.Id)))
+                    gaps.Add(new(offer, PlayerGear.FreeSlots(type)));
+            }
         }
-        return GearPolicy.Cheapest(lines, PlayerGear.NormalFreeSlots());
+        // 优先填空位，其次换掉明显落后的单件。重新报价时沿用这次采购的触发条件。
+        return GearPolicy.Cheapest(gaps.Count > 0 ? gaps : upgrades, PlayerGear.NormalFreeSlots()) with { AfterDeaths = afterDeaths };
     }
 
     private static bool Have(uint id) {
@@ -166,9 +184,11 @@ internal sealed unsafe partial class LimitedGame {
         var manager = GbrVendor.Manager(asm);
         if (manager == null) return "GBR 购买模块不可用";
         if (Cleaning) return "上次采购仍在收尾";
+        var vendor = new LimitedVendor(manager, plan, ShopHas, Have, Note);
+        if (vendor.Begin() is { } error) return error;
         _pending = plan;
-        _vendor = new LimitedVendor(manager, plan, ShopHas, Have, Note);
-        return _vendor.Begin();
+        _vendor = vendor;
+        return null;
     }
 
     public ServiceResult Poll(FieldState f) {
@@ -178,8 +198,9 @@ internal sealed unsafe partial class LimitedGame {
             if (!ReferenceEquals(_vendor.Manager, GbrVendor.Manager(GbrVendor.Gbr())))
                 return new(ServiceState.Failed,"GBR 已切换，停止补装");
             var r = _vendor.Poll(f, MenuOpen, () => {
-                var updated = Quote(f.Job, f.Level);
-                if (_pending == null || !updated.Lines.Select(x => x.Offer).SequenceEqual(_pending.Lines.Select(x => x.Offer)))
+                if (_pending == null) return "采购信息已过期，未下单";
+                var updated = Quote(f.Job, f.Level, _pending.AfterDeaths);
+                if (!updated.Lines.Select(x => x.Offer).SequenceEqual(_pending.Lines.Select(x => x.Offer)))
                     return "防具缺口已变化，暂停购买";
                 return updated.Check(f.Wear.Gil, _pending.Price);
             });

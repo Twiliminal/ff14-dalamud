@@ -33,7 +33,8 @@ internal static partial class Tests {
             "确定要接受修理请求吗？","要修理当前所有装备吗？费用：-1","要修理当前所有装备吗？费用：0",""})
             Check(!GearPolicy.RepairPrompt(text,false,864) && !GearPolicy.RepairPrompt(text,true,864),"reject "+text);
         Check(!GearPolicy.RepairPrompt("要修理下列装备吗？费用：100",true,0),"no gil when self-repairing");
-        Check(new PurchaseBudget(50000).Left==500 && new PurchaseBudget(-1).Left==0, "cap legacy budgets");
+        Check(new PurchaseBudget(50000).Left==50000 && new PurchaseBudget(-1).Left==int.MaxValue &&
+            new PurchaseBudget(-2).Left==0 && new PurchaseBudget(0).Left==0,"explicit, unlimited and disabled budgets");
         Check(GearPolicy.EmergencyIds(27).Length==0, "unsupported job has no shop");
         Check(GearPolicy.WeaponHint(5,1)!.Contains("最初") && GearPolicy.WeaponHint(16,16)==null &&
             GearPolicy.WeaponHint(48,30)!.Contains("同门"),"job quest hint");
@@ -41,8 +42,8 @@ internal static partial class Tests {
             GearPolicy.Coffer(43,40,_=>true)=="兽卫装备箱" && GearPolicy.Coffer(36,40,_=>true)==null, "coffer preference");
         Check(GearPolicy.Need(Hat, false, false),"truly empty");
         Check(!GearPolicy.Need(Hat,true,false) && !GearPolicy.Need(Hat,false,true), "owned or equipped blocks spending");
-        Check(!GearPolicy.Need(Hat with {Cost=501},false,false) && !GearPolicy.Need(Hat with {Vitality=0},false,false),
-            "no expensive or non-defensive emergency");
+        Check(GearPolicy.Need(Hat with {Cost=501},false,false) && !GearPolicy.Need(Hat with {Vitality=0},false,false),
+            "regular offers can exceed 500 but must be defensive");
         Check(GearPolicy.Cheapest([new(Hat,1),new(Hat with {Cost=270,Slot=6},1)],6).Price==270,"only cheapest missing");
         Check(One.Check(3283,283)==null && One.Check(3282,283)!=null && One.Check(100000,282)!=null,"boundary buy");
         Check((One with {Bags=2}).Check(50000,500)!=null && new Basket([new(Hat,0)],12).Check(50000,500)!=null,"bag and box");
@@ -187,7 +188,7 @@ internal static partial class Tests {
             var b=Start(10,36,LimitedPlan.BlueCamp(10).Territory);
             var blue=new LimitedSession(w,w,w,b,Care,ledger);
             blue.Tick(Danger(blue,b));
-            Check(!blue.Running && blue.Status.Contains("217") && w.Actions.Count(x=>x=="buy283")==1,"no second budget on job change");
+            Check(blue.Running && blue.Detail.Contains("217") && w.Actions.Count(x=>x=="buy283")==1,"no second budget on job change");
         }
         foreach(var scenario in new[]{"missing","blocked","unaffordable","inventory","travel","service"}) {
             var w = new World{Plan=One,Next=done};
@@ -200,8 +201,7 @@ internal static partial class Tests {
             if(scenario=="missing") w.Worn=false;
             if(scenario=="blocked") w.GearResult=EquipResult.Blocked;
             for(int i=1;i<=6;i++) s.Tick(last with {Now=last.Now+i*1000});
-            bool recover = scenario is "missing" or "blocked";
-            Check(s.Running == recover && w.Actions.Count(x=>x=="buy283")== (scenario is "missing" or "blocked" or "service"?1:0),
+            Check(s.Running && w.Actions.Count(x=>x=="buy283")== (scenario is "missing" or "blocked" or "service"?1:0),
                 "no second order after "+scenario);
         }
         foreach (var scenario in new[]{"trial","sea","early","disabled"}) {

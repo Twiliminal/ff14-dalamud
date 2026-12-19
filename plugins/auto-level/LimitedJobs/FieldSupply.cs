@@ -10,6 +10,15 @@ internal sealed partial class LimitedSession {
     internal bool Servicing { get; private set; }
     private readonly FieldStrain _strain = new();
     private bool _checkedEmergency;
+    // 低血量时查过空位也不影响倒地复查。每个职业每次练级只允许一笔采购。
+    private bool _purchasePlaced, _retryAfterDeaths;
+    internal bool DeathGearPending { get; private set; }
+
+    internal void QueueDeathReview(FieldState f) {
+        if (!Running || Trial || !_options.Gear || _purchasePlaced || Job == LimitedPlan.Blu && DeepRoute(f)) return;
+        DeathGearPending = true;
+        _gearLevel = 0;
+    }
     private int _nextOwned;
     private readonly WearTrend _wearTrend = new();
     internal int? BeforeRepair => _wearTrend.Left;
@@ -100,7 +109,7 @@ internal sealed partial class LimitedSession {
     private bool PrepareEquipment(FieldState f, bool beforeRepair = false) {
         if (_buyWait || _buyRetry) return false;
         bool buy = _options.Buy && !Trial && Remaining > 0 && !(Job == LimitedPlan.Blu && DeepRoute(f));
-        bool emergency = !beforeRepair && _strain.Recheck && !_checkedEmergency;
+        bool emergency = !beforeRepair && !_purchasePlaced && (DeathGearPending || _strain.Recheck && !_checkedEmergency);
         if ((_options.Gear || buy) && (OwnedDue(f) || emergency)) {
             if (_nav.Owned) { _nav.Cancel(); return true; }
             if (Dismount(f)) return true;
@@ -126,12 +135,16 @@ internal sealed partial class LimitedSession {
             if (_game.GearNote is { } hint) Detail = hint;
             if (result == EquipResult.Changed) {
                 _strain.Reset();
-                return true;
+                if (!DeathGearPending) return true;
+                _game.Note("已换上库存装备，核对剩余防具缺口");
             }
             if (emergency) {
+                bool afterDeaths = DeathGearPending;
+                DeathGearPending = false;
                 _checkedEmergency = true;
                 if (_game.GearNote is { } coffer) { _game.Note(coffer); return true; }
-                if (buy && _supply != null) TryEmergency(f, _supply);
+                if (buy && _supply != null) TryEmergency(f, _supply, afterDeaths);
+                else if (afterDeaths) SkipPurchase("已核对库存，采购未启用或额度不足");
                 else Detail = "连续两战血量偏低，优先选择较弱目标";
             }
             return true;
@@ -153,6 +166,7 @@ internal sealed partial class LimitedSession {
         _equipTries = 0;
         _gearLevel = f.Level;
         _nextOwned = f.Level + 1;
+        DeathGearPending = false;
         _checkedEmergency = true;   // 穿不上就不再为同一缺口花钱
         _strain.Reset();
         bool paid = _order != null;
@@ -162,17 +176,27 @@ internal sealed partial class LimitedSession {
         _game.Note(Detail);
     }
 
-    private void TryEmergency(FieldState f, IFieldSupply supply) {
-        var plan = supply.Quote(Job, f.Level);
-        if (plan.Check(f.Wear.Gil, Remaining) is { } reason) { Stop(reason); return; }
-        if (plan.Lines.Length == 0) { Detail = "没有需要购买的空位，优先选择较弱目标"; return; }
-        if (!CanReturn(f)) { Stop($"应急补装需要能够返回{FieldCamp(f).Name}"); return; }
+    private void SkipPurchase(string reason) {
+        Detail = $"{reason}，跳过购买，继续练级";
+        _game.Note(Detail);
+    }
+
+    private void TryEmergency(FieldState f, IFieldSupply supply, bool afterDeaths) {
+        var plan = supply.Quote(Job, f.Level, afterDeaths);
+        if (plan.Check(f.Wear.Gil, Remaining) is { } reason) { SkipPurchase(reason); return; }
+        if (plan.Lines.Length == 0) {
+            SkipPurchase(afterDeaths ? "库存已核对，无需补装或没有合适的升级" : "没有需要购买的空位");
+            return;
+        }
+        if (!CanReturn(f)) { SkipPurchase($"无法确认返回{FieldCamp(f).Name}的路线"); return; }
+        if (supply.Buy(plan) is { } error) { SkipPurchase(error); return; }
         Servicing = true;
         _serviceAt = f.Now;
-        if (supply.Buy(plan) is { } error) { Stop(error); return; }
+        _purchasePlaced = true;
         _order = plan;
         _budget.Reserve(plan);
-        Status = $"连续两战低血量，空位补{plan.Lines[0].Offer.Name}，预留 {plan.Price} 金币";
+        var cause = afterDeaths ? "10 分钟内倒地两次" : "连续两战低血量";
+        Status = $"{cause}，补装 {plan.Lines[0].Offer.Name}，预留 {plan.Price} 金币";
         _game.Note(Status);
     }
 
@@ -269,7 +293,7 @@ internal sealed partial class LimitedSession {
             if (Dismount(f)) return true;
             _buyRetry = false;
             Status = "重新核对防具缺口";
-            if (_supply != null) TryEmergency(f, _supply);
+            if (_supply != null) TryEmergency(f, _supply, _retryAfterDeaths);
             return true;
         }
         if (!_buyWait) return false;
@@ -295,6 +319,7 @@ internal sealed partial class LimitedSession {
         if (_supply.Cleaning) { Hold(f.Now, "等待上次采购清单收尾"); return true; }
         _buyWait = false;
         _blockedSince = 0;
+        _retryAfterDeaths = _order.AfterDeaths;
         _budget.Release(_order);
         _order = null;
         if (++_buyBreaks >= MaxBuyBreaks) {

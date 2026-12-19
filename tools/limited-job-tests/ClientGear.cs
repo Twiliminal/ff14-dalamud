@@ -45,6 +45,46 @@ internal static partial class Tests {
             Console.WriteLine($"BST Lv{level} owned kit=0, avoided={cost}");
         }
         foreach(uint job in new uint[]{43,36}) {
+            var samples = new List<Gap>();
+            int candidates = 0;
+            foreach (int slot in GearPolicy.Slots) {
+                var catalog = new List<Armor>();
+                foreach (uint id in GearPolicy.SurvivalIds(job,slot)) {
+                    var item = items.GetRow(id);
+                    Check(available.Contains(id) && BattleGearSheet.Ordinary(item,slot,job,item.LevelEquip) &&
+                        !BattleGearSheet.Ordinary(item,slot,job,item.LevelEquip-1), $"regular gil NPC and minimum level {job}/{slot}/{id}");
+                    catalog.Add(BattleGearSheet.Read(item,slot,job));
+                }
+                candidates += catalog.Count;
+                Check(catalog.Count>0 && catalog.Select(x=>x.Id).Distinct().Count()==catalog.Count,
+                    $"distinct survival catalog {job}/{slot}");
+                for (int level=1;level<LimitedPlan.Cap(job);level++) {
+                    var legal = catalog.Where(x => x.Level<=level).ToList();
+                    var offer = GearPolicy.SurvivalUpgrade(legal,null,[]);
+                    if (legal.Count==0) {
+                        Check(offer==null, $"never buy above player level {job}/{slot}/{level}");
+                        continue;
+                    }
+                    var enough = legal.Where(x => x.Defense*4 >= legal.Max(y=>y.Defense)*3);
+                    Check(offer is { } chosen && chosen.Cost==enough.Min(x=>x.Cost) && chosen.Level<=level &&
+                        GearPolicy.SurvivalUpgrade(legal,chosen,[])==null && GearPolicy.SurvivalUpgrade(legal,null,[chosen])==null,
+                        $"cheapest sufficient NPC armor, no duplicate {job}/{slot}/{level}");
+                    if (job==43 && level==32) {
+                        var worn=BattleGearSheet.Read(items.GetRow((uint)(50727+Array.IndexOf(GearPolicy.Slots,slot))),slot,job);
+                        if (GearPolicy.SurvivalUpgrade(legal,worn,[]) is { } better) samples.Add(new(better,1));
+                        var free=BattleGearSheet.Read(items.GetRow(new uint[]{2753,3100,3597,3367,3827}[Array.IndexOf(GearPolicy.Slots,slot)]),slot,job);
+                        Check(GearPolicy.SurvivalUpgrade(legal,worn,[free])==null &&
+                            GearPolicy.SurvivalUpgrade(legal,free,[])==null,$"use free Lv30 kit, no shop purchase {slot}");
+                    }
+                }
+            }
+            Console.WriteLine($"job {job} verified regular NPC survival catalog {candidates} items");
+            if (job==43) {
+                var bill=GearPolicy.Cheapest(samples,3);
+                Check(samples.Count==5 && bill.Lines.Length==1 && bill.Price==844 && bill.Lines[0].Offer.Id==3345,
+                    "BST 32 from full starter equipment upgrades only one slot above legacy 500");
+                if (bill.Lines.Length>0) Console.WriteLine($"BST Lv32 from starter set: {bill.Lines[0].Offer.Name} at {bill.Price} gil");
+            }
             var ids=GearPolicy.EmergencyIds(job);
             var offers=new List<Gap>();
             for(int i=0;i<ids.Length;i++) {

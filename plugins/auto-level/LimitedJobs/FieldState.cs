@@ -84,6 +84,7 @@ internal interface IFieldGame {
     BirdResult OrderBird(BirdAction action);
     bool Land();
     bool Jump();
+    void ResetGear();
     EquipResult Upgrade(long now, uint job);
     int NextOwnedLevel => int.MaxValue;
     string? GearNote => null;

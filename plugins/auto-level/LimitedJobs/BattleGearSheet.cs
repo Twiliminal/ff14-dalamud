@@ -33,10 +33,10 @@ internal static class BattleGearSheet {
 
     internal static Armor Read(Item i, int slot, uint job, bool hq = false) =>
         new(slot, i.RowId, i.LevelEquip, (int)i.LevelItem.RowId, Stat(i, job == LimitedPlan.Bst ? 1u : 4u, hq),
-            Stat(i, 3, hq), i.DefensePhys, checked((int)i.PriceMid), i.Name.ExtractText());
+            Stat(i, 3, hq), i.DefensePhys, checked((int)i.PriceMid), i.Name.ExtractText(), i.DefenseMag);
 
     internal static bool Ordinary(Item i, int slot, uint job, int level) =>
-        GearPolicy.BodySlot(slot) && i.LevelEquip <= level && i.PriceMid is > 0 and <= GearPolicy.Maximum &&
+        GearPolicy.BodySlot(slot) && i.LevelEquip <= level && i.PriceMid > 0 && i.DefensePhys > 0 && i.EquipRestriction.RowId == 1 &&
         i.ClassJobRepair.RowId != 0 && !i.IsCollectable && !i.IsUntradable && !i.IsUnique && Fits(i, job, slot) &&
         Stat(i, job == LimitedPlan.Bst ? 1u : 4u, false) > 0 && Stat(i, 3, false) > 0;
     internal static bool StandardRow(GilShopItem row, uint id) =>

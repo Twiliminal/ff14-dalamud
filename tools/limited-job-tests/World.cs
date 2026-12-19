@@ -56,12 +56,19 @@ internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSuppl
     public int NextOwnedLevel { get; set; } = int.MaxValue;
     public string? GearNote { get; set; }
     public EquipResult GearResult = EquipResult.Ready;
+    public int GearResets;
+    public void ResetGear() => ++GearResets;
     public EquipResult Upgrade(long now, uint job) { Actions.Add($"gear{job}"); return GearResult; }
     public Basket Plan = new([],12);
     public string? Issue;
     public bool Worn = true;
     public ServiceResult Next = new(ServiceState.Waiting, "running");
-    public Basket Quote(uint job,int level) { Actions.Add($"quote{job}-{level}"); return Plan; }
+    public List<bool> QuoteCauses { get; } = [];
+    public Basket Quote(uint job,int level,bool afterDeaths) {
+        Actions.Add($"quote{job}-{level}");
+        QuoteCauses.Add(afterDeaths);
+        return Plan with { AfterDeaths = afterDeaths };
+    }
     public string? Repair(FieldState f, bool travel) { Actions.Add(travel ? "repair" : "local"); return Issue; }
     public string? Buy(Basket plan) { Actions.Add($"buy{plan.Price}"); return Issue; }
     public ServiceResult Poll(FieldState f) { Actions.Add("check"); return Next; }
