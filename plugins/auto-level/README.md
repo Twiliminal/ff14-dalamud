@@ -80,4 +80,4 @@ export DALAMUD=$HOME/.xlcore_cn/dalamud-local/15.0.4.0-character-entry/
 ```
 
 版本号在 `AutoLevel.csproj` 的 `<Version>`，构建会写进 `AutoLevel.json` 的 `AssemblyVersion`。
-当前安装：`~/.xlcore_cn/devPlugins/AutoLevel/1.9.0/`（首次登记目录；升级后目录名不随版本改，版本以 json 为准）。改名后需要在游戏内 `/xlsettings` 的「开发插件加载位置」把旧 `AutoCollect` 路径换成新路径，并删除旧条目。
+当前安装：`~/.xlcore_cn/devPlugins/AutoLevel/1.9.0/`（首次登记目录；升级后目录名不随版本改，版本以 json 为准）。本机已在游戏关闭时把 `dalamudConfig.json` 里的旧 `AutoCollect` 登记（加载位置、开发插件设置、默认配置组）改成新路径，开机自动加载，无需手动登记。其他电脑首次安装仍需在 `/xlsettings` 的「开发插件加载位置」添加该 dll。

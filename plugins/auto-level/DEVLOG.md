@@ -48,7 +48,7 @@
 
 - `AutoCollect` → `AutoLevel`：命名空间、类名（`AutoLevelPlugin` / `AutoLevelConfig`）、程序集、目录 `plugins/auto-level/`、标签前缀 `autolevel-v`。
 - 命令：主命令 `/al`、`/autolevel`，保留 `/ac`、`/autocollect` 别名；`/level`、`/craftlevel` 不变。
-- 配置：`~/.xlcore_cn/pluginConfigs/AutoCollect.json` 已复制为 `AutoLevel.json` 并把 `$type` 改为 `AutoLevel.*`；旧 devPlugins 目录改名为 `AutoCollect.bak-1.8.2`，避免新旧插件同时加载。新路径 `~/.xlcore_cn/devPlugins/AutoLevel/1.9.0/AutoLevel.dll` 需在游戏内 `/xlsettings` 登记一次（旧条目删除）。
+- 配置：`~/.xlcore_cn/pluginConfigs/AutoCollect.json` 已复制为 `AutoLevel.json` 并把 `$type` 改为 `AutoLevel.*`；旧 devPlugins 目录改名为 `AutoCollect.bak-1.8.2`，避免新旧插件同时加载。新路径 `~/.xlcore_cn/devPlugins/AutoLevel/1.9.0/AutoLevel.dll` 已于 2026-12-19 14:07（游戏已关闭）直接写入 `dalamudConfig.json`：`DevPluginLoadLocations` 路径与昵称、`DevPluginSettings` 键（沿用 StartOnBoot / 自动重载 / WorkingPluginId）、`DefaultProfile` 的 InternalName 都已改为 AutoLevel，原文件备份在 `~/.xlcore_cn/backups/dalamudConfig.before-autolevel-*.json`。
 
 ### 验证与残留
 

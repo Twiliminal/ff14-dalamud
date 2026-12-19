@@ -18,7 +18,7 @@
 - 修复：开启倒地返回时，补给途中倒地改为取消补给并走返回点，不再直接停止练级。
 - 防回归：新增[补给恢复检查](tools/limited-job-tests/SupplyResumeTests.cs)，回放 1.8.2 开发日志的时间线（刚脱战就再次接敌、传送发出后遇敌、脱战约 10 秒后恢复）。修理步骤显式区分导航 / 已请求付款 / 已完成三阶段。
 - 改名：插件更名为 **AutoLevel**（原 AutoCollect），功能早已以一键练级为主。命令 `/al`、`/autolevel`，保留 `/ac`、`/autocollect` 旧别名；源码目录改为 `plugins/auto-level/`，标签前缀改为 `autolevel-v`。旧配置已迁移到 `pluginConfigs/AutoLevel.json`。
-- 离线检查 2,452 项通过，插件 Release 构建通过。**未进游戏验证**：新插件路径需在 `/xlsettings` 登记一次；实际修理扣费、脱战恢复和倒地返回的实机表现待验证。
+- 离线检查 2,452 项通过，插件 Release 构建通过。**未进游戏验证**：本机 Dalamud 登记已改为新路径（游戏关闭时修改），下次启动自动加载；实际修理扣费、脱战恢复和倒地返回的实机表现待验证。
 
 ## 2026-12-19 · AutoCollect 1.8.2
 
