@@ -18,6 +18,14 @@ internal static partial class Tests {
         Check(!GearPolicy.EnoughMatter([1,1],[0,9]) && !GearPolicy.EnoughMatter([0,1],[0]),"invalid grade");
         Check(GearPolicy.RepairPrompt("要修理当前所有装备吗？\n费用： 3,300",false,3300),"gil prompt");
         Check(GearPolicy.RepairPrompt("要修理下列装备吗？ 费用：864",false,864),"repair prompt");
+        // 2026-12-19 国服实机截图：金币图标在数字之后。
+        Check(GearPolicy.RepairPrompt("要修理当前所有装备吗？\n费用：42\uE049",false,GearPolicy.RepairAllowance(42,1600501)),"cn live prompt, icon after amount");
+        Check(GearPolicy.RepairPrompt("要修理当前所有装备吗？\n费用：\uE04942",false,42) &&
+            GearPolicy.RepairPrompt("要修理当前所有装备吗？费用：1,234\uE049",false,1234),"icon before / thousands");
+        Check(GearPolicy.RepairAllowance(42,1600501)==92 && GearPolicy.RepairAllowance(864,1600501)==1296 &&
+            GearPolicy.RepairAllowance(864,500)==500,"allowance capped by gil");
+        Check(!GearPolicy.RepairPrompt("要修理当前所有装备吗？费用：93\uE049",false,GearPolicy.RepairAllowance(42,1600501)),"reject far above estimate");
+        Check(GearPolicy.Visible("费用：42\uE049")=="费用：42\\uE049","log shows glyph code");
         Check(GearPolicy.RepairPrompt("要修理当前所有装备吗？",true,0) &&
             GearPolicy.RepairPrompt("要修理下列装备吗？ 消耗：1级暗物质",true,0),"self prompts");
         foreach(var text in new[]{"确定要接连将装备中、兵装库、物品分页内所有可以修理的装备都修好吗？费用：32",

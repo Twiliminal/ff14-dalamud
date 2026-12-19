@@ -57,8 +57,10 @@ internal sealed class FieldRepair(Assembly assembly, bool self, bool travel, int
         if (popup != null) {
             if (!_requested || step != "TaskExecuteRepair") return Fail("出现其他确认窗口，未点击");
             if (popup.Length == 0) return Wait();
-            if (!GearPolicy.RepairPrompt(popup, self, Math.Min(f.Wear.Gil,estimate)))
+            if (!GearPolicy.RepairPrompt(popup, self, GearPolicy.RepairAllowance(estimate, f.Wear.Gil))) {
+                note($"修理提示未通过核对（预计 {estimate:N0} 金币）：{GearPolicy.Visible(popup)}");
                 return Fail("修理提示或金额不符，未确认");
+            }
         }
         if (step == "TaskExecuteRepair") {
             if (f.Wear.Raw < 0) return Wait();

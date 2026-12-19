@@ -121,9 +121,20 @@ internal static class GearPolicy {
         else return false;
         if (self) return s.Length == 0 || s.StartsWith("消耗：", StringComparison.Ordinal);
         if (!s.StartsWith("费用：", StringComparison.Ordinal)) return false;
-        var amount = s[3..].TrimStart('').Replace(",", "").Replace("，", "");
+        // 国服实测：金币图标（私用区字符，如 U+E049）在数字之后，如「费用：42」；也兼容在前或带千位分隔符。
+        var amount = string.Concat(s[3..].Where(c => !IconGlyph(c) && c is not (',' or '，')));
         return int.TryParse(amount, System.Globalization.NumberStyles.None, null, out var gil) && gil > 0 && gil <= maximum;
     }
+
+    private static bool IconGlyph(char c) => c is >= '\uE000' and <= '\uF8FF';
+
+    // 估价按出发时的耐久计算，路上继续掉耐久会让实际费用略高。容许少量上浮，但不超过持有金币。
+    internal static long RepairAllowance(int estimate, long gil) =>
+        Math.Min(gil, (long)estimate + Math.Max(50, estimate / 2));
+
+    // 记录被拒绝的原始提示，私用区字符写成 \uXXXX，便于核对。
+    internal static string Visible(string text) =>
+        string.Concat(text.Select(c => IconGlyph(c) || char.IsControl(c) ? $"\\u{(int)c:X4}" : c.ToString()));
 }
 
 internal sealed class PurchaseBudget(int amount) {
