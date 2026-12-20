@@ -152,6 +152,7 @@ internal sealed partial class LimitedSession {
             if (!Running) return;
         }
         WaitingForBag = false;
+        if (Job == LimitedPlan.Blu) ObserveBlueCast(f);
         if (Recover(f)) return;
         if (!f.Mounted && !f.Flying) { _dismountAttempts = 0; _waitingForDismount = false; }
         if (f.Level < 1 || f.Level < _last.Level || f.Progress.Xp < 0) { Stop("角色经验数据异常"); return; }
@@ -186,10 +187,7 @@ internal sealed partial class LimitedSession {
             if (f.Combat) {
                 if (f.Bound || f.WaitingDuty) { Stop("正在排本或已进入其他副本"); return; }
                 if (!AutoReturn && f.Now - _lastGain > 900000) { Stop("持续战斗且未获得经验，已停止"); return; }
-                if (!f.Busy) {
-                    DelegateEngagement();
-                    if (Running) CheckBlueStarter(f);
-                }
+                if (!f.Busy) DelegateEngagement(f);
                 return;
             }
             if (!Control(BattleMode.Idle)) return;
@@ -211,7 +209,7 @@ internal sealed partial class LimitedSession {
             Status = "已脱战，重新寻找安全目标";
         }
         if (f.Level >= Cap && f.Combat && !f.Bound && !f.WaitingDuty) {
-            if (!f.Busy) DelegateEngagement();
+            if (!f.Busy) DelegateEngagement(f);
             return;
         }
         if (f.Level >= Cap) { Complete(); return; }
@@ -219,7 +217,7 @@ internal sealed partial class LimitedSession {
         if (Servicing) { PollService(f); return; }
         if (f.Diving && ServicePaused) {
             // 补给在水下被打断：先交给 BossMod 处理接敌，等上岸后再恢复补给。
-            if (f.Combat && !f.Busy) DelegateEngagement();
+            if (f.Combat && !f.Busy) DelegateEngagement(f);
             Hold(f.Now, "补给暂停中，等待上岸", DiveLimitMs);
             return;
         }
@@ -337,7 +335,7 @@ internal sealed partial class LimitedSession {
         _blockedSince = 0;
         if (f.Now - _lastGain > 900000) {
             if (!AutoReturn) { Stop("15 分钟没有角色经验，已停止"); return; }
-            if (f.Combat) DelegateEngagement();
+            if (f.Combat) DelegateEngagement(f);
             else BeginEscape(f,"长时间没有获得经验");
             return;
         }
@@ -350,8 +348,8 @@ internal sealed partial class LimitedSession {
             if (PrepareTempest(f)) return;
             if (HandleBlueAttempt(f)) return;
         }
-        if (!f.Combat && Job == LimitedPlan.Blu && !f.Water && !(DeepRoute(f) ? f.Sardine : f.SonicBoom)) {
-            Stop(DeepRoute(f) ? "请先在青魔法书设置水炮或投掷沙丁鱼" : "请先在青魔法书设置水炮或音爆");
+        if (!f.Combat && Job == LimitedPlan.Blu && (DeepRoute(f) ? !f.Water && !f.Sardine : BlueActions.Ranged(f).Id == 0)) {
+            Stop(DeepRoute(f) ? "请先在青魔法书设置水炮或投掷沙丁鱼" : "请装备一种可持续攻击的青魔法，例如水炮");
             return;
         }
         // 开始时或恰好有库存解锁时，先换现成装备，避免为马上换下的装备支付修理费。
@@ -375,11 +373,11 @@ internal sealed partial class LimitedSession {
         else RunBlue(f);
     }
 
-    private bool PrepareCompanion(FieldState f) {
+    private bool PrepareCompanion(FieldState f, bool beforeTrip = false) {
         if (!_options.Chocobo || _struck || f.Combat || f.Mounted || f.Zone == LimitedPlan.Tempest.Territory ||
             Job == LimitedPlan.Blu && DeepRoute(f)) return false;
         var previous = _bird.Notice;
-        bool wait = _bird.Assist(f, _game);
+        bool wait = _bird.Assist(f, _game, beforeTrip || Job == LimitedPlan.Blu);
         if (wait) { _nav.Cancel(); Status = _bird.Notice; }
         else if (_bird.Notice != previous && (_bird.Notice.Length > 0 || Detail == previous)) Detail = _bird.Notice;
         return wait;

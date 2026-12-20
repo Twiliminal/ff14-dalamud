@@ -104,7 +104,7 @@ internal sealed partial class LimitedSession {
             return;
         }
         if (f.Combat) {
-            if (!f.Busy) DelegateEngagement();
+            if (!f.Busy) DelegateEngagement(f);
             Status = "遇敌，脱战后继续返回";
             return;
         }

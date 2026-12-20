@@ -3,7 +3,7 @@ using System.Numerics;
 
 internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSupply, IFieldAssist {
     public BattleMode ActiveMode;
-    public bool BlueQueueIdle { get; set; }
+    public bool BlueControlled { get; set; }
     public FieldRotation? Rotation;
     public bool CbtActive => Rotation?.CbtActive == true;
     public Func<Vector3,IFateTrip?>? Travel { get; set; }
@@ -50,7 +50,8 @@ internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSuppl
     public bool CastOK { get; set; } = true;
     public bool InRange = true;
     public bool InActionRange(uint action, ulong target) => InRange;
-    public bool Cast(uint action, ulong target) { Actions.Add($"{action}@{target}"); return CastOK; }
+    public HashSet<uint> Unavailable = [];
+    public bool Cast(uint action, ulong target) { if (Unavailable.Contains(action)) return false; Actions.Add($"{action}@{target}"); return CastOK; }
     public BirdResult BirdResponse = BirdResult.Sent;
     public BirdResult OrderBird(BirdAction action) { Actions.Add("bird"+action); return BirdResponse; }
     public bool DismountOK = true;

@@ -87,7 +87,8 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
             if (job == LimitedPlan.Bst)
                 log.Info($"[Limited] 驯兽师 Lv{f.Level} · 背包空 {f.FreeBagSlots} 格 · FATE 空档打怪 {!config.BeastFateOnly} · 图鉴 {f.Pets} · CBT {_ipc.CbtState()} · 耐久 {f.Wear.Percent}%");
             else
-                log.Info($"[Limited] 青魔 Lv{f.Level} · 装等 {f.ItemLevel} · 背包空 {f.FreeBagSlots} 格 · FATE {settings.BlueFates} · 黑风海 {settings.DeepSea} · 水炮 {f.Water} · 音爆 {f.SonicBoom} · 陆行鸟陨石 {f.ChocoMeteor} · 主手水晶就绪 {!f.BlueEquipmentPending}");
+                log.Info($"[Limited] 青魔 Lv{f.Level} · 装等 {f.ItemLevel} · 背包空 {f.FreeBagSlots} 格 · FATE {settings.BlueFates} · 黑风海 {settings.DeepSea} · 已装攻击 {BlueActions.Ranged(f).Name ?? "未装备"} · 公共冷却中 {f.BlueGcd} · 动作占用 {f.ActionBusy} · 主手水晶就绪 {!f.BlueEquipmentPending}");
+            if (job == LimitedPlan.Blu) _game.Note(_game.BlueLoadout());
             var budget = settings.Budget == GearPolicy.Unlimited ? "不限" : settings.Budget.ToString();
             log.Info($"[Limited] 库存换装 {settings.Gear} · 应急补装 {settings.Buy} · 预算 {budget} · 待复查 {ReviewDue(f)}");
             log.Info($"[Limited] 职业 {job} · 启动检查 {issue ?? "通过"} · Wrath {_ipc.WrathInfo} · 导航就绪 {_ipc.Available && _ipc.Ready}");
@@ -224,6 +225,7 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                 if (job != pending.Job || player.ContentId != pending.Player) { Stop("角色或职业已切换"); return; }
                 _game.ResetGear();
                 var start = _game.Read(now, false);
+                if (job == LimitedPlan.Blu && !start.Dead) _game.Note(_game.BlueLoadout());
                 _run = new(_game, _ipc, _ipc, start, Settings(pending.Trial), _budget);
                 if (ReviewDue(start)) _run.QueueDeathReview(start);
                 _feedback.Clear();
@@ -419,8 +421,8 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                     Row(Board.Second,f.CanSecond);
                 }
             } else if (!bst) {
-                if (!f.Water && !(deep ? f.Sardine : f.SonicBoom))
-                    DrawError(deep ? "请设置水炮或投掷沙丁鱼" : "请设置水炮或音爆");
+                if (!f.Dead && (deep ? !f.Water && !f.Sardine : BlueActions.Ranged(f).Id == 0))
+                    DrawError(deep ? "请设置水炮或投掷沙丁鱼" : "请装备一种可持续攻击的青魔法，例如水炮");
                 if (deep) {
                     ImGui.TextColored(ImGuiColors.DalamudOrange, config.LimitedChocobo
                         ? "黑风海会自动收回陆行鸟，请关闭自动输出" : "黑风海请先收回陆行鸟并关闭自动输出");

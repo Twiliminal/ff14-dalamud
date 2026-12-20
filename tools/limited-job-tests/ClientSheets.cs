@@ -34,6 +34,16 @@ internal static partial class Tests {
             var a=actions.GetRow(id);
             Check(a.ClassJob.RowId==job && a.ClassJobLevel==level && !a.IsPvP,$"action {id}");
         }
+        foreach (var spell in BlueActions.Attacks.Append(BlueActions.Heal)) {
+            var a = actions.GetRow(spell.Id);
+            Check(a.Name.ExtractText() == spell.Name && a.ClassJob.RowId == 36 && !a.IsPvP &&
+                a.ActionCategory.RowId == 2 && a.CooldownGroup == 58 && a.Recast100ms == 25,
+                $"BLU repeatable spell {spell.Id} {spell.Name}");
+            Check(a.Range == spell.Range && a.CanTargetSelf == spell.Self && a.CanTargetHostile != spell.Self &&
+                !a.TargetArea && !a.AffectsPosition && a.XAxisModifier == spell.Width &&
+                a.EffectRange == (spell.Id == 11406 ? 15 : spell.Width > 0 ? spell.Range : spell.Radius),
+                $"BLU target, range and width {spell.Id} {spell.Name}");
+        }
         var capture=actions.GetRow(44880);
         Check(capture.Recast100ms==25 && capture.CooldownGroup==actions.GetRow(44879).CooldownGroup &&
             capture.Cast100ms==0 && capture.Range==10,"capture is an instant melee-GCD action with 10m reach");

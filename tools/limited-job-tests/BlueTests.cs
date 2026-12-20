@@ -61,14 +61,14 @@ internal static partial class Tests {
         Check(!s.Running,"chocobo guard");
         Sequence(w,"no cast with companion");
         w=new();
-        f=Sea() with {Water=false,Sardine=false};
+        f=Sea() with {BlueSlots=[]};
         s=w.Begin(f,SeaOptions);
         s.Tick(f);
         Check(!s.Running,"no blue spells");
         Sequence(w,"no unlearned action");
 
         foreach (bool sardine in new[]{false,true}) {
-            f=Sea() with {Sardine=sardine};
+            f=Sea() with {BlueSlots=sardine?[11385,11423]:[11385]};
             w=new();
             s=w.Begin(f,SeaOptions with {Trial=true});
             s.Tick(f);

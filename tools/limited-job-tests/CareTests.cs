@@ -111,7 +111,7 @@ internal static partial class Tests {
             Check(s.Running && w.Actions.Count==0 && w.Notes.Any(n=>n.Contains("装备耐久")),"warn instead of stopping on unloaded equipment");
         }
         {
-            var f2=Start(65,36) with {Water=false};
+            var f2=Start(65,36) with {BlueSlots=[]};
             var w=new World{Plan=One}; var s=w.Begin(f2,Care); s.Tick(f2);
             Check(!s.Running && w.Actions.Count==0,"no spending without blue spells");
         }

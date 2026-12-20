@@ -28,7 +28,20 @@ internal sealed record FieldState {
     public bool Companion => CompanionSeconds > 0;
     public ushort InsideFate;
     public int FreeBagSlots { get; init; } = -1;
-    public bool Water, Sardine, SonicBoom, ChocoMeteor, BlueEquipmentPending, CanFly, Diving, Jumping;
+    public bool BlueEquipmentPending, CanFly, Diving, Jumping;
+    public uint[] BlueSlots = [];
+    public bool HasBlue(uint id) => BlueSlots.AsSpan().Contains(id);
+    public bool Water => HasBlue(11385);
+    public bool Sardine => HasBlue(11423);
+    public bool HasSingleBlue {
+        get {
+            foreach (var spell in BlueActions.Attacks)
+                if (!spell.Area && HasBlue(spell.Id)) return true;
+            return false;
+        }
+    }
+    public uint Mp, CastId;
+    public bool BlueGcd, ActionBusy;
     public int Pets = -1;
     public ulong Known;
     public ulong Selected;

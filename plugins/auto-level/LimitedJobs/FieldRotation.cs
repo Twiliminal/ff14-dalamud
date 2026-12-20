@@ -9,7 +9,7 @@ namespace AutoLevel.LimitedJobs;
 internal enum BattleMode { Idle, Beast, Fate, Capture, Blue, BeastEngaged, BlueEngaged, FateClose, BlueFate }
 internal interface IFieldAssist {
     bool CbtActive => false;
-    bool BlueQueueIdle => false;
+    bool BlueControlled => false;
     IFateTrip? FlyToFate(System.Numerics.Vector3 point) => null;
     string? Control(BattleMode mode);
     void EndControl();

@@ -90,10 +90,12 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
         }
         var am = ActionManager.Instance();
         if (job == LimitedPlan.Blu && am != null) {
-            f.Water = am->BlueMageActions.Contains(11385u);
-            f.Sardine = am->BlueMageActions.Contains(11423u);
-            f.SonicBoom = am->BlueMageActions.Contains(18308u);
-            f.ChocoMeteor = am->BlueMageActions.Contains(23284u);
+            f.BlueSlots = am->BlueMageActions.ToArray();
+            f.Mp = pc.CurrentMp;
+            f.CastId = pc.IsCasting ? pc.CastActionId : 0;
+            f.ActionBusy = am->ActionQueued || am->AnimationLock > 0;
+            var direct = BlueActions.Ranged(f);
+            if (direct.Id != 0) f.BlueGcd = am->IsRecastTimerActive(ActionType.Action, direct.Id);
         }
         if (preview && job == LimitedPlan.Blu)
             f.BlueEquipmentPending = PlayerGear.EquippedId(0) == 0 ||
@@ -109,6 +111,22 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
         f.Events = ReadEvents(f);
         f.Targets = ReadTargets(f, pc.EntityId);
         return f;
+    }
+
+    // 预检与按下开始时各取一次，只读已装备的技能。脱机、切图及其他职业不读取法书。
+    public string BlueLoadout() {
+        if (Loading || player.ClassJob.RowId != LimitedPlan.Blu) return "法书暂不可读";
+        var am = ActionManager.Instance();
+        if (am == null) return "法书暂不可读";
+        var names = new List<string>();
+        var rows = data.GetExcelSheet<Lumina.Excel.Sheets.Action>();
+        foreach (var id in am->BlueMageActions)
+            if (id != 0 && rows.TryGetRow(id, out var row) && row.ClassJob.RowId == LimitedPlan.Blu)
+                names.Add(row.Name.ExtractText());
+        var inventory = InventoryManager.Instance();
+        var greens = inventory == null ? -1 : inventory->GetInventoryItemCount(BirdCare.Greens, false, false, false);
+        var feedStatus = am->GetActionStatus(ActionType.Item, BirdCare.Greens, objects.LocalPlayer!.GameObjectId);
+        return $"青魔已装 {names.Count} 项 · {string.Join("、", names)} · 野菜 {greens} · 搭档已解锁 {QuestManager.IsQuestComplete(BirdCare.UnlockQuest)} · 野菜状态 {feedStatus}";
     }
 
     private void ReadBook(FieldState f) {
@@ -173,7 +191,9 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
     private List<Target> ReadTargets(FieldState f, uint playerId) {
         var list = new List<Target>();
         var bases = data.GetExcelSheet<BNpcBase>();
-        var action = f.Job == LimitedPlan.Bst ? 44879u : f.SonicBoom ? 18308u : 11385u;
+        var action = f.Job == LimitedPlan.Bst ? 44879u : BlueActions.Ranged(f).Id;
+        if (action == 0 && f.Sardine) action = 11423;
+        if (action == 0) return list;
         foreach (var obj in objects) {
             if (obj is not IBattleNpc mob || mob.BattleNpcKind != BattleNpcSubKind.Combatant ||
                 !mob.IsTargetable || mob.IsDead || mob.Level == 0 || mob.CurrentHp == 0 || mob.MaxHp == 0 ||
@@ -251,8 +271,14 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
             var inv = InventoryManager.Instance();
             if (inv == null) return BirdResult.Busy;
             if (inv->GetInventoryItemCount(BirdCare.Greens, false, false, false) < 1) return BirdResult.Empty;
-            return am->GetActionStatus(ActionType.Item, BirdCare.Greens) == 0 &&
-                am->UseAction(ActionType.Item, BirdCare.Greens, extraParam: 65535) ? BirdResult.Sent : BirdResult.Busy;
+            // 起飞前或刚下坐骑时选中对象可能是敌人，野菜只对自身使用。
+            if (objects.LocalPlayer is not { } self) return BirdResult.Busy;
+            var target = self.GameObjectId;
+            if (am->GetActionStatus(ActionType.Item, BirdCare.Greens, target) != 0) {
+                target = 0xE0000000;
+                if (am->GetActionStatus(ActionType.Item, BirdCare.Greens, target) != 0) return BirdResult.Busy;
+            }
+            return am->UseAction(ActionType.Item, BirdCare.Greens, target, 65535) ? BirdResult.Sent : BirdResult.Busy;
         }
         if (time <= 0 || action == BirdAction.Free && ui->Buddy.CompanionInfo.ActiveCommand == BirdCare.Free)
             return BirdResult.Busy;
@@ -343,6 +369,8 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
     public bool Cast(uint action, ulong target) {
         var am = ActionManager.Instance();
         if (am == null || am->AnimationLock > 0 || am->ActionQueued || Occupied || flags[ConditionFlag.Mounted]) return false;
+        if (player.ClassJob.RowId == LimitedPlan.Blu && action != 25880 &&
+            (!am->BlueMageActions.Contains(action) || am->IsRecastTimerActive(ActionType.Action, action))) return false;
         if (target == 0) target = 0xE0000000;
         else if (!InActionRange(action, target)) return false;
         return am->GetActionStatus(ActionType.Action, action, target) == 0 &&

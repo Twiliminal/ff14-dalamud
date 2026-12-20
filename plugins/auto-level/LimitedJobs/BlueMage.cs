@@ -65,32 +65,7 @@ internal sealed partial class LimitedSession {
         return main;
     }
 
-    private long _waterAfter;
-    private ulong _waterTarget;
-    // 本机 xan.BLU 的常用远程技能是音爆和搭档在场时的陆行鸟陨石，没有初始水炮。
-    // 只给战斗插件已选好的合法目标补这个基础动作，换目标或已有动作时先让出队列。
-    private void CheckBlueStarter(FieldState f) {
-        if (Job != LimitedPlan.Blu || !f.Water || f.SonicBoom || f.ChocoMeteor && f.Companion ||
-            f.Dead || f.Hp <= 0 || f.Busy || f.Casting || f.Mounted || f.Flying || f.Jumping ||
-            f.Zone == LimitedPlan.Tempest.Territory || f.Get(f.Selected) is not { } mob ||
-            mob.Hp <= 0 || mob.Range(f.Position) > 25 || !Assist.BlueQueueIdle) return;
-        bool allowed = _mode switch {
-            BattleMode.Blue => _enemy == mob.Id && mob.Fate == 0 && (mob.Free || mob.Mine || mob.AttackingMe),
-            BattleMode.BlueFate => _fate != 0 && f.InsideFate == _fate && mob.Fate == _fate,
-            BattleMode.BlueEngaged => f.Combat && (mob.Mine || mob.AttackingMe),
-            _ => false
-        };
-        if (!allowed) return;
-        if (_waterTarget != mob.Id) {
-            _waterTarget = mob.Id;
-            _waterAfter = f.Now + 1400;
-        } else if (f.Now >= _waterAfter) {
-            _waterAfter = f.Now + (_game.Cast(11385, mob.Id) ? 2500 : 450);
-        }
-    }
-
     private void RunBlueField(FieldState f) {
-        if (!f.Water && !f.SonicBoom) { Stop("请在青魔法书中设置水炮或音爆"); return; }
         if (BlueEvents && StartFate(f)) return;
         var camp = BlueDestination(f);
         if (BlueEvents && ScoutForFate(f, camp)) return;

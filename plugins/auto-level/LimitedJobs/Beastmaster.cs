@@ -27,7 +27,7 @@ internal sealed partial class LimitedSession {
         if (Assist.Control(mode) is { } error) { Stop(error); return false; }
         if (_mode != mode) {
             _approachTarget = 0;
-            _waterTarget = 0;
+            _blueTarget = 0;
         }
         _mode = mode;
         return true;
@@ -39,11 +39,12 @@ internal sealed partial class LimitedSession {
     private bool Engaged => _mode is BattleMode.BeastEngaged or BattleMode.BlueEngaged;
 
     // 结算和仇恨表更新并不同步。只在游戏确认仍处于战斗状态时临时接管。
-    private void DelegateEngagement() {
+    private void DelegateEngagement(FieldState f) {
         _nav.Cancel();
         if (!Engaged) _game.Note("仍在战斗 · 委托 BossMod 处理已接敌目标");
         Status = "等待已接敌战斗结束";
-        Control(Job == LimitedPlan.Bst ? BattleMode.BeastEngaged : BattleMode.BlueEngaged);
+        if (Control(Job == LimitedPlan.Bst ? BattleMode.BeastEngaged : BattleMode.BlueEngaged) && Job == LimitedPlan.Blu)
+            CheckBlueCast(f);
     }
 
     private void ReleaseAssist() {
@@ -76,6 +77,12 @@ internal sealed partial class LimitedSession {
     private bool StartFate(FieldState f) {
         if (BestFate(f) is { } match) {
             _nav.Cancel();
+            // 等进入圈内再召唤可能落地即接敌。起飞前在安全地点完成，进圈后仍会复查。
+            if (_options.Chocobo && !f.Combat && !f.Flying && f.InsideFate != match.Info.Id &&
+                f.Zone != LimitedPlan.Tempest.Territory) {
+                if (f.Mounted && _bird.Due(f) && Dismount(f)) return true;
+                if (PrepareCompanion(f, beforeTrip:true)) return true;
+            }
             _nextFateNote = _emptySince = 0;
             _fate = match.Info.Id;
             _tripTried = false;
@@ -155,7 +162,7 @@ internal sealed partial class LimitedSession {
         EventSite? found = null;
         foreach (var ev in f.Events) if (ev.Info.Id == _fate) { found = ev; break; }
         if (found is not { } site || site.Info.Seconds <= 0) {
-            if (f.Combat) { DelegateEngagement(); return; }
+            if (f.Combat) { DelegateEngagement(f); return; }
             _nav.Cancel();
             if (!Control(BattleMode.Idle)) return;
             if (!_participated) { EndFate(f, false); return; }
@@ -177,7 +184,7 @@ internal sealed partial class LimitedSession {
             if (f.Combat) {
                 if (!Fight(f, 0)) {
                     // 战斗中不拦着：交给 Fight / BossMod 处理，脱战后重新判断。
-                    if (!f.Busy) DelegateEngagement();
+                    if (!f.Busy) DelegateEngagement(f);
                 }
                 return;
             }
@@ -232,7 +239,7 @@ internal sealed partial class LimitedSession {
             ? $"临危受命 {_fate} · 已交给 CBT 自动打本场，结算或停止时关闭"
             : Job == LimitedPlan.Blu ? $"临危受命 {_fate} · 青魔循环，BossMod 选敌和移动"
             : $"临危受命 {_fate} · 已交给 BossMod 选敌、循环和移动");
-        if (Job == LimitedPlan.Blu) CheckBlueStarter(f);
+        if (Job == LimitedPlan.Blu) CheckBlueCast(f);
         if (Assist.CbtActive) Status = $"CBT · {site.Name} · {site.Info.Progress}%";
         if (f.Combat || f.Progress.AdvancedFrom(_roundBase)) _participated = true;
         if (f.Combat) _withoutEnemy = f.Now;
@@ -351,7 +358,7 @@ internal sealed partial class LimitedSession {
         bool bst = Job == LimitedPlan.Bst;
         if (fate == 0 && WaitForFates(f)) {
             if (_enemy != 0) { _nav.Cancel(); ClearTarget(); }
-            if (Running && f.Combat) DelegateEngagement();
+            if (Running && f.Combat) DelegateEngagement(f);
             return true;
         }
         if (_enemy == 0 && PrepareCompanion(f)) return true;
@@ -400,7 +407,7 @@ internal sealed partial class LimitedSession {
                 Status = "等待脱战或确认攻击者";
                 if (f.Now - _noVictimSince >= 900) {
                     if (Job != LimitedPlan.Blu || f.Zone != LimitedPlan.Tempest.Territory)
-                        DelegateEngagement();
+                        DelegateEngagement(f);
                     else Status = "黑风海等待脱战";
                 }
                 return true;
@@ -427,7 +434,7 @@ internal sealed partial class LimitedSession {
             if (f.Combat && (bst || f.Zone != LimitedPlan.Tempest.Territory)) {
                 // 目标超时不等于脱战。交还现有战斗插件，只处理已接敌目标，保留倒地返回。
                 ClearTarget();
-                if (Running) DelegateEngagement();
+                if (Running) DelegateEngagement(f);
                 return true;
             }
             if (!bst && !_struck) {
@@ -450,7 +457,8 @@ internal sealed partial class LimitedSession {
         // 已掌握的攻击由 BossMod/RSR 决定。仅在需要补图鉴时暂时让出一个收录动作。
         bool collect = _wanted && !_confirmed && (_marks > 0 || mob.Hp < .95f || f.Effective - mob.Level >= 4);
         if (!_struck && !f.Combat) {
-            var move = Approach(f, mob.Position, (bst ? collect ? 8 : 2.5f : 21) + mob.Radius, false, chase: true);
+            float range = bst ? collect ? 8 : 2.5f : Math.Clamp(BlueActions.Ranged(f).Range - 2, 2, 21);
+            var move = Approach(f, mob.Position, range + mob.Radius, false, chase: true);
             if (move != MoveResult.Arrived) {
                 if (move == MoveResult.Failed) { _ignore[mob.Id] = f.Now + 20000; ClearTarget(); }
                 return true;
@@ -484,7 +492,7 @@ internal sealed partial class LimitedSession {
         if (_mode != mode) _game.Note($"委托战斗 {mode} · 名称编号 {mob.Name} · 已标记 {_confirmed}");
         if (Control(mode)) {
             _struck = true;
-            if (!bst) CheckBlueStarter(f);
+            if (!bst) CheckBlueCast(f);
         }
         return true;
     }

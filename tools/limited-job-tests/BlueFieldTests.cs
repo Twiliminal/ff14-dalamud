@@ -31,7 +31,7 @@ internal static partial class Tests {
             }
         }
 
-        var blue=Start(55,36,400) with {FreeBagSlots=20,Water=false,SonicBoom=true};
+        var blue=Start(55,36,400) with {FreeBagSlots=20,BlueSlots=[18308]};
         var inside=blue with {Events=[Site(49,54)], InsideFate=55};
         var game=new World();
         var session=game.Begin(inside,BlueField);
@@ -79,11 +79,11 @@ internal static partial class Tests {
             boss.Modules().Contains(FieldRotation.Move) && !boss.RsrOn, "BossMod-only blue event has no BST module");
         rotation.Release();
 
-        // 只有战斗插件已选中本场目标、队列空闲且没有可用的常规远程技能时才能补水炮。
+        // 只有托管本场且选中合法目标时才补法术，按实际技能栏选招。
         var cast=Start(55,36,400) with {InsideFate=55,Events=[Site(54,59)],Selected=20,Targets=[Mob(20,77,54,55)]};
-        foreach (var f in new[]{cast,cast with {SonicBoom=true},cast with {ChocoMeteor=true,CompanionSeconds=1200},
+        foreach (var f in new[]{cast,cast with {BlueSlots=[11385,18308]},cast with {BlueSlots=[11385,23284],CompanionSeconds=1200},
             cast with {Selected=0},cast with {Targets=[Mob(20,77,54,102)]},cast with {Targets=[Mob(20,77,54,55,x:29)]}}) {
-            game=new(){BlueQueueIdle=true};
+            game=new(){BlueControlled=true};
             session=game.Begin(f,BlueField);
             foreach (var dt in new[]{0,1500,1650,1900}) session.Tick(f with {Now=f.Now+dt});
             Check(game.Actions.Count(a=>a=="11385@20")==(f==cast?1:0),"only fill a verified idle BLU target once");
