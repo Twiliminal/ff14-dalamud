@@ -25,6 +25,7 @@ internal sealed record FieldState {
     public int Effective, ItemLevel;
     public Wear Wear = Wear.Unknown;
     public float Hp;
+    public float Rotation = float.NaN;
     public bool Combat, Busy, Casting, Bound, Dead, Mounted, Flying, WaitingDuty;
     public float CompanionSeconds;
     public byte CompanionCommand;
@@ -97,6 +98,9 @@ internal interface IFieldGame {
     bool Sync(ushort fateId);
     bool InActionRange(uint action, ulong target);
     bool Cast(uint action, ulong target);
+    uint BlueReach(uint action, ulong target) => InActionRange(action, target) ? 0u : 566u;
+    bool FaceBlue(ulong target) => false;
+    BlueRequest CastBlue(uint action, ulong target) => new(Cast(action, target));
     bool Select(ulong target);
     ReturnRequest ReturnHome();
     RecallRequest RecallHome();

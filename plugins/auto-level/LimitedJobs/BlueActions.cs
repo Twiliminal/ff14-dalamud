@@ -23,6 +23,7 @@ internal readonly record struct BlueSpell(uint Id, string Name, int Range, int R
 internal static class BlueActions {
     public static readonly BlueSpell Heal = new(11406, "白风", 0);
     public static readonly BlueSpell Drain = new(11395, "吸血", 25);
+    public static readonly BlueSpell Sardine = new(11423, "投掷沙丁鱼", 25);
     // 名称、目标类型、射程、范围和公共冷却组由国服客户端表核对。
     public static readonly BlueSpell[] Attacks = [
         new(23284, "陆行鸟陨石", 25, 8),
@@ -52,7 +53,7 @@ internal static class BlueActions {
         return best;
     }
 
-    // 只对本场、已接敌的复数目标补范围技。只装备范围法术时也允许攻击落单目标。
+    // 只允许已接敌的普通怪和当前场次混合。任何未接敌、睡眠或其他场次的单位都会阻止范围攻击。
     public static bool SafeArea(FieldState f, Target mob, BlueSpell spell, out bool multiple) {
         multiple = false;
         if (f.Bystanders != null)
@@ -60,7 +61,9 @@ internal static class BlueActions {
                 if (spell.Hits(f, mob, other.Position, other.Radius)) return false;
         foreach (var other in f.Targets) {
             if (other.Id == mob.Id || other.Hp <= 0 || !spell.Hits(f, mob, other.Position, other.Radius)) continue;
-            if (other.Fate != mob.Fate || !other.Ours || other.Sleeping) return false;
+            if (!other.Ours || other.Sleeping) return false;
+            if (other.Fate != mob.Fate && (!f.Combat || !mob.Ours || f.InsideFate == 0 ||
+                other.Fate != 0 && other.Fate != f.InsideFate || mob.Fate != 0 && mob.Fate != f.InsideFate)) return false;
             multiple = true;
         }
         return true;
@@ -73,9 +76,33 @@ internal sealed partial class LimitedSession {
     private BlueSpell _pendingBlue;
     private long _pendingSince;
     private uint _loggedBlue;
+    private long _healStarted;
+    private long _blueTurnLogAt, _blueErrorLogAt;
+    private Vector3 _bluePosition;
+    private long _bluePositionAt, _movingSince, _lastBlueMove;
+
+    private void ObserveBlueMovement(FieldState f) {
+        if (!f.Combat || f.Dead || f.Zone != _zone || f.Mounted || f.Flying || f.Diving ||
+            _bluePositionAt == 0 || f.Now - _bluePositionAt > 900) {
+            _movingSince = _lastBlueMove = 0;
+        } else if (Vector3.DistanceSquared(f.Position, _bluePosition) > .12f * .12f) {
+            if (_movingSince == 0) _movingSince = _bluePositionAt;
+            _lastBlueMove = f.Now;
+        } else if (f.Now - _lastBlueMove > 300) {
+            _movingSince = _lastBlueMove = 0;
+        }
+        _bluePosition = f.Position;
+        _bluePositionAt = f.Now;
+    }
 
     // 判定游戏真实读条和公共冷却。BossMod 的候选队列里可能一直有冷却中的飞翎雨。
     private void ObserveBlueCast(FieldState f) {
+        // 白风开读就登记节流，但读条和公共冷却一起提早消失时，允许停稳后再补一次。
+        if (_healStarted != 0 && (!f.Casting || f.CastId != BlueActions.Heal.Id)) {
+            if (f.Combat && !f.Dead && f.Zone == _zone && !f.BlueGcd && f.Now - _healStarted < 1250)
+                _healAt = Math.Min(_healAt, _healStarted + 2000);
+            _healStarted = 0;
+        }
         if (_pendingBlue.Id == 0) return;
         if (f.Dead || f.Zone != _zone || f.Hp <= 0 || f.Bound || f.WaitingDuty) {
             _pendingBlue = default;
@@ -87,7 +114,10 @@ internal sealed partial class LimitedSession {
                 _loggedBlue = _pendingBlue.Id;
                 _blueLogAt = f.Now + 30000;
             }
-            if (_pendingBlue.Id == BlueActions.Heal.Id) _healAt = f.Now + 7500;
+            if (_pendingBlue.Id == BlueActions.Heal.Id) {
+                _healStarted = _pendingSince;
+                _healAt = f.Now + 7500;
+            }
             _pendingBlue = default;
         } else if ((f.BlueGcd && f.Now - _pendingSince >= 700) || f.Now - _pendingSince >= 2000) {
             // 瞬发或被其他技能占用只能证明公共冷却，不能算作指定技能命中。
@@ -117,7 +147,8 @@ internal sealed partial class LimitedSession {
             var spell = BlueActions.Ranged(f);
             if (spell.Id == 0) return normal;
             bool stalled = _failedBlue != 0 && f.Now - _failedBlueAt >= 3000 && mob.Range(f.Position) > 12;
-            if (!stalled && mob.Range(f.Position) <= spell.Range && _game.InActionRange(spell.Id, mob.Id)) return normal;
+            if (!stalled && mob.Range(f.Position) <= spell.Range &&
+                (BlueAim.NeedsTurn(f, mob) || BlueAim.CanRequest(_game.BlueReach(spell.Id, mob.Id)))) return normal;
             _blueClosing = mob.Id;
             _game.Note($"青魔 · {(stalled ? "持续施法失败" : "射程或视线受阻")} · BossMod 靠近名称编号 {mob.Name}");
         }
@@ -144,16 +175,38 @@ internal sealed partial class LimitedSession {
         if (f.BlueGcd || _pendingBlue.Id != 0 || f.Now < _blueReadyAt || f.Now < _blueRetryAt) return;
         // 战斗插件已经有正常读条、排队动作或 GCD 时始终让出。每次最多发出一个有效请求。
         _blueRetryAt = f.Now + 400;
-        bool triedAttack = false;
+        bool triedAttack = false, aimed = false;
+        BlueRequest rejection = default;
+        BlueSpell failed = default;
         bool Use(BlueSpell spell) {
             if (!f.HasBlue(spell.Id) || !spell.Self && mob.Range(f.Position) > spell.Range) return false;
-            if (!spell.Self) triedAttack = true;
-            if (!_game.Cast(spell.Id, spell.Self ? 0 : mob.Id)) return false;
+            if (!spell.Self) {
+                triedAttack = true;
+                if (!aimed && BlueAim.NeedsTurn(f, mob)) {
+                    aimed = true;
+                    if (_game.FaceBlue(mob.Id) && f.Now >= _blueTurnLogAt) {
+                        _game.Note($"青魔 · 施法前请求转向 · 名称编号 {mob.Name} · 距离 {mob.Range(f.Position):F1}m");
+                        _blueTurnLogAt = f.Now + 15000;
+                    }
+                }
+            }
+            var result = _game.CastBlue(spell.Id, spell.Self ? 0 : mob.Id);
+            if (!result.Sent) {
+                if (failed.Id == 0 || failed.Self && !spell.Self) { failed = spell; rejection = result; }
+                return false;
+            }
             if (spell.Id != BlueActions.Heal.Id) _failedBlue = 0;
             _pendingBlue = spell;
             _pendingSince = f.Now;
             _blueRetryAt = f.Now + 1450;
             return true;
+        }
+        // 躲避中不反复开始两秒读条。持续移动时只在已接敌、已装备且留够治疗魔力时用瞬发。
+        if (_movingSince != 0) {
+            if (f.Now - _movingSince >= 900 && mob.Ours && f.Hp > .55f && f.Mp >= 2400 && f.Sardine)
+                Use(BlueActions.Sardine);
+            else _blueRetryAt = f.Now;
+            return;
         }
         if (f.Combat && f.Hp <= .55f && f.Mp >= 1800 && f.Now >= _healAt && Use(BlueActions.Heal)) return;
         bool drain = f.Mp < 2400 && f.HasBlue(BlueActions.Drain.Id);
@@ -172,9 +225,11 @@ internal sealed partial class LimitedSession {
             _failedBlue = mob.Id;
             _failedBlueAt = f.Now;
         }
-        if (f.Now >= _blueLogAt) {
-            _game.Note($"青魔 · 未能施法，稍后重试 · 距离 {mob.Range(f.Position):F1}m · 魔力 {f.Mp}");
-            _blueLogAt = f.Now + 15000;
+        if (f.Now >= _blueErrorLogAt) {
+            string why = failed.Id == 0 ? "无可安全施放的法术" : rejection.Busy ? "技能忙碌" :
+                $"{failed.Name} · 范围检查 {rejection.Reach} · 技能状态 {rejection.Status} · 请求转向 {aimed}";
+            _game.Note($"青魔 · 未能施法 · {why} · 名称编号 {mob.Name} · 距离 {mob.Range(f.Position):F1}m · 魔力 {f.Mp}");
+            _blueErrorLogAt = f.Now + 5000;
         }
     }
 }

@@ -153,7 +153,10 @@ internal sealed partial class LimitedSession {
             if (!Running) return;
         }
         WaitingForBag = false;
-        if (Job == LimitedPlan.Blu) ObserveBlueCast(f);
+        if (Job == LimitedPlan.Blu) {
+            ObserveBlueMovement(f);
+            ObserveBlueCast(f);
+        }
         if (Recover(f)) return;
         if (_defending != 0 && (!f.Combat || f.Zone != _zone || f.Bound || f.WaitingDuty) && !EndDefense()) return;
         if (!f.Mounted && !f.Flying) { _dismountAttempts = 0; _waitingForDismount = false; }

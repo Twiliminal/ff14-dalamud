@@ -69,7 +69,7 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
         if (ui == null || !LimitedPlan.Supports(job)) throw new InvalidOperationException("当前职业不适用");
         var f = new FieldState {
             Now = now, Character = player.ContentId, Job = job, Progress = Experience(), Zone = client.TerritoryType,
-            Position = pc.Position, Hp = pc.MaxHp > 0 ? (float)pc.CurrentHp / pc.MaxHp : 0,
+            Position = pc.Position, Rotation = pc.Rotation, Hp = pc.MaxHp > 0 ? (float)pc.CurrentHp / pc.MaxHp : 0,
             Effective = player.EffectiveLevel, ItemLevel = ui->CurrentItemLevel,
             FreeBagSlots = board ? -1 : BagSlots(now),
             Combat = flags[ConditionFlag.InCombat], Casting = pc.IsCasting || flags[ConditionFlag.Casting],
@@ -380,11 +380,47 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
         return targets.Target?.GameObjectId == target;
     }
 
-    public bool InActionRange(uint action, ulong target) =>
+    public bool InActionRange(uint action, ulong target) => BlueReach(action, target) == 0;
+
+    public uint BlueReach(uint action, ulong target) =>
         objects.LocalPlayer is { } pc && objects.SearchById(target) is IBattleNpc m &&
-        !m.IsDead && m.IsTargetable && pc.Address != 0 && m.Address != 0 &&
-        ActionManager.CanUseActionOnTarget(action, (NativeObject*)m.Address) &&
-        ActionManager.GetActionInRangeOrLoS(action, (NativeObject*)pc.Address, (NativeObject*)m.Address) == 0;
+        !m.IsDead && m.IsTargetable && pc.Address != 0 && m.Address != 0 && m.GameObjectId == target &&
+        ActionManager.CanUseActionOnTarget(action, (NativeObject*)m.Address)
+            ? ActionManager.GetActionInRangeOrLoS(action, (NativeObject*)pc.Address, (NativeObject*)m.Address)
+            : 563u;
+
+    // 只向游戏请求朝向眼前选中的这一只敌人，不改角色配置，不接管移动。
+    public bool FaceBlue(ulong target) {
+        var am = ActionManager.Instance();
+        if (am == null || am->ActionQueued || am->AnimationLock > 0 || Occupied ||
+            player.ClassJob.RowId != LimitedPlan.Blu || flags[ConditionFlag.Mounted] ||
+            objects.LocalPlayer is not { IsCasting:false, IsDead:false } ||
+            targets.Target is not IBattleNpc mob || mob.GameObjectId != target ||
+            mob.IsDead || !mob.IsTargetable || mob.Address == 0) return false;
+        var point = mob.Position;
+        am->AutoFaceTargetPosition(&point, target);
+        return true;
+    }
+
+    // 仅供普通青魔补法术用。使用客户端的常规施法请求，保留目标校验和原生冷却检查。
+    public BlueRequest CastBlue(uint action, ulong target) {
+        var am = ActionManager.Instance();
+        if (am == null || am->AnimationLock > 0 || am->ActionQueued || Occupied ||
+            flags[ConditionFlag.Mounted] || player.ClassJob.RowId != LimitedPlan.Blu ||
+            objects.LocalPlayer is not { IsCasting:false, IsDead:false } ||
+            !am->BlueMageActions.Contains(action) || am->IsRecastTimerActive(ActionType.Action, action))
+            return new(false, Busy:true);
+        uint reach = 0;
+        if (target == 0) target = 0xE0000000;
+        else {
+            if (targets.Target?.GameObjectId != target) return new(false, 563);
+            reach = BlueReach(action, target);
+            if (!BlueAim.CanRequest(reach)) return new(false, reach);
+        }
+        var status = am->GetActionStatus(ActionType.Action, action, target);
+        bool sent = BlueAim.CanRequest(status) && am->UseAction(ActionType.Action, action, target);
+        return new(sent, reach, status);
+    }
 
     public bool Cast(uint action, ulong target) {
         var am = ActionManager.Instance();

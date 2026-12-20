@@ -44,6 +44,10 @@ internal static partial class Tests {
                 a.EffectRange == (spell.Id == 11406 ? 15 : spell.Width > 0 ? spell.Range : spell.Radius),
                 $"BLU target, range and width {spell.Id} {spell.Name}");
         }
+        var sardine = actions.GetRow(BlueActions.Sardine.Id);
+        Check(sardine.Name.ExtractText()==BlueActions.Sardine.Name && sardine.CanTargetHostile &&
+            sardine.ClassJob.RowId==36 && sardine.Cast100ms==0 && sardine.CooldownGroup==58 &&
+            sardine.Range==25 && sardine.CastType==1 && !sardine.IsPvP, "instant, single-target movement fallback");
         var capture=actions.GetRow(44880);
         Check(capture.Recast100ms==25 && capture.CooldownGroup==actions.GetRow(44879).CooldownGroup &&
             capture.Cast100ms==0 && capture.Range==10,"capture is an instant melee-GCD action with 10m reach");

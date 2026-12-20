@@ -48,6 +48,14 @@ internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSuppl
     public bool Teleport(uint aetheryte) { Actions.Add($"tp{aetheryte}"); return TeleportOK; }
     public bool Sync(ushort fateId) { Actions.Add($"sync{fateId}"); return true; }
     public bool CastOK { get; set; } = true;
+    public uint? ReachCode;
+    public List<ulong> Turns { get; } = [];
+    public bool FaceBlue(ulong target) { Turns.Add(target); return true; }
+    public uint BlueReach(uint action,ulong target) => ReachCode ?? (InRange ? 0u : 566u);
+    public BlueRequest CastBlue(uint action,ulong target) {
+        uint reach = target == 0 ? 0 : BlueReach(action, target);
+        return new(BlueAim.CanRequest(reach) && Cast(action,target),reach);
+    }
     public bool InRange = true;
     public bool InActionRange(uint action, ulong target) => InRange;
     public HashSet<uint> Unavailable = [];
