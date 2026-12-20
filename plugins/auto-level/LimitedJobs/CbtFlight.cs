@@ -72,7 +72,7 @@ internal sealed partial class LimitedSession {
     private long _tripMotion, _tripCancelled, _airborneAt;
 
     private bool TryCbtFlight(FieldState f, Vector3 destination) {
-        if (_tripTried || _fate == 0 || Job != LimitedPlan.Bst || _transit != null || _enemy != 0) return false;
+        if (_tripTried || _fate == 0 || _transit != null || _enemy != 0) return false;
         _tripTried = true;
         _trip = Assist.FlyToFate(destination);
         if (_trip == null) return false;

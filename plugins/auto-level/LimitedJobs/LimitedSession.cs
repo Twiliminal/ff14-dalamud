@@ -178,8 +178,7 @@ internal sealed partial class LimitedSession {
             _blockedSince = 0;
             return;
         }
-        if (_escape != null && !f.Bound && !f.WaitingDuty) {
-            if (f.Level >= Cap) { Complete(); return; }
+        if (_escape != null && !f.Bound && !f.WaitingDuty && f.Level < Cap) {
             ContinueEscape(f, _escape);
             return;
         }
@@ -187,7 +186,10 @@ internal sealed partial class LimitedSession {
             if (f.Combat) {
                 if (f.Bound || f.WaitingDuty) { Stop("正在排本或已进入其他副本"); return; }
                 if (!AutoReturn && f.Now - _lastGain > 900000) { Stop("持续战斗且未获得经验，已停止"); return; }
-                if (!f.Busy) DelegateEngagement();
+                if (!f.Busy) {
+                    DelegateEngagement();
+                    if (Running) CheckBlueStarter(f);
+                }
                 return;
             }
             if (!Control(BattleMode.Idle)) return;
@@ -207,6 +209,10 @@ internal sealed partial class LimitedSession {
             _seaInterrupted = 0;
             _nextAction = f.Now + 1800;
             Status = "已脱战，重新寻找安全目标";
+        }
+        if (f.Level >= Cap && f.Combat && !f.Bound && !f.WaitingDuty) {
+            if (!f.Busy) DelegateEngagement();
+            return;
         }
         if (f.Level >= Cap) { Complete(); return; }
         if (f.Bound || f.WaitingDuty) { Stop("正在排本或已进入其他副本"); return; }
@@ -344,8 +350,8 @@ internal sealed partial class LimitedSession {
             if (PrepareTempest(f)) return;
             if (HandleBlueAttempt(f)) return;
         }
-        if (!f.Combat && Job == LimitedPlan.Blu && !f.Water && !(f.Sardine && DeepRoute(f))) {
-            Stop("请先在青魔法书设置水炮或引怪技能");
+        if (!f.Combat && Job == LimitedPlan.Blu && !f.Water && !(DeepRoute(f) ? f.Sardine : f.SonicBoom)) {
+            Stop(DeepRoute(f) ? "请先在青魔法书设置水炮或投掷沙丁鱼" : "请先在青魔法书设置水炮或音爆");
             return;
         }
         // 开始时或恰好有库存解锁时，先换现成装备，避免为马上换下的装备支付修理费。
@@ -354,7 +360,7 @@ internal sealed partial class LimitedSession {
             f.Wear.Raw >= 0 && f.Wear.Low(_options.Threshold) && OwnedDue(f) && PrepareEquipment(f, true)) return;
         if (!f.Combat && CheckWear(f)) return;
         if (_fate != 0) { ContinueFate(f); return; }
-        if (Job == LimitedPlan.Bst && _enemy != 0 && !_struck && !f.Combat && BestFate(f) != null) {
+        if ((Job == LimitedPlan.Bst || BlueEvents) && _enemy != 0 && !_struck && !f.Combat && BestFate(f) != null) {
             // 尚未开战时可以直接改道；已经开战则等脱战和经验结算。
             _nav.Cancel();
             ClearTarget();

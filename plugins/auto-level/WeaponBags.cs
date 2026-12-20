@@ -100,7 +100,7 @@ internal static unsafe class WeaponBags {
     }
 
     // 每次只发一条移动指令。先查原装备是否直接换进背包，再查兵装库新增的完全匹配实例。
-    public static string? Tick(long now, bool busy, uint job) {
+    public static string? Tick(long now, bool busy, uint job, bool handoff) {
         if (_error != null) { var error = _error; Clear(); return error; }
         if (now < _next) return null;
         if (_recommend != 0) {
@@ -117,6 +117,8 @@ internal static unsafe class WeaponBags {
         if (Changes.Count == 0) return null;
         _next = now + 130;
         var change = Changes[0];
+        // 读图、倒地和战斗时无法确认，恢复空闲后留出一次库存刷新时间。
+        if (busy && handoff) { _deadline = Math.Max(_deadline, now + 3000); return null; }
         if (now > _deadline) return $"未确认旧{(change.Slot == 0 ? "主" : "副")}手入包，请检查武器 #{change.Old.Id}";
         if (busy) return null;
         var worn = At(InventoryType.EquippedItems, change.Slot);

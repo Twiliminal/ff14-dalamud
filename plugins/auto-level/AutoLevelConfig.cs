@@ -27,7 +27,10 @@ public sealed class AutoLevelConfig : IPluginConfiguration {
     public bool BeastTour { get; set; } = true;
     public bool BeastThenBlue { get; set; } = true;
     public bool BeastBoards { get; set; } = true;
-    public bool BlueDeepSea { get; set; } = true;
+    // 旧版默认打开黑风海。新路线优先，只有手动选择黑风海才允许走这条高风险路线。
+    public bool BlueFates { get; set; } = true;
+    public bool BlueDeepSea { get; set; }
+    internal bool UseDeepSea => BlueDeepSea && !BlueFates;
     public Dictionary<string, LimitedProgress> LimitedJobs { get; set; } = [];
 
     [Serializable]

@@ -10,7 +10,7 @@ internal sealed partial class LimitedSession {
     private int _scouts;
     private bool _scoutPending;
     private Camp? _nearby;
-    private bool ScoutEnabled => _options.ScoutFates && TravelAvailable && !Trial;
+    private bool ScoutEnabled => (Job == LimitedPlan.Blu ? BlueEvents : _options.ScoutFates) && TravelAvailable && !Trial;
 
     internal Camp BeastDestination(FieldState f) {
         if (!_options.ScoutFates || Trial)
@@ -35,9 +35,10 @@ internal sealed partial class LimitedSession {
             _emptySince = f.Now;
         }
         if (!ScoutEnabled || f.Now < _nextScout || _scouts >= MaxScouts || TravelCooling(f.Now)) return false;
-        var other = LimitedPlan.FateCamp(f.Level);
-        if (other.Territory == f.Zone) other = LimitedPlan.AlternateFateCamp(f.Level);
-        if (!_game.Unlocked(other.Aetheryte)) return false;
+        bool blue = Job == LimitedPlan.Blu;
+        var other = blue ? LimitedPlan.BlueFateCamp(f.Level) : LimitedPlan.FateCamp(f.Level);
+        if (other.Territory == f.Zone) other = blue ? LimitedPlan.BlueOtherCamp(f.Level) : LimitedPlan.AlternateFateCamp(f.Level);
+        if (other.Territory == f.Zone || blue && AvoidBlueZone(f, other.Territory) || !_game.Unlocked(other.Aetheryte)) return false;
         _nav.Cancel();
         if (f.Now - _emptySince < 5000) {
             Status = $"确认本图 FATE · 备选{other.Name}";
@@ -62,9 +63,10 @@ internal sealed partial class LimitedSession {
     // 在推荐图以外升级或启动，传送不可用时以看得见的合适目标为中心就近练级。
     // 不把主城、复活点等没有练级目标的位置当营地，也不为此绕过背包保护。
     private Camp? NearbyHunt(FieldState f, Camp camp) {
-        if (Trial || !_options.ScoutFates || f.Zone == camp.Territory ||
+        if (Trial || (Job == LimitedPlan.Blu ? !BlueEvents || f.Zone == LimitedPlan.Tempest.Territory : !_options.ScoutFates) ||
+            f.Zone == camp.Territory ||
             TravelAvailable && _game.Unlocked(camp.Aetheryte)) return null;
-        var wild = LimitedPlan.BeastCamp(f.Level);
+        var wild = Job == LimitedPlan.Blu ? LimitedPlan.BlueCamp(f.Level) : LimitedPlan.BeastCamp(f.Level);
         if (wild.Territory == f.Zone) return wild;
         if (_nearby is { } local && local.Territory == f.Zone) return local;
         var mob = f.SelectTarget(0, 0, 0, id => _ignore.GetValueOrDefault(id) > f.Now, false);
@@ -74,7 +76,7 @@ internal sealed partial class LimitedSession {
     }
 
     private bool WaitForFates(FieldState f) =>
-        Job == LimitedPlan.Bst && (_options.FateOnly || LowBag(f));
+        Job == LimitedPlan.Bst ? _options.FateOnly || LowBag(f) : BlueEvents && LowBag(f);
 
     private void WaitForEvent(FieldState f, Camp camp) {
         if (!InCampZone(f, camp)) return;

@@ -15,7 +15,7 @@ internal sealed partial class LimitedSession {
     private readonly HashSet<ulong> _nudgedTargets = [];
     private readonly HashSet<ulong> _fateTargets = [];
     private BattleMode _mode;
-    private bool InFateBattle => _mode is BattleMode.Fate or BattleMode.FateClose;
+    private bool InFateBattle => _mode is BattleMode.Fate or BattleMode.FateClose or BattleMode.BlueFate;
     private ulong _approachTarget;
     private Vector3 _approachAnchor;
     private long _approachSince, _approachSample;
@@ -25,7 +25,10 @@ internal sealed partial class LimitedSession {
     private bool Control(BattleMode mode) {
         if (mode == BattleMode.Idle && _mode == mode) return true;
         if (Assist.Control(mode) is { } error) { Stop(error); return false; }
-        if (_mode != mode) _approachTarget = 0;
+        if (_mode != mode) {
+            _approachTarget = 0;
+            _waterTarget = 0;
+        }
         _mode = mode;
         return true;
     }
@@ -62,13 +65,15 @@ internal sealed partial class LimitedSession {
         var score = double.NegativeInfinity;
         foreach (var ev in f.Events) {
             if (_badFates.GetValueOrDefault(ev.Info.Id) > f.Now) continue;
+            if (Job == LimitedPlan.Blu && (!BlueEvents || !ev.Info.ForBlue(f.Level, Cautious(f)) ||
+                f.Zone == LimitedPlan.Tempest.Territory || AvoidBlueZone(f, f.Zone))) continue;
             var value = ev.Info.Score(f.Level);
             if (value > score) { best = ev; score = value; }
         }
         return best;
     }
 
-    private void RunBeast(FieldState f) {
+    private bool StartFate(FieldState f) {
         if (BestFate(f) is { } match) {
             _nav.Cancel();
             _nextFateNote = _emptySince = 0;
@@ -85,9 +90,13 @@ internal sealed partial class LimitedSession {
             _preferred = 0;
             _game.Note($"前往临危受命 {_fate} · {match.Name}");
             ContinueFate(f);
-            return;
+            return true;
         }
+        return false;
+    }
 
+    private void RunBeast(FieldState f) {
+        if (StartFate(f)) return;
         var camp = BeastDestination(f);
         if (ScoutForFate(f, camp)) return;
 
@@ -201,20 +210,29 @@ internal sealed partial class LimitedSession {
             _fateProgress = site.Info.Progress;
             _withoutEnemy = f.Now;
         }
+        if (Job == LimitedPlan.Blu && !f.Combat && f.Hp < .72f) {
+            _nav.Cancel();
+            if (Control(BattleMode.Idle)) Status = "青魔 · 等待恢复体力";
+            return;
+        }
         if (Regroup(f, site)) return;
         // 踏入圈边但未看到本场目标时，只走向会场。入场后的选怪、换怪、追击、
         // 输出和避险均由 BossMod 处理，不能与 vnavmesh 同时发移动指令。
         if (!InFateBattle && !_closeFate && !f.Combat && site.Info.Distance > 12 &&
-            !HasFateTarget(f)) {
+            !HasFateTarget(f, Job == LimitedPlan.Blu ? 21 : 30)) {
             if (Approach(f, site.Center, 10, false) == MoveResult.Failed) EndFate(f, false);
             return;
         }
         _nav.Cancel();
         bool start = !InFateBattle;
-        if (!Control(_closeFate ? BattleMode.FateClose : BattleMode.Fate)) return;
+        // CBT 的单场预设绑定驯兽师。青魔重用 BossMod 的场内选敌和走位，输出由原青魔循环处理。
+        if (!Control(Job == LimitedPlan.Blu ? BattleMode.BlueFate :
+            _closeFate ? BattleMode.FateClose : BattleMode.Fate)) return;
         if (start) _game.Note(Assist.CbtActive
             ? $"临危受命 {_fate} · 已交给 CBT 自动打本场，结算或停止时关闭"
+            : Job == LimitedPlan.Blu ? $"临危受命 {_fate} · 青魔循环，BossMod 选敌和移动"
             : $"临危受命 {_fate} · 已交给 BossMod 选敌、循环和移动");
+        if (Job == LimitedPlan.Blu) CheckBlueStarter(f);
         if (Assist.CbtActive) Status = $"CBT · {site.Name} · {site.Info.Progress}%";
         if (f.Combat || f.Progress.AdvancedFrom(_roundBase)) _participated = true;
         if (f.Combat) _withoutEnemy = f.Now;
@@ -373,7 +391,7 @@ internal sealed partial class LimitedSession {
         }
 
         var candidate = f.SelectTarget(fate, _preferred, _enemy, id => _ignore.GetValueOrDefault(id) > f.Now,
-            bst && _options.Capture, _strain.PreferEasy);
+            bst && _options.Capture, _strain.PreferEasy || !bst && Cautious(f));
         if (candidate is not { } mob) {
             if (_enemy != 0) { _nav.Cancel(); ClearTarget(); }
             if (f.Combat && fate == 0) {
@@ -412,11 +430,14 @@ internal sealed partial class LimitedSession {
                 if (Running) DelegateEngagement();
                 return true;
             }
-            if (!bst && !_struck && !_options.Trial) {
-                // 青魔没有打出水炮：这是设置问题，多次仍无效才停止。
-                if (++_noDamageTries >= 3) Stop("无法使用水炮，请检查是否已设置该技能");
-            } else if (!bst && !_struck && _options.Trial) {
-                Stop("无法使用水炮，请检查是否已设置该技能");
+            if (!bst && !_struck) {
+                // 尚未进入射程不能断定技能没设置。正式练级换点，不重复追同一只怪。
+                if (_options.Trial) Stop("未能接近目标，请检查路线");
+                else if (++_noDamageTries >= 3) {
+                    _noDamageTries = 0;
+                    if (AutoReturn) BeginEscape(f, "多次未能接近青魔目标");
+                    else _game.Note("多次未能接近青魔目标，改找其他目标");
+                }
             } else {
                 _noDamageTries = 0;
                 _game.Note("目标长时间没有进展，已忽略，改为寻找其他目标");
@@ -461,7 +482,10 @@ internal sealed partial class LimitedSession {
         var mode = bst ? BattleMode.Beast : BattleMode.Blue;
         Status = _wanted ? "图鉴收录 · BossMod 战斗" : $"野外练级 · Lv{mob.Level} · 自动战斗";
         if (_mode != mode) _game.Note($"委托战斗 {mode} · 名称编号 {mob.Name} · 已标记 {_confirmed}");
-        if (Control(mode)) _struck = true;
+        if (Control(mode)) {
+            _struck = true;
+            if (!bst) CheckBlueStarter(f);
+        }
         return true;
     }
 }

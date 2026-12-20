@@ -92,18 +92,21 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
         if (job == LimitedPlan.Blu && am != null) {
             f.Water = am->BlueMageActions.Contains(11385u);
             f.Sardine = am->BlueMageActions.Contains(11423u);
+            f.SonicBoom = am->BlueMageActions.Contains(18308u);
+            f.ChocoMeteor = am->BlueMageActions.Contains(23284u);
         }
+        if (preview && job == LimitedPlan.Blu)
+            f.BlueEquipmentPending = PlayerGear.EquippedId(0) == 0 ||
+                PlayerGear.EquippedId(13) != player.ClassJob.Value.ItemSoulCrystal.RowId;
         if (preview || f.Bound || f.Busy || f.Flying || f.Diving) return f;
         if (!f.Combat && data.GetExcelSheet<TerritoryType>().TryGetRow(f.Zone, out var territory)) {
             var currents = territory.AetherCurrentCompFlgSet.RowId;
             var ps = PlayerState.Instance();
             f.CanFly = ps != null && currents > 0 && ps->IsAetherCurrentZoneComplete(currents);
         }
-        if (job == LimitedPlan.Bst) {
-            var fm = FateManager.Instance();
-            if (fm != null && fm->CurrentFate != null) f.InsideFate = fm->CurrentFate->FateId;
-            f.Events = ReadEvents(f);
-        }
+        var fm = FateManager.Instance();
+        if (fm != null && fm->CurrentFate != null) f.InsideFate = fm->CurrentFate->FateId;
+        f.Events = ReadEvents(f);
         f.Targets = ReadTargets(f, pc.EntityId);
         return f;
     }
@@ -145,7 +148,7 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
                 fate.Radius <= 0 || fate.Level == 0 || fate.Progress >= 100) continue;
             var icon = FieldEvent.CombatIcon(fate.MapIconId, fate.IconId);
             if (icon is not (FieldEvent.Slay or FieldEvent.Boss or FieldEvent.Defend)) continue;
-            if (icon != FieldEvent.Slay) {
+            if (icon != FieldEvent.Slay || f.Job == LimitedPlan.Blu) {
                 if (!data.GetExcelSheet<Fate>().TryGetRow(fate.FateId, out var row) ||
                     row.SpecialFate || row.AdventEvent || row.MoonFaireEvent || row.MapIcon != icon) continue;
                 if (icon == FieldEvent.Defend && !FieldEvent.SimpleDefense(row.Rule, row.ReqEventItem.RowId,
@@ -170,14 +173,13 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
     private List<Target> ReadTargets(FieldState f, uint playerId) {
         var list = new List<Target>();
         var bases = data.GetExcelSheet<BNpcBase>();
-        var action = f.Job == LimitedPlan.Bst ? 44879u : 11385u;
+        var action = f.Job == LimitedPlan.Bst ? 44879u : f.SonicBoom ? 18308u : 11385u;
         foreach (var obj in objects) {
             if (obj is not IBattleNpc mob || mob.BattleNpcKind != BattleNpcSubKind.Combatant ||
                 !mob.IsTargetable || mob.IsDead || mob.Level == 0 || mob.CurrentHp == 0 || mob.MaxHp == 0 ||
                 !Empty(mob.OwnerId) || mob.Address == 0 || Vector3.DistanceSquared(mob.Position, f.Position) > 102 * 102) continue;
             var native = (BattleChara*)mob.Address;
             var fate = native->FateId;
-            if (fate != 0 && f.Job != LimitedPlan.Bst) continue;
             if (fate == 0 && (native->EventId.Id != 0 || !bases.TryGetRow(mob.BaseId, out var row) ||
                 row.Rank != 0 || row.Special != 0 || mob.NameId == 541 || mob.BaseId == 19456)) continue;
             if (!ActionManager.CanUseActionOnTarget(action, (NativeObject*)mob.Address)) continue;

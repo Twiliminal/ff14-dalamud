@@ -28,7 +28,7 @@ internal sealed record FieldState {
     public bool Companion => CompanionSeconds > 0;
     public ushort InsideFate;
     public int FreeBagSlots { get; init; } = -1;
-    public bool Water, Sardine, CanFly, Diving, Jumping;
+    public bool Water, Sardine, SonicBoom, ChocoMeteor, BlueEquipmentPending, CanFly, Diving, Jumping;
     public int Pets = -1;
     public ulong Known;
     public ulong Selected;
@@ -69,7 +69,7 @@ internal sealed record FieldState {
 
 internal readonly record struct Options(bool Travel, bool Gear, bool Capture, bool Boards, bool DeepSea, bool Tour = false, bool Trial = false,
     bool Repair = false, int Threshold = 40, bool Buy = false, int Budget = GearPolicy.DefaultBudget, bool Chocobo = false,
-    bool ReturnHome = false, bool FateOnly = false, bool ScoutFates = false);
+    bool ReturnHome = false, bool FateOnly = false, bool ScoutFates = false, bool BlueFates = false);
 internal enum EquipResult { Ready, Changed, Pending, Blocked }
 
 internal interface IFieldGame {

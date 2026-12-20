@@ -66,14 +66,12 @@ internal static partial class Tests {
             var back=f with {Zone=129,Targets=[]};
             s.Tick(back with {Now=f.Now+28000});
             s.Tick(back with {Now=f.Now+29000});
-            Sequence(w,"return, then resume Tempest instead of open-world farming","25880@10","return","tp147");
-            s.Tick(f with {Now=f.Now+37000,Combat=true});
-            s.Tick(down with {Now=f.Now+38000});
-            s.Tick(down with {Now=f.Now+40000});
-            s.Tick(back with {Now=f.Now+49000});
-            Check(s.Running && w.Actions.Last()=="return","recover after the second Tempest death");
-            s.Tick(back with {Now=f.Now+60000});
-            Check(s.Running && w.Actions.Count(a=>a=="tp147")==2,"return safely to the Tempest after backoff");
+            Check(s.Running && s.SeaDisabled && w.Actions.Count(a=>a=="return")==1 &&
+                w.Actions.Last()=="tp17" && !w.Actions.Contains("tp147"),"death retires the Tempest even before first XP");
+            var fieldAgain=Start(10,36,140) with {Now=f.Now+37000, Targets=[Mob(60,30,9)]};
+            s.Tick(fieldAgain);
+            s.Tick(fieldAgain with {Now=f.Now+39500,Progress=new(10,450),Targets=[]});
+            Check(s.Running && s.TotalXp==440 && w.Actions.Contains("Blue@60"),"resume on suitable field and earn XP");
         }
         foreach(var lv in new[]{5,8,16,18,22,30,40,49}) {
             var f=Start(lv,43,LimitedPlan.BeastCamp(lv).Territory) with {Pets=20,Events=[Site(lv,lv+5)], InsideFate=55};

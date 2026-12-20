@@ -16,7 +16,11 @@ internal sealed partial class LimitedSession {
     internal bool DeathGearPending { get; private set; }
 
     internal void QueueDeathReview(FieldState f) {
-        if (!Running || Trial || !_options.Gear || _purchasePlaced || Job == LimitedPlan.Blu && DeepRoute(f)) return;
+        if (!Running || Trial || !_options.Gear || _purchasePlaced) return;
+        if (Job == LimitedPlan.Blu) {
+            _cautiousUntil = f.Now + 600000;
+            RetireSea("近期连续倒地，先复查装备");
+        }
         DeathGearPending = true;
         _gearLevel = 0;
     }
@@ -48,7 +52,7 @@ internal sealed partial class LimitedSession {
     private bool Calm(FieldState f) => _calmSince != 0 && f.Now - _calmSince >= CalmMs;
 
     private Camp FieldCamp(FieldState f) => Job == LimitedPlan.Bst ? BeastDestination(f) :
-        DeepRoute(f) ? LimitedPlan.Tempest : LimitedPlan.BlueCamp(f.Level);
+        DeepRoute(f) ? LimitedPlan.Tempest : BlueDestination(f);
 
     private bool CanReturn(FieldState f) => TravelAvailable && _game.Unlocked(FieldCamp(f).Aetheryte);
 
@@ -124,7 +128,7 @@ internal sealed partial class LimitedSession {
 
     private bool PrepareEquipment(FieldState f, bool beforeRepair = false) {
         if (_buyWait || _buyRetry) return false;
-        bool buy = _options.Buy && !Trial && Remaining > 0 && !(Job == LimitedPlan.Blu && DeepRoute(f));
+        bool buy = _options.Buy && !Trial && Remaining > 0;
         bool emergency = !beforeRepair && !_purchasePlaced && (DeathGearPending || _strain.Recheck && !_checkedEmergency);
         if ((_options.Gear || buy) && (OwnedDue(f) || emergency)) {
             if (_nav.Owned) { _nav.Cancel(); return true; }

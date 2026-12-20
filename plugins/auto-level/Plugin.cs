@@ -167,16 +167,19 @@ public sealed class AutoLevelPlugin : IDalamudPlugin {
         string? error;
         try {
             bool busy = !_player.IsLoaded || _conditions[ConditionFlag.BetweenAreas] ||
-                _conditions[ConditionFlag.InCombat] || _conditions[ConditionFlag.TradeOpen] ||
+                _conditions[ConditionFlag.InCombat] || _conditions[ConditionFlag.Unconscious] ||
+                _conditions[ConditionFlag.BetweenAreas51] || _conditions[ConditionFlag.TradeOpen] ||
                 _conditions[ConditionFlag.Crafting] || _conditions[ConditionFlag.Gathering];
-            error = WeaponBags.Tick(now, busy, _player.IsLoaded ? _player.ClassJob.RowId : 0);
+            error = WeaponBags.Tick(now, busy, _player.IsLoaded ? _player.ClassJob.RowId : 0, _limited.AwaitingSet);
             if (error == null) {
                 if (WeaponBags.Pending && !busy) _rotator.WaitForWeapons();
-                return WeaponBags.Pending;
+                // 旧主手仍在核对时不能换第二次套装，但倒地返回必须先处理。
+                return WeaponBags.Pending && !(_limited.Running && _conditions[ConditionFlag.Unconscious]);
             }
         } catch (Exception ex) { error = $"无法核实旧武器位置，已暂停。{ex.Message}"; }
         WeaponBags.Clear();
         _log.Warning($"[WeaponBags] {error}");
+        if (_limited.ContinueAfterWeaponWarning(error)) return false;
         if (_limited.Running) _limited.Stop(error);
         else _chat.PrintError($"[AutoLevel] {error}");
         if (_gear.Busy) _gear.Cancel();

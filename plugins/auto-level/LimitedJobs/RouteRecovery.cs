@@ -50,6 +50,7 @@ internal sealed partial class LimitedSession {
 
     private void BeginEscape(FieldState f, string cause) {
         if (_escape != null || !Running || OnBoard || Servicing) return;
+        if (Job == LimitedPlan.Blu && f.Zone == LimitedPlan.Tempest.Territory) RetireSea(cause);
         _nav.Cancel();
         ClearFlight();
         if (_fate != 0) _badFates[_fate] = f.Now + 600000;

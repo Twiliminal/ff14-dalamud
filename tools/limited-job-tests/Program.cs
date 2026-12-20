@@ -12,7 +12,7 @@ internal static partial class Tests {
         Check(w.Actions.SequenceEqual(expected), $"{label} [{string.Join(", ", w.Actions)}]");
     private static FieldState Start(int level = 1, uint job = 43, uint zone = 148) => new() {
         Wear=new(30000,0,200000,""), Character=7, Now=1000000, Job=job, Progress=new(level,10), Zone=zone, Position=Vector3.Zero,
-        Effective=level, Hp=1, Pets=1, Known=2, Water=true, Sardine=false, Mounted=false
+        Effective=level, Hp=1, Pets=1, Known=2, Water=true, Sardine=false, SonicBoom=false, ChocoMeteor=false, BlueEquipmentPending=false, Mounted=false
     };
     private static Target Mob(ulong id = 1, uint name = 37, int level = 1, ushort fate = 0, float x = 1) =>
         new(id, name, level, fate, new(x,0,0), .5f, 1, false, true, false, false, false, 0);
@@ -33,6 +33,8 @@ internal static partial class Tests {
         Navigation();
         Beastmaster();
         BlueMage();
+        BlueFieldRoutes();
+        BlueHandoff();
         Boards();
         Safety();
         Flight();

@@ -46,25 +46,25 @@ internal static partial class Tests {
         var boss=new BossStub();
         var lease=new FieldRotation(boss);
         Check(lease.Blocker(43)==null && !boss.RsrOn,"idle external battle service");
-        foreach(var mode in new[]{ BattleMode.Beast,BattleMode.Capture,BattleMode.Fate,BattleMode.Blue }) {
+        foreach(var mode in new[]{ BattleMode.Beast,BattleMode.Capture,BattleMode.Fate,BattleMode.Blue,BattleMode.BlueFate }) {
             Check(lease.Set(mode)==null && lease.Mode==mode && boss.Active().Count==1,$"activate {mode}");
             Check(lease.Set(mode)==null && boss.Active().Count==1 && lease.Blocker(43)==null,$"reuse {mode}");
             Check(boss.Modules().Contains(FieldRotation.Move),$"automatic movement {mode}");
             Check(boss.Read(boss.Active().Single())!.Contains("FinishMove")==(mode is BattleMode.Beast or BattleMode.Fate),
                 "only BST temporary preset lets the horn finish");
-            Check(boss.Modules().Contains(FieldRotation.Targeting)==(mode==BattleMode.Fate),$"auto target only in FATE {mode}");
+            Check(boss.Modules().Contains(FieldRotation.Targeting)==(mode is BattleMode.Fate or BattleMode.BlueFate),$"auto target only in FATE {mode}");
             Check(boss.Modules().Contains(FieldRotation.Beast)==(mode is BattleMode.Beast or BattleMode.Fate),$"BST rotation {mode}");
             Check(boss.Read(boss.Active().Single())!.Contains("\"Track\":\"Resummon\",\"Option\":\"Disabled\"")==
                 (mode is BattleMode.Beast or BattleMode.Fate),"only BST disables out-of-combat resummon "+mode);
             Check(boss.Read(boss.Active().Single())!.Contains("\"Track\":\"Preborrow\",\"Option\":\"Disabled\"")==
                 (mode is BattleMode.Beast or BattleMode.Fate),"only BST disables pre-borrow "+mode);
-            Check(boss.RsrOn==(mode==BattleMode.Blue),$"only external blue rotation {mode}");
-            if (mode==BattleMode.Fate)
+            Check(boss.RsrOn==(mode is BattleMode.Blue or BattleMode.BlueFate),$"only external blue rotation {mode}");
+            if (mode is BattleMode.Fate or BattleMode.BlueFate)
                 Check(boss.Data[boss.Active()[0]].Contains("\"FATE\"") &&
                     boss.Data[boss.Active()[0]].Contains("\"MaxTargets\",\"Value\":1"),"FATE scoped auto target");
         }
         lease.Release();
-        Check(boss.Data.Count==0 && boss.Active().Count==0 && !boss.RsrOn && boss.RsrCount==2,"stop owned providers only");
+        Check(boss.Data.Count==0 && boss.Active().Count==0 && !boss.RsrOn && boss.RsrCount==4,"stop owned providers only");
         foreach(var mode in new[]{BattleMode.BeastEngaged,BattleMode.BlueEngaged}) {
             Check(lease.Set(mode)==null && boss.Modules().Contains(FieldRotation.Targeting) &&
                 boss.Modules().Contains(FieldRotation.Move),"in-combat targets delegated with movement");

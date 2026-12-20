@@ -160,6 +160,11 @@ internal static partial class Tests {
         s.Tick(f with {Now=f.Now+40000,CompanionSeconds=0});
         Check(s.Running && w.Actions.Last()=="tp147","resume black sea travel on delayed confirmation");
         w=new();
+        s=w.Begin(f,options);
+        foreach(int dt in new[]{0,3100,6200,9100,55500}) s.Tick(f with {Now=f.Now+dt});
+        Check(s.Running && s.SeaDisabled && !w.Actions.Contains("tp147") && w.Actions.Count(x=>x=="birdDismiss")==3,
+            "unconfirmed companion withdrawal retires Tempest instead of waiting forever");
+        w=new();
         f=Start(10,36,134) with {CompanionSeconds=float.NaN};
         s=w.Begin(f,options);
         s.Tick(f);

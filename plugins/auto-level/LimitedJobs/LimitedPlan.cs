@@ -26,6 +26,12 @@ internal readonly record struct FieldEvent(ushort Id, int Level, int MaxLevel, l
     internal static bool SimpleDefense(uint rule, uint required, uint turnIn, uint eventItem, uint quest) =>
         rule == 4 && required == 0 && turnIn == 0 && eventItem == 0 && quest == 0;
 
+    // 青魔单练避开单挑首领。受挫后只打低一级以上的歼灭战，低等级保留新手活动。
+    internal bool ForBlue(int level, bool cautious) =>
+        (MapIcon == Slay || !cautious && MapIcon == Defend) &&
+        (Level <= (cautious && level > 4 ? level - 1 : level) ||
+            level <= 2 && Level == 3 && Id is 183 or 227);
+
     // 首领和防卫限同级及以下，优先歼灭。保留路程和剩余时间的限制。
     internal double Score(int level) {
         // 出生地图最低的歼灭战是 3 级。只对这两场新手歼灭战放宽 1 级的上限。

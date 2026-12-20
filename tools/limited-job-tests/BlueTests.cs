@@ -43,8 +43,8 @@ internal static partial class Tests {
         f=Start(10,36,134) with {Targets=[Mob(40,561,10)]};
         s=w.Begin(f,SeaOptions);
         s.Tick(f);
-        Check(!s.Running && s.Status.Contains("鳍人潮池"),"locked tempest cannot turn into an ordinary mob farm");
-        Sequence(w,"no purchase, teleport or new pulls while locked");
+        Check(s.Running && s.SeaDisabled, "locked Tempest gives way to local Blue leveling");
+        Sequence(w,"no payment or teleport to a locked crystal","Blue@40");
         w=new(){CanTravel=false};
         s=w.Begin(f,SeaOptions with {DeepSea=false});
         s.Tick(f);

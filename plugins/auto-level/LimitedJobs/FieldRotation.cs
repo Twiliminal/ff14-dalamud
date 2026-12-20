@@ -6,9 +6,10 @@ using System.Text.Json;
 namespace AutoLevel.LimitedJobs;
 
 // 野外循环和走位只委托现有插件。收录标记期间暂时只留 BossMod 移动。
-internal enum BattleMode { Idle, Beast, Fate, Capture, Blue, BeastEngaged, BlueEngaged, FateClose }
+internal enum BattleMode { Idle, Beast, Fate, Capture, Blue, BeastEngaged, BlueEngaged, FateClose, BlueFate }
 internal interface IFieldAssist {
     bool CbtActive => false;
+    bool BlueQueueIdle => false;
     IFateTrip? FlyToFate(System.Numerics.Vector3 point) => null;
     string? Control(BattleMode mode);
     void EndControl();
@@ -69,7 +70,7 @@ internal sealed class FieldRotation(IRotationApi api, CbtFate? cbt = null) {
 
     internal static string Serialize(BattleMode mode, string name, bool rsr) {
         var modules = new Dictionary<string,object[]>();
-        if (mode is BattleMode.Fate or BattleMode.FateClose)
+        if (mode is BattleMode.Fate or BattleMode.FateClose or BattleMode.BlueFate)
             modules[Targeting] = [
                 new { Track = "FATE", Option = "Enabled" },
                 new { Track = "Retarget", Option = "Always" },
@@ -126,7 +127,7 @@ internal sealed class FieldRotation(IRotationApi api, CbtFate? cbt = null) {
         return made;
     }
 
-    private static bool IsBlue(BattleMode mode) => mode is BattleMode.Blue or BattleMode.BlueEngaged;
+    private static bool IsBlue(BattleMode mode) => mode is BattleMode.Blue or BattleMode.BlueEngaged or BattleMode.BlueFate;
 
     public string? Set(BattleMode mode) {
         if (mode == BattleMode.Idle) { Pause(); return null; }

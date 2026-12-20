@@ -44,13 +44,11 @@ internal sealed partial class LimitedSession {
             // 倒地可能打断逐栏换装，复活后从头核对。计数按倒地事件，不按等待复活的帧数。
             _game.ResetGear();
             _gearLevel = 0;
-            if (_deaths == 2) QueueDeathReview(f);
-            if (_deaths >= 3 || _pauseOnReturn) {
+            if (_deaths >= 3) {
                 _deaths = 0;
                 _recentDeath = 0;
                 _nextAction = f.Now + 10000;
                 _nextScout = 0;
-                _pauseOnReturn = false;
                 _game.Note("近期多次倒地，恢复后重新选目标，保留练级会话");
             }
             _specimen = null;
@@ -85,6 +83,7 @@ internal sealed partial class LimitedSession {
         }
         if (_downSince == 0) {
             _escape = null;
+            ReleaseTrip();
             _motionSince = 0;
             _nav.Cancel();
             if (_fate != 0) _badFates[_fate] = f.Now + 600000;
@@ -94,13 +93,15 @@ internal sealed partial class LimitedSession {
             _blockedSince = 0;
             if (_specimen is { } specimen) _visited.Add(specimen.Species);
             _pair = null;
-            if (f.Zone == LimitedPlan.Tempest.Territory && Job == LimitedPlan.Blu) ResetSeaAfterDeath(f);
+            if (Job == LimitedPlan.Blu) SaferBlueRoute(f);
             ClearTarget();
             _strain.Reset();
             _requestedReturn = false;
             _downSince = f.Now;
             _deaths = _recentDeath != 0 && f.Now - _recentDeath < 600000 ? _deaths + 1 : 1;
             _recentDeath = f.Now;
+            // 第二次倒地就登记，避免复活前停止或重载丢失检查。实际换装和购买始终在复活后。
+            if (_deaths == 2) QueueDeathReview(f);
             _game.Note($"野外倒地 · 等待返回点确认，近期第 {_deaths} 次");
         }
         // 已发出但仍倒地时只在 30 秒后重查同一个国服返回点窗口；读图、复活邀请和其他确认均跳过。

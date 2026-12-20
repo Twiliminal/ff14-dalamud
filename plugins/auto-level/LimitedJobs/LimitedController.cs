@@ -30,10 +30,10 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
     public bool Running => _run?.Running == true || _request != null || _nextJob != null;
 
     private Options Settings(bool trial) => new(config.LimitedTravel, config.LimitedGear, config.BeastCapture,
-        config.BeastBoards, config.BlueDeepSea, config.BeastTour && config.LimitedTravel && config.BeastCapture, trial,
+        config.BeastBoards, config.UseDeepSea, config.BeastTour && config.LimitedTravel && config.BeastCapture, trial,
         config.LimitedRepair, config.LimitedThreshold,
         config.BuyEnabled(player.ClassJob.RowId == LimitedPlan.Bst) && config.LimitedGear && config.LimitedTravel,
-        config.LimitedBudget, config.LimitedChocobo, config.LimitedReturn, config.BeastFateOnly, config.BeastScoutFates);
+        config.LimitedBudget, config.LimitedChocobo, config.LimitedReturn, config.BeastFateOnly, config.BeastScoutFates, config.BlueFates);
 
     private void SaveProgress(long now) {
         if (_run is not { } s || s.Character == 0 || s.Last.Level < 1) return;
@@ -41,6 +41,10 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
         config.LimitedJobs ??= [];
         var key = $"{s.Character}-{s.Job}";
         if (s.Trial && config.LimitedJobs.TryGetValue(key, out var old) && old.ReviewAfterDeaths) return;
+        if (s.SeaDisabled && !s.Trial) {
+            config.BlueDeepSea = false;
+            config.BlueFates = true;
+        }
         config.LimitedJobs[key] = new() {
             Level = s.Last.Level, Xp = s.Last.Xp, Gained = s.TotalXp, Rounds = s.Rounds,
             ReviewAfterDeaths = s.DeathGearPending
@@ -82,10 +86,12 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
             var issue = Blocker(job) ?? LimitedSession.StartIssue(f, settings, _game, _ipc);
             if (job == LimitedPlan.Bst)
                 log.Info($"[Limited] 驯兽师 Lv{f.Level} · 背包空 {f.FreeBagSlots} 格 · FATE 空档打怪 {!config.BeastFateOnly} · 图鉴 {f.Pets} · CBT {_ipc.CbtState()} · 耐久 {f.Wear.Percent}%");
+            else
+                log.Info($"[Limited] 青魔 Lv{f.Level} · 装等 {f.ItemLevel} · 背包空 {f.FreeBagSlots} 格 · FATE {settings.BlueFates} · 黑风海 {settings.DeepSea} · 水炮 {f.Water} · 音爆 {f.SonicBoom} · 陆行鸟陨石 {f.ChocoMeteor} · 主手水晶就绪 {!f.BlueEquipmentPending}");
             var budget = settings.Budget == GearPolicy.Unlimited ? "不限" : settings.Budget.ToString();
             log.Info($"[Limited] 库存换装 {settings.Gear} · 应急补装 {settings.Buy} · 预算 {budget} · 待复查 {ReviewDue(f)}");
             log.Info($"[Limited] 职业 {job} · 启动检查 {issue ?? "通过"} · Wrath {_ipc.WrathInfo} · 导航就绪 {_ipc.Available && _ipc.Ready}");
-            PreviewGearPending = issue == null && !f.Dead && settings.Buy && job == LimitedPlan.Bst && ReviewDue(f);
+            PreviewGearPending = issue == null && !f.Dead && settings.Buy && ReviewDue(f);
         } catch (Exception ex) { log.Info($"[Limited] 暂无法预检。{ex.Message}"); }
     }
 
@@ -94,7 +100,7 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
         PreviewGearPending = false;
         try {
             if (Running || busy || !client.IsLoggedIn || client.IsPvP || _game.Loading ||
-                condition[ConditionFlag.LoggingOut] || player.ClassJob.RowId != LimitedPlan.Bst) return;
+                condition[ConditionFlag.LoggingOut] || !LimitedPlan.Supports(player.ClassJob.RowId)) return;
             var f = _game.Read(Environment.TickCount64, false, true);
             var settings = Settings(false);
             if (!settings.Buy || !ReviewDue(f) || f.Dead || f.Combat || f.Busy || f.Bound) return;
@@ -156,6 +162,15 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
         _game.ResetGear();
     }
 
+    public bool AwaitingSet => _nextJob?.Requested == true;
+
+    public bool ContinueAfterWeaponWarning(string why) {
+        // 只处理本次已经发出换装的交接。旧主手位置不明时不再挪物品，按实际职业和装备继续核对。
+        if (_nextJob is not { Requested:true }) return false;
+        Report($"{why}。已停止移动旧武器，继续核对青魔套装", true);
+        return true;
+    }
+
     public bool Cleaning => _game.Cleaning;
     public void Update(bool busy) {
         if (Cleaning) _game.ClearFinished(Environment.TickCount64);
@@ -175,7 +190,7 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                 if (_run is { } loading) {
                     loading.Loading(now);
                     if (!loading.Running) Stop(loading.Status);
-                } else Stop("切换地图后再开始");
+                } else if (_nextJob == null) Stop("切换地图后再开始");
                 return;
             }
             if (client.IsPvP) { Stop("对战区域不可用"); return; }
@@ -183,16 +198,25 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
             if (!LimitedPlan.Supports(job) || _run != null && (_run.Character != player.ContentId || _run.Job != job)) {
                 Stop("已切换角色或职业"); return;
             }
-            if (_ipc.Available && AwaitBossMod(now)) return;
-            if (Blocker(job) is { } reason) { Stop(reason); return; }
             if (_nextJob != null) {
-                if (_ipc.Walking || _ipc.Busy) { Stop("正在寻路，取消接续"); return; }
-                var result = _nextJob.Advance(_game.Read(now, false, true), _game.EquipBlue);
-                if (result == NextJob.End) Stop(_nextJob.Message, error: !_nextJob.Completed);
-                else if (result == NextJob.StartBlue) {
-                    _nextJob = null;
-                    _request = (player.ContentId, LimitedPlan.Blu, false);
+                var frame = _game.Read(now, false, true);
+                if (!frame.Dead && frame.Hp > 0) {
+                    if (_ipc.Walking || _ipc.Busy) return;
+                    if (Blocker(job) is { } blocked) { Stop(blocked); return; }
                 }
+                var result = _nextJob.Advance(frame, _game.EquipBlue);
+                if (result == NextJob.End) { Stop(_nextJob.Message, error: !_nextJob.Completed); return; }
+                if (result != NextJob.StartBlue) return;
+                _game.Note("已确认青魔职业、主手和职业水晶，继续练级");
+                _nextJob = null;
+                _request = (player.ContentId, LimitedPlan.Blu, false);
+                // 同一帧接回倒地保护，避免下一帧切图、受击被当作手动启动失败。
+            }
+            if (_ipc.Available && AwaitBossMod(now)) return;
+            // 倒地期间 BossMod 可能已经撤下预设。已有会话先走国服返回点检查，
+            // 复活后重新检查其他插件的控制权，再恢复导航和战斗。
+            if (!(_run != null && condition[ConditionFlag.Unconscious]) && Blocker(job) is { } reason) {
+                Stop(reason);
                 return;
             }
             if (_request is { } pending) {
@@ -205,16 +229,16 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                 _feedback.Clear();
                 _savedAt = now;
             } else if (_run != null) {
-                bool waiting = _run.NeedsAttention, review = _run.DeathGearPending;
+                bool waiting = _run.NeedsAttention, review = _run.DeathGearPending, seaOff = _run.SeaDisabled;
                 _run.Tick(_game.Read(now, _run.OnBoard));
-                if (review != _run.DeathGearPending) SaveProgress(now);
+                if (review != _run.DeathGearPending || seaOff != _run.SeaDisabled) SaveProgress(now);
                 if (!waiting && _run.NeedsAttention) Report(_run.Status, true);
                 else if (waiting && !_run.NeedsAttention) _feedback.Clear();
             }
             if (_run is { Running:false } ended) {
                 Stop(ended.Status, error: !ended.Completed);
                 if (JobContinuation.ShouldSwitch(ended.Job, ended.Capped, ended.Trial, config.BeastThenBlue))
-                    _nextJob = new(ended.Character, now, config.LimitedChocobo ? _game : null);
+                    _nextJob = new(ended.Character, now, _game, config.LimitedReturn, config.LimitedChocobo);
             }
             else if (now - _savedAt > 60000) SaveProgress(now);
         } catch (Exception ex) {
@@ -257,11 +281,15 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                 return;
             }
 
-            bool deep = !bst && LimitedPlan.DeepSea(f.Level, config.BlueDeepSea, true);
+            bool deep = !bst && (_run?.DeepRoute(f) ?? LimitedPlan.DeepSea(f.Level, config.UseDeepSea, !ReviewDue(f)));
             var camp = bst
                 ? _run?.BeastDestination(f) ?? LimitedPlan.FateCamp(f.Level)
-                : deep ? LimitedPlan.Tempest : LimitedPlan.BlueCamp(f.Level);
-            string mode = bst ? (_ipc.CbtActive ? "CBT 正在打临危受命" : config.BeastFateOnly ? "临危受命 · 不刷野怪" : "优先 FATE · 空档打怪") : deep ? "催眠水蛭，牵引冰海天使" : "自动战斗 · 同级野怪";
+                : deep ? LimitedPlan.Tempest : _run?.BlueDestination(f) ??
+                    (config.BlueFates ? ReviewDue(f) && f.Level >= 52 ? LimitedPlan.BlueOtherCamp(f.Level) :
+                        LimitedPlan.BlueFateCamp(f.Level) : LimitedPlan.BlueCamp(f.Level));
+            string mode = bst ? (_ipc.CbtActive ? "CBT 正在打临危受命" : config.BeastFateOnly ? "临危受命 · 不刷野怪" : "优先 FATE · 空档打怪")
+                : deep ? "催眠水蛭，牵引冰海天使" : config.BlueFates || _run?.SeaDisabled == true ?
+                    "优先适级 FATE · 空档打怪" : "自动战斗 · 普通怪";
             ImGui.TextWrapped($"{mode} · {camp.Label}");
             if (f.Wear.Raw >= 0) {
                 var repair = $"{f.Wear.Slot}耐久最低 {f.Wear.Percent}%   ·   NPC 修理约 {f.Wear.Estimated:N0} 金币";
@@ -360,14 +388,20 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                     changed |= Toggle("满 50 级后切青魔练到 80（需套装）", config.BeastThenBlue, v => config.BeastThenBlue = v);
                 }
                 if (!bst || config.BeastThenBlue) {
-                    changed |= Toggle("青魔 10 级起走黑风海（不转刷野怪）", config.BlueDeepSea, v => config.BlueDeepSea = v);
-                    if (bst && config.BlueDeepSea)
-                        ImGui.TextColored(ImGuiColors.DalamudOrange, "青魔低等级可能倒地，建议先单独试跑");
+                    changed |= Toggle("青魔优先适级 FATE，空档打怪", config.BlueFates, v => {
+                        config.BlueFates = v;
+                        config.BlueDeepSea = false;
+                    });
+                    changed |= Toggle("青魔试走黑风海（倒地后换线路）", config.UseDeepSea, v => {
+                        config.BlueDeepSea = v;
+                        config.BlueFates = !v;
+                    });
+                    if (config.UseDeepSea)
+                        ImGui.TextColored(ImGuiColors.DalamudOrange, "10 级起引 79 级怪，有倒地风险");
                 }
                 if (changed) config.Save();
             }
-            if (deep) ImGui.TextDisabled("黑风海不买防具");
-            else if (_run is { } current && config.BuyEnabled(bst) && !current.Trial)
+            if (_run is { } current && config.BuyEnabled(bst) && !current.Trial)
                 ImGui.TextDisabled(config.LimitedBudget == GearPolicy.Unlimited ? "买装预算不限，传送和修理另计" :
                     $"本次剩余买装额度 {current.Remaining:N0} 金币");
             if (config.BuyEnabled(bst) || config.LimitedRepair) ImGui.TextDisabled("试跑不购买、不修理");
@@ -385,13 +419,14 @@ internal sealed class LimitedController(IDalamudPluginInterface pi, IDataManager
                     Row(Board.Second,f.CanSecond);
                 }
             } else if (!bst) {
-                if (!f.Water && (!deep || !f.Sardine)) DrawError("请在青魔法书设置水炮");
+                if (!f.Water && !(deep ? f.Sardine : f.SonicBoom))
+                    DrawError(deep ? "请设置水炮或投掷沙丁鱼" : "请设置水炮或音爆");
                 if (deep) {
                     ImGui.TextColored(ImGuiColors.DalamudOrange, config.LimitedChocobo
                         ? "黑风海会自动收回陆行鸟，请关闭自动输出" : "黑风海请先收回陆行鸟并关闭自动输出");
                     ImGui.TextDisabled(f.Sardine ? "引怪技能 · 投掷沙丁鱼" : "引怪技能 · 水炮");
                     if (f.Zone != LimitedPlan.Tempest.Territory && !_game.Unlocked(LimitedPlan.Tempest.Aetheryte))
-                        DrawError("鳍人潮池未解锁。关闭黑风海选项后才会刷普通野怪");
+                        ImGui.TextDisabled("鳍人潮池未解锁，改走适级 FATE 和普通怪");
                 }
             }
         } catch (Exception ex) {

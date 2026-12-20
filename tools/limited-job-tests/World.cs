@@ -3,6 +3,7 @@ using System.Numerics;
 
 internal sealed class World : IFieldGame, IFieldPath, IBoardService, IFieldSupply, IFieldAssist {
     public BattleMode ActiveMode;
+    public bool BlueQueueIdle { get; set; }
     public FieldRotation? Rotation;
     public bool CbtActive => Rotation?.CbtActive == true;
     public Func<Vector3,IFateTrip?>? Travel { get; set; }

@@ -131,7 +131,7 @@ internal static partial class Tests {
             var s=w.Begin(blue,care with {DeepSea=sea});
             var up=Pair(w,s,blue);
             s.Tick(up);
-            Check(sea ? s.Running && w.QuoteCauses.Count==0 : s.Running && w.QuoteCauses.SequenceEqual([true]),
+            Check(s.Running && w.QuoteCauses.SequenceEqual([true]) && (!sea || s.SeaDisabled),
                 $"blue mage two deaths sea={sea}, {s.Status}");
         }
     }

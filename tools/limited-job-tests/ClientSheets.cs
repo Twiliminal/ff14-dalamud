@@ -22,12 +22,14 @@ internal static partial class Tests {
         var jobs=Sheet<ClassJob>();
         Check(jobs.GetRow(43).Abbreviation.ExtractText()=="BST","class job 43");
         Check(jobs.GetRow(36).Abbreviation.ExtractText()=="BLU","class job 36");
+        Check(jobs.GetRow(36).ItemSoulCrystal.RowId==22747 &&
+            jobs.GetRow(36).ItemSoulCrystal.Value.Name.ExtractText()=="青魔法师之证","BLU gearset stone");
         var cat=Sheet<ClassJobCategory>().GetRow(203);
         Check(cat.Unknown0 && !cat.BLU && cat.Name.ExtractText()==jobs.GetRow(43).Name.ExtractText(),"BST armor category");
         var actions=Sheet<Lumina.Excel.Sheets.Action>();
         foreach (var (id,job,level) in new (uint,uint,int)[]{
             (44879,43,1),(44880,43,1),(44881,43,1),(44883,43,2),(44884,43,4),(44885,43,12),
-            (11385,36,1),(11423,36,1)
+            (11385,36,1),(11423,36,1),(18308,36,1),(23284,36,1)
         }) {
             var a=actions.GetRow(id);
             Check(a.ClassJob.RowId==job && a.ClassJobLevel==level && !a.IsPvP,$"action {id}");
@@ -61,6 +63,8 @@ internal static partial class Tests {
             .Concat(Enumerable.Range(1,49).Select(LimitedPlan.FateCamp))
             .Concat(Enumerable.Range(1,49).Select(LimitedPlan.AlternateFateCamp))
             .Concat(Enumerable.Range(1,79).Select(LimitedPlan.BlueCamp))
+            .Concat(Enumerable.Range(1,79).Select(LimitedPlan.BlueFateCamp))
+            .Concat(Enumerable.Range(1,79).Select(LimitedPlan.BlueOtherCamp))
             .Concat(LimitedPlan.Wild.Select(s=>s.Site)).Append(LimitedPlan.Tempest);
         foreach(var c in camps.Distinct()) {
             var a=Sheet<Aetheryte>().GetRow(c.Aetheryte);
@@ -89,9 +93,13 @@ internal static partial class Tests {
         // 用客户端地图绑定的活动位置验证每个练级段。只核对可能刷新的种类，不假设服务器此刻在刷新。
         var eventLocations=fate.Where(x=>x.Location!=0 && !x.SpecialFate && !x.AdventEvent && !x.MoonFaireEvent)
             .ToLookup(x=>x.Location);
-        foreach(var group in Enumerable.Range(1,49).SelectMany(lv=>new[]{
-            (lv,camp:LimitedPlan.FateCamp(lv)),(lv,camp:LimitedPlan.AlternateFateCamp(lv))
-        }).GroupBy(p=>p.camp.Territory,p=>p.lv)) {
+        var beastRoutes = Enumerable.Range(1,49).SelectMany(lv=>new[]{
+            (lv,camp:LimitedPlan.FateCamp(lv),blue:false),(lv,camp:LimitedPlan.AlternateFateCamp(lv),blue:false)
+        });
+        var blueRoutes = Enumerable.Range(1,79).SelectMany(lv=>new[]{
+            (lv,camp:LimitedPlan.BlueFateCamp(lv),blue:true),(lv,camp:LimitedPlan.BlueOtherCamp(lv),blue:true)
+        });
+        foreach(var group in beastRoutes.Concat(blueRoutes).GroupBy(p=>p.camp.Territory)) {
             var bg=Sheet<TerritoryType>().GetRow(group.Key).Bg.ExtractText();
             var file=gd.GetFile<Lumina.Data.Files.LgbFile>("bg/"+bg[..(bg.LastIndexOf('/')+1)]+"planevent.lgb")
                 ?? throw new InvalidDataException(bg);
@@ -100,8 +108,9 @@ internal static partial class Tests {
                     x.TurnInEventItem.RowId,x.EventItem.RowId,x.RequiredQuest.RowId))
                 .Select(x=>new FieldEvent((ushort)x.RowId,x.ClassJobLevel,x.ClassJobLevelMax,600,0,250,false,
                     FieldEvent.CombatIcon(x.MapIcon,x.Icon))).ToArray();
-            foreach(int lv in group)
-                Check(possible.Any(ev=>double.IsFinite(ev.Score(lv))),$"eligible FATE in {group.Key} at level {lv}");
+            foreach(var (lv,_,blue) in group)
+                Check(possible.Any(ev=>double.IsFinite(ev.Score(lv)) && (!blue || ev.ForBlue(lv,false))),
+                    $"eligible FATE in {group.Key} at level {lv}, blue={blue}");
         }
         Console.WriteLine($"Chinese client sheets checked · {_checks} assertions");
 #if NAVMESH_DATA

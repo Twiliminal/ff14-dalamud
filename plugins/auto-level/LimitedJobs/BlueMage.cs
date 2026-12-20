@@ -13,16 +13,100 @@ internal sealed partial class LimitedSession {
     private int _blueFailures;
     private ProgressPoint _seaStart;
 
-    private long _withdrawWait, _seaInterrupted, _previousSeaDeath;
-    private bool _pauseOnReturn;
+    private long _withdrawWait, _seaInterrupted;
+    internal bool SeaDisabled { get; private set; }
+    private uint _lastDangerZone;
+    private long _cautiousUntil;
     internal bool WaitingForBag { get; private set; }
 
-    private bool DeepRoute(FieldState f) => LimitedPlan.DeepSea(f.Level, _options.DeepSea,
-        f.Zone == LimitedPlan.Tempest.Territory || _game.Unlocked(LimitedPlan.Tempest.Aetheryte));
+    private bool BlueEvents => Job == LimitedPlan.Blu && (_options.BlueFates || SeaDisabled);
+    internal bool DeepRoute(FieldState f) => !SeaDisabled && LimitedPlan.DeepSea(f.Level, _options.DeepSea,
+        f.Zone == LimitedPlan.Tempest.Territory || _options.Travel && _game.Unlocked(LimitedPlan.Tempest.Aetheryte));
+
+    private bool Cautious(FieldState f) => f.Now < _cautiousUntil;
+    private bool AvoidBlueZone(FieldState f, uint zone) => Cautious(f) && zone == _lastDangerZone;
+
+    // 旧版即使途中倒地也会传回同一处。一次失败就退出高危路线，余下流程沿用普通练级和补给。
+    private void RetireSea(string cause) {
+        if (SeaDisabled || !_options.DeepSea) return;
+        SeaDisabled = true;
+        _pair = null;
+        _searchAt = _settledAt = _withdrawWait = 0;
+        _nav.Cancel();
+        _game.Note($"黑风海 · {cause}，已改为适级 FATE 和普通怪");
+    }
+
+    private void SaferBlueRoute(FieldState f) {
+        _lastDangerZone = f.Zone;
+        _cautiousUntil = f.Now + 600000;
+        _huntZone = 0;
+        _nearby = null;
+        if (f.Zone == LimitedPlan.Tempest.Territory) {
+            _seaInterrupted = 0;
+            RetireSea("途中或引怪时倒地");
+        }
+    }
+
+    internal Camp BlueDestination(FieldState f) {
+        if (!BlueEvents) return LimitedPlan.BlueCamp(f.Level);
+        var main = LimitedPlan.BlueFateCamp(f.Level);
+        var other = LimitedPlan.BlueOtherCamp(f.Level);
+        if (f.Zone == main.Territory && !AvoidBlueZone(f, f.Zone)) return main;
+        if (f.Zone == other.Territory && !AvoidBlueZone(f, f.Zone)) return other;
+        if (TravelAvailable && _game.Unlocked(other.Aetheryte) && !AvoidBlueZone(f, other.Territory) &&
+            (AvoidBlueZone(f, main.Territory) || _huntZone == other.Territory || !_game.Unlocked(main.Aetheryte) ||
+             Cautious(f) && _huntZone == 0 && f.Level >= 52))
+            return other;
+        if (f.Zone == other.Territory && (!TravelAvailable || !_game.Unlocked(main.Aetheryte))) return other;
+        if (TravelAvailable && !_game.Unlocked(main.Aetheryte) && !_game.Unlocked(other.Aetheryte)) {
+            var wild = LimitedPlan.BlueCamp(f.Level);
+            if (_game.Unlocked(wild.Aetheryte)) return wild;
+        }
+        return main;
+    }
+
+    private long _waterAfter;
+    private ulong _waterTarget;
+    // 本机 xan.BLU 的常用远程技能是音爆和搭档在场时的陆行鸟陨石，没有初始水炮。
+    // 只给战斗插件已选好的合法目标补这个基础动作，换目标或已有动作时先让出队列。
+    private void CheckBlueStarter(FieldState f) {
+        if (Job != LimitedPlan.Blu || !f.Water || f.SonicBoom || f.ChocoMeteor && f.Companion ||
+            f.Dead || f.Hp <= 0 || f.Busy || f.Casting || f.Mounted || f.Flying || f.Jumping ||
+            f.Zone == LimitedPlan.Tempest.Territory || f.Get(f.Selected) is not { } mob ||
+            mob.Hp <= 0 || mob.Range(f.Position) > 25 || !Assist.BlueQueueIdle) return;
+        bool allowed = _mode switch {
+            BattleMode.Blue => _enemy == mob.Id && mob.Fate == 0 && (mob.Free || mob.Mine || mob.AttackingMe),
+            BattleMode.BlueFate => _fate != 0 && f.InsideFate == _fate && mob.Fate == _fate,
+            BattleMode.BlueEngaged => f.Combat && (mob.Mine || mob.AttackingMe),
+            _ => false
+        };
+        if (!allowed) return;
+        if (_waterTarget != mob.Id) {
+            _waterTarget = mob.Id;
+            _waterAfter = f.Now + 1400;
+        } else if (f.Now >= _waterAfter) {
+            _waterAfter = f.Now + (_game.Cast(11385, mob.Id) ? 2500 : 450);
+        }
+    }
+
+    private void RunBlueField(FieldState f) {
+        if (!f.Water && !f.SonicBoom) { Stop("请在青魔法书中设置水炮或音爆"); return; }
+        if (BlueEvents && StartFate(f)) return;
+        var camp = BlueDestination(f);
+        if (BlueEvents && ScoutForFate(f, camp)) return;
+        camp = NearbyHunt(f, camp) ?? camp;
+        if (WaitForFates(f)) { WaitForEvent(f, camp); return; }
+        if (!InCampZone(f, camp)) return;
+        if (BlueEvents && f.Now >= _nextFateNote) {
+            _nextFateNote = f.Now + 120000;
+            _game.Note($"青魔 · {camp.Name}无适级 FATE，空档打怪 · Lv{f.Level} · 背包余 {f.FreeBagSlots} 格");
+        }
+        if (!Fight(f, 0)) Patrol(f, camp);
+    }
 
     // 只拦截新一轮。已经催眠或引到的目标先完成撤离、结算，不能在怪群中途停手。
     private bool WaitForBag(FieldState f) {
-        if (!LowBag(f) || f.Combat || _pair != null && _sea != SeaStep.Approach ||
+        if (BlueEvents || !LowBag(f) || f.Combat || _pair != null && _sea != SeaStep.Approach ||
             _enemy != 0 && _struck && f.Get(_enemy) == null) return false;
         _nav.Cancel();
         if (_enemy != 0) ClearTarget();
@@ -54,21 +138,14 @@ internal sealed partial class LimitedSession {
         Status = "暂停引怪，等待脱战或返回点";
     }
 
-    private void ResetSeaAfterDeath(FieldState f) {
-        _seaInterrupted = _searchAt = _settledAt = _withdrawWait = 0;
-        _blueFailures = 0;
-        _pauseOnReturn = _previousSeaDeath != 0 && f.Now - _previousSeaDeath < 600000;
-        _previousSeaDeath = f.Now;
-    }
-
     // 传送、靠近水蛭和催眠之前共用一个门槛。没有确认离开时绝不引怪。
     private bool PrepareTempest(FieldState f) {
-        if (!LimitedPlan.DeepSea(f.Level, _options.DeepSea, true)) return false;
+        if (SeaDisabled || !LimitedPlan.DeepSea(f.Level, _options.DeepSea, true)) return false;
         // 刚升到 10 级时让上一只野怪先结算，避免脱战前占用技能。
         if (f.Zone != LimitedPlan.Tempest.Territory && (_enemy != 0 || f.Combat)) return false;
         if (!DeepRoute(f)) {
-            Stop("鳍人潮池未解锁。关闭黑风海选项后才会刷普通野怪");
-            return true;
+            RetireSea("鳍人潮池未解锁或未开启传送");
+            return false;
         }
         if (!f.Companion && !_bird.Recalling) { _withdrawWait = 0; return false; }
         if (f.Combat) {
@@ -80,7 +157,11 @@ internal sealed partial class LimitedSession {
         _searchAt = 0;
         if (!_options.Chocobo) { Stop("请先收回战斗陆行鸟，避免打醒水蛭"); return true; }
         if (_withdrawWait != 0) {
-            // 召回多次无应答后只观察计时，不重复发命令，也不改刷野怪。
+            // 保留延迟回读的时间，不能在搭档无法离开时一直原地等待。
+            if (f.Now - _withdrawWait >= 45000) {
+                RetireSea("收回搭档未确认");
+                return false;
+            }
             _lastGain = f.Now;
             Status = "等待陆行鸟离开后继续黑风海";
             return true;
@@ -100,9 +181,7 @@ internal sealed partial class LimitedSession {
 
     private void RunBlue(FieldState f) {
         if (!DeepRoute(f)) {
-            if (!f.Water) { Stop("请在青魔法书中设置水炮"); return; }
-            var camp = LimitedPlan.BlueCamp(f.Level);
-            if (InCampZone(f, camp) && !Fight(f, 0)) Patrol(f, camp);
+            RunBlueField(f);
             return;
         }
         if (!f.Water && !f.Sardine) { Stop("请先设置水炮或投掷沙丁鱼"); return; }
@@ -111,16 +190,16 @@ internal sealed partial class LimitedSession {
         if (!InCampZone(f, sea)) return;
         if (LimitedPlan.FindPair(f, id => _fed.GetValueOrDefault(id), id => _ignore.GetValueOrDefault(id) > f.Now)
             is not { } found) {
-            if (!Ground(sea, out var spot)) { RecoverRoute(f,"鳍人潮池以北不可达"); return; }
+            if (!Ground(sea, out var spot)) { RetireSea("鳍人潮池以北不可达"); return; }
             if (Vector3.Distance(spot, f.Position) > 45) {
                 Status = "前往黑风海 · 鳍人潮池以北";
-                if (Approach(f, spot, 40) == MoveResult.Failed && Running) RecoverRoute(f,"无法到达黑风海搜索点");
+                if (Approach(f, spot, 40) == MoveResult.Failed && Running) RetireSea("无法到达搜索点");
                 return;
             }
             _nav.Cancel();
             if (_searchAt == 0) _searchAt = f.Now;
             Status = "等待安全的冰海天使与水蛭";
-            if (f.Now - _searchAt > 120000) RecoverRoute(f,"附近没有安全目标，请调整位置");
+            if (f.Now - _searchAt > 120000) RetireSea("附近没有安全目标");
             return;
         }
         _nav.Cancel();
@@ -227,7 +306,7 @@ internal sealed partial class LimitedSession {
             _pair = null;
             _blueFailures = gained ? 0 : _blueFailures + 1;
             Finish(f);
-            if (_blueFailures == 2) RecoverRoute(f,"连续两轮吞食未获得角色经验");
+            if (_blueFailures == 2) RetireSea("连续两轮吞食未获得角色经验");
             else if (Running) Detail = gained ? "已确认角色获得经验" : "本轮无经验，换一组目标";
         }
         return true;

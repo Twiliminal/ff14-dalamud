@@ -43,6 +43,16 @@ internal sealed partial class LimitedIpc {
         throw new InvalidOperationException("CBT 正在执行其他任务，未接管");
     }
     public bool CbtActive => _rotation?.CbtActive == true;
+    private readonly ICallGateSubscriber<bool> _hasActions =
+        pi.GetIpcSubscriber<bool>("BossMod.Rotation.ActionQueue.HasEntries");
+    // 仅在本次青魔托管已生效，未使用 RSR 且能确认 BossMod 队列为空时补水炮。
+    public bool BlueQueueIdle {
+        get {
+            if (_rotation?.Mode is not (BattleMode.Blue or BattleMode.BlueFate or BattleMode.BlueEngaged)) return false;
+            try { return !RsrOn && !RsrReady && _hasActions.HasFunction && !_hasActions.InvokeFunc(); }
+            catch { return false; }
+        }
+    }
     public string CbtState() {
         try {
             var m = ConnectCbt();
