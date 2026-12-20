@@ -109,7 +109,17 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
         var fm = FateManager.Instance();
         if (fm != null && fm->CurrentFate != null) f.InsideFate = fm->CurrentFate->FateId;
         f.Events = ReadEvents(f);
-        f.Targets = ReadTargets(f, pc.EntityId);
+        var companion = ui->Buddy.CompanionInfo.Companion;
+        uint buddy = f.Companion && companion != null && companion->CurrentHealth > 0 ? companion->EntityId : 0;
+        // 只读本帧可用的仇恨条目。跨图、脱战后不沿用上一帧或列表尾部的实体。
+        Span<uint> ids = stackalloc uint[32];
+        int count = 0;
+        if (f.Combat) {
+            var haters = ui->Hater.Haters;
+            count = FieldThreat.ValidCount(ui->Hater.HaterCount, Math.Min(haters.Length, ids.Length));
+            for (int i = 0; i < count; ++i) ids[i] = haters[i].EntityId;
+        }
+        f.Targets = ReadTargets(f, pc.EntityId, buddy, ids[..count]);
         return f;
     }
 
@@ -188,7 +198,7 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
     }
 
     private static bool Empty(ulong id) => id is 0 or 0xE0000000;
-    private List<Target> ReadTargets(FieldState f, uint playerId) {
+    private List<Target> ReadTargets(FieldState f, uint playerId, uint buddy, ReadOnlySpan<uint> haters) {
         var list = new List<Target>();
         var bases = data.GetExcelSheet<BNpcBase>();
         var action = f.Job == LimitedPlan.Bst ? 44879u : BlueActions.Ranged(f).Id;
@@ -201,14 +211,21 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
             var native = (BattleChara*)mob.Address;
             var fate = native->FateId;
             if (fate == 0 && (native->EventId.Id != 0 || !bases.TryGetRow(mob.BaseId, out var row) ||
-                row.Rank != 0 || row.Special != 0 || mob.NameId == 541 || mob.BaseId == 19456)) continue;
+                row.Rank != 0 || row.Special != 0 || mob.NameId == 541 || mob.BaseId == 19456)) {
+                if (f.Job == LimitedPlan.Blu) (f.Bystanders ??= []).Add((mob.Position, mob.HitboxRadius));
+                continue;
+            }
             if (!ActionManager.CanUseActionOnTarget(action, (NativeObject*)mob.Address)) continue;
             var claim = native->CombatTaggerId.ObjectId;
             var target = mob.TargetObjectId;
-            bool mine = claim == playerId, onMe = target == playerId && (mine || Empty(claim));
-            bool free = Empty(claim) && Empty(target) && (mob.StatusFlags & StatusFlags.InCombat) == 0
-                && mob.CurrentHp == mob.MaxHp;
-            if (fate == 0 && !free && !mine && !onMe && !(f.Zone == 818 && mob.NameId is 8618 or 8632)) continue;
+            bool fighting = (mob.StatusFlags & StatusFlags.InCombat) != 0;
+            var contact = FieldThreat.Read(mob.EntityId, playerId, buddy, target, claim, haters, f.Combat, fighting);
+            bool free = !contact.Threat && Empty(claim) && Empty(target) && !fighting && mob.CurrentHp == mob.MaxHp;
+            if (fate == 0 && !free && !contact.Mine && !contact.Threat &&
+                !(f.Zone == 818 && mob.NameId is 8618 or 8632)) {
+                if (f.Job == LimitedPlan.Blu) (f.Bystanders ??= []).Add((mob.Position, mob.HitboxRadius));
+                continue;
+            }
             bool marked = false, sleeping = false;
             int growth = 0;
             foreach (var status in mob.StatusList) {
@@ -221,8 +238,11 @@ internal sealed unsafe partial class LimitedGame(IDataManager data, IClientState
                 }
             }
             list.Add(new(mob.GameObjectId, mob.NameId, mob.Level, fate, mob.Position, mob.HitboxRadius,
-                (float)mob.CurrentHp / mob.MaxHp, mine, free, onMe, marked, sleeping, growth));
+                (float)mob.CurrentHp / mob.MaxHp, contact.Mine, free, contact.Player, marked, sleeping, growth,
+                contact.Companion, contact.Listed));
         }
+        // 搭档先被击中时，玩家本人的战斗标记可能晚一帧。
+        if (!f.Combat && list.Exists(t => t.Fate == 0 && t.Threat && !t.Sleeping)) f.Combat = true;
         return list;
     }
 

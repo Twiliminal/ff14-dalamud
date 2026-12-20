@@ -15,7 +15,7 @@ internal sealed partial class LimitedSession {
     private readonly HashSet<ulong> _nudgedTargets = [];
     private readonly HashSet<ulong> _fateTargets = [];
     private BattleMode _mode;
-    private bool InFateBattle => _mode is BattleMode.Fate or BattleMode.FateClose or BattleMode.BlueFate;
+    private bool InFateBattle => _mode is BattleMode.Fate or BattleMode.FateClose or BattleMode.BlueFate or BattleMode.BlueFateClose;
     private ulong _approachTarget;
     private Vector3 _approachAnchor;
     private long _approachSince, _approachSample;
@@ -23,6 +23,7 @@ internal sealed partial class LimitedSession {
     private (ulong Target, long Until)? _reposition;
     private IFieldAssist Assist => (IFieldAssist)_path;
     private bool Control(BattleMode mode) {
+        if (mode == BattleMode.Idle) _defending = _blueClosing = _failedBlue = 0;
         if (mode == BattleMode.Idle && _mode == mode) return true;
         if (Assist.Control(mode) is { } error) { Stop(error); return false; }
         if (_mode != mode) {
@@ -40,6 +41,7 @@ internal sealed partial class LimitedSession {
 
     // 结算和仇恨表更新并不同步。只在游戏确认仍处于战斗状态时临时接管。
     private void DelegateEngagement(FieldState f) {
+        if (Defend(f, delegated: true)) return;
         _nav.Cancel();
         if (!Engaged) _game.Note("仍在战斗 · 委托 BossMod 处理已接敌目标");
         Status = "等待已接敌战斗结束";
@@ -233,7 +235,7 @@ internal sealed partial class LimitedSession {
         _nav.Cancel();
         bool start = !InFateBattle;
         // CBT 的单场预设绑定驯兽师。青魔重用 BossMod 的场内选敌和走位，输出由原青魔循环处理。
-        if (!Control(Job == LimitedPlan.Blu ? BattleMode.BlueFate :
+        if (!Control(Job == LimitedPlan.Blu ? BlueMode(f, f.Get(f.Selected), true) :
             _closeFate ? BattleMode.FateClose : BattleMode.Fate)) return;
         if (start) _game.Note(Assist.CbtActive
             ? $"临危受命 {_fate} · 已交给 CBT 自动打本场，结算或停止时关闭"
@@ -372,7 +374,7 @@ internal sealed partial class LimitedSession {
                     bool threatened = false;
                     if (f.Combat) {
                         foreach (var t in f.Targets)
-                            if (t.Fate == 0 && t.AttackingMe) { threatened = true; break; }
+                            if (t.Fate == 0 && t.Threat) { threatened = true; break; }
                     }
                     bool gain = f.Progress.AdvancedFrom(_beforeEnemy);
                     bool captured = _collecting && f.Pets > _bookBefore;
@@ -397,7 +399,7 @@ internal sealed partial class LimitedSession {
             }
         }
 
-        var candidate = f.SelectTarget(fate, _preferred, _enemy, id => _ignore.GetValueOrDefault(id) > f.Now,
+        var candidate = f.SelectTarget(fate, _preferred, f.Combat && !_struck ? 0 : _enemy, id => _ignore.GetValueOrDefault(id) > f.Now,
             bst && _options.Capture, _strain.PreferEasy || !bst && Cautious(f));
         if (candidate is not { } mob) {
             if (_enemy != 0) { _nav.Cancel(); ClearTarget(); }
@@ -487,7 +489,7 @@ internal sealed partial class LimitedSession {
             }
             return true;
         }
-        var mode = bst ? BattleMode.Beast : BattleMode.Blue;
+        var mode = bst ? BattleMode.Beast : BlueMode(f, mob);
         Status = _wanted ? "图鉴收录 · BossMod 战斗" : $"野外练级 · Lv{mob.Level} · 自动战斗";
         if (_mode != mode) _game.Note($"委托战斗 {mode} · 名称编号 {mob.Name} · 已标记 {_confirmed}");
         if (Control(mode)) {

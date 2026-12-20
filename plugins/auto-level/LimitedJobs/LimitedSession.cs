@@ -126,6 +126,7 @@ internal sealed partial class LimitedSession {
         if (_escape is { Stage: not EscapeStage.Ready } e) e.Loading = true;
         _motionSince = 0;
         LeaveCbtEvent();
+        if (_defending != 0 && !EndDefense()) return;
         ReleaseTrip();
         if (_nav.Owned) _nav.Cancel();
         Hold(now, "正在切换地图", 90000, notify: false);
@@ -154,6 +155,7 @@ internal sealed partial class LimitedSession {
         WaitingForBag = false;
         if (Job == LimitedPlan.Blu) ObserveBlueCast(f);
         if (Recover(f)) return;
+        if (_defending != 0 && (!f.Combat || f.Zone != _zone || f.Bound || f.WaitingDuty) && !EndDefense()) return;
         if (!f.Mounted && !f.Flying) { _dismountAttempts = 0; _waitingForDismount = false; }
         if (f.Level < 1 || f.Level < _last.Level || f.Progress.Xp < 0) { Stop("角色经验数据异常"); return; }
         if (f.Progress.AdvancedFrom(_last)) {
@@ -303,6 +305,7 @@ internal sealed partial class LimitedSession {
         }
         if (ObserveTrip(f)) return;
         if (_nav.External) {
+            if (_defending != 0 && !EndDefense()) return;
             YieldRoute(f);
             return;
         }
@@ -322,6 +325,8 @@ internal sealed partial class LimitedSession {
         if (_landing != null && (WaitingForLanding || _path.Ready)) { ContinueFlight(f); return; }
         if (_lastJump != 0 && f.Now - _lastJump < 1400 && f.Jumping && _nav.Owned && _path.Ready && !f.Combat)
             return;
+        // 地面遇敌先自卫，不等新地图的导航网格、换装或上一段移动的冷却。
+        if (!f.Busy && f.Combat && Defend(f)) return;
         if (f.Busy || !_path.Ready) {
             if (_nav.Owned) _nav.Cancel();
             Hold(f.Now, f.Busy ? "等待角色空闲" : "等待 vnavmesh 地图就绪", f.Busy ? 60000 : 180000);

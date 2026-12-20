@@ -35,6 +35,7 @@ internal static partial class Tests {
         BlueMage();
         BlueFieldRoutes();
         BlueCombatChecks();
+        FieldThreatChecks();
         BlueHandoff();
         Boards();
         Safety();

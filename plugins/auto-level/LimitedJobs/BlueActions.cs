@@ -8,15 +8,15 @@ namespace AutoLevel.LimitedJobs;
 internal readonly record struct BlueSpell(uint Id, string Name, int Range, int Radius = 0, int Width = 0) {
     public bool Area => Radius > 0 || Width > 0;
     public bool Self => Range == 0;
-    public bool Hits(FieldState f, Target primary, Target other) {
-        if (Width == 0) return other.Range(Self ? f.Position : primary.Position) <= Radius;
+    public bool Hits(FieldState f, Target primary, Vector3 position, float radius) {
+        if (Width == 0) return Vector3.Distance(Self ? f.Position : primary.Position, position) <= Radius + radius;
         var direction = primary.Position - f.Position;
         if (direction.LengthSquared() < .01f) return true;
         direction = Vector3.Normalize(direction);
-        var rel = other.Position - f.Position;
+        var rel = position - f.Position;
         var along = Vector3.Dot(rel, direction);
-        return along >= -other.Radius && along <= Range + other.Radius &&
-            (rel - along * direction).Length() <= Width * .5f + other.Radius;
+        return along >= -radius && along <= Range + radius &&
+            (rel - along * direction).Length() <= Width * .5f + radius;
     }
 }
 
@@ -55,9 +55,12 @@ internal static class BlueActions {
     // 只对本场、已接敌的复数目标补范围技。只装备范围法术时也允许攻击落单目标。
     public static bool SafeArea(FieldState f, Target mob, BlueSpell spell, out bool multiple) {
         multiple = false;
+        if (f.Bystanders != null)
+            foreach (var other in f.Bystanders)
+                if (spell.Hits(f, mob, other.Position, other.Radius)) return false;
         foreach (var other in f.Targets) {
-            if (other.Id == mob.Id || other.Hp <= 0 || !spell.Hits(f, mob, other)) continue;
-            if (other.Fate != mob.Fate || !other.Mine && !other.AttackingMe || other.Sleeping) return false;
+            if (other.Id == mob.Id || other.Hp <= 0 || !spell.Hits(f, mob, other.Position, other.Radius)) continue;
+            if (other.Fate != mob.Fate || !other.Ours || other.Sleeping) return false;
             multiple = true;
         }
         return true;
@@ -97,15 +100,40 @@ internal sealed partial class LimitedSession {
         }
     }
 
+    private ulong _blueClosing, _failedBlue;
+    private long _failedBlueAt;
+
+    // 搭档仍在输出不能证明角色能打到。只对当前已接敌的同一目标要求 BossMod 靠近。
+    private BattleMode BlueMode(FieldState f, Target? selected, bool fate = false) {
+        var normal = fate ? BattleMode.BlueFate : BattleMode.Blue;
+        if (!f.Combat || selected is not { Ours: true, Sleeping: false, Hp: > 0 } mob ||
+            mob.Fate != (fate ? _fate : 0) || mob.Range(f.Position) > 45) {
+            _blueClosing = _failedBlue = 0;
+            return normal;
+        }
+        if (mob.Id != _failedBlue) _failedBlue = 0;
+        if (mob.Id != _blueClosing) {
+            _blueClosing = 0;
+            var spell = BlueActions.Ranged(f);
+            if (spell.Id == 0) return normal;
+            bool stalled = _failedBlue != 0 && f.Now - _failedBlueAt >= 3000 && mob.Range(f.Position) > 12;
+            if (!stalled && mob.Range(f.Position) <= spell.Range && _game.InActionRange(spell.Id, mob.Id)) return normal;
+            _blueClosing = mob.Id;
+            _game.Note($"青魔 · {(stalled ? "持续施法失败" : "射程或视线受阻")} · BossMod 靠近名称编号 {mob.Name}");
+        }
+        return fate ? BattleMode.BlueFateClose : BattleMode.BlueApproach;
+    }
+
     private void CheckBlueCast(FieldState f) {
         if (Job != LimitedPlan.Blu || !Assist.BlueControlled || f.Dead || f.Hp <= 0 || f.Busy || f.Casting ||
             f.Bound || f.WaitingDuty || f.Mounted || f.Flying || f.Jumping || f.Diving || f.ActionBusy ||
             f.Zone == LimitedPlan.Tempest.Territory || f.Get(f.Selected) is not { } mob ||
             mob.Hp <= 0 || mob.Sleeping || mob.Range(f.Position) > 25) return;
         bool allowed = _mode switch {
-            BattleMode.Blue => _enemy == mob.Id && mob.Fate == 0 && (mob.Free || mob.Mine || mob.AttackingMe),
-            BattleMode.BlueFate => _fate != 0 && f.InsideFate == _fate && mob.Fate == _fate,
-            BattleMode.BlueEngaged => f.Combat && (mob.Mine || mob.AttackingMe),
+            BattleMode.Blue or BattleMode.BlueApproach when _defending != 0 => f.Combat && _defending == mob.Id && mob.Fate == 0 && mob.Ours,
+            BattleMode.Blue or BattleMode.BlueApproach => _enemy == mob.Id && mob.Fate == 0 && (mob.Ours || mob.Free),
+            BattleMode.BlueFate or BattleMode.BlueFateClose => _fate != 0 && f.InsideFate == _fate && mob.Fate == _fate,
+            BattleMode.BlueEngaged => f.Combat && mob.Ours,
             _ => false
         };
         if (!allowed) return;
@@ -116,9 +144,12 @@ internal sealed partial class LimitedSession {
         if (f.BlueGcd || _pendingBlue.Id != 0 || f.Now < _blueReadyAt || f.Now < _blueRetryAt) return;
         // 战斗插件已经有正常读条、排队动作或 GCD 时始终让出。每次最多发出一个有效请求。
         _blueRetryAt = f.Now + 400;
+        bool triedAttack = false;
         bool Use(BlueSpell spell) {
             if (!f.HasBlue(spell.Id) || !spell.Self && mob.Range(f.Position) > spell.Range) return false;
+            if (!spell.Self) triedAttack = true;
             if (!_game.Cast(spell.Id, spell.Self ? 0 : mob.Id)) return false;
+            if (spell.Id != BlueActions.Heal.Id) _failedBlue = 0;
             _pendingBlue = spell;
             _pendingSince = f.Now;
             _blueRetryAt = f.Now + 1450;
@@ -136,6 +167,10 @@ internal sealed partial class LimitedSession {
                 if (!multiple && !(spell.Id == 23284 && f.Companion) && f.HasSingleBlue) continue;
             }
             if (Use(spell)) return;
+        }
+        if (triedAttack && _failedBlue != mob.Id) {
+            _failedBlue = mob.Id;
+            _failedBlueAt = f.Now;
         }
         if (f.Now >= _blueLogAt) {
             _game.Note($"青魔 · 未能施法，稍后重试 · 距离 {mob.Range(f.Position):F1}m · 魔力 {f.Mp}");

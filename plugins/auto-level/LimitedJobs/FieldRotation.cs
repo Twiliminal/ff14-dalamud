@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace AutoLevel.LimitedJobs;
 
 // 野外循环和走位只委托现有插件。收录标记期间暂时只留 BossMod 移动。
-internal enum BattleMode { Idle, Beast, Fate, Capture, Blue, BeastEngaged, BlueEngaged, FateClose, BlueFate }
+internal enum BattleMode { Idle, Beast, Fate, Capture, Blue, BeastEngaged, BlueEngaged, FateClose, BlueFate, BlueApproach, BlueFateClose }
 internal interface IFieldAssist {
     bool CbtActive => false;
     bool BlueControlled => false;
@@ -70,7 +70,7 @@ internal sealed class FieldRotation(IRotationApi api, CbtFate? cbt = null) {
 
     internal static string Serialize(BattleMode mode, string name, bool rsr) {
         var modules = new Dictionary<string,object[]>();
-        if (mode is BattleMode.Fate or BattleMode.FateClose or BattleMode.BlueFate)
+        if (mode is BattleMode.Fate or BattleMode.FateClose or BattleMode.BlueFate or BattleMode.BlueFateClose)
             modules[Targeting] = [
                 new { Track = "FATE", Option = "Enabled" },
                 new { Track = "Retarget", Option = "Always" },
@@ -96,6 +96,9 @@ internal sealed class FieldRotation(IRotationApi api, CbtFate? cbt = null) {
         // 只添加目标区域，危险区与追击路线仍由 BossMod 一起判断。
         if (mode is BattleMode.FateClose or BattleMode.Beast or BattleMode.BeastEngaged)
             modules[Close] = [new { Track = "range", Option = "2.5" }];
+        // 青魔无法打到已接敌目标时才靠近。12 米在所有可持续远程法术的射程之内。
+        if (mode is BattleMode.BlueApproach or BattleMode.BlueFateClose)
+            modules[Close] = [new { Track = "range", Option = "12" }];
         // 兽笛需要完成一次读条。让 BossMod 在追击途中用瞬发技能，避免反复取消兽笛。
         modules[Move] = beast
             ? [new { Track = "Destination", Option = "Pathfind" }, new { Track = "Cast", Option = "FinishMove" }]
@@ -127,7 +130,8 @@ internal sealed class FieldRotation(IRotationApi api, CbtFate? cbt = null) {
         return made;
     }
 
-    private static bool IsBlue(BattleMode mode) => mode is BattleMode.Blue or BattleMode.BlueEngaged or BattleMode.BlueFate;
+    internal static bool IsBlue(BattleMode mode) => mode is BattleMode.Blue or BattleMode.BlueEngaged
+        or BattleMode.BlueFate or BattleMode.BlueApproach or BattleMode.BlueFateClose;
 
     public string? Set(BattleMode mode) {
         if (mode == BattleMode.Idle) { Pause(); return null; }

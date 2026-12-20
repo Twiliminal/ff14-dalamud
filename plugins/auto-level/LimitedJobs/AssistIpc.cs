@@ -44,7 +44,7 @@ internal sealed partial class LimitedIpc {
     }
     public bool CbtActive => _rotation?.CbtActive == true;
     // 只有本次接管的青魔预设可以补法术。候选队列非空不代表游戏真的施放了技能。
-    public bool BlueControlled => _rotation?.Mode is BattleMode.Blue or BattleMode.BlueFate or BattleMode.BlueEngaged;
+    public bool BlueControlled => _rotation != null && FieldRotation.IsBlue(_rotation.Mode);
     public string CbtState() {
         try {
             var m = ConnectCbt();

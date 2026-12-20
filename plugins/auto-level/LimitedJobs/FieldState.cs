@@ -5,7 +5,10 @@ using System.Numerics;
 namespace AutoLevel.LimitedJobs;
 
 internal readonly record struct Target(ulong Id, uint Name, int Level, ushort Fate, Vector3 Position, float Radius,
-    float Hp, bool Mine, bool Free, bool AttackingMe, bool Marked, bool Sleeping, int Growth) {
+    float Hp, bool Mine, bool Free, bool AttackingMe, bool Marked, bool Sleeping, int Growth,
+    bool AttackingCompanion = false, bool Listed = false) {
+    public bool Threat => AttackingMe || AttackingCompanion || Listed;
+    public bool Ours => Mine || Threat;
     public float Range(Vector3 from) => Math.Max(0, Vector3.Distance(from, Position) - Radius);
 }
 
@@ -47,6 +50,8 @@ internal sealed record FieldState {
     public ulong Selected;
     public bool CanFirst, CanSecond;
     public IReadOnlyList<Target> Targets = [];
+    // 不可选作练级目标的战斗单位仍可能被范围技能波及。
+    public List<(Vector3 Position, float Radius)>? Bystanders;
     public IReadOnlyList<EventSite> Events = [];
 
     public Target? Get(ulong id) {
@@ -59,8 +64,9 @@ internal sealed record FieldState {
         float bestScore = float.MinValue;
         foreach (var mob in Targets) {
             var distance = mob.Range(Position);
-            if (mob.Fate != fate || excluded(mob.Id) || distance > (fate == 0 ? 62 : 95)) continue;
-            var ours = mob.AttackingMe || mob.Mine;
+            if (mob.Fate != fate || mob.Sleeping || mob.Hp <= 0 || excluded(mob.Id) ||
+                distance > (fate == 0 ? 62 : 95)) continue;
+            var ours = mob.Ours;
             // 不补刀别人的普通怪，不离开当前临危受命去追其他活动的单位。
             if (!ours && !mob.Free && fate == 0) continue;
             var species = LimitedPlan.Species(Zone, mob.Name);

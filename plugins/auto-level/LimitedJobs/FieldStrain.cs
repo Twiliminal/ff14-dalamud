@@ -31,7 +31,7 @@ internal sealed class FieldStrain {
         // 被多只怪围住或遭遇更高等级的怪，不能推断单件防具能解决问题。
         int attackers = 0;
         foreach (var mob in f.Targets)
-            if (mob.AttackingMe && (mob.Level > f.Effective || ++attackers > 1)) { _eligible = false; return; }
+            if (mob.Threat && (mob.Level > f.Effective || ++attackers > 1)) { _eligible = false; return; }
         if (_hit && f.Hp <= 0.30f) _danger = true;
     }
 }
