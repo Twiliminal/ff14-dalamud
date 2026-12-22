@@ -1,0 +1,52 @@
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+using static Mono.Cecil.Cil.OpCodes;
+using I=Mono.Cecil.Cil.Instruction;
+var res=new DefaultAssemblyResolver();res.AddSearchDirectory("live");res.AddSearchDirectory(Path.GetDirectoryName(typeof(object).Assembly.Location));res.AddSearchDirectory(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)+"/.xlcore_cn/dalamud/Hooks/15.0.4.2");var opt=new ReaderParameters{AssemblyResolver=res};
+var src=ModuleDefinition.ReadModule(typeof(CampPatrol).Assembly.Location);
+var c=ModuleDefinition.ReadModule("live/BOCCHI.Common.dll",opt);
+var helper=src.Types.Single(x=>x.Name=="CampPatrol");
+foreach(var h in helper.Methods){_=h.Body.Instructions;_=h.Parameters.Count;}_=helper.Fields.Count;
+src.Types.Remove(helper);c.Types.Add(helper);
+foreach(var f in helper.Fields)f.FieldType=c.ImportReference(f.FieldType);
+foreach(var h in helper.Methods){
+ h.ReturnType=c.ImportReference(h.ReturnType);
+ foreach(var p in h.Parameters)p.ParameterType=c.ImportReference(p.ParameterType);
+ foreach(var v in h.Body.Variables)v.VariableType=c.ImportReference(v.VariableType);
+ foreach(var e in h.Body.ExceptionHandlers)if(e.CatchType!=null)e.CatchType=c.ImportReference(e.CatchType);
+ foreach(var i in h.Body.Instructions){
+  if(i.Operand is MethodReference mr&&mr.DeclaringType!=helper)i.Operand=c.ImportReference(mr);
+  if(i.Operand is FieldReference fr&&fr.DeclaringType!=helper)i.Operand=c.ImportReference(fr);
+  if(i.Operand is TypeReference tr)i.Operand=c.ImportReference(tr);
+ }
+}
+void Save(ModuleDefinition a)=>a.Write("staged/"+a.Name);
+Save(c);
+var m=ModuleDefinition.ReadModule("live/BOCCHI.MobFarmer.dll",opt);
+var a=ModuleDefinition.ReadModule("live/BOCCHI.Automator.dll",opt);
+MethodDefinition Method(ModuleDefinition z,string type,string method)=>z.GetTypes().Single(x=>x.Name==type).Methods.Single(x=>x.Name==method);
+MethodReference H(string n)=>m.ImportReference(helper.Methods.Single(x=>x.Name==n));
+void Pre(MethodDefinition met,params I[] code){
+ var il=met.Body.GetILProcessor();var first=met.Body.Instructions.First();foreach(var i in code)il.InsertBefore(first,i);
+}
+var filler=Method(a,"IllegalModeTreasureFillerService","Update");
+Pre(filler,I.Create(Ldarg_0),I.Create(Stsfld,a.ImportReference(helper.Fields.Single(f=>f.Name=="Filler"))));
+var update=Method(m,"MobFarmerService","Update");
+var cond=update.DeclaringType.Fields.Single(x=>x.Name=="<conditions>P");
+var item=(MethodReference)update.Body.Instructions.Single(x=>x.Offset==0x73).Operand;
+Pre(update,I.Create(Ldarg_0),I.Create(Ldarg_0),I.Create(Ldfld,cond),I.Create(Ldc_I4,26),I.Create(Callvirt,item),I.Create(Call,H("Tick")));
+var follow=Method(m,"FarmerSpotSession","FollowPlayer");
+Pre(follow,I.Create(Call,H("Locked")),I.Create(Brtrue,follow.Body.Instructions.Last()));
+var scanner=m.GetTypes().Single(x=>x.Name=="MobScanner").NestedTypes.Single(x=>x.Name=="<>c__DisplayClass25_0").Methods.Single(x=>x.Name=="<Update>b__2");
+var br=scanner.Body.Instructions.Single(x=>x.Offset==0x38);
+if(br.OpCode!=Ble_S)throw new Exception();
+scanner.Body.GetILProcessor().InsertBefore(br,I.Create(Call,H("Accept")));br.OpCode=Brtrue_S;
+
+var il=scanner.Body.GetILProcessor();
+I At(int off)=>scanner.Body.Instructions.Single(x=>x.Offset==off);
+var target=At(0x5b);var old=At(0x57);
+var start=I.Create(Call,H("Locked"));
+old.OpCode=Brfalse;old.Operand=start;
+var no=I.Create(Ldc_I4_0);
+foreach(var op in new[]{start,I.Create(Brfalse,target),I.Create(Ldloc_1),I.Create(Brfalse,no),I.Create(Ldarg_1),I.Create(Callvirt,(MethodReference)At(0x3d).Operand),I.Create(Ldloca,scanner.Body.Variables[2]),I.Create(Call,(MethodReference)At(0x81).Operand),I.Create(Brfalse,no),I.Create(Ldsfld,(FieldReference)At(0x88).Operand),I.Create(Ldloc_2),I.Create(Callvirt,(MethodReference)At(0x8e).Operand),I.Create(Ldc_I4_0),I.Create(Ceq),I.Create(Ret),no,I.Create(Ret)})il.InsertBefore(target,op);
+Save(m);Save(a);
