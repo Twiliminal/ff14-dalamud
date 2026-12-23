@@ -1,0 +1,229 @@
+
+// Exercise the patched DLL and real constructor + update/stop hooks against
+// Dalamud/Ocelot interface doubles. No native client, clicks or path calls.
+public class PartyDouble : DispatchProxy
+{
+    public Func<MethodInfo, object[], object> Call;
+    protected override object Invoke(MethodInfo m, object[] args)
+    {
+        object v = Call?.Invoke(m, args);
+        if (v != null)
+        {
+            if (m.ReturnType.IsEnum) return Enum.ToObject(m.ReturnType, v);
+            if (m.ReturnType.IsPrimitive && v.GetType() != m.ReturnType)
+                return Convert.ChangeType(v, m.ReturnType);
+            return v;
+        }
+        return m.ReturnType.IsValueType && m.ReturnType != typeof(void)
+            ? Activator.CreateInstance(m.ReturnType) : null;
+    }
+}
+
+public static class PartyTests
+{
+    public static void Run(AssemblyLoadContext ctx, Action<bool,string> check)
+    {
+        using var context = ctx.EnterContextualReflection();
+        const BindingFlags all = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+        var asm = ctx.Assemblies.Single(a => a.GetName().Name == "BOCCHI.MobFarmer");
+        var dal = ctx.Assemblies.Single(a => a.GetName().Name == "Dalamud");
+        var type = asm.GetType("BOCCHI.MobFarmer.Services.MobFarmerService", true);
+        var party = asm.GetType("PartyAssist", true);
+        check((string)party.GetField("Version",all).GetRawConstantValue() == "0.2.0", "patch metadata survives transfer");
+        object Mock(Type t, Func<MethodInfo,object[],object> f = null)
+        {
+            var o = DispatchProxy.Create(t, typeof(PartyDouble));
+            ((PartyDouble)o).Call = f;
+            return o;
+        }
+        object Get(string name) => party.GetField(name, all).GetValue(null);
+        void Set(string name, object v) => party.GetField(name, all).SetValue(null, v);
+        var here = new System.Numerics.Vector3(100, 55, 20);
+        var pos = here;
+        var at = here;
+        bool dead = false, leaderDead = false, canHit = true, hostile = true, enemyDead = false;
+        bool melee = false, meshBusy = false, combatActive = false, enabled = true, hasLeader = true;
+        bool pathing = false, pinned = false, otherPath = false;
+        uint zone = 1252, index = 2, leadId = 222;
+        int size = 1, walks = 0, stops = 0, clears = 0, simulatedSolo = 0, ticks = 0;
+        int startTarget = 0, writes = 0, resets = 0, changePin = 0;
+        object focus = null, selected = null;
+        TaskCompletionSource pending = null;
+        var playerType = dal.GetType("Dalamud.Game.ClientState.Objects.SubKinds.IPlayerCharacter", true);
+        var npcType = dal.GetType("Dalamud.Game.ClientState.Objects.Types.IBattleNpc", true);
+        var me = Mock(playerType, (m, _) => m.Name switch {
+            "get_EntityId" => 111u, "get_Position" => here, "get_CurrentHp" => dead ? 0u : 4000u, "get_IsDead" => dead, _ => null });
+        var lead = Mock(playerType, (m, _) => m.Name switch {
+            "get_EntityId" => leadId, "get_Position" => pos, "get_TargetObject" => focus,
+            "get_CurrentHp" => leaderDead ? 0u : 4000u, "get_IsDead" => leaderDead, _ => null });
+        var member = Mock(dal.GetType("Dalamud.Game.ClientState.Party.IPartyMember", true), (m, _) => m.Name switch {
+            "get_EntityId" => leadId, "get_ContentId" => (ulong)leadId + 1000,
+            "get_GameObject" => hasLeader ? lead : null, "get_Position" => pos,
+            "get_CurrentHP" => 4000u, _ => null });
+        object Mob(uint id) => Mock(npcType, (m, _) => m.Name switch {
+            "get_EntityId" => id, "get_GameObjectId" => (ulong)id, "get_Position" => at,
+            "get_BattleNpcKind" => 5, "get_StatusFlags" => hostile ? 1 : 0, "get_IsDead" => enemyDead,
+            "get_IsTargetable" => canHit, "get_CurrentHp" => 5000u, "get_HitboxRadius" => 1.0f, _ => null });
+        var first = Mob(777u);
+        var second = Mob(778u);
+        var setup = party.GetMethod("Bind").GetParameters();
+        var game = Activator.CreateInstance(setup[0].ParameterType);
+        var errors = new List<string>();
+        object Service(string name, Func<MethodInfo,object[],object> f)
+        {
+            var p = game.GetType().GetProperty(name);
+            var s = Mock(p.PropertyType, f);
+            p.SetValue(game, s);
+            return s;
+        }
+        var chat = Service("ChatGui", null);
+        var client = Service("ClientState", (m,_) => m.Name == "get_TerritoryType" ? zone : null);
+        var cond = Service("Condition", (m,a) => m.Name == "get_Item" && a[0].ToString() == "Unconscious" && dead);
+        var objs = Service("ObjectTable", (m,_) => m.Name == "get_LocalPlayer" ? me : null);
+        Service("PlayerState", (m,_) => m.Name == "get_ContentId" ? 1111UL : null);
+        var team = Service("PartyList", (m,a) => m.Name switch {
+            "get_Length" => size, "get_PartyLeaderIndex" => index,
+            "get_Item" => (int)a[0] == 2 ? member : null, _ => null });
+        Service("TargetManager", (m,a) => {
+            if(m.Name == "set_Target") { selected = a[0]; writes++; }
+            return m.Name == "get_Target" ? selected : null;
+        });
+        Service("PluginLog", (m,a) => { if (m.Name == "Warning") errors.Add(a[0].ToString()); return null; });
+        object zoneObj = null;
+        var ctor = type.GetConstructors().Single();
+        object Dependency(Type t)
+        {
+            switch(t.Name)
+            {
+                case "ITranslator`1": return Mock(t, (m,a) => m.Name == "T" ? a[0] : null);
+                case "DalamudServices": return game;
+                case "ICondition": return cond;
+                case "IClientState": return client;
+                case "IObjectTable": return objs;
+                case "IPartyList": return team;
+                case "IChatGui": return chat;
+                case "IPlayer": return Mock(t, (m,_) => m.Name switch {
+                    "get_Position" => here, "IsMelee" => melee, _ => null });
+                case "IFarmerCombatController": return Mock(t, (m,_) => {
+                    if(m.Name == "EnableFighting") combatActive = true;
+                    if(m.Name == "Disable") combatActive = false;
+                    if(m.Name == "Tick") ticks++;
+                    return m.Name == "get_IsActive" ? enabled : null; });
+                case "IVNavmeshIpc": return Mock(t, (m,_) => m.Name switch {
+                    "IsNavmeshReady" => true, "IsRunning" => meshBusy, _ => false });
+                case "IMappingTheRealmIpc": return Mock(t, (m,a) => {
+                    if(m.Name == "get_IsAvailable") return true;
+                    if(m.Name == "IsPathing") return otherPath || pathing;
+                    if(m.Name == "PathToArea") {
+                        walks++; pending = new(); pathing = true; startTarget = (int)((System.Numerics.Vector3)a[1]).X;
+                        return pending.Task;
+                    }
+                    if(m.Name == "Stop") { stops++; pathing = false; pending?.TrySetCanceled(); }
+                    return null; });
+                case "IBossModIpc": return Mock(t, (m,a) => {
+                    if(m.Name == "get_IsAvailable") return true;
+                    if(m.Name == "AddTransientStrategy") {
+                        changePin++;
+                        pinned = (string)a[0] == "BOCCHI AI MOB" && (string)a[2] == "Retarget" && (string)a[3] == "Never";
+                        return pinned;
+                    }
+                    return null; });
+                case "IDalamudPluginInterface": return Mock(t, (m,a) => {
+                    if(m.Name != "GetIpcSubscriber" || (string)a[0] != "BossMod.Presets.ClearTransientStrategy") return null;
+                    return Mock(m.ReturnType,(method,args) => {
+                        if(method.Name == "HasFunction" || method.Name == "get_HasFunction") return true;
+                        if(method.Name == "InvokeFunc" && (string)args[2] == "Retarget") { clears++; pinned = false; return true; }
+                        return null;
+                    });
+                });
+                case "IMobScanner": return Mock(t, (m,_) => {
+                    if (m.ReturnType.IsGenericType) return Array.CreateInstance(m.ReturnType.GetGenericArguments()[0],0);
+                    return null; });
+                case "IZoneProvider": return Mock(t, (m,_) =>
+                    zoneObj ??= Mock(m.ReturnType,(method,args) => method.Name == "IsOccultCrescentZone" && zone is 1252 or 1346));
+                case "FarmerSpotSession":
+                    var spotCtor = t.GetConstructors().Single();
+                    return spotCtor.Invoke(spotCtor.GetParameters().Select(p => Dependency(p.ParameterType)).ToArray());
+            }
+            if (t.IsInterface) return Mock(t);
+            if (t.GetConstructor(Type.EmptyTypes) != null) return Activator.CreateInstance(t);
+            return null;
+        }
+        var farmer = ctor.Invoke(ctor.GetParameters().Select(p => Dependency(p.ParameterType)).ToArray());
+        var state = type.GetField("stateMachine",all);
+        state.SetValue(farmer,Mock(state.FieldType,(m,_) => {
+            if(m.Name == "Update") simulatedSolo++;
+            if(m.Name == "Reset") resets++;
+            return null;
+        }));
+        void Run(string method, params object[] args) => type.GetMethod(method,all).Invoke(farmer,args);
+        void Tick()
+        {
+            Set("nextTick",0L);
+            Run("Update");
+            if(errors.Count > 0) throw new Exception(string.Join(" | ",errors));
+        }
+        bool Active() => (bool)Get("Active");
+        type.GetProperty("Running").SetValue(farmer,true);
+        Tick(); check(!Active() && simulatedSolo == 1 && !pathing, "solo uses original state machine");
+        size = 4; leadId = 111;
+        Tick(); check(!Active() && simulatedSolo == 2, "local leader uses original state machine");
+        leadId = 222;
+        check(!(bool)type.GetProperty("CanAcceptYield").GetValue(farmer), "no treasure diversion before first follow tick");
+        pos.X = 120;
+        Tick(); check(Active() && walks == 1 && startTarget == 120 && !combatActive && resets == 1, "follow non-first leader without pulling");
+        Tick(); check(walks == 1 && stops == 0 && simulatedSolo == 2, "no route or solo loop churn");
+        pos.X = 103;
+        Tick(); check(!pathing && stops == 1 && !combatActive, "stop close to leader");
+        focus = first;
+        Tick(); check(selected == first && combatActive && ticks == 1 && pinned, "engage specific leader mob, pin only MOB retarget");
+        Tick(); check(writes == 1 && changePin == 1 && ticks == 2, "no repeated target writes");
+        focus = second;
+        Tick(); check(selected == second && combatActive && ticks == 3, "switch on exact entity change");
+        selected = first; Tick(); check(selected == second, "recover from competing target change");
+        focus = me;
+        Tick(); check(!combatActive && !pinned && clears == 1 && selected == null, "friendly target releases only owned target and pin");
+        focus = first; enemyDead = true; Tick(); check(!combatActive && selected == null, "dead enemy ignored");
+        enemyDead = false; hostile = false; Tick(); check(!combatActive && selected == null, "friendly NPC ignored");
+        hostile = true; canHit = false; Tick(); check(!combatActive && selected == null, "untargetable enemy ignored");
+        canHit = true; melee = true; at.X = 113; Set("nextRoute",0L);
+        Tick(); check(pathing && startTarget == 113 && !combatActive, "melee closes gap to leader target");
+        at.X = 102;
+        Tick(); check(!pathing && selected == first && combatActive,"melee hands movement back to combat");
+        leaderDead = true;
+        Tick(); check(Active() && !combatActive && !pathing && !pinned, "leader down does not start solo pull");
+        leaderDead = false; Tick(); dead = true;
+        Tick(); check(Active() && !combatActive && !pathing && !pinned, "player down releases rotation");
+        dead = false; Tick(); check(combatActive && selected == first, "resume on revival");
+        hasLeader = false; Tick(); check(!combatActive && Active() && !pathing, "unknown territory waits");
+        hasLeader = true; index = 9; Tick(); check(Active() && !combatActive, "stale party slot is safe");
+        index = 2; leadId = 333; focus = second;
+        Tick(); check(selected == second && combatActive && (ulong)Get("leaderId") == 1333, "leader handoff");
+        focus = null; pos.X = 120; otherPath = true; Set("nextRoute",0L); int before = stops;
+        Tick(); check(!combatActive && stops == before && !pathing, "do not stop another MTR route");
+        otherPath = false; meshBusy = true; Set("nextRoute",0L);
+        Tick(); check(!pathing && stops == before, "do not replace another navmesh path");
+        meshBusy = false; Set("nextRoute",0L);
+        Tick(); check(pathing && startTarget == 120, "resume when navigation free");
+        Set("lastProgress",Environment.TickCount64 - 9000);
+        Tick(); check(!pathing, "no-progress route is released");
+        Set("nextRoute",0L); Tick(); check(pathing,"retry follow after stall");
+        size = 1; Tick(); check(!pathing && Active() && simulatedSolo == 2, "party reconnect grace");
+        Set("soloSince",Environment.TickCount64 - 1000);
+        Tick(); check(!Active() && !combatActive && simulatedSolo == 3, "resume solo after leave");
+        size = 4; pos.X = 102; focus = first; Tick();
+        leadId = 111; Tick(); check(!Active() && !combatActive && !pinned && simulatedSolo == 4, "becoming leader restores solo");
+        leadId = 222; zone = 1346; Tick(); check(Active() && combatActive, "North Horn follower");
+        Run("SetSuspended",true,Enum.ToObject(type.GetProperty("YieldReason").PropertyType,0));
+        check(!Active() && !pinned && !combatActive, "suspend immediately releases combat");
+        Run("SetSuspended",false,Enum.ToObject(type.GetProperty("YieldReason").PropertyType,0));
+        Tick(); check(Active() && combatActive, "resume follower after suspension");
+        selected = me; Run("OnStop");
+        check(!Active() && !pinned && !combatActive && selected == me, "manual stop preserves unowned target");
+        Tick(); check(!Active() && !combatActive && simulatedSolo == 4, "idle does not restart");
+        type.GetProperty("Running").SetValue(farmer,true);
+        focus = null; pos.X = 135; Tick(); Run("OnStop"); check(!pathing && !Active(), "manual stop cancels follow");
+        type.GetProperty("Running").SetValue(farmer,true);
+        zone = 641; Tick(); check(!Active() && !pathing && !combatActive && !(bool)type.GetProperty("Running").GetValue(farmer), "leaving island uses original stop");
+    }
+}

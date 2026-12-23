@@ -1,29 +1,69 @@
 using Mono.Cecil;
 using Mono.Cecil.Cil;
+using System.Security.Cryptography;
 using static Mono.Cecil.Cil.OpCodes;
 using I=Mono.Cecil.Cil.Instruction;
-var res=new DefaultAssemblyResolver();res.AddSearchDirectory("live");res.AddSearchDirectory(Path.GetDirectoryName(typeof(object).Assembly.Location));res.AddSearchDirectory(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)+"/.xlcore_cn/dalamud/Hooks/15.0.4.2");var opt=new ReaderParameters{AssemblyResolver=res};
-var src=ModuleDefinition.ReadModule(typeof(CampPatrol).Assembly.Location);
-var c=ModuleDefinition.ReadModule("live/BOCCHI.Common.dll",opt);
-var helper=src.Types.Single(x=>x.Name=="CampPatrol");
-foreach(var h in helper.Methods){_=h.Body.Instructions;_=h.Parameters.Count;}_=helper.Fields.Count;
-src.Types.Remove(helper);c.Types.Add(helper);
-foreach(var f in helper.Fields)f.FieldType=c.ImportReference(f.FieldType);
-foreach(var h in helper.Methods){
- h.ReturnType=c.ImportReference(h.ReturnType);
- foreach(var p in h.Parameters)p.ParameterType=c.ImportReference(p.ParameterType);
- foreach(var v in h.Body.Variables)v.VariableType=c.ImportReference(v.VariableType);
- foreach(var e in h.Body.ExceptionHandlers)if(e.CatchType!=null)e.CatchType=c.ImportReference(e.CatchType);
- foreach(var i in h.Body.Instructions){
-  if(i.Operand is MethodReference mr&&mr.DeclaringType!=helper)i.Operand=c.ImportReference(mr);
-  if(i.Operand is FieldReference fr&&fr.DeclaringType!=helper)i.Operand=c.ImportReference(fr);
-  if(i.Operand is TypeReference tr)i.Operand=c.ImportReference(tr);
- }
+
+var dal = Environment.GetEnvironmentVariable("DalamudLibPath") ??
+          Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".xlcore_cn/dalamud-local/15.0.4.0-character-entry");
+var res = new DefaultAssemblyResolver();
+res.AddSearchDirectory("live");
+res.AddSearchDirectory(Path.GetDirectoryName(typeof(object).Assembly.Location));
+res.AddSearchDirectory(dal);
+var opt = new ReaderParameters { AssemblyResolver = res };
+var src = ModuleDefinition.ReadModule(typeof(CampPatrol).Assembly.Location, opt);
+
+ModuleDefinition Original(string component, string sha)
+{
+    var path = "live/BOCCHI." + component + ".dll";
+    if (!Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).Equals(sha, StringComparison.OrdinalIgnoreCase))
+        throw new InvalidDataException("Expected pristine upstream 5.0.0.0: " + path);
+    return ModuleDefinition.ReadModule(path, opt);
 }
-void Save(ModuleDefinition a)=>a.Write("staged/"+a.Name);
+var c = Original("Common", "622aa045a04ed86285764c3384fd6d33057a4f8c8927d6378639f7a5356d8cee");
+var m = Original("MobFarmer", "1fb4120e5d72dee1af4a7691ed1b5df259e8a9cbf6748e3fc6d81540d838e017");
+var a = Original("Automator", "e58f85bb506612012dac2d8ec8ff2a341744f25b155e732c7706d6fbf6bc6aab");
+
+// Relocate a standalone helper. Resolve local interface calls against the receiving
+// module so that no reference to the patcher or a second copy of MobFarmer survives.
+TypeDefinition Transfer(ModuleDefinition dst, string name)
+{
+    var type = src.Types.Single(t => t.Name == name);
+    if (type.HasNestedTypes || dst.GetType(name) != null) throw new InvalidOperationException(name);
+    foreach (var fn in type.Methods) { _ = fn.Body.Instructions; _ = fn.Parameters.Count; }
+    // Cecil reads literal values lazily, so materialize them before moving modules.
+    foreach (var field in type.Fields) if (field.IsLiteral) _ = field.Constant;
+    src.Types.Remove(type);
+    dst.Types.Add(type);
+    bool Local(TypeReference t) => t.Scope?.Name == dst.Assembly.Name.Name;
+    TypeReference Import(TypeReference t) => t == type ? type : Local(t)
+        ? dst.GetType(t.FullName) ?? throw new TypeLoadException(t.FullName) : dst.ImportReference(t);
+    type.BaseType = Import(type.BaseType);
+    foreach (var field in type.Fields) field.FieldType = Import(field.FieldType);
+    foreach (var fn in type.Methods)
+    {
+        fn.ReturnType = Import(fn.ReturnType);
+        foreach (var p in fn.Parameters) p.ParameterType = Import(p.ParameterType);
+        foreach (var v in fn.Body.Variables) v.VariableType = Import(v.VariableType);
+        foreach (var e in fn.Body.ExceptionHandlers) if (e.CatchType != null) e.CatchType = Import(e.CatchType);
+        foreach (var i in fn.Body.Instructions)
+        {
+            if (i.Operand is MethodReference mr && mr.DeclaringType != type)
+                i.Operand = Local(mr.DeclaringType)
+                    ? dst.GetType(mr.DeclaringType.FullName).Methods.Single(x => x.FullName == mr.FullName)
+                    : dst.ImportReference(mr);
+            if (i.Operand is FieldReference fr && fr.DeclaringType != type) i.Operand = dst.ImportReference(fr);
+            if (i.Operand is TypeReference tr) i.Operand = Import(tr);
+        }
+    }
+    if (dst.AssemblyReferences.Any(r => r.Name == src.Assembly.Name.Name || r.Name == dst.Assembly.Name.Name))
+        throw new InvalidOperationException("Invalid helper dependency in " + dst.Name);
+    return type;
+}
+var helper = Transfer(c, "CampPatrol");
+var party = Transfer(m, "PartyAssist");
+void Save(ModuleDefinition mod) => mod.Write("staged/" + mod.Name);
 Save(c);
-var m=ModuleDefinition.ReadModule("live/BOCCHI.MobFarmer.dll",opt);
-var a=ModuleDefinition.ReadModule("live/BOCCHI.Automator.dll",opt);
 MethodDefinition Method(ModuleDefinition z,string type,string method)=>z.GetTypes().Single(x=>x.Name==type).Methods.Single(x=>x.Name==method);
 MethodReference H(string n)=>m.ImportReference(helper.Methods.Single(x=>x.Name==n));
 void Pre(MethodDefinition met,params I[] code){
@@ -49,4 +89,62 @@ var start=I.Create(Call,H("Locked"));
 old.OpCode=Brfalse;old.Operand=start;
 var no=I.Create(Ldc_I4_0);
 foreach(var op in new[]{start,I.Create(Brfalse,target),I.Create(Ldloc_1),I.Create(Brfalse,no),I.Create(Ldarg_1),I.Create(Callvirt,(MethodReference)At(0x3d).Operand),I.Create(Ldloca,scanner.Body.Variables[2]),I.Create(Call,(MethodReference)At(0x81).Operand),I.Create(Brfalse,no),I.Create(Ldsfld,(FieldReference)At(0x88).Operand),I.Create(Ldloc_2),I.Create(Callvirt,(MethodReference)At(0x8e).Operand),I.Create(Ldc_I4_0),I.Create(Ceq),I.Create(Ret),no,I.Create(Ret)})il.InsertBefore(target,op);
-Save(m);Save(a);
+
+// Inject services through Ocelot's existing singleton registration. No secondary
+// update loop, no access to the party before Dalamud has constructed this farmer.
+var farmer = update.DeclaringType;
+MethodDefinition Party(string name) => party.Methods.Single(x => x.Name == name);
+MethodDefinition Farmer(string name) => farmer.Methods.Single(x => x.Name == name);
+var bind = Party("Bind");
+var ctor = Farmer(".ctor");
+var end = ctor.Body.Instructions.Last();
+if (end.OpCode != Ret || ctor.Body.Instructions.Count(x => x.OpCode == Ret) != 1) throw new InvalidOperationException();
+var cil = ctor.Body.GetILProcessor();
+foreach (var p in bind.Parameters)
+{
+    var arg = ctor.Parameters.SingleOrDefault(x => x.ParameterType.FullName == p.ParameterType.FullName);
+    if (arg == null)
+    {
+        arg = new ParameterDefinition("party_" + p.Name, ParameterAttributes.None, p.ParameterType);
+        ctor.Parameters.Add(arg);
+    }
+    cil.InsertBefore(end, I.Create(Ldarg, arg));
+}
+cil.InsertBefore(end, I.Create(Call, bind));
+
+var active = party.Fields.Single(x => x.Name == "Active");
+var vanilla = update.Body.Instructions.First();
+var release = I.Create(Ldsfld, active);
+var pulse = I.Create(Call, Party("Tick"));
+var machine = Farmer("get_StateMachine");
+var reset = new MethodReference("Reset", m.TypeSystem.Void, machine.ReturnType) { HasThis = true };
+var spots = farmer.Fields.Single(x => x.Name == "<spots>P");
+I Flag(string name) => I.Create(Stfld, farmer.Fields.Single(x => x.Name == name));
+Pre(update,
+    I.Create(Ldarg_0), I.Create(Call, Farmer("get_Running")), I.Create(Brfalse, release),
+    I.Create(Ldarg_0), I.Create(Call, Farmer("get_Suspended")), I.Create(Brtrue, release),
+    I.Create(Call, Party("Follower")), I.Create(Brfalse, release),
+    I.Create(Ldsfld, active), I.Create(Brtrue, pulse),
+    I.Create(Ldarg_0), I.Create(Ldc_I4_0), Flag("aiPullRequested"),
+    I.Create(Ldarg_0), I.Create(Ldc_I4_0), Flag("gatheringAiOn"),
+    I.Create(Ldarg_0), I.Create(Ldc_I4_0), Flag("wasDown"),
+    I.Create(Ldarg_0), I.Create(Call, machine), I.Create(Callvirt, reset),
+    I.Create(Call, H("Reset")), I.Create(Call, Party("Begin")),
+    pulse, I.Create(Ret),
+    release, I.Create(Brfalse, vanilla), I.Create(Call, Party("Release")),
+    I.Create(Ldarg_0), I.Create(Call, Farmer("get_Running")), I.Create(Brfalse, vanilla),
+    I.Create(Ldarg_0), I.Create(Call, Farmer("get_Suspended")), I.Create(Brtrue, vanilla),
+    I.Create(Ldarg_0), I.Create(Ldfld, spots), I.Create(Callvirt, Method(m,"FarmerSpotSession","Begin")));
+
+Pre(Farmer("StopInternal"), I.Create(Call, Party("Release")));
+var suspend = Farmer("SetSuspended");
+Pre(suspend, I.Create(Ldarg_1), I.Create(Brfalse, suspend.Body.Instructions.First()), I.Create(Call, Party("Release")));
+// Don't peel off to a pot, crystal or treasure when the leader is moving.
+var yieldCheck = Farmer("get_CanAcceptYield");
+var regular = yieldCheck.Body.Instructions.First();
+Pre(yieldCheck, I.Create(Ldarg_0), I.Create(Call, Farmer("get_Running")), I.Create(Brfalse, regular),
+    I.Create(Call, Party("Follower")), I.Create(Brfalse, regular), I.Create(Ldc_I4_0), I.Create(Ret));
+var render = Method(m, "MobFarmerRenderer", "Render");
+Pre(render, I.Create(Call, Party("Draw")), I.Create(Brfalse, render.Body.Instructions.First()), I.Create(Ret));
+Save(m);
+Save(a);

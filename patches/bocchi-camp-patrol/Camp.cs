@@ -30,7 +30,7 @@ public static class CampPatrol {
   return l>0&&l<=level&&(l>=level||lower);
  }
  public static bool Locked()=>camp&&!ce;
- static void Reset(){lower=camp=ce=seen=false;empty=calm=lastLevel=0;level=0;}
+ public static void Reset(){lower=camp=ce=seen=false;empty=calm=lastLevel=0;level=0;}
  public static void Tick(object f,bool fighting){
   long now=Environment.TickCount64;
   if(failed||now<next)return;

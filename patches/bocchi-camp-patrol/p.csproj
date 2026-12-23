@@ -1,1 +1,24 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include="Program.cs"/><Compile Include="Camp.cs"/><Reference Include="Mono.Cecil"><HintPath>Mono.Cecil.dll</HintPath></Reference></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DalamudLibPath Condition="'$(DalamudLibPath)'==''">$(HOME)/.xlcore_cn/dalamud-local/15.0.4.0-character-entry</DalamudLibPath>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Camp.cs" />
+    <Compile Include="PartyAssist.cs" />
+    <Reference Include="Mono.Cecil" HintPath="Mono.Cecil.dll" />
+    <Reference Include="Dalamud" HintPath="$(DalamudLibPath)/Dalamud.dll" Private="false" />
+    <Reference Include="Lumina" HintPath="$(DalamudLibPath)/Lumina.dll" Private="false" />
+    <Reference Include="Lumina.Excel" HintPath="$(DalamudLibPath)/Lumina.Excel.dll" Private="false" />
+    <Reference Include="FFXIVClientStructs" HintPath="$(DalamudLibPath)/FFXIVClientStructs.dll" Private="false" />
+    <Reference Include="Ocelot" HintPath="live/Ocelot.dll" Private="false" />
+    <Reference Include="Ocelot.Chain" HintPath="live/Ocelot.Chain.dll" Private="false" />
+    <Reference Include="BOCCHI.Common" HintPath="live/BOCCHI.Common.dll" Private="false" />
+    <Reference Include="BOCCHI.MobFarmer" HintPath="live/BOCCHI.MobFarmer.dll" Private="false" />
+  </ItemGroup>
+</Project>
