@@ -24,9 +24,9 @@ using Ocelot.Services.PlayerState;
 
 // Runs on BOCCHI's existing framework ticks. The asynchronous mesh request only
 // sees copied positions. Never retain a Dalamud object or pointer between frames.
-public static class EventGuide
+public static partial class EventGuide
 {
-    public const string Version = "0.3.1";
+    public const string Version = "0.4.0";
     static DalamudServices game;
     static IVNavmeshIpc mesh;
     static IMappingTheRealmIpc maps;
@@ -57,7 +57,7 @@ public static class EventGuide
     static Vector3 from, end, obstacle, anchor, segmentEnd;
     static readonly List<Vector3> suffix = new();
     static int attempts, changes;
-    static int travelKey;
+    static int travelKey, failedTrip;
     static long travelUntil;
     public static int Detours, Skips, Crowded;
     const float Clearance = 19f;
@@ -97,7 +97,9 @@ public static class EventGuide
     public static void Mode(bool enabled, bool normal, bool suspended, bool shopping)
     {
         uint current = game?.ClientState.TerritoryType ?? 0;
-        bool run = enabled && normal && !suspended && !shopping && current is 1252 or 1346;
+        // Filler navigation never calls Travel, but both the activity probe and
+        // selector must still share exclusions while the filler is moving.
+        bool run = enabled && normal && !shopping && current is 1252 or 1346;
         if (zone != current || active != run)
         {
             zone = current;
@@ -107,7 +109,11 @@ public static class EventGuide
             players.Clear();
             threats.Clear();
             excluded.Clear();
-            travelKey = 0;
+            ResetProgress();
+            heldUntil=0;
+            quietAfterDeath=0;
+            badKey=badCount=0;
+            travelKey = failedTrip = 0;
             nextSample = nextInfo = 0;
             if (active) game.PluginLog.Information("[EventGuide] " + Version + " · 优先人群，避开高等级野怪");
         }
@@ -146,7 +152,12 @@ public static class EventGuide
         return n < 2 ? 0 : n;
     }
 
-    static bool Blocked(int key) => excluded.TryGetValue(key, out long until) && Environment.TickCount64 < until;
+    static bool Blocked(int key)
+    {
+        if (excluded.TryGetValue(key,out long until) && Environment.TickCount64 < until) return true;
+        return memory != null && memory.TryRemember<RouteUnreachableGoalMemory>(out var skip) &&
+            !skip.IsExpired && Key(skip.Goal)==key;
+    }
     static int Key(IGoal goal) => goal.GoalType is CriticalEncounterGoal ce ? -(int)ce.id.Value :
         goal.GoalType is FateGoal fate ? fate.id.Value : 0;
 
@@ -217,23 +228,52 @@ public static class EventGuide
         retryPeers = 0;
         attempts = changes = 0;
         nextScan = 0;
+        lastBypass = default;
+        retryHard = nextChange = 0;
+    }
+
+    // The treasure service runs before the state machine and clears its
+    // defence flag immediately on KO. Snapshot it before StopDefendingHunt.
+    public static void FillerDown(bool defending, bool paused)
+    {
+        if (!active || (paused && !defending) || quietAfterDeath==long.MaxValue) return;
+        quietAfterDeath=long.MaxValue;
+        game.PluginLog.Information("[EventGuide] 寻宝途中倒地，本轮暂停寻宝，保留 CE 和危命");
     }
 
     // Only a death in transit is a reason to skip the destination after revival.
     public static void Down()
     {
+        if (active)
+        {
+            // A lethal filler route must not immediately resume from the same
+            // coffer after a raise. Do not change the user's saved hunt option.
+            quietAfterDeath=memory.TryRemember<TreasureHuntSelfDefenceMemory>(out _)
+                ? long.MaxValue : Math.Max(quietAfterDeath,Environment.TickCount64+300000);
+        }
         if (active && travelKey != 0 && Environment.TickCount64 < travelUntil &&
             memory.TryRemember<GoalPathStepMemory>(out _) &&
             memory.TryRemember<GoalMemory>(out var goal) && Key(goal.Goal) == travelKey &&
             !memory.TryRemember<CommittedFateMemory>(out _) &&
             !memory.TryRemember<CommittedCriticalEncounterMemory>(out _))
         {
-            excluded[travelKey] = Environment.TickCount64 + 150000;
+            failedTrip=travelKey;
+            excluded[failedTrip]=long.MaxValue;
             memory.Forget<GoalMemory>();
+            memory.Forget<WaitingForCriticalEncounterMemory>();
             game.PluginLog.Information("[EventGuide] 赶路倒地，复活后改选活动");
         }
         travelKey = 0;
         ResetRoute();
+        ResetProgress();
+    }
+
+    public static void Revived()
+    {
+        // Start the cooldown on revival, not while the 180s raise timer runs.
+        if (active && failedTrip!=0)
+            excluded[failedTrip]=Environment.TickCount64+150000;
+        failedTrip=0;
     }
 
     static unsafe void Scan(Vector3 me, ulong playerId)
@@ -368,6 +408,8 @@ public static class EventGuide
     {
         if (Valid(segmentEnd) && Vector3.DistanceSquared(point,segmentEnd) <= 0.64f) return false;
         segmentEnd = point;
+        lastBypass = default;
+        retryHard = nextChange = 0;
         retryPeers = 0;
         attempts = changes = 0;
         query = null;
@@ -398,21 +440,16 @@ public static class EventGuide
         return threats.Count-1;
     }
 
+    // PathfindAvoid can only exclude one circle. A rejected local detour
+    // does not imply an unreachable event. Never cancel MTR for that reason.
     static bool BlockedRoute(int key, bool peer, bool pursued, long now)
     {
-        if (peer || pursued)
-        {
-            query=null;
-            attempts=0;
-            retryPeers=now+3500;
-            nextScan=now+350;
-            return false;
-        }
-        excluded[key] = now + 90000;
-        Skips++;
-        ResetRoute();
-        travelKey = 0;
-        return true;
+        query=null;
+        attempts=0;
+        retryPeers=now+3500;
+        if (!peer) retryHard=now+(pursued ? 1100 : 1800);
+        nextScan=now+300;
+        return false;
     }
 
     // The Wrath recipe uses manual targeting. InCombatHandler is the upstream
@@ -537,8 +574,7 @@ public static class EventGuide
         original.Stop();
     }
 
-    // true asks the owner to use its existing DropUnreachableGoal path. Never
-    // stop global navigation or reset vnav when a task changes or completes.
+    // Preserve the existing navigation task when a local detour fails.
     public static bool Travel(Task step)
     {
         try
@@ -554,7 +590,7 @@ public static class EventGuide
                 owner = step;
             }
             long now = Environment.TickCount64;
-            if (now < nextScan) return false;
+            if (now < nextScan || now < nextChange) return false;
             nextScan = now + 260;
             if (!memory.TryRemember<GoalMemory>(out var target) || Key(target.Goal) == 0 ||
                 !memory.TryRemember<GoalPathStepMemory>(out var path) ||
@@ -588,6 +624,7 @@ public static class EventGuide
                 return false;
             }
             bool peer = risk>=hardCount;
+            if (!peer && now<retryHard) return false;
             if (peer!=avoidingPeer)
             {
                 avoidingPeer=peer;
@@ -595,6 +632,8 @@ public static class EventGuide
                 query=null;
             }
             var mob = threats[risk];
+            if (changes>0 && Ground(me,lastBypass)>32f) changes=0;
+            if (query!=null && Ground(obstacle,mob)>8f) { query=null; attempts=0; }
             if (query != null)
             {
                 if (!query.IsCompleted && now-requested < 1100)
@@ -607,15 +646,20 @@ public static class EventGuide
                 if (pending.IsFaulted) _ = pending.Exception;
                 var candidate = pending.IsCompletedSuccessfully && now-requested<1400
                     ? Join(pending.Result,current,anchor,suffix) : null;
-                if (Accept(me,current,candidate,threats,from,end,obstacle))
+                if (Accept(me,current,candidate,threats,from,end,obstacle) ||
+                    (!peer && Better(me,current,candidate,threats,from,end,obstacle)))
                 {
                     // Keep MTR in charge of arrival, mounts and cancellation. Only
                     // change the currently owned ground leg, with the same endpoint.
                     var detour = candidate;
                     while (detour.Count>1 && Vector3.Distance(detour[0],from)<1.5f) detour.RemoveAt(0);
-                    if (Danger(me,detour,threats)<0 && !step.IsCompleted && maps.IsPathing())
+                    if ((Danger(me,detour,threats)<0 ||
+                        (!peer && Better(me,current,detour,threats,from,end,obstacle))) &&
+                        !step.IsCompleted && maps.IsPathing())
                     {
                         mesh.FollowPath(detour,false);
+                        lastBypass=me;
+                        nextChange=now+1050;
                         ++changes;
                         ++Detours;
                         attempts = 0;
@@ -626,7 +670,7 @@ public static class EventGuide
                     }
                 }
             }
-            if (changes>=5 || attempts>=2 || Ground(me,mob)<24 || avoid == null || !avoid.HasFunction)
+            if (changes>=3 || attempts>=2 || Ground(me,mob)<21 || avoid == null || !avoid.HasFunction)
                 return BlockedRoute(travelKey,peer,pursued,now);
             end = current[^1];
             obstacle = mob;
@@ -637,7 +681,7 @@ public static class EventGuide
             // Retry once at a tighter radius and independently check every route.
             anchor = Rejoin(from,current,suffix);
             if (!Valid(anchor)) return BlockedRoute(travelKey,peer,pursued,now);
-            query = avoid.InvokeFunc(from,anchor,false,obstacle,attempts==1?23f:19f);
+            query = avoid.InvokeFunc(from,anchor,false,obstacle,attempts==1?24f:16f);
             nextScan = now+65;
             return false;
         }

@@ -8,7 +8,7 @@ ctx.Resolving+=(_,n)=>paths.Select(x=>Path.GetFullPath(Path.Combine(x,n.Name+".d
 var flags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static|BindingFlags.DeclaredOnly;
 foreach(var name in new[]{"Common","MobFarmer","Automator"}){
  var asm=ctx.LoadFromAssemblyPath(Path.GetFullPath("staged/BOCCHI."+name+".dll"));
- foreach(var type in asm.GetTypes().Where(x=>new[]{"CampPatrol","EventGuide","AutomatorConfig","AutoReviveRule","AutoRevive","ReturnYesNo","RescueText","StartableCriticalEncounterFinder","LivePotPriority","PathfindingHandler","PathStepExecutor","DeadHandler","InCombatHandler","PartyAssist","MobFarmerRenderer","MobFarmerService","MobScanner","<>c__DisplayClass25_0","FarmerSpotSession","IllegalModeTreasureFillerService","Automator"}.Contains(x.Name))){
+ foreach(var type in asm.GetTypes().Where(x=>new[]{"CampPatrol","EventGuide","GoalValidator","AutomatorConfig","AutoReviveRule","AutoRevive","ReturnYesNo","RescueText","StartableCriticalEncounterFinder","LivePotPriority","PathfindingHandler","PathStepExecutor","DeadHandler","InCombatHandler","WaitingForCriticalEncounterHandler","PartyAssist","MobFarmerRenderer","MobFarmerService","MobScanner","<>c__DisplayClass25_0","FarmerSpotSession","IllegalModeTreasureFillerService","Automator"}.Contains(x.Name))){
  foreach(var mm in type.GetMethods(flags).Cast<MethodBase>().Concat(type.GetConstructors(flags)).Where(z=>!z.ContainsGenericParameters&&!z.IsAbstract))try{RuntimeHelpers.PrepareMethod(mm.MethodHandle);}catch(Exception){Console.WriteLine(mm.Name);throw;}
  Console.WriteLine("JIT "+type.Name);
  }

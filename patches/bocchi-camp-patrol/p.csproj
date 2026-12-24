@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>0.3.1</Version>
+    <Version>0.4.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
@@ -13,6 +13,8 @@
     <Compile Include="Program.cs" />
     <Compile Include="Camp.cs" />
     <Compile Include="EventGuide.cs" />
+    <Compile Include="TravelRecovery.cs" />
+    <Compile Include="IslandEntry.cs" />
     <Compile Include="RescueText.cs" />
     <Reference Include="BOCCHI.Treasure" Aliases="BocchiUpstream" HintPath="live/BOCCHI.Treasure.dll" Private="false" />
     <Compile Include="PartyAssist.cs" />
@@ -22,6 +24,7 @@
     <Reference Include="Lumina.Excel" HintPath="$(DalamudLibPath)/Lumina.Excel.dll" Private="false" />
     <Reference Include="InteropGenerator.Runtime" HintPath="$(DalamudLibPath)/InteropGenerator.Runtime.dll" Private="false" />
     <Reference Include="FFXIVClientStructs" HintPath="$(DalamudLibPath)/FFXIVClientStructs.dll" Private="false" />
+    <Reference Include="ECommons" HintPath="live/ECommons.dll" Private="false" />
     <Reference Include="Ocelot" HintPath="live/Ocelot.dll" Private="false" />
     <Reference Include="Ocelot.Chain" HintPath="live/Ocelot.Chain.dll" Private="false" />
     <Reference Include="BOCCHI.Common" HintPath="live/BOCCHI.Common.dll" Private="false" />

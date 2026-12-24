@@ -64,7 +64,7 @@ public static class EventTests
         hardMobs.Add(at);
         check(RouteRisk(travelTime+500)==0 && !Failed(false,true) && !(bool)Call("Blocked",1963),
             "被追击时仍看前方高级怪，绕不开也不停在怪群里");
-        check(Failed(false,false) && (bool)Call("Blocked",1963),"未接敌且无法绕开高级怪才换场");
+        check(!Failed(false,false) && !(bool)Call("Blocked",1963),"局部避让失败保留当前活动和导航");
         ((Dictionary<int,long>)Read("excluded")).Clear();
         hardMobs.Clear();peerMobs.Clear();
         var safe=Points(One(-30,32),One(28,32),far);
@@ -316,8 +316,8 @@ public static class EventTests
         check(Reject("要返回吗？") && Reject("确定要加入同伴的小队吗？") && Reject("要将这里设置为返回点吗？"),"拒绝组队和普通返回弹窗");
         check(Reject(back+"要使用物品吗？") && Reject("确定要回到“”的开始地点吗？") && Reject(""),"拒绝异常及空提示");
         string Rescue(int seconds=181, bool pending=false, bool home=true, bool battle=false,
-            bool tower=false, bool seen=true, bool prompt=true, bool enabled=true) {
-            var state=New("AutoReviveState",true,enabled,180,prompt,pending,home,tower,battle,seen,TimeSpan.FromSeconds(seconds));
+            bool tower=false, bool seen=true, bool prompt=true, bool enabled=true, int delay=180) {
+            var state=New("AutoReviveState",true,enabled,delay,prompt,pending,home,tower,battle,seen,TimeSpan.FromSeconds(seconds));
             var ret=T("AutoReviveRule").GetMethod("Decide").Invoke(null,[state]);
             return ret.GetType().GetField("Item1").GetValue(ret).ToString();
         }
@@ -325,9 +325,118 @@ public static class EventTests
         check(Rescue(190,true,true)=="Nothing","已有复活时不返回营地");
         check(Rescue(home:false)=="Nothing","不确认未知弹窗");
         check(Rescue(179)=="Nothing" && Rescue(180)=="ReturnToCamp","完整等待 180 秒后才回营地");
+        check(Rescue(29,delay:30)=="Nothing" && Rescue(30,delay:30)=="ReturnToCamp" &&
+            Rescue(30,true,false,delay:30)=="AcceptRaise" && Rescue(31,battle:true,delay:30)=="Nothing",
+            "等待改为 30 秒，仍先接受复活并保护未结束的活动");
         check(Rescue(battle:true)=="Nothing","活动未结束不回营地");
         check(Rescue(tower:true)=="Nothing","两歧塔排除");
         check(Rescue(seen:false)=="Nothing","刚载入时已倒地不擅自返回");
         check(Rescue(prompt:false)=="Nothing" && Rescue(enabled:false)=="Nothing","无弹窗或用户禁用时不返回");
+
+        var opt=cfg.GetType().GetProperty("ReenterAfterTimeout");
+        check(!(bool)opt.GetValue(cfg) && opt.GetCustomAttributes().Any(o=>o.GetType().Name=="CheckboxAttribute"),"自动进岛可单独开启");
+        opt.SetValue(cfg,true);
+        check((bool)opt.GetValue(cfg),"重进设置可以保存");
+        void Observe(float seconds,long now,uint island=1252,int duty=1018,ulong player=123)
+            =>Call("Observe",island,duty,player,seconds,now);
+        bool Expired(long now,ulong player=123)=>(bool)Call("Expired",player,now);
+        Call("CancelEntry"); Observe(9177.36f,1000); Observe(9176.36f,2000); Observe(0,3000);
+        check(!Expired(6000),"手动离岛时倒计时突然归零不重进");
+        Call("CancelEntry"); Observe(1f,3000); check(!Expired(4000),"单次读数不能触发进岛");
+        Observe(0.8f,3200); Observe(0f,4010);
+        check(Expired(4150) && Expired(19000),"自然到期后允许正常读图延迟");
+        Observe(0,4120,duty:0);
+        check(Expired(4500),"离岛时计时器和副本编号同时清零也能保留倒计时记录");
+        check(!Expired(3350) && !Expired(66500) && !Expired(4200,321),"未到期、过期和换角色都不入岛");
+        Call("CancelEntry");check(!Expired(4300),"停止立即撤销重新入岛");
+        Observe(2,5000,1346,1114); Observe(1,6000,1346,1114);
+        check(!Expired(7000),"排除两歧塔");
+        Observe(2,8000,1346,1093); Observe(1,9000,1346,1093);
+        check(Expired(10100),"普通北部到期保留原岛区");
+        Call("CancelEntry");
+        bool Text(string t,bool yes=false,uint id=1252)=>(bool)Call("EntranceText",t,id,yes);
+        check(Text("进入“蜃景幻界新月岛 南征之章”") && Text("进入“南征之章”"),"按实际国服入岛文案选择南部");
+        check(Text("确定要进入“蜃景幻界新月岛 南征之章”吗？\r\n※知见等级超过20级时，\n会自动将知见等级同步到20级。",true),"带同步等级说明的国服确认");
+        check(!Text("进入“蜃景幻界新月岛 北征之章”") && !Text("进入“北征之章（两歧塔 超魔之塔）”",false,1346),"不进错岛或两歧塔");
+        check(!Text("询问有关蜃景幻界新月岛") && !Text("确认知见等级和货币") && !Text("确定要进入“南征之章”吗？支付100金币",true),"拒绝其他选项和附加确认");
+        check((bool)Call("QueueMatches",4,1252u,1018u,true) && !(bool)Call("QueueMatches",4,1252u,1093u,true) &&
+              !(bool)Call("QueueMatches",1,1252u,1018u,true) && !(bool)Call("QueueMatches",4,1252u,1018u,false),
+              "仅接受自己报名且编号一致的进岛确认");
+        check((bool)Call("EntryNpc",1053611u) && (bool)Call("EntryNpc",1054159u) && !(bool)Call("EntryNpc",1053797u),
+              "同名任务 NPC 不点击");
+        Call("ResetProgress");
+        int Step(long t,int id=1968,int dx=0,bool walking=true)=>(int)Call("Measure",id,One(dx),t,walking);
+        check(Step(0)==0 && Step(5000)==0 && Step(9500)==1,"停滞一次只重算当前目标");
+        check(Step(10000)==0 && Step(19500)==1 && Step(20000)==0 && Step(29500)==2,"连续重算仍停在原地才换场");
+        check(Step(31000)==0 && Step(38000,dx:4)==0 && Step(46000,dx:8)==0,"正常移动不重算");
+        check(Step(47000,1972)==0 && Step(61000,1972,walking:false)==0,"换场或正在计算路线不误判卡住");
+        check(Step(71500,1972,walking:false)==1,"长时间未交给寻路插件会重试");
+        Set("game",services); Set("active",true); Set("config",cfg); Set("memory",mem);
+        Call("FillerDown",false,true);
+        check((bool)Call("AllowFiller",true),"已为其他活动暂停寻宝时不记为寻宝阵亡");
+        Call("FillerDown",true,true);
+        Call("Down");
+        check(!(bool)Call("AllowFiller",true) && (bool)Call("HoldFiller") && (long)Read("quietAfterDeath")==long.MaxValue,
+            "寻宝自卫先清除标记再处理倒地，本轮也不再去同一宝箱");
+        Set("quietAfterDeath",0L);
+        Call("FillerDown",false,false);
+        check(!(bool)Call("AllowFiller",true),"寻宝途中未进入反击就倒地也会暂停");
+        Set("failedTrip",-38);
+        blocked[-38]=long.MaxValue;
+        Call("Revived");
+        check((int)Read("failedTrip")==0 && blocked[-38]-Environment.TickCount64 is >148000 and <=150000,
+            "危险场次冷却从复活后开始计算");
+        var rim=new Vector3(-413.4f,91.7f,46.9f);
+        var center=new Vector3(-404.9f,92.1f,75.6f);
+        check((bool)Call("ContinueToCe",true,rim,center,5f) && !(bool)Call("ContinueToCe",false,rim,center,5f) &&
+            !(bool)Call("ContinueToCe",true,center+Vector3.UnitX*6,center,5f),
+            "水晶龙候场区被追不在外沿停下，脱战或接近终点仍按原规则等候");
+        Set("quietAfterDeath",0L);
+        check((bool)Call("AllowFiller",true) && !(bool)Call("AllowFiller",false),"闲时寻宝保留用户设置");
+        cfg.GetType().GetProperty("PreferPotFates").SetValue(cfg,false);
+        check(Call("InterruptingPot",right)==null,"魔法罐不抢正在赶的普通危命");
+        cfg.GetType().GetProperty("PreferPotFates").SetValue(cfg,true);
+        check(Call("InterruptingPot",right)==right,"指定魔法罐时仍可切换");
+        long time=Environment.TickCount64;
+        for (int i=0;i<3;i++) Call("Invalidated",23,time+i*130);
+        check((bool)Call("HoldFiller") && Call("InterruptingPot",right)==null && Pick()==left,
+              "回放快速取消，暂避冲突目标并继续其他危命");
+        check((bool)Call("Better",me,route,Points(One(-15,17),One(15,17),far),Points(at),me,far,at)
+            && !(bool)Call("Better",me,route,route,Points(at),me,far,at),"较窄通道只采用能实际增大安全间距的绕路");
+        Set("active",false);
+        check((bool)Call("AllowFiller",true) && !(bool)Call("HoldFiller"),"不干预独立寻宝模式");
+
+        uint area=1269;
+        bool switching=false;
+        ulong cid=123;
+        Service("ClientState",(m,_)=>m.Name switch {"get_IsLoggedIn"=>true,"get_TerritoryType"=>area,_=>null});
+        Service("PlayerState",(m,_)=>m.Name switch {"get_IsLoaded"=>true,"get_ContentId"=>cid,_=>null});
+        Service("PartyList",(m,_)=>m.Name=="get_Length"?2:null);
+        Service("ChatGui",null);
+        Service("Condition",(m,v)=>m.Name=="get_Item" && switching && v[0].ToString()=="BetweenAreas");
+        int Tick(bool on=true,bool optIn=true)=>(int)Call("Session",on,optIn,false);
+        void Deadline(){
+            Call("CancelEntry");
+            long t=Environment.TickCount64;
+            Observe(1.3f,t-1500);
+            Observe(0.8f,t-1000);
+        }
+        long stamp=Environment.TickCount64;
+        Observe(61,stamp-1000); Observe(60,stamp);
+        check(Tick()==0 && (ulong)Read("ticketCid")==0,"提前退回幻境村按原版停用，不重排");
+        Deadline();
+        switching=true;area=1252;
+        check(Tick()==2 && Tick()==1,"到期读图只清理一次旧活动，保留开关");
+        switching=false;area=1269;
+        Set("nextEntry",0L);
+        check(Tick()==1 && (bool)Read("villageSeen"),"返回幻境村先等角色加载");
+        Set("nextEntry",0L);
+        check(Tick()==4 && (int)Read("entryPhase")==0,"组队不会自动向入口提交");
+        Deadline();
+        check(Tick()==2 && Tick(optIn:false)==4 && (ulong)Read("ticketCid")==0,"途中取消自动重进时停止且清空计时");
+        Deadline();
+        check(Tick()==2 && Tick(on:false)==0 && Tick()==0,"手动停止后再开不沿用旧报名");
+        Deadline();Tick();cid=124;Set("nextEntry",0L);
+        check(Tick()==4 && (int)Read("entryPhase")==0,"角色变化不报名");
     }
 }

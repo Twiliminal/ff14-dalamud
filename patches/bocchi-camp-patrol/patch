@@ -176,29 +176,35 @@ void ExtendConstructor(MethodDefinition method, MethodDefinition bindServices)
 }
 
 var configType = c.GetTypes().Single(x=>x.Name=="AutomatorConfig");
-var toggle = new FieldDefinition("eventGuideEnabled", FieldAttributes.Private,c.TypeSystem.Boolean);
-configType.Fields.Add(toggle);
-var access = MethodAttributes.Public|MethodAttributes.HideBySig|MethodAttributes.SpecialName;
-var get = new MethodDefinition("get_EventGuideEnabled",access,c.TypeSystem.Boolean);
-var set = new MethodDefinition("set_EventGuideEnabled",access,c.TypeSystem.Void);
-configType.Methods.Add(get);
-configType.Methods.Add(set);
-set.Parameters.Add(new ParameterDefinition("value",ParameterAttributes.None,c.TypeSystem.Boolean));
-foreach (var op in new[]{I.Create(Ldarg_0),I.Create(Ldfld,toggle),I.Create(Ret)}) get.Body.Instructions.Add(op);
-foreach (var op in new[]{I.Create(Ldarg_0),I.Create(Ldarg_1),I.Create(Stfld,toggle),I.Create(Ret)}) set.Body.Instructions.Add(op);
-var prop = new PropertyDefinition("EventGuideEnabled",PropertyAttributes.None,c.TypeSystem.Boolean)
-    {GetMethod=get,SetMethod=set};
-var source = configType.Properties.Single(x=>x.Name=="ShouldDoFates").CustomAttributes
-    .Single(x=>x.AttributeType.Name=="CheckboxAttribute");
-var box = new CustomAttribute(source.Constructor);
-foreach (var p in source.Properties)
-    box.Properties.Add(p.Name=="Order" ? new CustomAttributeNamedArgument(p.Name,new CustomAttributeArgument(p.Argument.Type,5)) : p);
-prop.CustomAttributes.Add(box);
-configType.Properties.Add(prop);
 var configCtor = Method(c,"AutomatorConfig",".ctor");
 var configEnd = configCtor.Body.Instructions.Single(i=>i.OpCode==Ret);
-foreach (var op in new[]{I.Create(Ldarg_0),I.Create(Ldc_I4_1),I.Create(Stfld,toggle)})
-    configCtor.Body.GetILProcessor().InsertBefore(configEnd,op);
+var source = configType.Properties.Single(x=>x.Name=="ShouldDoFates").CustomAttributes
+    .Single(x=>x.AttributeType.Name=="CheckboxAttribute");
+MethodDefinition Option(string key,int order,bool initial)
+{
+    var toggle = new FieldDefinition(char.ToLowerInvariant(key[0])+key[1..],FieldAttributes.Private,c.TypeSystem.Boolean);
+    configType.Fields.Add(toggle);
+    var access = MethodAttributes.Public|MethodAttributes.HideBySig|MethodAttributes.SpecialName;
+    var read = new MethodDefinition("get_"+key,access,c.TypeSystem.Boolean);
+    var write = new MethodDefinition("set_"+key,access,c.TypeSystem.Void);
+    configType.Methods.Add(read);
+    configType.Methods.Add(write);
+    write.Parameters.Add(new ParameterDefinition("value",ParameterAttributes.None,c.TypeSystem.Boolean));
+    foreach(var op in new[]{I.Create(Ldarg_0),I.Create(Ldfld,toggle),I.Create(Ret)}) read.Body.Instructions.Add(op);
+    foreach(var op in new[]{I.Create(Ldarg_0),I.Create(Ldarg_1),I.Create(Stfld,toggle),I.Create(Ret)}) write.Body.Instructions.Add(op);
+    var prop = new PropertyDefinition(key,PropertyAttributes.None,c.TypeSystem.Boolean)
+        {GetMethod=read,SetMethod=write};
+    var box = new CustomAttribute(source.Constructor);
+    foreach(var p in source.Properties)
+        box.Properties.Add(p.Name=="Order" ? new CustomAttributeNamedArgument(p.Name,new CustomAttributeArgument(p.Argument.Type,order)) : p);
+    prop.CustomAttributes.Add(box);
+    configType.Properties.Add(prop);
+    foreach (var op in new[]{I.Create(Ldarg_0),I.Create(initial?Ldc_I4_1:Ldc_I4_0),I.Create(Stfld,toggle)})
+        configCtor.Body.GetILProcessor().InsertBefore(configEnd,op);
+    return read;
+}
+var get=Option("EventGuideEnabled",5,true);
+var reenter=Option("ReenterAfterTimeout",6,false);
 
 // The native return branch can answer an unrelated yes/no once the timer
 // expires. Require its localized return prompt, and never lose a pending raise.
@@ -247,6 +253,55 @@ Pre(tick, I.Create(Ldarg_0),I.Create(Call,Method(a,"Automator","get_IsIllegalMod
 var stop = Method(a,"Automator","StopAutomation");
 Pre(stop,I.Create(Ldc_I4_0),I.Create(Stsfld,a.ImportReference(mayReturn)),
     I.Create(Ldc_I4_0),I.Create(Ldc_I4_0),I.Create(Ldc_I4_0),I.Create(Ldc_I4_0),I.Create(Call,Event("Mode")));
+// Retain the mode switch across a timed exit so the normal Stop button
+// and /bocchi illegal off also cancel an in-progress trip to the village NPC.
+var sessionStart=tick.Body.Instructions.First();
+var wait=I.Create(Ret);
+var cleanup=I.Create(Ldarg_0);
+var resume=I.Create(Ldarg_0);
+var off=I.Create(Ldarg_0);
+var sideEffects=Method(a,"Automator","ApplyRunModeSideEffects");
+Pre(tick,
+    I.Create(Ldarg_0),I.Create(Call,Method(a,"Automator","get_IsIllegalMode")),
+    I.Create(Ldarg_0),I.Create(Ldfld,settings),I.Create(Callvirt,a.ImportReference(reenter)),
+    I.Create(Ldarg_0),I.Create(Call,Method(a,"Automator","get_SuspendedForShopping")),
+    I.Create(Call,Event("Session")),I.Create(Switch,new[]{sessionStart,wait,cleanup,resume,off}),wait,
+    cleanup,I.Create(Call,stop),I.Create(Ret),
+    resume,I.Create(Ldc_I4_1),I.Create(Call,sideEffects),I.Create(Ret),
+    off,I.Create(Call,Method(a,"Automator","Toggle")),I.Create(Ret));
+Pre(sideEffects,I.Create(Call,Event("CancelEntry")));
+Pre(Method(a,"Automator","OnStop"),I.Create(Call,Event("CancelEntry")));
+
+// The validator formerly interrupted even a higher-ranked FATE for a pot
+// that the selector had already ruled out. Use the same preference here.
+var potCheck=Method(a,"GoalValidator","TryFindLiveAllowedPot");
+After(potCheck,potCheck.Body.Instructions.Single(x=>x.Operand is MethodReference r && r.Name=="FindStartable"),
+    I.Create(Call,Event("InterruptingPot")));
+var validation=tick.Body.Instructions.Single(x=>x.Operand is MethodReference r && r.Name=="Validate" && r.DeclaringType.Name=="IGoalValidator");
+if(validation.Next.OpCode.Code is not (Code.Brtrue or Code.Brtrue_S)) throw new InvalidDataException("validation layout");
+After(tick,validation.Next,I.Create(Call,Event("Invalidate")));
+foreach(var n in new[]{"OnActivityCompleted","EnterHuntPhase"})
+{
+    var startHunt=Method(a,"IllegalModeTreasureFillerService",n);
+    Pre(startHunt,I.Create(Call,Event("HoldFiller")),I.Create(Brfalse,startHunt.Body.Instructions.First()),I.Create(Ret));
+}
+var fillerOption=filler.Body.Instructions.Single(op=>op.Operand is MethodReference mi && mi.Name=="get_EnableAutomaticTreasureHuntDuringIllegalMode");
+After(filler,fillerOption,I.Create(Call,Event("AllowFiller")));
+var defence=Method(a,"IllegalModeTreasureFillerService","ShouldYieldHuntToSelfDefence");
+var onKo=defence.Body.Instructions.Single(i=>i.Operand is MethodReference r && r.Name=="Reset" && r.DeclaringType.Name=="OutrunTimer");
+var wasPaused=(MethodReference)defence.Body.Instructions.First(i=>i.Operand is MethodReference r && r.Name=="get_Paused").Operand;
+After(defence,onKo,
+    I.Create(Ldarg_0),I.Create(Ldfld,defence.DeclaringType.Fields.Single(f=>f.Name=="defendingHunt")),
+    I.Create(Ldarg_0),I.Create(Ldfld,defence.DeclaringType.Fields.Single(f=>f.Name=="<hunter>P")),
+    I.Create(Callvirt,wasPaused),I.Create(Call,Event("FillerDown")));
+
+// No chest work is queued when the player disabled the pot chest feature.
+var farmPot=Method(a,"Automator","EnsurePotChestFarmForBuff");
+var farmPotStart=farmPot.Body.Instructions.First();
+Pre(farmPot,I.Create(Ldarg_0),I.Create(Call,Method(a,"Automator","get_IsPotsAndTreasure")),I.Create(Brtrue,farmPotStart),
+    I.Create(Ldarg_0),I.Create(Ldfld,settings),I.Create(Callvirt,a.ImportReference(Method(c,"AutomatorConfig","get_ShouldFarmPotChests"))),
+    I.Create(Brtrue,farmPotStart),I.Create(Ret));
+
 var ceFinder = Method(a,"StartableCriticalEncounterFinder","FindStartable");
 var snapshot = ceFinder.Body.Instructions.Single(x=>x.Operand is MethodReference mr && mr.Name=="SnapshotWithoutForkedTower");
 After(ceFinder,snapshot,I.Create(Call,Event("Rank")));
@@ -266,11 +321,22 @@ if (options.OpCode!=Ldnull) throw new InvalidDataException("MovementOptions layo
 options.OpCode=Call; options.Operand=Event("TravelOptions");
 var travel = Method(a,"PathfindingHandler","Handle");
 var routeTask = travel.DeclaringType.Fields.Single(x=>x.Name=="currentPathTask");
-Pre(travel,I.Create(Ldarg_0),I.Create(Ldfld,routeTask),I.Create(Call,Event("Travel")),
-    I.Create(Brfalse,travel.Body.Instructions.First()),I.Create(Ldarg_0),
-    I.Create(Ldstr,"[EventGuide] 前方高级怪无法安全绕行，90 秒后再试"),
-    I.Create(Call,Method(a,"PathfindingHandler","DropUnreachableGoal")),I.Create(Ret));
+var continueRoute=I.Create(Ldarg_0);
+var rebuildRoute=I.Create(Ldarg_0);
+var skipRoute=I.Create(Ldarg_0);
+Pre(travel,I.Create(Ldarg_0),I.Create(Ldfld,routeTask),I.Create(Call,Event("Progress")),
+    I.Create(Switch,new[]{continueRoute,rebuildRoute,skipRoute}),I.Create(Br,continueRoute),
+    rebuildRoute,I.Create(Call,Method(a,"PathfindingHandler","ResetPathfinding")),
+    I.Create(Ldarg_0),I.Create(Ldstr,"[EventGuide] 重新规划当前活动路线"),
+    I.Create(Call,Method(a,"PathfindingHandler","ReplanAfterPathCancel")),I.Create(Ret),
+    skipRoute,I.Create(Ldstr,"[EventGuide] 同处两次重算仍无位移，暂时换场"),
+    I.Create(Call,Method(a,"PathfindingHandler","DropUnreachableGoal")),I.Create(Ret),
+    continueRoute,I.Create(Ldfld,routeTask),I.Create(Call,Event("Travel")),I.Create(Pop));
 Pre(Method(a,"DeadHandler","Enter"),I.Create(Call,Event("Down")));
+Pre(Method(a,"DeadHandler","Exit"),I.Create(Call,Event("Revived")));
+var ceWait=Method(a,"WaitingForCriticalEncounterHandler","GetScore");
+After(ceWait,ceWait.Body.Instructions.Single(i=>i.Operand is MethodReference r &&
+    r.Name=="IsInsideCriticalEncounterWaitArea"),I.Create(Call,Event("WaitAtEdge")));
 var fight = Method(a,"InCombatHandler","Handle");
 var hold = fight.Body.Instructions.Single(x=>x.Operand is MethodReference mr &&
     mr.DeclaringType.Name=="IPathfinder" && mr.Name=="Stop");
@@ -279,7 +345,7 @@ hold.Operand=Event("Defence");
 Pre(Method(a,"InCombatHandler","Exit"),I.Create(Call,Event("EndDefence")));
 
 // Inserted guards may exceed the one-byte branch range.
-foreach (var method in new[]{best,decide,revive,configCtor,ceFinder})
+foreach (var method in new[]{best,decide,revive,configCtor,ceFinder,tick,potCheck,filler,defence,ceWait})
     foreach (var op in method.Body.Instructions)
         if (op.OpCode.OperandType==OperandType.ShortInlineBrTarget)
             op.OpCode=(OpCode)typeof(OpCodes).GetField(op.OpCode.Code.ToString()[..^2]).GetValue(null);
@@ -290,8 +356,13 @@ foreach (var language in new[]{"zh","en"})
     var json = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText("live/"+file));
     json["fields"]["event_guide_enabled"]=new System.Text.Json.Nodes.JsonObject {
         ["label"]=language=="zh" ? "优先人多的活动，绕开高级怪" : "Prefer groups and avoid high-level enemies",
-        ["tooltip"]=language=="zh" ? "只统计视野内其他玩家。先选紧急遭遇战，再选危命。路上找不到安全路线时暂时换场。自动回营地只在违规模式中生效。" :
-            "Rank visible groups within each type, CE first. Skip unsafe routes temporarily. Returning after death requires Illegal Mode."
+        ["tooltip"]=language=="zh" ? "只统计视野内其他玩家。先选紧急遭遇战，再选危命。优先尝试绕行，无法绕开时继续赶路。停滞时重算路线。自动回营地只在违规模式中生效。" :
+            "Rank visible groups within each type, CE first. Keep travelling if detours fail. Replan when stuck. Returning after death requires Illegal Mode."
+    };
+    json["fields"]["reenter_after_timeout"]=new System.Text.Json.Nodes.JsonObject {
+        ["label"]=language=="zh" ? "计时结束后自动重新进岛" : "Re-enter after the island timer expires",
+        ["tooltip"]=language=="zh" ? "国服单人模式下，通过幻境村的杰弗瑞重进原岛区，继续危命和紧急遭遇战。手动停止或提前离岛不重进。" :
+            "Solo CN only. Return via Jeffroy to the same island after timeout. Manual departure or stopping cancels re-entry."
     };
     Directory.CreateDirectory(Path.GetDirectoryName("staged/"+file));
     File.WriteAllText("staged/"+file,json.ToJsonString(new System.Text.Json.JsonSerializerOptions {

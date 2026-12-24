@@ -1,0 +1,356 @@
+using Dalamud.Game.ClientState.Objects.SubKinds;
+using BOCCHI.Common.Data.Zones;
+using System.Numerics;
+using Dalamud.Game.ClientState.Conditions;
+using Dalamud.Game.ClientState.Objects.Enums;
+using Dalamud.Game.ClientState.Objects.Types;
+using ECommons.UIHelpers.AddonMasterImplementations;
+using FFXIVClientStructs.FFXIV.Client.Enums;
+using FFXIVClientStructs.FFXIV.Client.Game.Control;
+using FFXIVClientStructs.FFXIV.Client.Game.Event;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using FFXIVClientStructs.FFXIV.Client.UI;
+using FFXIVClientStructs.FFXIV.Component.GUI;
+using NativeObject = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
+
+public static partial class EventGuide
+{
+    // An expiry ticket lives only in this run and on the framework thread.
+    // It can never be created by a fresh login, a zone change or a wall clock.
+    const uint Village=1269, South=1252, North=1346;
+    const int Approach=1, Menu=2, Confirm=3, Registered=4, Loading=5;
+    static int entryPhase, talks, walks;
+    static ulong ticketCid, npcId;
+    static uint lastIsland;
+    static long predictedEnd, lastSeen, entryStarted, issued, nextEntry, lastTimerSample;
+    static float lastLeft;
+    static bool ticking, villageSeen;
+    static Vector3 approachEnd;
+    static Task<List<Vector3>> villagePlan;
+    static Vector3 villageStart;
+
+    static int ExpectedDuty(uint territory) => territory==South ? 1018 : territory==North ? 1093 : 0;
+    static bool MatchesIsland(uint territory,int duty) => duty>0 && ExpectedDuty(territory)==duty;
+    static bool EntryNpc(uint id) => id is 1053611 or 1054159;
+
+    static void ForgetTicket()
+    {
+        ticketCid=lastIsland=0;
+        lastLeft=0;
+        lastSeen=predictedEnd=lastTimerSample=0;
+        ticking=false;
+    }
+
+    static void Observe(uint current,int duty,ulong cid,float remaining,long now)
+    {
+        // A final empty director can lose both the duty ID and the clock.
+        // Keep the last independently observed time, never infer a timeout from zero.
+        if (duty==0 && remaining==0 && current==lastIsland && cid==ticketCid) return;
+        if (!MatchesIsland(current,duty) || cid==0 || !float.IsFinite(remaining) || remaining>10805)
+        { ForgetTicket(); return; }
+        if (cid!=ticketCid || current!=lastIsland)
+        {
+            ForgetTicket();
+            ticketCid=cid;
+            lastIsland=current;
+        }
+        // A director that is being destroyed may expose 0 even after manual
+        // departure. Never let that create or advance our expiry prediction.
+        if (remaining<=0) return;
+        var estimate=now+(long)(remaining*1000);
+        if (lastSeen>0 && remaining<lastLeft && now-lastSeen<=5000 &&
+            Math.Abs(estimate-predictedEnd)<=1500) ticking=true;
+        else if (lastSeen==0 || now-lastSeen>5000 || Math.Abs(estimate-predictedEnd)>1500)
+            ticking=false;
+        lastSeen=now;
+        lastLeft=remaining;
+        predictedEnd=estimate;
+    }
+
+    static bool Expired(ulong cid,long now) =>
+        ticketCid!=0 && ticketCid==cid && ticking && lastLeft>0 && lastLeft<=3 &&
+        now>=predictedEnd-500 && now-predictedEnd<=60000;
+
+    static void StopWalk()
+    {
+        villagePlan=null;
+        var end=approachEnd;
+        approachEnd=default;
+        if (!Valid(end) || game?.ClientState.TerritoryType!=Village ||
+            waypoints?.HasFunction!=true || mesh==null || !mesh.IsRunning()) return;
+        var pts=waypoints.InvokeFunc();
+        if (pts!=null && pts.Count>0 && Vector3.DistanceSquared(pts[^1],end)<0.16f) mesh.Stop();
+    }
+
+    public static void CancelEntry()
+    {
+        entryPhase=walks=talks=0;
+        entryStarted=issued=nextEntry=0;
+        villageSeen=false;
+        npcId=0;
+        ForgetTicket();
+        try { StopWalk(); } catch(Exception e){ Warn(e); }
+    }
+
+    static int EndEntry(string note)
+    {
+        CancelEntry();
+        game.PluginLog.Warning("[EventGuide] 暂停重进 · "+note);
+        game.ChatGui.PrintError("[BOCCHI] 暂停重进 · "+note);
+        return 4;
+    }
+
+    // Return codes for Automator.Update: 0 normal, 1 wait, 2 stop island work
+    // once while retaining the visible on/off switch, 3 restart, 4 toggle off.
+    public static unsafe int Session(bool on,bool optIn,bool shopping)
+    {
+        try
+        {
+            if (!on || game==null)
+            {
+                if(entryPhase!=0 || ticketCid!=0) CancelEntry();
+                return 0;
+            }
+            if (!optIn || shopping || !game.ClientState.IsLoggedIn)
+            {
+                bool was=entryPhase!=0;
+                CancelEntry();
+                return was?4:0;
+            }
+            var now=Environment.TickCount64;
+            var current=game.ClientState.TerritoryType;
+            var transit=game.Condition[ConditionFlag.BetweenAreas] || game.Condition[ConditionFlag.BetweenAreas51];
+            if(entryPhase==0 && ExpectedDuty(current)!=0 && !transit)
+            {
+                if(now<lastTimerSample) return 0;
+                var framework=EventFramework.Instance();
+                var director=framework==null ? null : framework->GetPublicContentDirector();
+                if (director!=null && game.PlayerState.IsLoaded)
+                {
+                    if (zones.GetZone().IsInForkedTower()) ForgetTicket();
+                    else Observe(current,director->ContentFinderCondition,game.PlayerState.ContentId,director->ContentTimeLeft,now);
+                }
+                lastTimerSample=now+200;
+                return 0;
+            }
+            if(entryPhase==0)
+            {
+                // Aetheryte travel, respawn and other loading screens are not exits.
+                if(current==lastIsland && !transit) return 0;
+                if (current!=Village && current!=0 && current!=lastIsland) { ForgetTicket(); return 0; }
+                if (!Expired(ticketCid,now))
+                {
+                    if (current==Village || (current==0 && !transit)) ForgetTicket();
+                    return 0;
+                }
+                entryPhase=Approach;
+                entryStarted=now;
+                nextEntry=now+1300;
+                game.PluginLog.Information("[EventGuide] 新月岛计时结束，等待返回幻境村");
+                return 2;
+            }
+            if (now-entryStarted>180000) return EndEntry("等待入岛超时，请检查入口或排队状态");
+            if (current!=0 && current!=Village && current!=lastIsland) return EndEntry("已移至其他地图");
+            if (now<nextEntry || transit || current==0 || !game.PlayerState.IsLoaded) return 1;
+            nextEntry=now+300;
+            if (game.PlayerState.ContentId!=ticketCid) return EndEntry("角色已改变");
+            var pc=game.ObjectTable.LocalPlayer;
+            if (pc==null || !Valid(pc.Position)) return 1;
+            if (current==lastIsland)
+            {
+                if (!villageSeen) return 1;
+                var framework=EventFramework.Instance();
+                var director=framework==null ? null : framework->GetPublicContentDirector();
+                if (director==null || director->ContentTimeLeft<30) return 1;
+                if (!MatchesIsland(current,director->ContentFinderCondition)) return EndEntry("进入的任务不匹配");
+                if (!maps.IsAvailable || !mesh.IsNavmeshReady() || zones.GetZone().TerritoryType!=current) return 1;
+                CancelEntry();
+                game.PluginLog.Information("[EventGuide] 已重新进入同一岛区，继续 CE 和危命");
+                return 3;
+            }
+            if (current!=Village) return 1;
+            if (!villageSeen) { villageSeen=true; nextEntry=now+1500; return 1; }
+            if (game.PartyList.Length>1) return EndEntry("当前有队伍，请由队长报名");
+            if (pc.IsDead || game.Condition[ConditionFlag.InCombat] ||
+                game.Condition[ConditionFlag.WatchingCutscene] || game.Condition[ConditionFlag.OccupiedInCutSceneEvent])
+                return EndEntry("角色正忙");
+            return Lobby(pc,now);
+        }
+        catch(Exception e)
+        {
+            bool pending=entryPhase!=0;
+            CancelEntry(); Warn(e);
+            return pending?4:0;
+        }
+    }
+
+    static string Compact(string value) => (value??"").Replace(" ","").Replace("　","").Replace("\r","")
+        .Replace("\n","").Replace("\t","").Replace("“","").Replace("”","").Replace("「","").Replace("」","")
+        .Replace("《","").Replace("》","").Trim();
+
+    // CN custom/009/CtsMkdEntrance_00929 rows 1 and 6–8. No substring match:
+    // the hard-mode tower, questions about entry and unrelated prompts differ.
+    static bool EntranceText(string text,uint island,bool confirmation)
+    {
+        string chapter=island==South?"南征之章":island==North?"北征之章":"";
+        if (chapter=="") return false;
+        string s=Compact(text);
+        const string sync="※知见等级超过20级时，会自动将知见等级同步到20级。";
+        if (confirmation && island==South && s.EndsWith(sync,StringComparison.Ordinal))
+            s=s[..^sync.Length];
+        string a=confirmation?"确定要进入":"进入", b=confirmation?"吗？":"";
+        return s==a+"蜃景幻界新月岛"+chapter+b || s==a+chapter+b;
+    }
+
+    static unsafe AtkUnitBase* Visible(string name)
+    {
+        var p=(AtkUnitBase*)game.GameGui.GetAddonByName(name).Address;
+        return p!=null && p->IsReady && p->IsVisible ? p : null;
+    }
+
+    static unsafe int ReadChoice(AtkUnitBase* menu,bool icons,uint island)
+    {
+        var popup=icons ? &((AddonSelectIconString*)menu)->PopupMenu.PopupMenu :
+                          &((AddonSelectString*)menu)->PopupMenu.PopupMenu;
+        if (popup->EntryCount is <1 or >16 || popup->EntryNames==null) return -1;
+        int found=-1;
+        for (int i=0;i<popup->EntryCount;i++)
+        {
+            if (popup->EntryNames[i].Value==null) continue;
+            var name=new Lumina.Text.ReadOnly.ReadOnlySeStringSpan(popup->EntryNames[i].AsSpan()).ExtractText();
+            if (!EntranceText(name,island,false)) continue;
+            if (found>=0) return -1;
+            found=i;
+        }
+        return found;
+    }
+
+    static bool QueueMatches(int phase,uint island,uint popped,bool regular) =>
+        phase==Registered && regular && ExpectedDuty(island)>0 && popped==ExpectedDuty(island);
+
+    static unsafe int Lobby(IPlayerCharacter pc,long now)
+    {
+        var cf=ContentsFinder.Instance();
+        if (cf==null) return 1;
+        var status=cf->QueueInfo.QueueState;
+        var accept=Visible("ContentsFinderConfirm");
+        if (status!=ContentsFinderQueueState.None || accept!=null || game.Condition[ConditionFlag.InDutyQueue])
+        {
+            if(status==ContentsFinderQueueState.InContent) return 1;
+            if(entryPhase<Confirm || (entryPhase==Confirm && now-issued>18000))
+                return EndEntry("已有其他排队或本次交互已过期");
+            // The game or a dialog helper may have handled Yes/No between ticks.
+            // Confirm is only set on our own matching menu selection.
+            if(entryPhase==Confirm && status!=ContentsFinderQueueState.None) entryPhase=Registered;
+            if(status==ContentsFinderQueueState.Ready && accept!=null)
+            {
+                var ready=cf->QueueInfo.PoppedQueueEntry;
+                if (entryPhase==Loading) return 1;
+                if (!QueueMatches(entryPhase,lastIsland,ready.Id,ready.ContentType==FFXIVClientStructs.FFXIV.Client.UI.Agent.ContentsType.Regular))
+                    return EndEntry("等待确认的副本与本次报名不符");
+                var panel=(AddonContentsFinderConfirm*)accept;
+                if (panel->CommenceButton==null || !panel->CommenceButton->IsEnabled) return 1;
+                entryPhase=Loading;
+                new AddonMaster.ContentsFinderConfirm(accept).Commence();
+                game.PluginLog.Information("[EventGuide] 已确认本次新月岛排队");
+            }
+            return 1;
+        }
+        if (entryPhase==Loading || entryPhase==Registered)
+        {
+            if (now-issued>35000) return EndEntry("报名后没有进入，未重复提交");
+            return 1;
+        }
+        var plain=Visible("SelectString");
+        var icons=Visible("SelectIconString");
+        var prompt=Visible("SelectYesno");
+        if (entryPhase==Approach)
+        {
+            if (plain!=null || icons!=null || prompt!=null || Visible("Talk")!=null ||
+                game.Condition[ConditionFlag.OccupiedInQuestEvent]) return EndEntry("入口处已有其他对话");
+            return ReachEntrance(pc,now);
+        }
+        // Each menu is scoped to the interaction initiated by this session.
+        if (now-issued>18000) return EndEntry("未找到对应岛区选项，未操作其他窗口");
+        if (game.TargetManager.Target is {} target && target.GameObjectId!=npcId)
+            return EndEntry("交互目标已改变");
+        if (prompt!=null)
+        {
+            var yes=(AddonSelectYesno*)prompt;
+            if (yes->PromptText==null || yes->YesButton==null || !yes->YesButton->IsEnabled) return 1;
+            string text=new Lumina.Text.ReadOnly.ReadOnlySeStringSpan(yes->PromptText->NodeText.AsSpan()).ExtractText();
+            if (!EntranceText(text,lastIsland,true)) return EndEntry("未匹配入岛提示，请手动确认");
+            issued=now;
+            entryPhase=Registered;
+            new AddonMaster.SelectYesno(yes).Yes();
+            game.PluginLog.Information("[EventGuide] 已确认进入原岛区");
+            return 1;
+        }
+        if (entryPhase==Menu && (plain!=null || icons!=null))
+        {
+            var menu=plain!=null ? plain : icons;
+            int idx=ReadChoice(menu,plain==null,lastIsland);
+            if (idx<0) return 1;
+            entryPhase=Confirm;
+            issued=now;
+            nextEntry=now+600;
+            if (plain!=null) new AddonMaster.SelectString(menu).Entries[idx].Select();
+            else new AddonMaster.SelectIconString(menu).Entries[idx].Select();
+            game.PluginLog.Information("[EventGuide] 已选择原岛区入口");
+        }
+        else if (entryPhase==Menu && now-issued>5500 && talks<2 &&
+            !game.Condition[ConditionFlag.OccupiedInQuestEvent] && Visible("Talk")==null)
+            entryPhase=Approach;
+        return 1;
+    }
+
+    static unsafe int ReachEntrance(IPlayerCharacter pc,long now)
+    {
+        if (now-entryStarted>80000) return EndEntry("无法靠近杰弗瑞");
+        IGameObject nearest=null;
+        float best=100f;
+        foreach(var obj in game.ObjectTable)
+        {
+            if (obj==null || obj.ObjectKind!=ObjectKind.EventNpc || !EntryNpc(obj.BaseId) ||
+                !obj.IsTargetable || !Valid(obj.Position) || obj.Name.TextValue!="杰弗瑞") continue;
+            float distance=Vector3.Distance(pc.Position,obj.Position);
+            if (distance>=best) continue;
+            best=distance; nearest=obj;
+        }
+        if(nearest==null) return 1;
+        if (best>3.2f)
+        {
+            if (maps.IsPathing() || mesh.IsRunning() || !mesh.IsNavmeshReady()) return 1;
+            if (villagePlan==null)
+            {
+                if (++walks>3) return EndEntry("未能抵达入口");
+                villageStart=pc.Position;
+                villagePlan=mesh.Pathfind(villageStart,nearest.Position,false,1.7f);
+                return 1;
+            }
+            if(!villagePlan.IsCompleted) return 1;
+            var plan=villagePlan;
+            villagePlan=null;
+            if(plan.IsFaulted) _=plan.Exception;
+            if(!plan.IsCompletedSuccessfully || plan.Result==null || plan.Result.Count==0 ||
+                Vector3.Distance(villageStart,pc.Position)>2 || Vector3.Distance(plan.Result[^1],nearest.Position)>3 ||
+                Length(pc.Position,plan.Result)>best*2+12) return 1;
+            approachEnd=plan.Result[^1];
+            mesh.FollowPath(plan.Result,false);
+            return 1;
+        }
+        StopWalk();
+        if (mesh.IsRunning() || maps.IsPathing() || game.Condition[ConditionFlag.Casting]) return 1;
+        var ts=TargetSystem.Instance();
+        if (ts==null || nearest.Address==0 || pc.Address==0) return 1;
+        game.TargetManager.Target=nearest;
+        npcId=nearest.GameObjectId;
+        issued=now;
+        entryPhase=Menu;
+        ++talks;
+        nextEntry=now+600;
+        ts->InteractWithObject((NativeObject*)nearest.Address,checkLineOfSight:true);
+        game.PluginLog.Information("[EventGuide] 已与幻境村的杰弗瑞交互");
+        return 1;
+    }
+}

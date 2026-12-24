@@ -22,6 +22,9 @@ Tick();Check(!f.Running&&auto.IsActive,"CE");
 auto.CurrentState="InCriticalEncounter";probe.ready=false;Tick();Check(auto.IsActive,"hold CE");
 auto.CurrentState="Idle";Tick();Set("calm",Past());Tick();Check(f.Running&&!auto.IsActive&&spot.NeedsApproach&&spot.Origin.X<742,"return");
 Set("lastCe",Past());probe.ready=true;Tick();auto.Toggle();Tick();Check(!f.Running&&!auto.IsActive,"manual stop");
+// Party doubles deliberately omit the camp's concrete state fields.
+// Isolate that fixture from the separately exercised solo patrol.
+Set("next",long.MaxValue);
 PartyTests.Run(ctx, Check);
 EventTests.Run(ctx, Check);
 class Client{public uint TerritoryType=>1252;}
