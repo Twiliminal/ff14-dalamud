@@ -23,6 +23,7 @@ auto.CurrentState="InCriticalEncounter";probe.ready=false;Tick();Check(auto.IsAc
 auto.CurrentState="Idle";Tick();Set("calm",Past());Tick();Check(f.Running&&!auto.IsActive&&spot.NeedsApproach&&spot.Origin.X<742,"return");
 Set("lastCe",Past());probe.ready=true;Tick();auto.Toggle();Tick();Check(!f.Running&&!auto.IsActive,"manual stop");
 PartyTests.Run(ctx, Check);
+EventTests.Run(ctx, Check);
 class Client{public uint TerritoryType=>1252;}
 class Player{public System.Numerics.Vector3 Position=>new(744,67,-698);public static uint Hp=500;public uint CurrentHp=>Hp;public uint MaxHp=>500;}
 class Objects{public Player LocalPlayer=>new();}

@@ -1,8 +1,17 @@
-# BOCCHI 营地巡逻 0.2.0
+# BOCCHI 营地巡逻 0.3.0
 
 适配 [BOCCHI 5.0.0.0](https://github.com/OhKannaDuh/BOCCHI/releases/tag/5.0.0.0) 和卫月 API 15。需要 [MappingTheRealm](https://puni.sh/directory/knightmore/mappingtherealm)、vnavmesh 和配置好的战斗插件。
 
-## 使用
+## CE 和 FATE
+
+进新月岛后输入 `/bocchi illegal on` 开始，`/bocchi illegal off` 停止。也可在 `/bocchi` 的「违规模式」页操作。刷怪和活动分别启动。
+
+- 在 `/bocchi config` 中开启「执行紧急遭遇战」「执行危命任务」「危命中途改去紧急遭遇」和「优先人多的活动，绕开高级怪」。关闭「刷新前在魔法罐附近等待」和「返回后停止」。
+- 优先去能参加的 CE，空档做 FATE。同类活动附近至少有两名可见的其他玩家才会提高优先级。远处看不到人时沿用原规则，保留进度限制和排除名单。
+- 赶路时用 vnavmesh 绕开前方可见的高级野怪。找不到安全路线就跳过该场 90 秒，路上倒地则暂避 150 秒。战斗中改道时先步行。绕行无法保证不引怪。
+- 建议开启「接受复活」。启用「未被复活时返回营地」时，建议把「返回前等待」设为 180 秒。在活动中倒下，从活动结束后计时。自动回营地仅在违规模式中生效，接受复活在模式关闭后依然有效。两歧塔内两项都不执行。[知见 6 级起，未被复活就回营地会损失部分知见](https://na.finalfantasyxiv.com/lodestone/topics/detail/99b6bfb8ecac428c7d3bb37dcb84b52f1064320b/)。
+
+## 营地巡逻和组队跟随
 
 进入新月岛后，在 `/bocchi` 的「刷怪」页开始。停止刷怪会结束跟随。
 
@@ -14,6 +23,6 @@
 
 1. 使用 .NET 10 SDK。把原版 5.0.0.0 解压为本目录的 `live`，或建立同名目录链接。把卫月的 `Mono.Cecil.dll` 复制到本目录。补丁会校验原版三个 DLL 的摘要，不可叠加构建。
 2. 设置 `DalamudLibPath` 指向含 `Dalamud.dll` 的目录。默认使用 `~/.xlcore_cn/dalamud-local/15.0.4.0-character-entry`。Apple Silicon 另设 `X64_DOTNET` 指向 x64 版 dotnet。执行 `bash build.sh`。
-3. 测试通过后备份插件和配置。只在 BOCCHI 停用期间复制 `staged` 中的 `BOCCHI.Common.dll`、`BOCCHI.MobFarmer.dll` 和 `BOCCHI.Automator.dll`，然后启用插件。已有 0.1.0 的用户可保留配置。回滚时停用插件并恢复备份。
+3. 测试通过后备份插件和配置。停用 BOCCHI，按原目录复制 `staged` 内的三个 DLL 及 `Translations` 下的中英文配置翻译，重新启用插件。已有配置可保留。回滚时停用插件并恢复备份。
 
-模拟检查覆盖队长换怪、释放目标、退队和导航中断。真实地形、队长目标同步延迟和实战走位仍需在组队时确认。使用第三方自动化存在账号风险。
+模拟检查覆盖活动排序、路径衔接、倒地弹窗、队长换怪及停止跟随。实际地形、队伍同步和复活仍需实战确认。使用第三方自动化存在账号风险。

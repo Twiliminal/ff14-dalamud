@@ -1,0 +1,177 @@
+
+public static class EventTests
+{
+    public static void Run(AssemblyLoadContext ctx, Action<bool,string> check)
+    {
+        using var context = ctx.EnterContextualReflection();
+        const BindingFlags all = BindingFlags.Static|BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+        Type T(string name) => ctx.Assemblies.Where(a=>a.GetName().Name is "BOCCHI.Common" or "BOCCHI.Automator")
+            .SelectMany(a=>a.GetTypes()).Single(t=>t.Name==name);
+        object New(string n,params object[] args)=>Activator.CreateInstance(T(n),args);
+        var g=T("EventGuide");
+        object Call(string n,params object[] args)=>g.GetMethod(n,all).Invoke(null,args);
+        void Set(string n,object x)=>g.GetField(n,all).SetValue(null,x);
+        object Read(string n)=>g.GetField(n,all).GetValue(null);
+        object Mock(Type t, Func<MethodInfo,object[],object> f=null)
+        {
+            var proxy=DispatchProxy.Create(t,typeof(PartyDouble));
+            ((PartyDouble)proxy).Call=f;
+            return proxy;
+        }
+        var cfg=New("AutomatorConfig");
+        var toggle=cfg.GetType().GetProperty("EventGuideEnabled");
+        check((bool)toggle.GetValue(cfg)&&toggle.GetCustomAttributes().Any(a=>a.GetType().Name=="CheckboxAttribute"),
+            "活动偏好默认启用且可在设置中修改");
+        toggle.SetValue(cfg,false);
+        check(!(bool)toggle.GetValue(cfg),"活动开关可关闭");
+        toggle.SetValue(cfg,true);
+        var at=new Vector3(100,10,130);
+        Vector3 One(int dx=0,int dz=0,int dy=0)=>at+new Vector3(dx,dy,dz);
+        List<Vector3> Points(params Vector3[] a)=>new List<Vector3>(a);
+        var players=(List<Vector3>)Read("players");
+        int Count()=> (int)Call("Count",players,at,30f);
+        players.Add(One(1));
+        check(Count()==0,"忽略单个路人");
+        players.Add(One(1,0,22));players.Add(One(31));
+        check(Count()==0,"忽略其他楼层和活动外的人");
+        players.Add(One(-5));
+        check(Count()==2,"只统计活动范围内的玩家");
+        var me=One(-42);
+        var far=One(50);
+        var route=Points(far);
+        var mobs=Points(at);
+        int Risk(List<Vector3> path,params Vector3[] points)=>(int)Call("Danger",me,path,Points(points));
+        check(Risk(route,at)==0,"稀疏路线也能发现中间的怪");
+        check(Risk(route,One(-53))<0,"不折返躲身后的怪");
+        check(Risk(route,One(0,0,11))<0,"忽略桥下的怪");
+        check(Risk(route,One(6,23))<0,"忽略路线外的怪");
+        check(Risk(route,One(10),One(-11))==1,"先处理沿途第一个威胁");
+        check(Risk(Points(One(-30,32),One(28,32),far),One(0,32))==0,"按弯道而非起终点连线判断");
+        check(Risk(route,One(41))<0,"远处风险留到靠近再查");
+        var safe=Points(One(-30,32),One(28,32),far);
+        bool Ok(List<Vector3> path,Vector3? start=null,Vector3? last=null)=>
+            (bool)Call("Accept",me,route,path,mobs,start??me,last??far,at);
+        check(Ok(safe),"接受可回到原终点的绕路");
+        check(!Ok(route),"拒绝穿过怪物的直线路径");
+        check(!Ok(Points(One(-28,32))),"拒绝半截路径");
+        check(!Ok(Points(One(0,100),far)),"拒绝异常长的绕路");
+        check(!Ok(Points(new Vector3(float.NaN,0,0),far)),"拒绝非数值坐标");
+        check(!Ok(safe,One(-24)),"丢弃角色已离开起点的过期结果");
+        check(!Ok(safe,null,One(55)),"其他插件改变终点时丢弃结果");
+        mobs.Add(One(0,32));
+        check(!Ok(safe),"避开第一只后不可冲进第二群");
+        check(!(bool)Call("OwnEnd",far,One(-200),8f),"不接管其他目的地的导航");
+        check(!(bool)Call("Travel",Task.CompletedTask),"不接管已经结束的路线");
+
+        var longRoute=Points(One(25),One(400),One(620,320),One(1500,650));
+        var tail=Points();
+        var anchor=(Vector3)Call("Rejoin",me,longRoute,tail);
+        check(Vector3.Distance(me,anchor)<110 && tail.Count==3, "千米路线只重算身边路段");
+        var local=Points(One(-30,32),One(28,32),anchor);
+        var combined=(List<Vector3>)Call("Join",local,longRoute,anchor,tail);
+        check(combined.Count==6 && combined[^1]==longRoute[^1] &&
+            (bool)Call("Accept",me,longRoute,combined,Points(at),me,longRoute[^1],at),"绕行接回原路并保留终点");
+        check(Call("Join",Points(One(9)),longRoute,anchor,tail)==null,"拒绝到不了接回点的半截绕路");
+        longRoute[2]=One(800,-190);
+        check(Call("Join",local,longRoute,anchor,tail)==null,"终点没变但后续路线已变时也不抢路线");
+        check((Vector3)Call("Rejoin",me,route,tail)==far && tail.Count==0,"短途直接保留目的地");
+        check(Call("TravelOptions")==null,"活动关闭时保留原本坐骑设置");
+
+        object Data(string kind,ushort id,Vector3 point){
+            var t=T(kind);var obj=RuntimeHelpers.GetUninitializedObject(t);
+            t.GetField("Id").SetValue(obj,New(kind+"Id",id));
+            t.GetProperty("Position").SetValue(obj,point);
+            if(kind=="Fate") t.GetField("Radius").SetValue(obj,25f);
+            else {
+                t.GetProperty("RegistrationCenter").SetValue(obj,point);
+                t.GetProperty("Radius").SetValue(obj,25f);
+                var state=t.GetProperty("State");
+                state.SetValue(obj,Enum.Parse(state.PropertyType,"Register"));
+            }
+            return obj;
+        }
+        Array Pair(string n,object first,object second){
+            var array=Array.CreateInstance(T(n),2);
+            array.SetValue(first,0);array.SetValue(second,1);return array;
+        }
+        var left=Data("Fate",22,One(130));
+        var right=Data("Fate",23,at);
+        var normal=Data("CriticalEncounter",17,One(130));
+        var group=Data("CriticalEncounter",18,at);
+        var ces=Pair("CriticalEncounter",normal,group);
+        var fs=Pair("Fate",left,right);
+        Set("nextSample",long.MaxValue);
+        Set("nextInfo",long.MaxValue);
+        check((float)Call("Score",10f,right)==10f && Call("Rank",ces)==ces,"停用时保留原选择");
+        Set("active",true);
+        check((float)Call("Score",0f,right)==0,"跳过的危命不能靠人多重新入选");
+        check((float)Call("Score",10f,right)>1100,"人多的危命优先");
+        check((float)Call("Score",19f,left)==19,"看不到玩家时保留原评分");
+        object First()=>((System.Collections.IEnumerable)Call("Rank",ces)).Cast<object>().FirstOrDefault();
+        check(First()==group && ces.GetValue(0)==normal,"紧急遭遇按人数选且不更改原列表");
+        var ac=New("AutomatorContext");
+        ac.GetType().GetMethod("Toggle").Invoke(ac,null);
+        var cycle=New("PotCycleSnapshot");
+        var fcfg=New("FatesConfig");
+        var pcfg=New("PotsConfig");
+        var ceCfg=New("CriticalEncountersConfig");
+        var mem=New("AutomatorMemory");
+        var pot=Mock(T("IPotCycleTracker"),(m,a)=>m.Name=="get_Snapshot"?cycle:null);
+        var repository=Mock(T("ICriticalEncounterRepository"),(m,a)=>m.Name=="SnapshotWithoutForkedTower"?ces:null);
+        var resolver=New("StartableCriticalEncounterFinder",ac,cfg,fcfg,pcfg,ceCfg,repository,pot,null,null,null,mem);
+        object PickCe()=>resolver.GetType().GetMethod("FindStartable").Invoke(resolver,null);
+        check(PickCe()==group,"实际 CE 选择器选人多的一场");
+        var disabled=ceCfg.GetType().GetProperty("DisabledCriticalEncounterIds").GetValue(ceCfg);
+        disabled.GetType().GetMethod("Add").Invoke(disabled,[Convert.ChangeType(18,disabled.GetType().GetGenericArguments()[0])]);
+        check(PickCe()==normal,"禁用场次不会因人多而入选");
+        disabled.GetType().GetMethod("Clear").Invoke(disabled,null);
+        bool potFirst=false;
+        var zone=Mock(T("IZone"),(m,a)=>m.Name=="IsPotFate"&&potFirst&&Convert.ToInt32(a[0])==22 ? true : null);
+        var scorer=Mock(T("IFateScorer"),(m,a)=>{
+            if(m.Name!="Score")return null;
+            var result=New("FateScore");
+            result.GetType().GetMethod("Add").Invoke(result,["test",a[0]==left?190f:20f]);
+            return result;
+        });
+        object Pick()=>T("LivePotPriority").GetMethod("FindBest",all).Invoke(null,
+            [fs,zone,scorer,pot,cfg,fcfg,pcfg,ac,null,null]);
+        check(Pick()==right,"实际 FATE 选择器优先人群");
+        var blocked=(Dictionary<int,long>)Read("excluded");
+        blocked[23]=blocked[-18]=long.MaxValue;
+        check(Pick()==left && PickCe()==normal,"危险路线暂时改选其他 CE 和 FATE");
+        blocked[23]=blocked[-18]=Environment.TickCount64-1;
+        check(Pick()==right && PickCe()==group,"冷却结束重新允许选择");
+        players.Clear();
+        check(Pick()==left && PickCe()==normal,"无人可见时恢复距离与进度排序");
+        players.Add(at);players.Add(One(2));
+        check(Call("Choose",left,right,100f,2500f,cfg)==right,"未指定魔法罐时跟随普通活动人群");
+        cfg.GetType().GetProperty("PreferPotFates").SetValue(cfg,true);
+        check(Call("Choose",left,right,100f,2500f,cfg)==left,"保留用户明确选择的魔法罐优先");
+        Set("active",false);
+
+        var cn=T("RescueText");
+        bool Back(string text)=>(bool)cn.GetMethod("Return").Invoke(null,[text]);
+        bool Reject(string text)=>(bool)cn.GetMethod("Reject").Invoke(null,[text,"确定要回到“”的开始地点吗？"]);
+        const string back="确定要回到“新月岛南部”的开始地点吗？";
+        const string extra="\n\n※陷入无法战斗状态超过10分钟后将会自动返回开始地点。\n";
+        check(Back(back) && Back(back+extra) && !Reject(back+extra),"识别国服开始地点及超时提示");
+        check(Back("陷入无法战斗状态。\n要传送到返回点吗？\n当前返回点：新月岛"),"识别国服倒地返回点");
+        check(!Back("接受复活吗？") && !Reject("接受复活吗？") && !Reject("接受同伴发动的“完全复活”吗？"),"区分复活与回营地");
+        check(Reject("要返回吗？") && Reject("确定要加入同伴的小队吗？") && Reject("要将这里设置为返回点吗？"),"拒绝组队和普通返回弹窗");
+        check(Reject(back+"要使用物品吗？") && Reject("确定要回到“”的开始地点吗？") && Reject(""),"拒绝异常及空提示");
+        string Rescue(int seconds=181, bool pending=false, bool home=true, bool battle=false,
+            bool tower=false, bool seen=true, bool prompt=true, bool enabled=true) {
+            var state=New("AutoReviveState",true,enabled,180,prompt,pending,home,tower,battle,seen,TimeSpan.FromSeconds(seconds));
+            var ret=T("AutoReviveRule").GetMethod("Decide").Invoke(null,[state]);
+            return ret.GetType().GetField("Item1").GetValue(ret).ToString();
+        }
+        check(Rescue(0,true,false)=="AcceptRaise","收到复活即接受");
+        check(Rescue(190,true,true)=="Nothing","已有复活时不返回营地");
+        check(Rescue(home:false)=="Nothing","不确认未知弹窗");
+        check(Rescue(179)=="Nothing" && Rescue(180)=="ReturnToCamp","完整等待 180 秒后才回营地");
+        check(Rescue(battle:true)=="Nothing","活动未结束不回营地");
+        check(Rescue(tower:true)=="Nothing","两歧塔排除");
+        check(Rescue(seen:false)=="Nothing","刚载入时已倒地不擅自返回");
+        check(Rescue(prompt:false)=="Nothing" && Rescue(enabled:false)=="Nothing","无弹窗或用户禁用时不返回");
+    }
+}
