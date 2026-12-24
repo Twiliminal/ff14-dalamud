@@ -35,6 +35,7 @@ public static partial class EventGuide
 
     static void ForgetTicket()
     {
+        ResetParty();
         ticketCid=lastIsland=0;
         lastLeft=0;
         lastSeen=predictedEnd=lastTimerSample=0;
@@ -128,7 +129,11 @@ public static partial class EventGuide
                 if (director!=null && game.PlayerState.IsLoaded)
                 {
                     if (zones.GetZone().IsInForkedTower()) ForgetTicket();
-                    else Observe(current,director->ContentFinderCondition,game.PlayerState.ContentId,director->ContentTimeLeft,now);
+                    else
+                    {
+                        Observe(current,director->ContentFinderCondition,game.PlayerState.ContentId,director->ContentTimeLeft,now);
+                        CaptureParty(now);
+                    }
                 }
                 lastTimerSample=now+200;
                 return 0;
@@ -149,7 +154,8 @@ public static partial class EventGuide
                 game.PluginLog.Information("[EventGuide] 新月岛计时结束，等待返回幻境村");
                 return 2;
             }
-            if (now-entryStarted>180000) return EndEntry("等待入岛超时，请检查入口或排队状态");
+            if (now-entryStarted>(partySize>0 ? 600000 : 180000))
+                return EndEntry("等待入岛超时，请检查入口或排队状态");
             if (current!=0 && current!=Village && current!=lastIsland) return EndEntry("已移至其他地图");
             if (now<nextEntry || transit || current==0 || !game.PlayerState.IsLoaded) return 1;
             nextEntry=now+300;
@@ -170,11 +176,12 @@ public static partial class EventGuide
             }
             if (current!=Village) return 1;
             if (!villageSeen) { villageSeen=true; nextEntry=now+1500; return 1; }
-            if (game.PartyList.Length>1) return EndEntry("当前有队伍，请由队长报名");
             if (pc.IsDead || game.Condition[ConditionFlag.InCombat] ||
                 game.Condition[ConditionFlag.WatchingCutscene] || game.Condition[ConditionFlag.OccupiedInCutSceneEvent])
                 return EndEntry("角色正忙");
-            return Lobby(pc,now);
+            int action=PartyStep(now);
+            if (action==AwaitLeader) return FollowQueue(now);
+            return action==0 ? Lobby(pc,now) : action;
         }
         catch(Exception e)
         {
@@ -228,6 +235,19 @@ public static partial class EventGuide
     static bool QueueMatches(int phase,uint island,uint popped,bool regular) =>
         phase==Registered && regular && ExpectedDuty(island)>0 && popped==ExpectedDuty(island);
 
+    static unsafe void AcceptQueue(AtkUnitBase* accept,long now,bool member)
+    {
+        if (accept==null) return;
+        var panel=(AddonContentsFinderConfirm*)accept;
+        if (panel->CommenceButton==null || !panel->CommenceButton->IsEnabled) return;
+        if (member) acceptedForParty=true;
+        else entryPhase=Loading;
+        issued=now;
+        new AddonMaster.ContentsFinderConfirm(accept).Commence();
+        game.PluginLog.Information(member ? "[EventGuide] 已确认队长重排的原岛区" :
+            "[EventGuide] 已确认本次新月岛排队");
+    }
+
     static unsafe int Lobby(IPlayerCharacter pc,long now)
     {
         var cf=ContentsFinder.Instance();
@@ -248,11 +268,7 @@ public static partial class EventGuide
                 if (entryPhase==Loading) return 1;
                 if (!QueueMatches(entryPhase,lastIsland,ready.Id,ready.ContentType==FFXIVClientStructs.FFXIV.Client.UI.Agent.ContentsType.Regular))
                     return EndEntry("等待确认的副本与本次报名不符");
-                var panel=(AddonContentsFinderConfirm*)accept;
-                if (panel->CommenceButton==null || !panel->CommenceButton->IsEnabled) return 1;
-                entryPhase=Loading;
-                new AddonMaster.ContentsFinderConfirm(accept).Commence();
-                game.PluginLog.Information("[EventGuide] 已确认本次新月岛排队");
+                AcceptQueue(accept,now,false);
             }
             return 1;
         }
@@ -306,7 +322,7 @@ public static partial class EventGuide
 
     static unsafe int ReachEntrance(IPlayerCharacter pc,long now)
     {
-        if (now-entryStarted>80000) return EndEntry("无法靠近杰弗瑞");
+        if (now-approachStartedAt>80000) return EndEntry("无法靠近杰弗瑞");
         IGameObject nearest=null;
         float best=100f;
         foreach(var obj in game.ObjectTable)

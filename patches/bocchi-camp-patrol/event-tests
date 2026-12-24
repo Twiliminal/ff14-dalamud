@@ -411,7 +411,14 @@ public static class EventTests
         ulong cid=123;
         Service("ClientState",(m,_)=>m.Name switch {"get_IsLoggedIn"=>true,"get_TerritoryType"=>area,_=>null});
         Service("PlayerState",(m,_)=>m.Name switch {"get_IsLoaded"=>true,"get_ContentId"=>cid,_=>null});
-        Service("PartyList",(m,_)=>m.Name=="get_Length"?2:null);
+        ulong[] roster=[123,456,789];
+        uint leaderIndex=2;
+        bool alliance=false;
+        var partyType=dal.GetType("Dalamud.Game.ClientState.Party.IPartyMember",true);
+        object PartySlot(int slot)=>Mock(partyType,(m,_)=>m.Name=="get_ContentId"?roster[slot]:null);
+        Service("PartyList",(m,v)=>m.Name switch {
+            "get_Length"=>roster.Length,"get_PartyLeaderIndex"=>leaderIndex,
+            "get_IsAlliance"=>alliance,"get_Item"=>PartySlot((int)v[0]),_=>null});
         Service("ChatGui",null);
         Service("Condition",(m,v)=>m.Name=="get_Item" && switching && v[0].ToString()=="BetweenAreas");
         int Tick(bool on=true,bool optIn=true)=>(int)Call("Session",on,optIn,false);
@@ -420,6 +427,7 @@ public static class EventTests
             long t=Environment.TickCount64;
             Observe(1.3f,t-1500);
             Observe(0.8f,t-1000);
+            Call("CaptureParty",t-1000);
         }
         long stamp=Environment.TickCount64;
         Observe(61,stamp-1000); Observe(60,stamp);
@@ -431,7 +439,58 @@ public static class EventTests
         Set("nextEntry",0L);
         check(Tick()==1 && (bool)Read("villageSeen"),"返回幻境村先等角色加载");
         Set("nextEntry",0L);
-        check(Tick()==4 && (int)Read("entryPhase")==0,"组队不会自动向入口提交");
+        check(Tick()==1 && (int)Read("entryPhase")==1 && (int)Read("partySize")==3,
+            "队伍资料初次恢复时不进单人入口");
+        int RoleStep(long t)=>(int)Call("PartyStep",t);
+        int Pop(uint id,bool regular=true,bool ready=true,bool clear=false,long delta=0)
+            =>(int)Call("MemberQueue",ready,clear,id,regular,stamp+delta);
+        long lobby=Environment.TickCount64+5000;
+        check(RoleStep(lobby)==6 && (ulong)Read("observedLeader")==789 && (int)Read("talks")==0,
+            "队长不在首位时队员只等重排，不找 NPC");
+        check(Pop(1018)==0 && Pop(1018,ready:false)==1 && Pop(0)==1,"队员只接受已弹出的原岛区");
+        check(Pop(1093)==4 && Pop(1114)==4 && Pop(1018,false)==4 && Pop(42)==4,
+            "队长排了另一岛区、塔、随机或其他副本不确认");
+        Set("acceptedForParty",true);
+        check(Pop(1018)==1 && Pop(0,ready:false,clear:true)==1 &&
+            Pop(0,ready:false,clear:true,delta:600)==1 && Pop(1018)==1,"已确认的进本窗口不会连点");
+        Pop(0,ready:false,clear:true,delta:1000);
+        Pop(0,ready:false,clear:true,delta:2600);
+        check(Pop(1018,delta:3100)==0,"队长取消后再次重排仍可确认");
+        roster=[];
+        check(RoleStep(lobby+1100)==1 && Pop(1018)==1,"队员读图掉队时不报名也不确认");
+        roster=[789,123,456];leaderIndex=0;
+        check(RoleStep(lobby+1200)==1 && RoleStep(lobby+2100)==6,"队员索引重新排列后恢复等待");
+        roster=[789,123,999];
+        check(RoleStep(lobby+2300)==1 && Pop(1018)==1,"换了队伍不能沿用旧的重进请求");
+        roster=[789,123,456];leaderIndex=1;
+        check(RoleStep(lobby+2400)==1 && RoleStep(lobby+5800)==0 && (int)Read("entryPhase")==1,
+            "原队伍转交队长后新队长等名单稳定再去入口");
+        check(Pop(1018)==1,"本机是队长时不走队员确认流程");
+        Set("entryPhase",2);leaderIndex=2;
+        check(RoleStep(lobby+6100)==1 && RoleStep(lobby+7200)==4,"入口对话中失去队长时不重复提交");
+        roster=[456,123];leaderIndex=1;
+        Deadline();Tick();roster=[];
+        Call("CaptureParty",lobby);
+        check((int)Read("partySize")==2 && RoleStep(lobby)==1 &&
+              RoleStep(lobby+120100)==4 && (int)Read("entryPhase")==0,"临近到期队伍解散不会改为单人进岛");
+        Deadline();Tick();
+        check(RoleStep(lobby)==0 && (int)Read("partySize")==0,"单人到期仍由自己报名");
+        roster=[123,456];leaderIndex=0;
+        check(RoleStep(lobby+100)==1,"单人到期后新加入的队伍不被代排");
+        Deadline();Tick();
+        check(RoleStep(lobby)==1 && RoleStep(lobby+3200)==0,"队长确认原队伍稳定后走报名入口");
+        leaderIndex=9;
+        check(RoleStep(lobby+3500)==1,"队长索引异常不操作");
+        leaderIndex=1;alliance=true;
+        check(RoleStep(lobby+3700)==1,"不代替联盟报名");
+        alliance=false;
+        roster=[123,123];
+        check(RoleStep(lobby+3900)==1,"重复成员记录不报名");
+        roster=[123,456];
+        Deadline();Tick();
+        RoleStep(lobby);
+        check(RoleStep(lobby+1200)==6 && Tick(on:false)==0 && Pop(1018)==1 &&
+              (int)Read("partySize")==-1,"等待队长期间关闭模式会撤销待确认状态");
         Deadline();
         check(Tick()==2 && Tick(optIn:false)==4 && (ulong)Read("ticketCid")==0,"途中取消自动重进时停止且清空计时");
         Deadline();

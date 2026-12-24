@@ -361,8 +361,8 @@ foreach (var language in new[]{"zh","en"})
     };
     json["fields"]["reenter_after_timeout"]=new System.Text.Json.Nodes.JsonObject {
         ["label"]=language=="zh" ? "计时结束后自动重新进岛" : "Re-enter after the island timer expires",
-        ["tooltip"]=language=="zh" ? "国服单人模式下，通过幻境村的杰弗瑞重进原岛区，继续危命和紧急遭遇战。手动停止或提前离岛不重进。" :
-            "Solo CN only. Return via Jeffroy to the same island after timeout. Manual departure or stopping cancels re-entry."
+        ["tooltip"]=language=="zh" ? "国服到期后，单人或队长找杰弗瑞重排，队员等待队长，只确认原岛区。重进后继续危命和紧急遭遇战。手动停止或提前离岛不重进。" :
+            "CN only. At timeout, solo players and leaders requeue via Jeffroy. Members wait for the leader and only accept the same island. Stopping or leaving early cancels re-entry."
     };
     Directory.CreateDirectory(Path.GetDirectoryName("staged/"+file));
     File.WriteAllText("staged/"+file,json.ToJsonString(new System.Text.Json.JsonSerializerOptions {
