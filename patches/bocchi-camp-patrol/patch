@@ -214,8 +214,8 @@ var revive = Method(c,"AutoRevive","Update");
 // Apply the CN variants only in AutoRevive. Other uses of ReturnYesNo (e.g.
 // ordinary travel) keep their own predicates and cannot accept a death prompt.
 var cn = Transfer(c,"RescueText");
-var readPrompt = Method(c,"ReturnYesNo","ReadPrompt");
-var dialog = readPrompt.DeclaringType;
+var readPrompt = cn.Methods.Single(x=>x.Name=="Read");
+var dialog = Method(c,"ReturnYesNo","ReadPrompt").DeclaringType;
 var row = dialog.Fields.Single(f=>f.Name=="returnTemplate");
 foreach (var test in new[]{"IsPartyInvite","IsReturnConfirmation"})
 {
@@ -271,6 +271,12 @@ Pre(travel,I.Create(Ldarg_0),I.Create(Ldfld,routeTask),I.Create(Call,Event("Trav
     I.Create(Ldstr,"[EventGuide] 前方高级怪无法安全绕行，90 秒后再试"),
     I.Create(Call,Method(a,"PathfindingHandler","DropUnreachableGoal")),I.Create(Ret));
 Pre(Method(a,"DeadHandler","Enter"),I.Create(Call,Event("Down")));
+var fight = Method(a,"InCombatHandler","Handle");
+var hold = fight.Body.Instructions.Single(x=>x.Operand is MethodReference mr &&
+    mr.DeclaringType.Name=="IPathfinder" && mr.Name=="Stop");
+hold.OpCode=Call;
+hold.Operand=Event("Defence");
+Pre(Method(a,"InCombatHandler","Exit"),I.Create(Call,Event("EndDefence")));
 
 // Inserted guards may exceed the one-byte branch range.
 foreach (var method in new[]{best,decide,revive,configCtor,ceFinder})

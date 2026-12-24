@@ -2,6 +2,16 @@
 // 11621/13899. These guards only run inside AutoRevive, while incapacitated.
 public static class RescueText
 {
+    // Addon 119 includes colour payloads. NodeText.ToString() keeps their raw
+    // bytes, so compare only decoded visible text while the popup is ready.
+    public static unsafe string Read(FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase* addon)
+    {
+        if (addon == null || !addon->IsVisible || !addon->IsReady) return "";
+        var node = ((FFXIVClientStructs.FFXIV.Client.UI.AddonSelectYesno*)addon)->PromptText;
+        if (node == null) return "";
+        return new Lumina.Text.ReadOnly.ReadOnlySeStringSpan(node->NodeText.AsSpan()).ExtractText();
+    }
+
     static string Normalize(string text) => (text ?? "").Replace("\r","").Replace("\n","")
         .Replace(" ","").Replace("　","").Replace("\t","").Trim();
 
@@ -17,6 +27,8 @@ public static class RescueText
     public static bool Return(string text)
     {
         string s = Normalize(text);
+        const string locked = "”的开始地点。※开战后进入封锁状态的区域，只有在战斗结束后才能解除封锁。";
+        if (Slot(s,"即将回到“蜃景幻界新月岛",locked)) return true;
         const string info = "※陷入无法战斗状态超过10分钟后将会自动返回开始地点。";
         if (s.EndsWith(info,StringComparison.Ordinal)) s = s.Substring(0,s.Length-info.Length);
         return Slot(s,"确定要回到“","”的开始地点吗？") ||

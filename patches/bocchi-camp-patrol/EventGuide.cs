@@ -6,6 +6,7 @@ using BOCCHI.Common.Data.Fates;
 using BOCCHI.Common.Data.Goals;
 using BOCCHI.Common.Data.Paths;
 using BOCCHI.Common.Data.StateMemory;
+using BOCCHI.Common.Data.Zones;
 using BOCCHI.Common.Services;
 using KnowledgeThreat = BocchiUpstream::BOCCHI.Treasure.Services.KnowledgeThreat;
 using Dalamud.Game.ClientState.Conditions;
@@ -15,18 +16,29 @@ using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Ipc;
 using Ocelot;
+using Ocelot.Ipc.BossMod;
 using Ocelot.Ipc.MappingTheRealm;
 using Ocelot.Ipc.VNavmesh;
+using Ocelot.Services.Pathfinding;
+using Ocelot.Services.PlayerState;
 
 // Runs on BOCCHI's existing framework ticks. The asynchronous mesh request only
 // sees copied positions. Never retain a Dalamud object or pointer between frames.
 public static class EventGuide
 {
-    public const string Version = "0.3.0";
+    public const string Version = "0.3.1";
     static DalamudServices game;
     static IVNavmeshIpc mesh;
     static IMappingTheRealmIpc maps;
     static IAutomatorMemory memory;
+    static IZoneProvider zones;
+    static IPlayer job;
+    static IBossModIpc boss;
+    static AutomatorConfig config;
+    static Task<List<Vector3>> approach;
+    static ulong attacker;
+    static long nextTarget, nextApproach, approachStarted, followUntil;
+    static Vector3 walkFrom, walkTo;
     static ICallGateSubscriber<List<Vector3>> waypoints;
     static ICallGateSubscriber<Vector3,Vector3,bool,Vector3,float,Task<List<Vector3>>> avoid;
     static bool active;
@@ -34,12 +46,15 @@ public static class EventGuide
     static long nextSample, nextWarning, nextScan, nextInfo;
     static readonly List<Vector3> players = new();
     static readonly List<Vector3> threats = new();
+    static readonly List<Vector3> peers = new();
+    static long retryPeers;
+    static bool avoidingPeer;
     static readonly HashSet<uint> seen = new();
     static readonly Dictionary<int,long> excluded = new();
     static Task owner;
     static Task<List<Vector3>> query;
     static long requested;
-    static Vector3 from, end, obstacle, anchor;
+    static Vector3 from, end, obstacle, anchor, segmentEnd;
     static readonly List<Vector3> suffix = new();
     static int attempts, changes;
     static int travelKey;
@@ -49,12 +64,17 @@ public static class EventGuide
     const float Horizon = 68f;
 
     public static void Bind(DalamudServices services, IDalamudPluginInterface plugin,
-        IVNavmeshIpc vnav, IMappingTheRealmIpc mtr, IAutomatorMemory store)
+        IVNavmeshIpc vnav, IMappingTheRealmIpc mtr, IAutomatorMemory store, IZoneProvider islands,
+        IPlayer user, IBossModIpc bossMod, AutomatorConfig settings)
     {
         game = services;
         mesh = vnav;
         maps = mtr;
         memory = store;
+        zones = islands;
+        job = user;
+        boss = bossMod;
+        config = settings;
         try
         {
             waypoints = plugin.GetIpcSubscriber<List<Vector3>>("vnavmesh.Path.ListWaypoints");
@@ -83,12 +103,13 @@ public static class EventGuide
             zone = current;
             active = run;
             ResetRoute();
+            EndDefence();
             players.Clear();
             threats.Clear();
             excluded.Clear();
             travelKey = 0;
             nextSample = nextInfo = 0;
-            if (active) game.PluginLog.Information("[EventGuide] 0.3.0 · 优先人群，避开高等级野怪");
+            if (active) game.PluginLog.Information("[EventGuide] " + Version + " · 优先人群，避开高等级野怪");
         }
     }
 
@@ -192,6 +213,8 @@ public static class EventGuide
     {
         owner = null;
         query = null;
+        segmentEnd = default;
+        retryPeers = 0;
         attempts = changes = 0;
         nextScan = 0;
     }
@@ -213,9 +236,10 @@ public static class EventGuide
         ResetRoute();
     }
 
-    static unsafe void Scan(Vector3 me)
+    static unsafe void Scan(Vector3 me, ulong playerId)
     {
         threats.Clear();
+        peers.Clear();
         int level = KnowledgeThreat.TryGetPlayerForayLevel(game.ObjectTable) ?? 0;
         if (level <= 0) return;
         if (zone == 1252) level = Math.Min(level,20);
@@ -229,8 +253,10 @@ public static class EventGuide
             var point = npc.Position;
             if (!Valid(point) || Ground(point,me) > Horizon+Clearance) continue;
             var enemy = (FFXIVClientStructs.FFXIV.Client.Game.Character.BattleChara*)npc.Address;
-            if (enemy != null && enemy->FateId == 0 && enemy->ForayInfo.Level > level)
-                threats.Add(point);
+            if (enemy == null || enemy->FateId != 0 || npc.TargetObjectId==playerId) continue;
+            int rank=enemy->ForayInfo.Level;
+            if (rank>level) threats.Add(point);
+            else if (rank==level) peers.Add(point);
         }
     }
 
@@ -325,6 +351,30 @@ public static class EventGuide
     static bool OwnEnd(Vector3 endpoint, Vector3 destination, float range) =>
         Valid(endpoint) && Valid(destination) && Vector3.Distance(endpoint,destination) <= Math.Clamp(range,0,80)+5;
 
+    // MappingTheRealm may walk to an unattuned shard before continuing to the
+    // event. Only recognize known ground stops on this island during our own
+    // active path task. Do not accept arbitrary intermediate destinations.
+    static bool ShardEnd(Vector3 endpoint, IZone island, uint territory)
+    {
+        if (!Valid(endpoint) || island == null || territory is not (1252 or 1346) ||
+            island.TerritoryType != territory) return false;
+        foreach (var shard in island.GetAetherytes())
+            if (Valid(shard.Position) && Vector3.DistanceSquared(endpoint,shard.Position) <= 36f)
+                return true;
+        return false;
+    }
+
+    static bool SetSegment(Vector3 point)
+    {
+        if (Valid(segmentEnd) && Vector3.DistanceSquared(point,segmentEnd) <= 0.64f) return false;
+        segmentEnd = point;
+        retryPeers = 0;
+        attempts = changes = 0;
+        query = null;
+        suffix.Clear();
+        return true;
+    }
+
     static bool Accept(Vector3 me, List<Vector3> live, List<Vector3> plan, List<Vector3> mobs,
         Vector3 start, Vector3 endpoint, Vector3 threat)
     {
@@ -335,13 +385,156 @@ public static class EventGuide
         return Danger(me,plan,mobs)<0;
     }
 
-    static bool Skip(int key)
+    // A same-level pull can lead into another pack while BOCCHI tries to
+    // outrun it. Prefer a bypass, but never abandon a route solely for an
+    // equal-level mob, or stop moving under attack to choose a different event.
+    static int RouteRisk(Vector3 origin, List<Vector3> path, long now)
     {
-        excluded[key] = Environment.TickCount64 + 90000;
+        int hard=Danger(origin,path,threats);
+        if (hard>=0 || now<retryPeers) return hard;
+        int other=Danger(origin,path,peers);
+        if (other<0) return -1;
+        threats.Add(peers[other]);
+        return threats.Count-1;
+    }
+
+    static bool BlockedRoute(int key, bool peer, bool pursued, long now)
+    {
+        if (peer || pursued)
+        {
+            query=null;
+            attempts=0;
+            retryPeers=now+3500;
+            nextScan=now+350;
+            return false;
+        }
+        excluded[key] = now + 90000;
         Skips++;
         ResetRoute();
         travelKey = 0;
         return true;
+    }
+
+    // The Wrath recipe uses manual targeting. InCombatHandler is the upstream
+    // decision to stand and fight. Do not pick neutral mobs, pull or cast.
+    static bool Attacking(IBattleNpc mob, IPlayerCharacter me)
+    {
+        if (mob == null || mob.IsDead || !mob.IsTargetable || mob.CurrentHp == 0 ||
+            mob.BattleNpcKind != BattleNpcSubKind.Combatant ||
+            (mob.StatusFlags & StatusFlags.Hostile) == 0 || mob.TargetObjectId != me.GameObjectId ||
+            me.GameObjectId is 0 or 0xE0000000 || !Valid(mob.Position)) return false;
+        return MathF.Abs(mob.Position.Y-me.Position.Y) <= 7 &&
+            Vector3.Distance(mob.Position,me.Position)-mob.HitboxRadius <= 25;
+    }
+
+    static IBattleNpc PickAttacker(IPlayerCharacter me, IGameObject current, IEnumerable<IGameObject> objects)
+    {
+        if (current != null && !current.IsDead && current.IsTargetable &&
+            (current is not IBattleNpc npc || npc.CurrentHp > 0))
+            return current is IBattleNpc enemy && Attacking(enemy,me) ? enemy : null;
+        IBattleNpc best = null;
+        float nearest = float.PositiveInfinity;
+        foreach (var obj in objects)
+        {
+            if (obj is not IBattleNpc mob || !Attacking(mob,me)) continue;
+            float gap = Vector3.Distance(me.Position,mob.Position)-mob.HitboxRadius;
+            if (gap < nearest) { best = mob; nearest = gap; }
+        }
+        return best;
+    }
+
+    static bool OurWalk()
+    {
+        if (followUntil == 0 || waypoints == null || !waypoints.HasFunction) return false;
+        var path = waypoints.InvokeFunc();
+        return path != null && path.Count > 0 && Vector3.Distance(path[^1],walkTo)<0.6f;
+    }
+
+    public static void EndDefence()
+    {
+        try { if (OurWalk()) mesh.Stop(); }
+        catch (Exception e) { Warn(e); }
+        approach = null;
+        attacker = 0;
+        nextTarget = nextApproach = followUntil = 0;
+    }
+
+    static bool CanApproach(Vector3 start, Vector3 me, Vector3 enemy, float radius, List<Vector3> plan)
+    {
+        if (plan == null || plan.Count==0 || Vector3.Distance(me,start)>1.5f ||
+            Length(me,plan)>Math.Min(24, Vector3.Distance(me,enemy)*1.45f+2)) return false;
+        float gap = Vector3.Distance(plan[^1],enemy)-radius;
+        return gap >= 0.4f && gap <= 2.8f;
+    }
+
+    // When BossMod handles movement, do not compete with it. Otherwise allow
+    // a short, verified ground approach to the attacker for a melee job.
+    static bool KeepApproach()
+    {
+        if (!active || config.CombatAutorotation is not (CombatAutorotation.WrathCombo or CombatAutorotation.RotationSolverReborn) ||
+            game.ClientState.TerritoryType!=zone || !game.Condition[ConditionFlag.InCombat] ||
+            game.Condition[ConditionFlag.Mounted] || game.Condition[ConditionFlag.BetweenAreas] ||
+            game.Condition[ConditionFlag.BetweenAreas51]) return false;
+        var me = game.ObjectTable.LocalPlayer;
+        if (me == null || me.IsDead || me.IsCasting || !Valid(me.Position)) return false;
+        long now = Environment.TickCount64;
+        var targets = game.TargetManager;
+        var current = targets.Target;
+        if (now<nextTarget && followUntil==0 && approach==null) return false;
+        nextTarget=now+275;
+        var enemy = PickAttacker(me,current,game.ObjectTable);
+        if (enemy == null) { attacker = 0; approach = null; return false; }
+        if (current?.GameObjectId != enemy.GameObjectId)
+        {
+            targets.Target = enemy;
+            if (targets.Target?.GameObjectId!=enemy.GameObjectId) return false;
+            game.PluginLog.Information("[EventGuide] 切换到正在攻击自己的野怪");
+        }
+        if (attacker != enemy.GameObjectId)
+        {
+            attacker = enemy.GameObjectId;
+            approach = null;
+            nextApproach = now+500;
+            return false;
+        }
+        if (boss.IsAvailable || !job.IsMelee() || maps.IsPathing() || !mesh.IsNavmeshReady()) return false;
+        var here=me.Position;
+        var at=enemy.Position;
+        float reach=enemy.HitboxRadius;
+        float distance=Vector3.Distance(here,at);
+        if (distance-reach <= 2.8f || distance>23) { approach=null; return false; }
+        if (followUntil != 0) return now<followUntil && Vector3.Distance(walkTo,at)-reach<3.5f && OurWalk();
+        if (mesh.IsRunning()) return false;
+        if (approach!=null)
+        {
+            if (!approach.IsCompleted && now-approachStarted<1300) return false;
+            var ready=approach;
+            approach=null;
+            if (ready.IsFaulted) _=ready.Exception;
+            if (!ready.IsCompletedSuccessfully || now-approachStarted>1400 ||
+                !CanApproach(walkFrom,here,at,reach,ready.Result)) return false;
+            var plan=ready.Result;
+            Scan(here,me.GameObjectId);
+            if (Danger(here,plan,threats)>=0) return false;
+            walkTo=plan[^1];
+            mesh.FollowPath(plan,false);
+            followUntil=now+4300;
+            return true;
+        }
+        if (now<nextApproach || mesh.IsPathfinding()) return false;
+        walkFrom=here;
+        approachStarted=now;
+        nextApproach=now+2000;
+        approach=mesh.Pathfind(here,at+(here-at)*((reach+1.65f)/distance),false);
+        return false;
+    }
+
+    public static void Defence(IPathfinder original)
+    {
+        try { if (KeepApproach()) return; }
+        catch (Exception e) { Warn(e); approach=null; }
+        followUntil=0;
+        original.Stop();
     }
 
     // true asks the owner to use its existing DropUnreachableGoal path. Never
@@ -377,17 +570,29 @@ public static class EventGuide
             Vector3 me = player.Position;
             if (!Valid(me)) return false;
             var current = waypoints.InvokeFunc();
-            if (current == null || current.Count == 0 || !OwnEnd(current[^1],leg.destination,leg.range)) return false;
+            if (current == null || current.Count == 0 || !Valid(leg.destination)) return false;
+            bool direct = OwnEnd(current[^1],leg.destination,leg.RetryRange ?? leg.range);
+            if (!direct && !ShardEnd(current[^1],zones?.GetZone(),zone)) return false;
+            if (SetSegment(current[^1]) && !direct)
+                game.PluginLog.Information("[EventGuide] 检查前往传送水晶的中转路线");
             travelKey = Key(target.Goal);
             travelUntil = now + 12000;
-            if (game.Condition[ConditionFlag.InCombat]) { query = null; return false; }
-            Scan(me);
-            int risk = Danger(me,current,threats);
+            bool pursued=game.Condition[ConditionFlag.InCombat];
+            Scan(me,player.GameObjectId);
+            int hardCount=threats.Count;
+            int risk = RouteRisk(me,current,now);
             if (risk < 0)
             {
                 attempts = 0;
                 query = null;
                 return false;
+            }
+            bool peer = risk>=hardCount;
+            if (peer!=avoidingPeer)
+            {
+                avoidingPeer=peer;
+                attempts=0;
+                query=null;
             }
             var mob = threats[risk];
             if (query != null)
@@ -415,13 +620,14 @@ public static class EventGuide
                         ++Detours;
                         attempts = 0;
                         nextScan = now+600;
-                        game.PluginLog.Information("[EventGuide] 已绕开前方高等级怪，继续赶往原活动");
+                        game.PluginLog.Information(peer ? "[EventGuide] 已绕开前方同级野怪" :
+                            "[EventGuide] 已绕开前方高等级怪，继续赶往原活动");
                         return false;
                     }
                 }
             }
             if (changes>=5 || attempts>=2 || Ground(me,mob)<24 || avoid == null || !avoid.HasFunction)
-                return Skip(travelKey);
+                return BlockedRoute(travelKey,peer,pursued,now);
             end = current[^1];
             obstacle = mob;
             from = me;
@@ -430,7 +636,7 @@ public static class EventGuide
             // The native mesh may reject a wide corridor at a narrow bridge.
             // Retry once at a tighter radius and independently check every route.
             anchor = Rejoin(from,current,suffix);
-            if (!Valid(anchor)) return Skip(travelKey);
+            if (!Valid(anchor)) return BlockedRoute(travelKey,peer,pursued,now);
             query = avoid.InvokeFunc(from,anchor,false,obstacle,attempts==1?23f:19f);
             nextScan = now+65;
             return false;

@@ -48,6 +48,25 @@ public static class EventTests
         check(Risk(route,One(10),One(-11))==1,"先处理沿途第一个威胁");
         check(Risk(Points(One(-30,32),One(28,32),far),One(0,32))==0,"按弯道而非起终点连线判断");
         check(Risk(route,One(41))<0,"远处风险留到靠近再查");
+        var hardMobs=(List<Vector3>)Read("threats");
+        var peerMobs=(List<Vector3>)Read("peers");
+        long travelTime=Environment.TickCount64;
+        int RouteRisk(long t)=>(int)Call("RouteRisk",me,route,t);
+        bool Failed(bool peer,bool pursued)=>(bool)Call("BlockedRoute",1963,peer,pursued,travelTime);
+        peerMobs.Add(One(-10));
+        hardMobs.Add(at);
+        check(RouteRisk(travelTime)==0 && hardMobs.Count==1 && hardMobs[0]==at,"优先避开更危险的高级怪");
+        hardMobs.Clear();
+        check(RouteRisk(travelTime)==0 && hardMobs[0]==One(-10),"无高级怪时提前尝试绕开同级怪");
+        hardMobs.Clear();
+        check(!Failed(true,false) && !(bool)Call("Blocked",1963) && RouteRisk(travelTime+500)==-1,
+            "同级怪绕不开不放弃活动，短时间不重复算路");
+        hardMobs.Add(at);
+        check(RouteRisk(travelTime+500)==0 && !Failed(false,true) && !(bool)Call("Blocked",1963),
+            "被追击时仍看前方高级怪，绕不开也不停在怪群里");
+        check(Failed(false,false) && (bool)Call("Blocked",1963),"未接敌且无法绕开高级怪才换场");
+        ((Dictionary<int,long>)Read("excluded")).Clear();
+        hardMobs.Clear();peerMobs.Clear();
         var safe=Points(One(-30,32),One(28,32),far);
         bool Ok(List<Vector3> path,Vector3? start=null,Vector3? last=null)=>
             (bool)Call("Accept",me,route,path,mobs,start??me,last??far,at);
@@ -62,6 +81,138 @@ public static class EventTests
         check(!Ok(safe),"避开第一只后不可冲进第二群");
         check(!(bool)Call("OwnEnd",far,One(-200),8f),"不接管其他目的地的导航");
         check(!(bool)Call("Travel",Task.CompletedTask),"不接管已经结束的路线");
+
+        var south=New("SouthHorn",new object[]{null});
+        var north=New("NorthHorn",new object[]{null});
+        var relay=new Vector3(-356.99338f,100.00662f,-117.96507f);
+        var ce38=new Vector3(-405.12683f,92.12404f,77.60542f);
+        bool Via(Vector3 point,object island,uint territory)=>(bool)Call("ShardEnd",point,island,territory);
+        check(!(bool)Call("OwnEnd",relay,ce38,5f) && Via(relay,south,1252),"水晶龙途中首段以南部水晶为终点");
+        check(Via(new Vector3(830.747f,73,-695.979f),south,1252),"识别南部营地水晶");
+        check(Via(new Vector3(453.897f,70,530.314f),north,1346),"识别北部水晶");
+        check(!Via(relay,north,1252) && !Via(relay,south,1346) && !Via(relay,south,0),"换区期间不接管上一张地图的路线");
+        check(!Via(relay+Vector3.UnitY*12,south,1252) && !Via(ce38,south,1252) &&
+            !Via(Vector3.Zero,south,1252) && !Via(relay,null,1252),"不接管无关终点、其他楼层和空地图");
+        check((bool)Call("SetSegment",relay),"进入中转路段");
+        Set("attempts",2);
+        Set("changes",4);
+        Set("query",Task.FromResult(Points(relay)));
+        check(!(bool)Call("SetSegment",relay+Vector3.UnitZ*0.4f) && (int)Read("attempts")==2 &&
+            Read("query")!=null,"终点小幅偏移不重复请求寻路");
+        check((bool)Call("SetSegment",ce38) && (int)Read("attempts")==0 && (int)Read("changes")==0 &&
+            Read("query")==null,"从水晶转往活动时丢弃旧绕行并恢复尝试次数");
+        Call("ResetRoute");
+        check((Vector3)Read("segmentEnd")==Vector3.Zero,"停止后不保留中转水晶");
+
+        var dal = ctx.Assemblies.Single(a=>a.GetName().Name=="Dalamud");
+        var objType=dal.GetType("Dalamud.Game.ClientState.Objects.Types.IGameObject",true);
+        var enemyType=dal.GetType("Dalamud.Game.ClientState.Objects.Types.IBattleNpc",true);
+        var pcType=dal.GetType("Dalamud.Game.ClientState.Objects.SubKinds.IPlayerCharacter",true);
+        var self=Mock(pcType,(m,_)=>m.Name switch {
+            "get_GameObjectId"=>111UL,"get_Position"=>at,"get_IsTargetable"=>true,_=>null});
+        object Mob(ulong id,int dx,ulong victim=111,bool dead=false,bool targetable=true,
+            int dy=0,bool hostile=true)=>Mock(enemyType,(m,_)=>m.Name switch {
+                "get_GameObjectId"=>id,"get_TargetObjectId"=>victim,"get_IsDead"=>dead,
+                "get_CurrentHp"=>dead?0u:100u,"get_Position"=>One(dx,0,dy),
+                "get_IsTargetable"=>targetable,"get_StatusFlags"=>hostile?1:0,
+                "get_BattleNpcKind"=>5,"get_HitboxRadius"=>1.4f,_=>null});
+        object Defend(object current,params object[] choices)
+        {
+            var table=Array.CreateInstance(objType,choices.Length);
+            for(int i=0;i<choices.Length;i++)table.SetValue(choices[i],i);
+            return Call("PickAttacker",self,current,table);
+        }
+        var slain=Mob(440,3,dead:true);
+        var plant=Mob(442,7);
+        var near=Mob(443,-5);
+        var other=Mob(444,2,222);
+        check(Defend(slain,slain,other,plant)==plant,"第一只阵亡后切到第二只攻击者");
+        check(Defend(null,other,plant,near)==near,"无目标时只选距离最近的攻击者");
+        check(Defend(plant,near,plant)==plant,"保留有效的当前反击目标");
+        check(Defend(other,plant)==null && Defend(self,plant)==null,"不抢手动指定的目标");
+        check(Defend(null,slain,other,Mob(445,3,targetable:false),Mob(446,2,hostile:false))==null,
+            "不碰中立、死亡、不可选或打别人的怪");
+        check(Defend(null,Mob(447,4,dy:15),Mob(448,48))==null,"不追其他楼层或过远的怪");
+        bool Close(Vector3 here,Vector3 target,List<Vector3> path)=>
+            (bool)Call("CanApproach",at,here,target,1.4f,path);
+        check(Close(at,One(7),Points(One(4))),"近战补足与路边攻击者的距离");
+        check(!Close(One(3),One(7),Points(One(4))) && !Close(at,One(12),Points(One(4))),
+            "角色或怪物换位后丢弃旧路线");
+        check(!Close(at,One(7),Points(One(7))) && !Close(at,One(7),Points(One(2,15),One(4))) &&
+            !Close(at,One(7),Points()),"拒绝撞进敌人中心、绕远和空路径");
+        var guardType=T("InCombatHandler");
+        var guardStop=g.GetMethod("Defence",all).GetParameters()[0].ParameterType;
+        int stopped=0;
+        var legacy=Mock(guardStop,(m,_)=>{if(m.Name=="Stop")stopped++;return null;});
+        Call("Defence",legacy);
+        check(stopped==1 && guardType.GetMethod("Handle",all)!=null,"活动关闭时原样执行脱离导航");
+        var args=g.GetMethod("Bind").GetParameters();
+        var services=Activator.CreateInstance(args[0].ParameterType);
+        object Service(string key,Func<MethodInfo,object[],object> fun)
+        {
+            var property=services.GetType().GetProperty(key);
+            var proxy=Mock(property.PropertyType,fun);
+            property.SetValue(services,proxy);
+            return proxy;
+        }
+        object target=slain;
+        int writes=0, queries=0, moves=0, warnings=0;
+        bool melee=true, hasBoss=false, mounted=false;
+        var pool=Array.CreateInstance(objType,3);
+        pool.SetValue(slain,0);pool.SetValue(other,1);pool.SetValue(plant,2);
+        var enumerate=typeof(IEnumerable<>).MakeGenericType(objType).GetMethod("GetEnumerator");
+        Service("ObjectTable",(m,_)=>m.Name switch {
+            "get_LocalPlayer"=>self,"GetEnumerator"=>enumerate.Invoke(pool,null),_=>null});
+        Service("Condition",(m,v)=>m.Name=="get_Item" &&
+            (v[0].ToString()=="InCombat" || mounted && v[0].ToString()=="Mounted"));
+        Service("ClientState",(m,_)=>m.Name=="get_TerritoryType"?1252u:null);
+        Service("PluginLog",(m,_)=>{ if(m.Name=="Warning")warnings++; return null; });
+        Service("TargetManager",(m,a)=>{
+            if(m.Name=="set_Target"){target=a[0];writes++;}
+            return m.Name=="get_Target"?target:null;
+        });
+        Set("game",services);Set("zone",1252u);Set("active",true);
+        var auto=New("AutomatorConfig");
+        var backend=auto.GetType().GetProperty("CombatAutorotation");
+        backend.SetValue(auto,Enum.Parse(backend.PropertyType,"WrathCombo"));
+        Set("config",auto);
+        Set("boss",Mock(args.Single(x=>x.ParameterType.Name=="IBossModIpc").ParameterType,
+            (m,_)=>m.Name=="get_IsAvailable"&&hasBoss));
+        Set("job",Mock(args.Single(x=>x.ParameterType.Name=="IPlayer").ParameterType,
+            (m,_)=>m.Name=="IsMelee"&&melee));
+        Set("maps",Mock(args.Single(x=>x.ParameterType.Name=="IMappingTheRealmIpc").ParameterType));
+        Set("mesh",Mock(args.Single(x=>x.ParameterType.Name=="IVNavmeshIpc").ParameterType,(m,a)=>{
+            if(m.Name=="IsNavmeshReady")return true;
+            if(m.Name=="Pathfind"){queries++;return Task.FromResult(Points((Vector3)a[1]));}
+            if(m.Name=="FollowPath")moves++;
+            return null;
+        }));
+        void GuardTick()
+        {
+            Set("nextTarget",0L);Set("nextApproach",0L);
+            Call("Defence",legacy);
+        }
+        mounted=true; GuardTick();
+        check(writes==0 && queries==0,"在坐骑上不抢目标或移动");
+        mounted=false; GuardTick();
+        check(writes==1 && target==plant && queries==0,"实际反击流程按仇恨锁定下一只攻击者");
+        hasBoss=true;GuardTick();
+        check(writes==1 && queries==0,"BossMod 已加载时不干预其走位");
+        hasBoss=false;melee=false;GuardTick();
+        check(queries==0,"远程职业不为近战距离靠近");
+        // The native threat scan requires a running client. Check the request
+        // and cancellation, without dereferencing any client pointers here.
+        melee=true;GuardTick();
+        check(queries==1 && moves==0 && writes==1 && warnings==0 && Read("approach")!=null,
+            "近战无 BossMod 时请求一次接近路线");
+        target=other; GuardTick();
+        check(queries==1 && moves==0 && writes==1 && Read("approach")==null,
+            "手动选中其他目标后不执行旧路线");
+        Call("EndDefence");
+        check((ulong)Read("attacker")==0 && Read("approach")==null && (long)Read("followUntil")==0,
+            "结束反击时清空接近路线和目标记录");
+        Set("active",false);Set("game",null);Set("zone",0u);
+        Set("mesh",null);Set("maps",null);Set("config",null);Set("job",null);Set("boss",null);
 
         var longRoute=Points(One(25),One(400),One(620,320),One(1500,650));
         var tail=Points();
@@ -155,6 +306,11 @@ public static class EventTests
         const string back="确定要回到“新月岛南部”的开始地点吗？";
         const string extra="\n\n※陷入无法战斗状态超过10分钟后将会自动返回开始地点。\n";
         check(Back(back) && Back(back+extra) && !Reject(back+extra),"识别国服开始地点及超时提示");
+        const string island="即将回到“蜃景幻界新月岛 南征之章”的开始地点。\r\r※开战后进入封锁状态的区域，\r　只有在战斗结束后才能解除封锁。\r";
+        check(Back(island) && !Reject(island),"识别国服南征之章实际倒地提示 119");
+        check(Back(island.Replace("南征之章","北征之章")),"识别国服北征之章倒地提示 119");
+        check(!Back(island.Replace("蜃景幻界新月岛","其他副本")) && !Back(island+"其他提示") &&
+            !Back(island.Replace("解除封锁","返回营地")),"不放行其他副本或拼接的提示");
         check(Back("陷入无法战斗状态。\n要传送到返回点吗？\n当前返回点：新月岛"),"识别国服倒地返回点");
         check(!Back("接受复活吗？") && !Reject("接受复活吗？") && !Reject("接受同伴发动的“完全复活”吗？"),"区分复活与回营地");
         check(Reject("要返回吗？") && Reject("确定要加入同伴的小队吗？") && Reject("要将这里设置为返回点吗？"),"拒绝组队和普通返回弹窗");
