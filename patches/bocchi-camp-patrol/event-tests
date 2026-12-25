@@ -349,6 +349,13 @@ public static class EventTests
         check(Expired(4500),"离岛时计时器和副本编号同时清零也能保留倒计时记录");
         check(!Expired(3350) && !Expired(66500) && !Expired(4200,321),"未到期、过期和换角色都不入岛");
         Call("CancelEntry");check(!Expired(4300),"停止立即撤销重新入岛");
+        Observe(20,10000);Observe(18,12000);Observe(16,14000,duty:0);
+        check(!Expired(29000) && Expired(42000),"读图前丢失最后 18 秒计时，仍须等到此前确认的到期时刻");
+        Call("CancelEntry");Observe(28,10000);Observe(27,11000);Observe(1,37000);
+        check(Expired(39000),"长帧后只剩一次读数也能延续稳定倒计时");
+        Call("CancelEntry");Observe(90,10000);Observe(89,11000);
+        check(!Expired(101000),"太久没有收到计时进度时不自动重排");
+        Call("CancelEntry");
         Observe(2,5000,1346,1114); Observe(1,6000,1346,1114);
         check(!Expired(7000),"排除两歧塔");
         Observe(2,8000,1346,1093); Observe(1,9000,1346,1093);
@@ -406,7 +413,7 @@ public static class EventTests
         Set("active",false);
         check((bool)Call("AllowFiller",true) && !(bool)Call("HoldFiller"),"不干预独立寻宝模式");
 
-        uint area=1269;
+        uint area=1278;
         bool switching=false;
         ulong cid=123;
         Service("ClientState",(m,_)=>m.Name switch {"get_IsLoggedIn"=>true,"get_TerritoryType"=>area,_=>null});
@@ -434,8 +441,12 @@ public static class EventTests
         check(Tick()==0 && (ulong)Read("ticketCid")==0,"提前退回幻境村按原版停用，不重排");
         Deadline();
         switching=true;area=1252;
-        check(Tick()==2 && Tick()==1,"到期读图只清理一次旧活动，保留开关");
-        switching=false;area=1269;
+        check(Tick()==1 && (int)Read("entryPhase")==0,"岛内传送不能直接触发报名");
+        area=0;
+        check(Tick()==1 && (ulong)Read("ticketCid")==cid,"读图地图编号暂时为零时保留已到期的记录");
+        area=0x4FE;
+        check(Tick()==2 && Tick()==1,"实测回村 0x4FE 只清理一次旧活动，保留重进开关");
+        switching=false;
         Set("nextEntry",0L);
         check(Tick()==1 && (bool)Read("villageSeen"),"返回幻境村先等角色加载");
         Set("nextEntry",0L);
@@ -497,5 +508,32 @@ public static class EventTests
         check(Tick()==2 && Tick(on:false)==0 && Tick()==0,"手动停止后再开不沿用旧报名");
         Deadline();Tick();cid=124;Set("nextEntry",0L);
         check(Tick()==4 && (int)Read("entryPhase")==0,"角色变化不报名");
+        cid=123;roster=[];
+        foreach(uint village in new uint[]{1269,1278})
+        foreach(var (islandZone,duty,otherDuty) in new[]{(1252u,1018,1093u),(1346u,1093,1018u)})
+        foreach(string role in new[]{"单人","队长","队员"})
+        {
+            area=village;
+            roster=role=="单人"?[]:[456,123];
+            leaderIndex=role=="队长"?1u:0u;
+            Call("CancelEntry");long nt=Environment.TickCount64;
+            Observe(13f,nt-14500,islandZone,duty);Observe(12f,nt-13500,islandZone,duty);
+            Call("CaptureParty",nt-13500);
+            int entered=Tick();Set("nextEntry",0L);
+            bool seenVillage=Tick()==1 && (bool)Read("villageSeen");
+            int firstStep=RoleStep(lobby);
+            bool correct=role switch {
+                "单人"=>firstStep==0 && (int)Read("entryPhase")==1,
+                "队长"=>firstStep==1 && RoleStep(lobby+3300)==0 && (int)Read("entryPhase")==1,
+                _=>firstStep==1 && RoleStep(lobby+1300)==6 && Pop((uint)duty)==0 && Pop(otherDuty)==4
+            };
+            check(entered==2 && seenVillage && correct && (uint)Read("lastIsland")==islandZone,
+                $"{role} 从 {islandZone} 回到幻境村 {village} 正确分流并保留原岛区");
+            roster=[];Call("CancelEntry");
+        }
+        area=1277;Deadline();
+        check(Tick()==0 && (int)Read("entryPhase")==0,"航船甲板不属于幻境村");
+        area=1278;Deadline();
+        check(Tick()==2 && Tick(on:false)==0 && Tick()==0,"回村时手动停止不重进");
     }
 }

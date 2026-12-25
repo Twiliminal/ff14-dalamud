@@ -17,7 +17,10 @@ public static partial class EventGuide
 {
     // An expiry ticket lives only in this run and on the framework thread.
     // It can never be created by a fresh login, a zone change or a wall clock.
-    const uint Village=1269, South=1252, North=1346;
+    const uint South=1252, North=1346;
+    // CN TerritoryType: both variants use PlaceName 4757, Map 1025 and o6e1.
+    // IINACT recorded 0x4FE (1278) after the timed South Horn exit.
+    static bool IsVillage(uint territory) => territory is 1269 or 1278;
     const int Approach=1, Menu=2, Confirm=3, Registered=4, Loading=5;
     static int entryPhase, talks, walks;
     static ulong ticketCid, npcId;
@@ -44,9 +47,9 @@ public static partial class EventGuide
 
     static void Observe(uint current,int duty,ulong cid,float remaining,long now)
     {
-        // A final empty director can lose both the duty ID and the clock.
+        // A final empty director can lose the duty ID before the clock.
         // Keep the last independently observed time, never infer a timeout from zero.
-        if (duty==0 && remaining==0 && current==lastIsland && cid==ticketCid) return;
+        if (duty==0 && current==lastIsland && cid==ticketCid) return;
         if (!MatchesIsland(current,duty) || cid==0 || !float.IsFinite(remaining) || remaining>10805)
         { ForgetTicket(); return; }
         if (cid!=ticketCid || current!=lastIsland)
@@ -59,25 +62,37 @@ public static partial class EventGuide
         // departure. Never let that create or advance our expiry prediction.
         if (remaining<=0) return;
         var estimate=now+(long)(remaining*1000);
-        if (lastSeen>0 && remaining<lastLeft && now-lastSeen<=5000 &&
+        bool validGap=now-lastSeen<=5000 || (ticking && lastLeft<=30 && now-lastSeen<=30000);
+        if (lastSeen>0 && remaining<lastLeft && validGap &&
             Math.Abs(estimate-predictedEnd)<=1500) ticking=true;
-        else if (lastSeen==0 || now-lastSeen>5000 || Math.Abs(estimate-predictedEnd)>1500)
+        else if (lastSeen==0 || !validGap || Math.Abs(estimate-predictedEnd)>1500)
             ticking=false;
         lastSeen=now;
         lastLeft=remaining;
         predictedEnd=estimate;
     }
 
+    // A long frame or loading screen can hide the final few seconds.
+    // Only the sampling window is wider. The predicted deadline still applies.
     static bool Expired(ulong cid,long now) =>
-        ticketCid!=0 && ticketCid==cid && ticking && lastLeft>0 && lastLeft<=3 &&
-        now>=predictedEnd-500 && now-predictedEnd<=60000;
+        ticketCid!=0 && ticketCid==cid && ticking && lastLeft>0 && lastLeft<=30 &&
+        now>=predictedEnd-(lastLeft<=3 ? 500 : 0) && now-predictedEnd<=60000;
+
+    static int BeginReturn(long now)
+    {
+        entryPhase=Approach;
+        entryStarted=now;
+        nextEntry=now+1300;
+        game.PluginLog.Information("[EventGuide] 准备重新进岛，等待幻境村读图完成");
+        return 2;
+    }
 
     static void StopWalk()
     {
         villagePlan=null;
         var end=approachEnd;
         approachEnd=default;
-        if (!Valid(end) || game?.ClientState.TerritoryType!=Village ||
+        if (!Valid(end) || !IsVillage(game?.ClientState.TerritoryType??0) ||
             waypoints?.HasFunction!=true || mesh==null || !mesh.IsRunning()) return;
         var pts=waypoints.InvokeFunc();
         if (pts!=null && pts.Count>0 && Vector3.DistanceSquared(pts[^1],end)<0.16f) mesh.Stop();
@@ -112,15 +127,19 @@ public static partial class EventGuide
                 if(entryPhase!=0 || ticketCid!=0) CancelEntry();
                 return 0;
             }
+            var now=Environment.TickCount64;
+            var current=game.ClientState.TerritoryType;
+            var transit=game.Condition[ConditionFlag.BetweenAreas] || game.Condition[ConditionFlag.BetweenAreas51];
+            // Wait through a transient territory 0 or player-state gap at a
+            // confirmed expiry. Never interact while the character is absent.
+            if (optIn && !shopping && ticketCid!=0 && (current==0 || !game.ClientState.IsLoggedIn) &&
+                (Expired(ticketCid,now) || (entryPhase!=0 && now-entryStarted<60000))) return 1;
             if (!optIn || shopping || !game.ClientState.IsLoggedIn)
             {
                 bool was=entryPhase!=0;
                 CancelEntry();
                 return was?4:0;
             }
-            var now=Environment.TickCount64;
-            var current=game.ClientState.TerritoryType;
-            var transit=game.Condition[ConditionFlag.BetweenAreas] || game.Condition[ConditionFlag.BetweenAreas51];
             if(entryPhase==0 && ExpectedDuty(current)!=0 && !transit)
             {
                 if(now<lastTimerSample) return 0;
@@ -141,22 +160,20 @@ public static partial class EventGuide
             if(entryPhase==0)
             {
                 // Aetheryte travel, respawn and other loading screens are not exits.
-                if(current==lastIsland && !transit) return 0;
-                if (current!=Village && current!=0 && current!=lastIsland) { ForgetTicket(); return 0; }
+                if (current==lastIsland && lastIsland!=0) return transit && Expired(ticketCid,now) ? 1 : 0;
+                if (!IsVillage(current)) { ForgetTicket(); return 0; }
                 if (!Expired(ticketCid,now))
                 {
-                    if (current==Village || (current==0 && !transit)) ForgetTicket();
+                    game.PluginLog.Information($"[EventGuide] 回村 {current} 未识别为到期，最后读数 {lastLeft:F1}s，计时有效 {ticking}，偏差 {now-predictedEnd}ms");
+                    ForgetTicket();
                     return 0;
                 }
-                entryPhase=Approach;
-                entryStarted=now;
-                nextEntry=now+1300;
-                game.PluginLog.Information("[EventGuide] 新月岛计时结束，等待返回幻境村");
-                return 2;
+                game.PluginLog.Information($"[EventGuide] 新月岛计时结束，返回幻境村 {current}");
+                return BeginReturn(now);
             }
             if (now-entryStarted>(partySize>0 ? 600000 : 180000))
                 return EndEntry("等待入岛超时，请检查入口或排队状态");
-            if (current!=0 && current!=Village && current!=lastIsland) return EndEntry("已移至其他地图");
+            if (current!=0 && !IsVillage(current) && current!=lastIsland) return EndEntry("已移至其他地图");
             if (now<nextEntry || transit || current==0 || !game.PlayerState.IsLoaded) return 1;
             nextEntry=now+300;
             if (game.PlayerState.ContentId!=ticketCid) return EndEntry("角色已改变");
@@ -174,7 +191,7 @@ public static partial class EventGuide
                 game.PluginLog.Information("[EventGuide] 已重新进入同一岛区，继续 CE 和危命");
                 return 3;
             }
-            if (current!=Village) return 1;
+            if (!IsVillage(current)) return 1;
             if (!villageSeen) { villageSeen=true; nextEntry=now+1500; return 1; }
             if (pc.IsDead || game.Condition[ConditionFlag.InCombat] ||
                 game.Condition[ConditionFlag.WatchingCutscene] || game.Condition[ConditionFlag.OccupiedInCutSceneEvent])

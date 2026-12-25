@@ -1,4 +1,4 @@
-# BOCCHI 营地巡逻 0.4.1
+# BOCCHI 营地巡逻 0.4.2
 
 适配 [BOCCHI 5.0.0.0](https://github.com/OhKannaDuh/BOCCHI/releases/tag/5.0.0.0) 和卫月 API 15。需要 [MappingTheRealm](https://puni.sh/directory/knightmore/mappingtherealm)、vnavmesh 和配置好的战斗插件。
 
@@ -15,7 +15,7 @@
 
 ## 连续进岛
 
-在 `/bocchi config` 的「违规模式」中勾选「计时结束后自动重新进岛」，首次安装默认关闭。在国服新月岛南部或北部开启活动模式，计时结束退回幻境村后按当前身份操作。
+在 `/bocchi config` 的「违规模式」中勾选「计时结束后自动重新进岛」，首次安装默认关闭。在国服新月岛南部或北部开启活动模式，计时结束退回幻境村后，插件按当前身份重新进岛。国服幻境村的两个区域编号（1269、1278）均可识别。
 
 - **单人**找杰弗瑞重进原岛区。
 - **队长**等原队伍读图完成、名单稳定后，找杰弗瑞重新报名。
