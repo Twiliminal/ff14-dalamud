@@ -74,24 +74,6 @@ void Pre(MethodDefinition met,params I[] code){
 var filler=Method(a,"IllegalModeTreasureFillerService","Update");
 Pre(filler,I.Create(Ldarg_0),I.Create(Stsfld,a.ImportReference(helper.Fields.Single(f=>f.Name=="Filler"))));
 var update=Method(m,"MobFarmerService","Update");
-var cond=update.DeclaringType.Fields.Single(x=>x.Name=="<conditions>P");
-var item=(MethodReference)update.Body.Instructions.Single(x=>x.Offset==0x73).Operand;
-Pre(update,I.Create(Ldarg_0),I.Create(Ldarg_0),I.Create(Ldfld,cond),I.Create(Ldc_I4,26),I.Create(Callvirt,item),I.Create(Call,H("Tick")));
-var follow=Method(m,"FarmerSpotSession","FollowPlayer");
-Pre(follow,I.Create(Call,H("Locked")),I.Create(Brtrue,follow.Body.Instructions.Last()));
-var scanner=m.GetTypes().Single(x=>x.Name=="MobScanner").NestedTypes.Single(x=>x.Name=="<>c__DisplayClass25_0").Methods.Single(x=>x.Name=="<Update>b__2");
-var br=scanner.Body.Instructions.Single(x=>x.Offset==0x38);
-if(br.OpCode!=Ble_S)throw new Exception();
-scanner.Body.GetILProcessor().InsertBefore(br,I.Create(Call,H("Accept")));br.OpCode=Brtrue_S;
-
-var il=scanner.Body.GetILProcessor();
-I At(int off)=>scanner.Body.Instructions.Single(x=>x.Offset==off);
-var target=At(0x5b);var old=At(0x57);
-var start=I.Create(Call,H("Locked"));
-old.OpCode=Brfalse;old.Operand=start;
-var no=I.Create(Ldc_I4_0);
-foreach(var op in new[]{start,I.Create(Brfalse,target),I.Create(Ldloc_1),I.Create(Brfalse,no),I.Create(Ldarg_1),I.Create(Callvirt,(MethodReference)At(0x3d).Operand),I.Create(Ldloca,scanner.Body.Variables[2]),I.Create(Call,(MethodReference)At(0x81).Operand),I.Create(Brfalse,no),I.Create(Ldsfld,(FieldReference)At(0x88).Operand),I.Create(Ldloc_2),I.Create(Callvirt,(MethodReference)At(0x8e).Operand),I.Create(Ldc_I4_0),I.Create(Ceq),I.Create(Ret),no,I.Create(Ret)})il.InsertBefore(target,op);
-
 // Inject services through Ocelot's existing singleton registration. No secondary
 // update loop, no access to the party before Dalamud has constructed this farmer.
 var farmer = update.DeclaringType;
@@ -114,6 +96,9 @@ foreach (var p in bind.Parameters)
 }
 cil.InsertBefore(end, I.Create(Call, bind));
 
+var spotField = farmer.Fields.Single(x => x.Name == "<spots>P");
+Pre(update,I.Create(Ldarg_0),I.Create(Ldarg_0),I.Create(Ldfld,spotField),
+    I.Create(Call,Party("AutoUpdate")),I.Create(Brfalse,update.Body.Instructions.First()),I.Create(Ret));
 var active = party.Fields.Single(x => x.Name == "Active");
 var vanilla = update.Body.Instructions.First();
 var release = I.Create(Ldsfld, active);
@@ -145,7 +130,7 @@ Pre(suspend, I.Create(Ldarg_1), I.Create(Brfalse, suspend.Body.Instructions.Firs
 var yieldCheck = Farmer("get_CanAcceptYield");
 var regular = yieldCheck.Body.Instructions.First();
 Pre(yieldCheck, I.Create(Ldarg_0), I.Create(Call, Farmer("get_Running")), I.Create(Brfalse, regular),
-    I.Create(Call, Party("Follower")), I.Create(Brfalse, regular), I.Create(Ldc_I4_0), I.Create(Ret));
+    I.Create(Call, Party("Follower")), I.Create(Call, Party("NoYield")), I.Create(Or), I.Create(Brfalse, regular), I.Create(Ldc_I4_0), I.Create(Ret));
 var render = Method(m, "MobFarmerRenderer", "Render");
 Pre(render, I.Create(Call, Party("Draw")), I.Create(Brfalse, render.Body.Instructions.First()), I.Create(Ret));
 
@@ -180,31 +165,71 @@ var configCtor = Method(c,"AutomatorConfig",".ctor");
 var configEnd = configCtor.Body.Instructions.Single(i=>i.OpCode==Ret);
 var source = configType.Properties.Single(x=>x.Name=="ShouldDoFates").CustomAttributes
     .Single(x=>x.AttributeType.Name=="CheckboxAttribute");
-MethodDefinition Option(string key,int order,bool initial)
+MethodDefinition Option(string key,int order,bool initial, bool mob=false)
 {
+    var dest = mob ? c.GetTypes().Single(t=>t.Name=="MobFarmerConfig") : configType;
+    var ctor = mob ? Method(c,"MobFarmerConfig",".ctor") : configCtor;
+    var last = ctor.Body.Instructions.Single(i=>i.OpCode==Ret);
+    var prototype = mob ? dest.Properties.Single(x=>x.Name=="ShouldHandleTargeting").CustomAttributes
+        .Single(x=>x.AttributeType.Name=="CheckboxAttribute") : source;
     var toggle = new FieldDefinition(char.ToLowerInvariant(key[0])+key[1..],FieldAttributes.Private,c.TypeSystem.Boolean);
-    configType.Fields.Add(toggle);
+    dest.Fields.Add(toggle);
     var access = MethodAttributes.Public|MethodAttributes.HideBySig|MethodAttributes.SpecialName;
     var read = new MethodDefinition("get_"+key,access,c.TypeSystem.Boolean);
     var write = new MethodDefinition("set_"+key,access,c.TypeSystem.Void);
-    configType.Methods.Add(read);
-    configType.Methods.Add(write);
+    dest.Methods.Add(read);
+    dest.Methods.Add(write);
     write.Parameters.Add(new ParameterDefinition("value",ParameterAttributes.None,c.TypeSystem.Boolean));
     foreach(var op in new[]{I.Create(Ldarg_0),I.Create(Ldfld,toggle),I.Create(Ret)}) read.Body.Instructions.Add(op);
     foreach(var op in new[]{I.Create(Ldarg_0),I.Create(Ldarg_1),I.Create(Stfld,toggle),I.Create(Ret)}) write.Body.Instructions.Add(op);
     var prop = new PropertyDefinition(key,PropertyAttributes.None,c.TypeSystem.Boolean)
         {GetMethod=read,SetMethod=write};
-    var box = new CustomAttribute(source.Constructor);
-    foreach(var p in source.Properties)
+    var box = new CustomAttribute(prototype.Constructor);
+    foreach(var p in prototype.Properties)
         box.Properties.Add(p.Name=="Order" ? new CustomAttributeNamedArgument(p.Name,new CustomAttributeArgument(p.Argument.Type,order)) : p);
     prop.CustomAttributes.Add(box);
-    configType.Properties.Add(prop);
+    dest.Properties.Add(prop);
     foreach (var op in new[]{I.Create(Ldarg_0),I.Create(initial?Ldc_I4_1:Ldc_I4_0),I.Create(Stfld,toggle)})
-        configCtor.Body.GetILProcessor().InsertBefore(configEnd,op);
+        ctor.Body.GetILProcessor().InsertBefore(last,op);
     return read;
 }
 var get=Option("EventGuideEnabled",5,true);
 var reenter=Option("ReenterAfterTimeout",6,false);
+
+// Both settings live on MobFarmerConfig and use Ocelot's normal persistence.
+void FarmGetter(string method,string key,int order,bool initial)
+{
+    var reader = Option(key, order, initial, true);
+    var fn = Party(method);
+    fn.Body.Instructions.Clear();
+    var field = party.Fields.Single(x=>x.Name=="farm");
+    var unset = I.Create(Ldc_I4_0);
+    foreach (var op in new[]{I.Create(Ldsfld,field),I.Create(Brfalse,unset),I.Create(Ldsfld,field),
+        I.Create(Callvirt,m.ImportReference(reader)),I.Create(Ret),unset,I.Create(Ret)})
+        fn.Body.Instructions.Add(op);
+}
+FarmGetter("ByLevel","AutoFarmByLevel",-2,true);
+FarmGetter("GoldOnly","GoldOnly",-1,false);
+var quick=Method(c,"QuickSettings",".cctor");
+var firstKey=quick.Body.Instructions.Single(i=>i.Operand as string=="MinimumMobsToStartLoop");
+var create=firstKey.Previous.Previous.Previous.Previous.Previous;
+if (create.OpCode!=Newarr || create.Previous.OpCode!=Ldc_I4_S || (sbyte)create.Previous.Operand!=9)
+    throw new InvalidDataException("QuickSettings layout");
+create.Previous.Operand=(sbyte)11;
+var lastKey=quick.Body.Instructions.Single(i=>i.Operand as string=="YieldToCrystalBuffs");
+var lastElement=lastKey.Next.Next;
+for (var cur=firstKey.Previous.Previous.Previous; cur!=lastElement.Next; cur=cur.Next)
+{
+    if (cur.Previous.OpCode!=Dup || cur.Next.OpCode!=Ldtoken) continue;
+    int idx=(int)cur.OpCode.Code-(int)Code.Ldc_I4_0;
+    if(idx<0 || idx>8) throw new InvalidDataException("QuickSettings index");
+    cur.OpCode=Ldc_I4;cur.Operand=idx+2;
+}
+foreach (var key in new[]{"GoldOnly","AutoFarmByLevel"})
+    After(quick,create,I.Create(Dup),I.Create(key=="GoldOnly"?Ldc_I4_1:Ldc_I4_0),
+        I.Create(Ldtoken,(TypeReference)firstKey.Previous.Previous.Operand),
+        I.Create(Call,(MethodReference)firstKey.Previous.Operand),I.Create(Ldstr,key),
+        I.Create(Newobj,(MethodReference)firstKey.Next.Operand),I.Create(Stelem_Any,(TypeReference)lastElement.Operand));
 
 // The native return branch can answer an unrelated yes/no once the timer
 // expires. Require its localized return prompt, and never lose a pending raise.
@@ -241,7 +266,8 @@ foreach (var test in new[]{"IsPartyInvite","IsReturnConfirmation"})
 }
 var checks = revive.Body.Instructions.Where(x=>x.Operand is MethodReference mr && mr.Name=="get_ReturnToBaseCampAfterDeath").ToArray();
 if (checks.Length!=2) throw new InvalidDataException("Revive config layout");
-foreach (var check in checks) After(revive,check,I.Create(Ldsfld,mayReturn),I.Create(And));
+foreach (var check in checks) After(revive,check,I.Create(Ldsfld,mayReturn),
+    I.Create(Ldsfld,helper.Fields.Single(f=>f.Name=="FarmRunning")),I.Create(Or),I.Create(And));
 var tick = Method(a,"Automator","Update");
 ExtendConstructor(Method(a,"Automator",".ctor"),Event("Bind"));
 var settings = tick.DeclaringType.Fields.Single(x=>x.Name=="<automatorConfig>P");
@@ -251,7 +277,7 @@ Pre(tick, I.Create(Ldarg_0),I.Create(Call,Method(a,"Automator","get_IsIllegalMod
     I.Create(Ldarg_0),I.Create(Call,Method(a,"Automator","get_SuspendedForTreasure")),
     I.Create(Ldarg_0),I.Create(Call,Method(a,"Automator","get_SuspendedForShopping")),I.Create(Call,Event("Mode")));
 var stop = Method(a,"Automator","StopAutomation");
-Pre(stop,I.Create(Ldc_I4_0),I.Create(Stsfld,a.ImportReference(mayReturn)),
+Pre(stop,I.Create(Call,a.ImportReference(helper.Methods.Single(x=>x.Name=="Reset"))),I.Create(Ldc_I4_0),I.Create(Stsfld,a.ImportReference(mayReturn)),
     I.Create(Ldc_I4_0),I.Create(Ldc_I4_0),I.Create(Ldc_I4_0),I.Create(Ldc_I4_0),I.Create(Call,Event("Mode")));
 // Retain the mode switch across a timed exit so the normal Stop button
 // and /bocchi illegal off also cancel an in-progress trip to the village NPC.
@@ -286,7 +312,8 @@ foreach(var n in new[]{"OnActivityCompleted","EnterHuntPhase"})
     Pre(startHunt,I.Create(Call,Event("HoldFiller")),I.Create(Brfalse,startHunt.Body.Instructions.First()),I.Create(Ret));
 }
 var fillerOption=filler.Body.Instructions.Single(op=>op.Operand is MethodReference mi && mi.Name=="get_EnableAutomaticTreasureHuntDuringIllegalMode");
-After(filler,fillerOption,I.Create(Call,Event("AllowFiller")));
+After(filler,fillerOption,I.Create(Call,Event("AllowFiller")),
+    I.Create(Call,a.ImportReference(helper.Methods.Single(x=>x.Name=="AllowFiller"))));
 var defence=Method(a,"IllegalModeTreasureFillerService","ShouldYieldHuntToSelfDefence");
 var onKo=defence.Body.Instructions.Single(i=>i.Operand is MethodReference r && r.Name=="Reset" && r.DeclaringType.Name=="OutrunTimer");
 var wasPaused=(MethodReference)defence.Body.Instructions.First(i=>i.Operand is MethodReference r && r.Name=="get_Paused").Operand;
@@ -315,6 +342,13 @@ After(best,storeScore,I.Create(Ldloc,best.Body.Variables[12]),I.Create(Ldloc,bes
     I.Create(Call,Event("Score")),I.Create(Stloc,best.Body.Variables[12]));
 result.OpCode=Ldloc_2;
 After(best,result,I.Create(Ldloc_3),I.Create(Ldloc,best.Body.Variables[4]),I.Create(Ldarg,best.Parameters[4]),I.Create(Call,Event("Choose")),I.Create(Ret));
+// Limit only CE trips initiated by MobFarmer. No preference is edited on the user.
+var exclusive=a.ImportReference(helper.Methods.Single(x=>x.Name=="CeOnly"));
+Pre(best,I.Create(Call,exclusive),I.Create(Brfalse,best.Body.Instructions.First()),I.Create(Ldnull),I.Create(Ret));
+Pre(farmPot,I.Create(Call,exclusive),I.Create(Brfalse,farmPot.Body.Instructions.First()),I.Create(Ret));
+var preposition=Method(a,"ChoosingActivityHandler","CanPrepositionToPot");
+Pre(preposition,I.Create(Call,exclusive),I.Create(Brfalse,preposition.Body.Instructions.First()),
+    I.Create(Ldarg,preposition.Parameters[0]),I.Create(Ldc_I4_0),I.Create(Stind_I4),I.Create(Ldc_I4_0),I.Create(Ret));
 var routeBuilder = Method(a,"PathStepExecutor","BuildPathfindChain");
 var options = routeBuilder.Body.Instructions.Single(x=>x.Offset==0x85);
 if (options.OpCode!=Ldnull) throw new InvalidDataException("MovementOptions layout");
@@ -365,6 +399,25 @@ foreach (var language in new[]{"zh","en"})
             "CN only. At timeout, solo players and leaders requeue via Jeffroy. Members wait for the leader and only accept the same island. Stopping or leaving early cancels re-entry."
     };
     Directory.CreateDirectory(Path.GetDirectoryName("staged/"+file));
+    File.WriteAllText("staged/"+file,json.ToJsonString(new System.Text.Json.JsonSerializerOptions {
+        WriteIndented=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+    })+"\n");
+}
+foreach (var language in new[]{"zh","en"})
+{
+    var file=$"Translations/{language}/config.mob_farmer.json";
+    var json=System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText("live/"+file));
+    bool zh=language=="zh";
+    json["fields"]["auto_farm_by_level"]=new System.Text.Json.Nodes.JsonObject {
+        ["label"]=zh ? "按知见等级和人数自动选点" : "Pick a farm by knowledge and party size",
+        ["tooltip"]=zh ? "南岛未指定刷怪点时，单人或队长按队伍知见选点。先清仇恨，一次集火一只。开启紧急遭遇战后，脱战可优先参加，结束后继续刷怪。" :
+            "South Horn, without a saved spot. Focus one target, defend the party first and take enabled CEs between fights."
+    };
+    json["fields"]["gold_only"]=new System.Text.Json.Nodes.JsonObject {
+        ["label"]=zh ? "纯刷金币" : "Gold only",
+        ["tooltip"]=zh ? "南岛自动选点，忽略固定点。不主动参加 CE、危命、寻宝或魔法罐。队员仍跟随队长。关闭后恢复常规刷怪。" :
+            "South Horn auto farm. Skip saved spots, CEs, FATEs, pots and treasure. Party members still follow their leader."
+    };
     File.WriteAllText("staged/"+file,json.ToJsonString(new System.Text.Json.JsonSerializerOptions {
         WriteIndented=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     })+"\n");

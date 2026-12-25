@@ -29,7 +29,7 @@ public static class PartyTests
         var dal = ctx.Assemblies.Single(a => a.GetName().Name == "Dalamud");
         var type = asm.GetType("BOCCHI.MobFarmer.Services.MobFarmerService", true);
         var party = asm.GetType("PartyAssist", true);
-        check((string)party.GetField("Version",all).GetRawConstantValue() == "0.2.0", "patch metadata survives transfer");
+        check((string)party.GetField("Version",all).GetRawConstantValue() == "0.5.0", "patch metadata survives transfer");
         object Mock(Type t, Func<MethodInfo,object[],object> f = null)
         {
             var o = DispatchProxy.Create(t, typeof(PartyDouble));
@@ -43,7 +43,7 @@ public static class PartyTests
         var at = here;
         bool dead = false, leaderDead = false, canHit = true, hostile = true, enemyDead = false;
         bool melee = false, meshBusy = false, combatActive = false, enabled = true, hasLeader = true;
-        bool pathing = false, pinned = false, otherPath = false;
+        bool loading = false, queued = false, passive = false, pathing = false, pinned = false, otherPath = false;
         uint zone = 1252, index = 2, leadId = 222;
         int size = 1, walks = 0, stops = 0, clears = 0, simulatedSolo = 0, ticks = 0;
         int startTarget = 0, writes = 0, resets = 0, changePin = 0;
@@ -52,7 +52,7 @@ public static class PartyTests
         var playerType = dal.GetType("Dalamud.Game.ClientState.Objects.SubKinds.IPlayerCharacter", true);
         var npcType = dal.GetType("Dalamud.Game.ClientState.Objects.Types.IBattleNpc", true);
         var me = Mock(playerType, (m, _) => m.Name switch {
-            "get_EntityId" => 111u, "get_Position" => here, "get_CurrentHp" => dead ? 0u : 4000u, "get_IsDead" => dead, _ => null });
+            "get_EntityId" => 111u, "get_Position" => here, "get_MaxHp" => 4000u, "get_CurrentHp" => dead ? 0u : 4000u, "get_IsDead" => dead, _ => null });
         var lead = Mock(playerType, (m, _) => m.Name switch {
             "get_EntityId" => leadId, "get_Position" => pos, "get_TargetObject" => focus,
             "get_CurrentHp" => leaderDead ? 0u : 4000u, "get_IsDead" => leaderDead, _ => null });
@@ -78,8 +78,16 @@ public static class PartyTests
         }
         var chat = Service("ChatGui", null);
         var client = Service("ClientState", (m,_) => m.Name == "get_TerritoryType" ? zone : null);
-        var cond = Service("Condition", (m,a) => m.Name == "get_Item" && a[0].ToString() == "Unconscious" && dead);
-        var objs = Service("ObjectTable", (m,_) => m.Name == "get_LocalPlayer" ? me : null);
+        var cond = Service("Condition", (m,a) => m.Name == "get_Item" && (a[0].ToString() == "Unconscious" && dead || a[0].ToString()=="BetweenAreas" && loading));
+        var roster=Array.CreateInstance(dal.GetType("Dalamud.Game.ClientState.Objects.Types.IGameObject",true),1);
+        var objs = Service("ObjectTable", (m,_) => {
+            if (m.Name=="get_LocalPlayer") return me;
+            if (m.Name=="GetEnumerator") {
+                var list=typeof(IEnumerable<>).MakeGenericType(roster.GetType().GetElementType());
+                return list.GetMethod("GetEnumerator").Invoke(roster,null);
+            }
+            return null;
+        });
         Service("PlayerState", (m,_) => m.Name == "get_ContentId" ? 1111UL : null);
         var team = Service("PartyList", (m,a) => m.Name switch {
             "get_Length" => size, "get_PartyLeaderIndex" => index,
@@ -110,7 +118,7 @@ public static class PartyTests
                     if(m.Name == "Tick") ticks++;
                     return m.Name == "get_IsActive" ? enabled : null; });
                 case "IVNavmeshIpc": return Mock(t, (m,_) => m.Name switch {
-                    "IsNavmeshReady" => true, "IsRunning" => meshBusy, _ => false });
+                    "IsNavmeshReady" => true, "IsPathfinding" => passive || queued, "IsRunning" => meshBusy, _ => false });
                 case "IMappingTheRealmIpc": return Mock(t, (m,a) => {
                     if(m.Name == "get_IsAvailable") return true;
                     if(m.Name == "IsPathing") return otherPath || pathing;
@@ -129,6 +137,8 @@ public static class PartyTests
                     }
                     return null; });
                 case "IDalamudPluginInterface": return Mock(t, (m,a) => {
+                    if(m.Name=="GetIpcSubscriber" && (string)a[0]=="vnavmesh.SimpleMove.PathfindInProgress")
+                        return Mock(m.ReturnType,(method,_)=>method.Name is "HasFunction" or "get_HasFunction" || queued);
                     if(m.Name != "GetIpcSubscriber" || (string)a[0] != "BossMod.Presets.ClearTransientStrategy") return null;
                     return Mock(m.ReturnType,(method,args) => {
                         if(method.Name == "HasFunction" || method.Name == "get_HasFunction") return true;
@@ -150,6 +160,9 @@ public static class PartyTests
             return null;
         }
         var farmer = ctor.Invoke(ctor.GetParameters().Select(p => Dependency(p.ParameterType)).ToArray());
+        var options=Get("farm");
+        void Mode(string prop,bool enabled)=>options.GetType().GetProperty(prop).SetValue(options,enabled);
+        Mode("AutoFarmByLevel",false);
         var state = type.GetField("stateMachine",all);
         state.SetValue(farmer,Mock(state.FieldType,(m,_) => {
             if(m.Name == "Update") simulatedSolo++;
@@ -225,5 +238,51 @@ public static class PartyTests
         focus = null; pos.X = 135; Tick(); Run("OnStop"); check(!pathing && !Active(), "manual stop cancels follow");
         type.GetProperty("Running").SetValue(farmer,true);
         zone = 641; Tick(); check(!Active() && !pathing && !combatActive && !(bool)type.GetProperty("Running").GetValue(farmer), "leaving island uses original stop");
+
+        // Use the shipped Update hook, not just the scoring function. Simulate
+        // smart selection and a real CE probe, with no native game access.
+        zone=1252; size=1; dead=false; enabled=true; melee=false; selected=null; pos=here;
+        var camp=ctx.Assemblies.Single(a=>a.GetName().Name=="BOCCHI.Common").GetType("CampPatrol");
+        var probe=new Probe {ready=true};
+        var handoff=new Farmer();
+        var auto=new Auto(handoff);
+        camp.GetField("Filler").SetValue(null,new Fill(auto,probe,new Config()));
+        Mode("GoldOnly",true);
+        type.GetProperty("Running").SetValue(farmer,true);
+        Set("rank",20); Set("centre",new Vector3(765,120,84)); Set("nextPlan",long.MaxValue);
+        void GoldTick() { Set("nextFarm",0L); Set("nextRoute",0L); Tick(); }
+        queued=true;
+        GoldTick();
+        check(!pathing,"do not replace queued SimpleMove");
+        queued=false; passive=true;
+        GoldTick();
+        check(pathing,"passive nav query alone cannot block the farmer");
+        check(!auto.IsActive && pathing && startTarget==765 && !combatActive,
+              "pure mode ignores ready CE and sends one route to the selected pack");
+        check(!(bool)type.GetProperty("CanAcceptYield").GetValue(farmer),"pure mode blocks pot and treasure yields");
+        loading=true; GoldTick(); loading=false;
+        check(pathing && (string)Get("status")=="传送中","loading a shard does not abort our trip");
+        var attacker=Mock(npcType,(m,_)=>m.Name switch {
+            "get_EntityId"=>567u,"get_GameObjectId"=>567UL,"get_TargetObjectId"=>111UL,
+            "get_Position"=>here, "get_BattleNpcKind"=>5,"get_StatusFlags"=>1,
+            "get_IsTargetable"=>true,"get_MaxHp"=>900u,"get_CurrentHp"=>500u,
+            "get_Name"=>Activator.CreateInstance(m.ReturnType),_=>null});
+        roster.SetValue(attacker,0); GoldTick();
+        check(!pathing && selected==attacker && combatActive && pinned,"road aggro cancels our trip and engages immediately");
+        GoldTick();
+        check(selected==attacker && combatActive,"stable focus on attacker");
+        roster.SetValue(null,0); GoldTick();
+        check(pathing && !combatActive && !pinned && selected==null,"resume trip after attacker disappears");
+        Run("OnStop"); GoldTick();
+        check(!pathing && !(bool)camp.GetField("FarmRunning").GetValue(null) && !combatActive,
+            "manual stop releases smart movement and targeting");
+        size=3; zone=1252; index=2; leadId=222; focus=first; pos=here; at=here;
+        type.GetProperty("Running").SetValue(farmer,true);
+        roster.SetValue(attacker,0); Tick();
+        check(Active() && selected==attacker && combatActive,"follower handles aggro before an idle leader pull");
+        roster.SetValue(null,0); Tick();
+        check(selected==first && combatActive,"follower resumes focus fire on the leader target");
+        Run("OnStop");
+        camp.GetField("Filler").SetValue(null,null);
     }
 }

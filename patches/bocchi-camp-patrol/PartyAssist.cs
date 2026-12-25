@@ -17,9 +17,9 @@ using Ocelot.Services.PlayerState;
 
 // Copied into BOCCHI.MobFarmer. Only the singleton farmer's framework update drives it.
 // Keep IDs, positions and our own route task, never game object pointers across ticks.
-public static class PartyAssist
+public static partial class PartyAssist
 {
-    public const string Version = "0.2.0";
+    public const string Version = "0.5.0";
     const string Module = "BossMod.Autorotation.MiscAI.AutoTarget";
     const string Clear = "BossMod.Presets.ClearTransientStrategy";
     static readonly MovementOptions Walk = new() {
@@ -34,6 +34,16 @@ public static class PartyAssist
     static IVNavmeshIpc nav;
     static IBossModIpc boss;
     static IDalamudPluginInterface plugin;
+    static Dalamud.Plugin.Ipc.ICallGateSubscriber<bool> pendingMove;
+
+    // Nav.PathfindInProgress also includes passive path queries. On CN it can
+    // remain true for minutes with neither an active route nor a queued move.
+    static bool AnotherTrip()
+    {
+        if (maps.IsPathing() || nav.IsRunning()) return true;
+        if (pendingMove == null || !pendingMove.HasFunction) return nav.IsPathfinding();
+        return pendingMove.InvokeFunc();
+    }
     static AutomatorConfig settings;
     static string status, pinned;
     static bool fighting;
@@ -46,7 +56,7 @@ public static class PartyAssist
 
     public static void Bind(DalamudServices services, IPlayer user, IChainManager manager,
         IFarmerCombatController controller, IMappingTheRealmIpc mtr, IVNavmeshIpc mesh,
-        IBossModIpc bossMod, IDalamudPluginInterface pi, AutomatorConfig config)
+        IBossModIpc bossMod, IDalamudPluginInterface pi, AutomatorConfig config, MobFarmerConfig options)
     {
         game = services;
         player = user;
@@ -56,7 +66,9 @@ public static class PartyAssist
         nav = mesh;
         boss = bossMod;
         plugin = pi;
+        pendingMove = pi.GetIpcSubscriber<bool>("vnavmesh.SimpleMove.PathfindInProgress");
         settings = config;
+        farm = options;
     }
 
     static bool Valid(uint id) => id != 0 && id != 0xE0000000 && id != uint.MaxValue;
@@ -89,6 +101,7 @@ public static class PartyAssist
 
     public static void Begin()
     {
+        ReleaseFarm();
         Active = true;
         status = "等待队长";
         nextTick = nextRoute = nextPin = soloSince = 0;
@@ -100,8 +113,10 @@ public static class PartyAssist
 
     public static bool Draw()
     {
-        if (!Active) return false;
-        BocchiUi.LabelledValue("组队刷怪", status);
+        if (!Active && !CampPatrol.FarmRunning) return false;
+        BocchiUi.LabelledValue(Active ? "组队刷怪" : GoldOnly() ? "纯刷金币" : "刷怪 · CE 优先", status ?? "准备中");
+        if (!Active && imbalance) BocchiUi.MutedWrapped("队伍等级差较大，建议队长开启知见等级同步");
+        if (!Active && rank > 0) BocchiUi.LabelledValue("选点", $"{partyCount} 人 · 平均知见 {average} · 目标 {rank} 级");
         return true;
     }
 
@@ -176,6 +191,7 @@ public static class PartyAssist
 
     public static void Release()
     {
+        ReleaseFarm();
         if (!Active) return;
         try { Wait("已停止跟随"); }
         catch (Exception ex) { Warn(ex.Message); }
@@ -188,7 +204,7 @@ public static class PartyAssist
 
     // One in-zone trip at a time. Replan a moving destination, retry a failed
     // route and release only our own task. Never issue a global vnavmesh stop.
-    static void Move(Vector3 here, Vector3 dest, float radius, uint id, long now)
+    static void Move(Vector3 here, Vector3 dest, float radius, uint id, long now, bool travel = false)
     {
         if (route != null)
         {
@@ -199,7 +215,7 @@ public static class PartyAssist
             }
             bool changed = id != destinationId;
             bool moved = Vector3.DistanceSquared(dest, endpoint) > 16f;
-            if (!route.IsCompleted && !changed && now - lastProgress < 8500 && (!moved || now < nextRoute))
+            if (!route.IsCompleted && !changed && now - lastProgress < (travel ? 16000 : 8500) && (!moved || now < nextRoute))
                 return;
             bool failed = route.IsFaulted;
             CancelRoute();
@@ -209,13 +225,13 @@ public static class PartyAssist
         if (now < nextRoute) return;
         nextRoute = now + 800;
         if (!maps.IsAvailable || !nav.IsNavmeshReady()) { status = "等待寻路就绪"; return; }
-        if (maps.IsPathing() || nav.IsRunning() || nav.IsPathfinding()) { status = "等待其他导航结束"; return; }
+        if (AnotherTrip()) { status = "等待其他导航结束"; return; }
         endpoint = dest;
         progressPoint = here;
         destinationId = id;
         lastProgress = now;
         nextRoute = now + 1200;
-        route = maps.PathToArea(game.ClientState.TerritoryType, dest, radius, true, CancellationToken.None, Walk);
+        route = maps.PathToArea(game.ClientState.TerritoryType, dest, radius, true, CancellationToken.None, travel ? Ride : Walk);
     }
 
     static void Follow(Vector3 here, Vector3 dest, uint id, long now)
@@ -274,6 +290,15 @@ public static class PartyAssist
         }
         var lead = entry.GameObject as IPlayerCharacter;
         var here = me.Position;
+        var enemy = lead?.TargetObject as IBattleNpc;
+        // Defend even while following a leader who has no target. When the
+        // leader already attacks a threat, focus the same entity.
+        var threat = Pick(me, enemy, true, now);
+        if (threat != null)
+        {
+            Engage(here, threat, now, true, "集火仇恨目标");
+            return;
+        }
         var dest = lead?.Position ?? entry.Position;
         if (!Point(here) || !Point(dest) || (lead == null &&
             (entry.Territory.RowId != game.ClientState.TerritoryType || entry.CurrentHP == 0)) ||
@@ -283,7 +308,6 @@ public static class PartyAssist
             return;
         }
 
-        var enemy = lead?.TargetObject as IBattleNpc;
         if (!Enemy(enemy) || Vector3.Distance(here, dest) > 32 ||
             Vector3.Distance(dest, enemy.Position) - enemy.HitboxRadius > 32)
         {
@@ -291,13 +315,19 @@ public static class PartyAssist
             return;
         }
 
+        Engage(here, enemy, now, true, "集火队长目标");
+    }
+
+    static void Engage(Vector3 here, IBattleNpc enemy, long now, bool follow, string message)
+    {
+        var c = game.Condition;
         bool melee = player.IsMelee();
         float gap = Vector3.Distance(here, enemy.Position) - enemy.HitboxRadius;
         float reach = melee ? 2.9f : 22f;
         if (gap > reach + (fighting ? (melee ? 2.5f : 2f) : 0))
         {
             HoldFire();
-            status = "靠近队长目标";
+            status = follow ? "靠近队长目标" : "靠近目标";
             Move(here, enemy.Position, enemy.HitboxRadius + (melee ? 1.6f : 16f), enemy.EntityId, now);
             return;
         }
@@ -313,11 +343,11 @@ public static class PartyAssist
         }
         if (targets.Target?.GameObjectId != enemy.GameObjectId) { HoldFire(); status = "等待锁定目标"; return; }
         if (combat.RetryPrepare()) nextPin = 0;
-        if (!combat.IsActive) { status = "已选中队长目标，等待战斗插件"; return; }
+        if (!combat.IsActive) { status = "已选中目标，等待战斗插件"; return; }
         fighting = true;
         combat.EnableFighting();
         KeepTarget(now);
         combat.Tick();
-        status = "集火队长目标";
+        status = message;
     }
 }
