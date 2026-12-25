@@ -41,7 +41,7 @@ _backup/              旧版 dll 备份（不入库）
 | [BOCCHI 营地巡逻](patches/bocchi-camp-patrol/) | `0.4.2` | 新月岛 CE 和危命优先、赶路停滞恢复、计时结束后单人重进或跟随队长重排，保留组队跟随和营地巡逻 |
 | [QstPriority](patches/qst-priority/) | `1.0.1` | 国服 QST 15.756.3.6401 新接任务置顶和接续 |
 | Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
-| [AutoLevel](plugins/auto-level/) | `1.11.3` | 驯兽师满级接续青魔、跨图找适级 FATE、空档打怪、倒地返回与补装、陆行鸟和修理、CBT 与 BossMod 联动、采集生产和宇宙探索（原名 AutoCollect） |
+| [AutoLevel](plugins/auto-level/) | `1.11.4` | 驯兽师满级接续青魔、跨图找适级 FATE、空档打怪、倒地返回与补装、陆行鸟和修理、CBT 与 BossMod 联动、采集生产和宇宙探索（原名 AutoCollect） |
 
 > Visland 和 AutoLevel 装在本机已登记的开发插件目录（`~/.xlcore_cn/devPlugins/visland/0.0.0.154/`、`~/.xlcore_cn/devPlugins/AutoLevel/1.9.0/`；目录名是首次登记时的，版本以同目录 `<Name>.json` 的 `AssemblyVersion` 为准），在游戏内 `/xlsettings` 的「开发插件加载位置」登记。
 

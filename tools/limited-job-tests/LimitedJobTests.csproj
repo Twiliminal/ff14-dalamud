@@ -31,6 +31,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../plugins/auto-level/CraftOrder.cs" />
+    <Compile Include="../../plugins/auto-level/DependencyStartup.cs" />
     <Compile Include="../../plugins/auto-level/LimitedJobs/*.cs"
              Exclude="../../plugins/auto-level/LimitedJobs/AssistIpc.cs;../../plugins/auto-level/LimitedJobs/LimitedGame.cs;../../plugins/auto-level/LimitedJobs/LimitedIpc.cs;../../plugins/auto-level/LimitedJobs/LimitedController.cs;../../plugins/auto-level/LimitedJobs/LimitedSupply.cs;../../plugins/auto-level/LimitedJobs/BattleGearSheet.cs" />
   </ItemGroup>

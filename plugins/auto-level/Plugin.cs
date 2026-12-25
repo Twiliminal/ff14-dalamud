@@ -107,6 +107,7 @@ public sealed class AutoLevelPlugin : IDalamudPlugin {
     }
 
     public void Dispose() {
+        _deps.Dispose();
         WeaponBags.Clear();
         if (_limited.Running) _limited.Stop("插件已卸载", error: false);
         _chat.ChatMessage -= OnChatMessage;
@@ -206,7 +207,7 @@ public sealed class AutoLevelPlugin : IDalamudPlugin {
         }
         // GBR was stopped from its own UI -> release our list so it can't restart by itself
         if (_running && !IsGbrRunning()) Stop();
-        // 加载 8 秒后，把安装包里附带、但还没装的依赖插件自动装好（只做一次）
+        // 仅延后首次请求。DepInstaller 会等卫月完成全部启动加载，再判断缺少哪些依赖。
         if (!_depsAutoDone && now - _loadedAt > 8000) { _depsAutoDone = true; _deps.InstallBundled(); }
         // Artisan 加载好后把「自动技能模式」打开一次（关着的话制作任务会停在制作界面等人按）
         if (!_artisanAutoDone && now - _loadedAt > 12000 && now >= _artisanAutoNext) {

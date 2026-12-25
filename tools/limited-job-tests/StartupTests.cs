@@ -1,7 +1,41 @@
 using AutoLevel.LimitedJobs;
 
 internal static partial class Tests {
+    private sealed class BootManager {
+        public bool PluginsReady { get; set; }
+        public bool SafeMode { get; set; }
+    }
+
+    private static async Task DependencyStartupTests() {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        var pm = new BootManager();
+        // 在 AutoLevel 的 8 秒检查点，BossMod 和 vnavmesh 还在卫月的启动队列里。
+        var installed = new HashSet<string> { "AutoLevel" };
+        async Task<bool> NeedsScan() =>
+            await AutoLevel.DependencyStartup.WaitAsync(pm, timeout.Token) && !installed.Contains("vnavmesh");
+        var pending = NeedsScan();
+        Check(!pending.IsCompleted, "defer the dependency snapshot during boot");
+        installed.Add("vnavmesh");
+        installed.Add("BossMod");
+        pm.PluginsReady = true;
+        Check(!await pending, "do not rescan after Dalamud installed the pending dependency");
+        installed.Remove("vnavmesh");
+        Check(await NeedsScan(), "a genuinely missing dependency can still be installed");
+        pm.SafeMode = true;
+        Check(!await NeedsScan(), "never register plugins in safe mode");
+        Check(!await AutoLevel.DependencyStartup.WaitAsync(new { SafeMode = false }, timeout.Token),
+            "unknown loader state cannot be treated as ready");
+        Check(!await AutoLevel.DependencyStartup.WaitAsync(new { PluginsReady = true }, timeout.Token),
+            "unknown safe mode cannot be treated as permission to scan");
+        using var unload = new CancellationTokenSource();
+        var old = AutoLevel.DependencyStartup.WaitAsync(new BootManager(), unload.Token);
+        unload.Cancel();
+        try { await old; } catch (OperationCanceledException) when (unload.IsCancellationRequested) { }
+        Check(old.IsCanceled, "unloading AutoLevel cancels its pending dependency check");
+    }
+
     private static void StartupTests() {
+        DependencyStartupTests().GetAwaiter().GetResult();
         var guard = new WrathGuard();
         int nameReads=0, stateReads=0;
         var combos=new Dictionary<string,Dictionary<string,bool>>();

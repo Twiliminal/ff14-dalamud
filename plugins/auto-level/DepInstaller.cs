@@ -14,7 +14,7 @@ namespace AutoLevel;
 // 依赖插件"一键装好"：把放在 devPlugins/<名字>/<版本>/ 里的插件自动登记到卫月并加载，
 // 不用去 /xlsettings 手动加路径，也不用重启游戏。只处理下面白名单里的插件；
 // 已经从官方/第三方仓库装过的（不管开没开）一律不碰。
-internal sealed class DepInstaller {
+internal sealed class DepInstaller : IDisposable {
     public sealed record Dep(string InternalName, string Display, string Why, bool Required);
 
     public static readonly Dep[] Deps = [
@@ -30,10 +30,16 @@ internal sealed class DepInstaller {
     private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
     private readonly IDalamudPluginInterface _pi;
     private readonly IPluginLog _log;
+    private readonly CancellationTokenSource _lifetime = new();
     private int _busy;
     public string Status { get; private set; } = "";
 
     public DepInstaller(IDalamudPluginInterface pi, IPluginLog log) { _pi = pi; _log = log; }
+
+    public void Dispose() {
+        _lifetime.Cancel();
+        _lifetime.Dispose();
+    }
 
     public bool IsLoaded(string internalName)
         => _pi.InstalledPlugins.Any(p => p.InternalName == internalName && p.IsLoaded);
@@ -69,26 +75,37 @@ internal sealed class DepInstaller {
     // enableDisabled：顺便把「装了但没启用」的也启用（只在用户点按钮时做；自动安装不动用户关掉的插件）
     public void InstallBundled(IEnumerable<string>? only = null, bool enableDisabled = false) {
         if (Interlocked.Exchange(ref _busy, 1) == 1) return;
+        var token = _lifetime.Token;
         var names = (only ?? Deps.Select(d => d.InternalName)).ToList();
         Task.Run(async () => {
-            try { Status = await Run(names, enableDisabled); }
+            try { Status = await Run(names, enableDisabled, token); }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex) { Status = "装插件出错：" + (ex.InnerException?.Message ?? ex.Message); _log.Error($"[Deps] {ex}"); }
-            finally { _busy = 0; }
+            finally { Volatile.Write(ref _busy, 0); }
         });
     }
 
-    public bool Busy => _busy == 1;
+    public bool Busy => Volatile.Read(ref _busy) == 1;
 
-    private async Task<string> Run(List<string> names, bool enableDisabled = false) {
-        var todo = names.Where(n => !IsInstalled(n)).Select(n => (n, dll: FindBundled(n))).Where(x => x.dll != null).ToList();
+    private async Task<string> Run(List<string> names, bool enableDisabled, CancellationToken token) {
+        token.ThrowIfCancellationRequested();
         var dal = AppDomain.CurrentDomain.GetAssemblies().First(a => a.GetName().Name == "Dalamud");
         object Svc(string type) {
             var t = dal.GetType(type, true)!;
             var svc = dal.GetType("Dalamud.Service`1", true)!.MakeGenericType(t);
             return svc.GetMethod("Get", All)!.Invoke(null, null)!;
         }
-        var cfg = Svc("Dalamud.Configuration.Internal.DalamudConfiguration");
         var pm = Svc("Dalamud.Plugin.Internal.PluginManager");
+        // ScanDevPluginsAsync 会以 doNotLoad 登记所有开发插件，抢先扫描会让正常启动因重复路径跳过 BossMod 等。
+        Status = "等待卫月完成插件加载…";
+        if (!await DependencyStartup.WaitAsync(pm, token)) {
+            _log.Warning("[Deps] 安全模式或无法确认卫月启动状态，已跳过依赖扫描");
+            return "未扫描依赖，请检查卫月启动状态";
+        }
+        token.ThrowIfCancellationRequested();
+        var todo = names.Where(n => !IsInstalled(n)).Select(n => (n, dll: FindBundled(n))).Where(x => x.dll != null).ToList();
+        _log.Info($"[Deps] 卫月已完成启动，待登记依赖 {todo.Count} 个");
+        var cfg = Svc("Dalamud.Configuration.Internal.DalamudConfiguration");
         var locs = (IList)cfg.GetType().GetProperty("DevPluginLoadLocations", All)!.GetValue(cfg)!;
         var settings = (IDictionary)cfg.GetType().GetProperty("DevPluginSettings", All)!.GetValue(cfg)!;
         var locType = dal.GetType("Dalamud.Configuration.DevPluginLocationSettings", true)!;
@@ -144,6 +161,7 @@ internal sealed class DepInstaller {
                         + (enableBad.Count > 0 ? "  启用失败（去 /xlplugins 手动打开）：" + string.Join("、", enableBad) : "");
         if (todo.Count == 0) return enabledText.Length > 0 ? enabledText : "依赖插件都已就绪";
 
+        token.ThrowIfCancellationRequested();
         foreach (var (name, dll) in todo) {
             var full = Path.GetFullPath(dll!);
             var exists = locs.Cast<object>().Any(l =>
@@ -169,6 +187,7 @@ internal sealed class DepInstaller {
         var ok = new List<string>();
         var bad = new List<string>();
         foreach (var (name, _) in todo) {
+            token.ThrowIfCancellationRequested();
             var p = installed.FirstOrDefault(x => x.GetType().GetProperty("InternalName", All)?.GetValue(x) as string == name);
             if (p == null) { bad.Add(name + " 扫描不到"); continue; }
             if ((bool)p.GetType().GetProperty("IsLoaded", All)!.GetValue(p)!) { await Want(p, name); ok.Add(name); continue; }
