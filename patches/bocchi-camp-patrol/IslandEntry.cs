@@ -116,13 +116,13 @@ public static partial class EventGuide
         return 4;
     }
 
-    // Return codes for Automator.Update: 0 normal, 1 wait, 2 stop island work
-    // once while retaining the visible on/off switch, 3 restart, 4 toggle off.
-    public static unsafe int Session(bool on,bool optIn,bool shopping)
+    // IslandSession runs before every owner. 0 pass, 1 hold, 2 arrived in
+    // village, 3 ready to restore the owner, 4 cancel without restarting.
+    public static unsafe int Session(bool on,bool optIn)
     {
         try
         {
-            if (!on || game==null)
+            if (!on || game==null || (!optIn && entryPhase==0))
             {
                 if(entryPhase!=0 || ticketCid!=0) CancelEntry();
                 return 0;
@@ -132,14 +132,19 @@ public static partial class EventGuide
             var transit=game.Condition[ConditionFlag.BetweenAreas] || game.Condition[ConditionFlag.BetweenAreas51];
             // Wait through a transient territory 0 or player-state gap at a
             // confirmed expiry. Never interact while the character is absent.
-            if (optIn && !shopping && ticketCid!=0 && (current==0 || !game.ClientState.IsLoggedIn) &&
-                (Expired(ticketCid,now) || (entryPhase!=0 && now-entryStarted<60000))) return 1;
-            if (!optIn || shopping || !game.ClientState.IsLoggedIn)
+            if (optIn && ticketCid!=0 && (current==0 || !game.ClientState.IsLoggedIn) &&
+                (Expired(ticketCid,now) || (entryPhase!=0 && now-entryStarted<(partySize>0 ? 600000 : 180000)) ||
+                 (entryPhase==0 && transit && ticking && lastLeft<=30 &&
+                  now<predictedEnd && predictedEnd-now<=3000))) return 1;
+            if (!optIn || !game.ClientState.IsLoggedIn)
             {
                 bool was=entryPhase!=0;
                 CancelEntry();
                 return was?4:0;
             }
+            // The native zone provider can become empty one frame before the
+            // territory changes. Hold the owner once its clock has actually run out.
+            if (entryPhase==0 && current==lastIsland && Expired(ticketCid,now)) return 1;
             if(entryPhase==0 && ExpectedDuty(current)!=0 && !transit)
             {
                 if(now<lastTimerSample) return 0;
@@ -150,8 +155,11 @@ public static partial class EventGuide
                     if (zones.GetZone().IsInForkedTower()) ForgetTicket();
                     else
                     {
+                        bool first=ticketCid==0;
                         Observe(current,director->ContentFinderCondition,game.PlayerState.ContentId,director->ContentTimeLeft,now);
                         CaptureParty(now);
+                        if (first && ticketCid!=0)
+                            game.PluginLog.Information($"[IslandSession] 监测岛区 {current}，剩余 {lastLeft:F0} 秒");
                     }
                 }
                 lastTimerSample=now+200;
@@ -160,8 +168,9 @@ public static partial class EventGuide
             if(entryPhase==0)
             {
                 // Aetheryte travel, respawn and other loading screens are not exits.
-                if (current==lastIsland && lastIsland!=0) return transit && Expired(ticketCid,now) ? 1 : 0;
+                if (current==lastIsland && lastIsland!=0) return 0;
                 if (!IsVillage(current)) { ForgetTicket(); return 0; }
+                if (ticketCid==0) return 0;
                 if (!Expired(ticketCid,now))
                 {
                     game.PluginLog.Information($"[EventGuide] 回村 {current} 未识别为到期，最后读数 {lastLeft:F1}s，计时有效 {ticking}，偏差 {now-predictedEnd}ms");
@@ -188,7 +197,7 @@ public static partial class EventGuide
                 if (!MatchesIsland(current,director->ContentFinderCondition)) return EndEntry("进入的任务不匹配");
                 if (!maps.IsAvailable || !mesh.IsNavmeshReady() || zones.GetZone().TerritoryType!=current) return 1;
                 CancelEntry();
-                game.PluginLog.Information("[EventGuide] 已重新进入同一岛区，继续 CE 和危命");
+                game.PluginLog.Information("[EventGuide] 已重新进入同一岛区，导航就绪");
                 return 3;
             }
             if (!IsVillage(current)) return 1;

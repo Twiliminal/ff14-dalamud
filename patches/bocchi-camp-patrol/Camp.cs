@@ -6,6 +6,8 @@ public static class CampPatrol
 {
     public static object Filler;
     public static bool FarmRunning;
+    // Only the early island-session hook may change this flag.
+    public static bool IslandHeld;
     static bool ce, seen;
     static long calm, nextCheck, lastCe;
     const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;

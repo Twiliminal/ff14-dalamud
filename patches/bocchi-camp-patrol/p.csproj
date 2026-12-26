@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>0.5.0</Version>
+    <Version>0.5.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
@@ -15,6 +15,9 @@
     <Compile Include="EventGuide.cs" />
     <Compile Include="TravelRecovery.cs" />
     <Compile Include="IslandEntry.cs" />
+    <Compile Include="IslandSession.cs" />
+    <Reference Include="BOCCHI" HintPath="live/BOCCHI.dll" Private="false" />
+    <Reference Include="BOCCHI.Automator" HintPath="live/BOCCHI.Automator.dll" Private="false" />
     <Compile Include="PartyEntry.cs" />
     <Compile Include="RescueText.cs" />
     <Reference Include="BOCCHI.Treasure" Aliases="BocchiUpstream" HintPath="live/BOCCHI.Treasure.dll" Private="false" />

@@ -428,7 +428,7 @@ public static class EventTests
             "get_IsAlliance"=>alliance,"get_Item"=>PartySlot((int)v[0]),_=>null});
         Service("ChatGui",null);
         Service("Condition",(m,v)=>m.Name=="get_Item" && switching && v[0].ToString()=="BetweenAreas");
-        int Tick(bool on=true,bool optIn=true)=>(int)Call("Session",on,optIn,false);
+        int Tick(bool on=true,bool optIn=true)=>(int)Call("Session",on,optIn);
         void Deadline(){
             Call("CancelEntry");
             long t=Environment.TickCount64;
@@ -535,5 +535,135 @@ public static class EventTests
         check(Tick()==0 && (int)Read("entryPhase")==0,"航船甲板不属于幻境村");
         area=1278;Deadline();
         check(Tick()==2 && Tick(on:false)==0 && Tick()==0,"回村时手动停止不重进");
+
+        // Run the patched host hook against real entry code and fake workers.
+        // Stop the simulation before any native client call. 3 is returned by
+        // Session only after it has checked the new director and nav readiness.
+        var host=ctx.Assemblies.Single(a=>a.GetName().Name=="BOCCHI").GetType("IslandSession",true);
+        var camp=T("CampPatrol");
+        bool Held()=>(bool)camp.GetField("IslandHeld",all).GetValue(null);
+        int workers=0;
+        bool farmOn=false,autoOn=false,book=false,potsOn=false,treasure=false,carrots=false;
+        bool farmPaused=false,shopOn=false,managed=false,withCarrots=false,huntPaused=false;
+        int farmRestarts=0,ceRestarts=0,farmHolds=0;
+        object Controller(ParameterInfo p)
+        {
+            var t=p.ParameterType;
+            switch(t.Name)
+            {
+                case "AutomatorConfig": return cfg;
+                case "DalamudServices": return services;
+                case "IMobFarmer": return Mock(t,(m,v)=>{
+                    if(m.Name=="SetSuspended"){farmPaused=(bool)v[0];farmHolds++;}
+                    if(m.Name=="Toggle"){farmOn=!farmOn;farmPaused=false;if(farmOn)farmRestarts++;}
+                    return m.Name switch {"get_Running"=>farmOn,"get_Suspended"=>farmPaused,_=>null};
+                });
+                case "IAutomator": return Mock(t,(m,v)=>{
+                    if(m.Name=="Toggle"){autoOn=!autoOn;if(autoOn)ceRestarts++;else camp.GetMethod("Reset").Invoke(null,null);}
+                    if(m.Name=="ToggleCompletionist")book=!book;
+                    return m.Name switch {"get_IsIllegalMode"=>autoOn,"get_IsCompletionist"=>book,
+                        "get_IsActive"=>autoOn||book||potsOn,_=>null};
+                });
+                case "IPotsTreasureMode": return Mock(t,(m,v)=>{
+                    if(m.Name=="Toggle"){potsOn=!potsOn;withCarrots=potsOn&&(bool)v[0];}
+                    if(m.Name=="StopManagedFromFarmer"){managed=false;potsOn=false;}
+                    return m.Name switch {"get_Running"=>potsOn,"get_HuntsCarrots"=>withCarrots,
+                        "get_ManagedByMobFarmer"=>managed,_=>null};
+                });
+                case "ITreasureHunter": return Mock(t,(m,v)=>{
+                    if(m.Name=="Toggle"){treasure=!treasure;huntPaused=false;}
+                    if(m.Name=="Pause")huntPaused=true;
+                    return m.Name switch {"get_Running"=>treasure,"get_Paused"=>huntPaused,_=>null};
+                });
+                case "ICarrotHunter": return Mock(t,(m,v)=>{
+                    if(m.Name=="Toggle")carrots=!carrots;
+                    return m.Name=="get_Running"?carrots:null;
+                });
+                case "IShoppingService": return Mock(t,(m,v)=>{
+                    if(m.Name=="ForceStop")shopOn=false;
+                    return m.Name=="get_IsActive"?shopOn:null;
+                });
+                default: throw new Exception(t.Name);
+            }
+        }
+        var ctor=host.GetConstructors().Single();
+        var supervisor=ctor.Invoke(ctor.GetParameters().Select(Controller).ToArray());
+        void Pre()=>host.GetMethod("PreUpdate").Invoke(supervisor,null);
+        void Restored()=>host.GetMethod("Handle",all).Invoke(supervisor,
+            [host.GetMethod("Current",all).Invoke(supervisor,null),3]);
+        void ResetModes(){
+            host.GetMethod("OnStop").Invoke(supervisor,null);
+            camp.GetMethod("Reset").Invoke(null,null);
+            farmOn=autoOn=book=potsOn=treasure=carrots=false;
+            farmPaused=shopOn=managed=withCarrots=huntPaused=false;
+            farmRestarts=ceRestarts=farmHolds=0;
+            opt.SetValue(cfg,true);
+            area=1278;switching=false;roster=[];leaderIndex=0;
+        }
+        check(host.GetInterfaces().Any(i=>i.Name=="IOnPreUpdate") && (int)host.GetProperty("Order").GetValue(supervisor)==int.MaxValue,
+            "全局服务在任何刷怪或活动 Update 前运行");
+        ResetModes();
+        farmOn=true;roster=[123,456];Deadline();
+        area=0;switching=true;roster=[];Pre();
+        check(Held() && (int)Read("partySize")==2 && farmOn,"两人刷金币离岛时暂时无队伍不丢模式");
+        // With no services initialized, a call to any original body would fail.
+        foreach(string typeName in new[]{"MobFarmerService","Automator","MobFarmerYieldService","PotsTreasureService",
+            "HuntSelfDefenceService","TriageLatchService","IllegalModeTreasureFillerService",
+            "TreasureHunterService","CarrotHunterService","ShoppingService"})
+        {
+            var t=ctx.Assemblies.Where(a=>a.GetName().Name.StartsWith("BOCCHI")).SelectMany(a=>a.GetTypes()).Single(x=>x.Name==typeName);
+            t.GetMethod("Update").Invoke(RuntimeHelpers.GetUninitializedObject(t),null);
+            ++workers;
+        }
+        check(workers==10 && Held(),"重排期间十个原版服务全部让行，刷怪不会抢先执行离岛停止");
+        area=1278;switching=false;Pre();Pre();
+        check(Held()&&farmOn&&farmPaused&&farmHolds==1&&RoleStep(lobby)==1,"04:49 回村后只挂起一次，队伍未恢复不单排");
+        roster=[456,123];leaderIndex=1;
+        check(RoleStep(lobby+1100)==1 && RoleStep(lobby+4300)==0,"两人名单恢复后由队长报名");
+        Restored();Pre();
+        check(!Held()&&farmOn&&!farmPaused&&!autoOn&&farmRestarts==1&&ceRestarts==0,
+            "导航恢复后只重启一次刷怪，不打开活动模式");
+        Deadline();Pre();Restored();
+        check(farmOn&&farmRestarts==2&&!Held(),"连续第二次到期仍能再次恢复");
+        ResetModes();farmOn=true;roster=[123,456];leaderIndex=1;Deadline();Pre();
+        check(Held()&&RoleStep(lobby)==1&&RoleStep(lobby+800)==6&&Pop(1018)==0&&Pop(1093)==4,
+            "刷怪队员等待队长，只确认南岛");
+        farmOn=false;Pre();
+        check(!Held() && (int)Read("entryPhase")==0 && farmRestarts==0,"重排时手动停止刷怪不重启");
+        ResetModes();farmOn=true;Deadline();Pre();opt.SetValue(cfg,false);Pre();
+        check(!Held()&&!farmOn&&farmRestarts==0,"关闭自动重进立即撤销本次任务");
+        ResetModes();farmOn=true;opt.SetValue(cfg,false);Deadline();Pre();
+        check(!Held()&&farmOn&&!farmPaused,"自动重进关闭时原版逻辑不受影响");
+        ResetModes();farmOn=true;long imminent=Environment.TickCount64;
+        Observe(3,imminent-1000);Observe(2,imminent);area=0;switching=true;Pre();
+        check(Held()&&!farmPaused&&(int)Read("entryPhase")==0,"临近到期先读图时保护主模式，尚未回村不报名");
+        area=1278;switching=false;Pre();
+        check(!Held()&&farmRestarts==0,"到期前已回村，按提前离岛处理");
+        ResetModes();farmOn=true;Observe(40,stamp-1000);Observe(39,stamp);Pre();
+        check(!Held()&&!farmPaused&&farmRestarts==0,"手动提前离岛不恢复刷怪");
+        ResetModes();Deadline();Pre();
+        check(!Held()&&(ulong)Read("ticketCid")==0,"没有运行中的模式时不代为启动");
+        ResetModes();farmOn=true;Deadline();Pre();farmOn=false;book=true;Pre();
+        check(!Held()&&book&&farmRestarts==0,"重排途中切换模式不抢回控制");
+        ResetModes();autoOn=true;camp.GetField("ce",all).SetValue(null,true);Deadline();Pre();Restored();
+        check(farmOn&&!autoOn&&farmRestarts==1&&ceRestarts==0,"刷怪临时借用 CE 时到期，重进恢复刷怪");
+        ResetModes();farmOn=true;managed=potsOn=true;Deadline();Pre();Restored();
+        check(farmOn&&!potsOn&&!managed&&farmRestarts==1,"刷怪临时开罐时到期只恢复主任务");
+        ResetModes();farmOn=shopOn=true;Deadline();Pre();Restored();
+        check(farmOn&&!shopOn&&farmRestarts==1,"购物期间到期，不重放购物");
+        ResetModes();autoOn=true;Deadline();Pre();Restored();
+        check(autoOn&&ceRestarts==1&&!farmOn,"独立活动恢复原模式");
+        ResetModes();book=true;Deadline();Pre();Restored();
+        check(book&&!autoOn&&!farmOn,"收集模式重进后保留");
+        ResetModes();potsOn=withCarrots=true;Deadline();Pre();Restored();
+        check(potsOn&&withCarrots&&!autoOn,"魔法罐保留原寻宝选项");
+        ResetModes();treasure=true;Deadline();Pre();Restored();
+        check(treasure&&!huntPaused&&!autoOn,"独立寻宝重进后恢复");
+        ResetModes();carrots=true;Deadline();Pre();Restored();
+        check(carrots&&!autoOn,"独立胡萝卜寻宝重进后恢复");
+        ResetModes();treasure=huntPaused=true;Deadline();Pre();
+        check(!Held()&&huntPaused,"用户暂停的寻宝不强制恢复");
+        ResetModes();farmOn=true;Deadline();Pre();host.GetMethod("OnStop").Invoke(supervisor,null);
+        check(!Held()&&(ulong)Read("ticketCid")==0,"卸载清除全部重进状态");
     }
 }

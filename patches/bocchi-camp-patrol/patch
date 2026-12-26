@@ -15,7 +15,7 @@ var src = ModuleDefinition.ReadModule(typeof(CampPatrol).Assembly.Location, opt)
 
 ModuleDefinition Original(string component, string sha)
 {
-    var path = "live/BOCCHI." + component + ".dll";
+    var path = component=="" ? "live/BOCCHI.dll" : "live/BOCCHI." + component + ".dll";
     if (!Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).Equals(sha, StringComparison.OrdinalIgnoreCase))
         throw new InvalidDataException("Expected pristine upstream 5.0.0.0: " + path);
     // Decode generic parameters and method metadata before adding accessors.
@@ -23,6 +23,8 @@ ModuleDefinition Original(string component, string sha)
     return ModuleDefinition.ReadModule(path, new ReaderParameters
         { AssemblyResolver = res, ReadingMode = ReadingMode.Immediate });
 }
+var root = Original("", "c6a8a37cf6904d2801207f53abccc81ec0a01d2a31a6a473e33746a0a1b48d13");
+var treasure = Original("Treasure", "a819c36d9c3dc3a159250c179f761db753773a1684d8e2cddfa38649df4e16eb");
 var c = Original("Common", "622aa045a04ed86285764c3384fd6d33057a4f8c8927d6378639f7a5356d8cee");
 var m = Original("MobFarmer", "1fb4120e5d72dee1af4a7691ed1b5df259e8a9cbf6748e3fc6d81540d838e017");
 var a = Original("Automator", "e58f85bb506612012dac2d8ec8ff2a341744f25b155e732c7706d6fbf6bc6aab");
@@ -36,12 +38,18 @@ TypeDefinition Transfer(ModuleDefinition dst, string name)
     foreach (var fn in type.Methods) { _ = fn.Body.Instructions; _ = fn.Parameters.Count; }
     // Cecil reads literal values lazily, so materialize them before moving modules.
     foreach (var field in type.Fields) if (field.IsLiteral) _ = field.Constant;
+    // Interface and property rows are lazy too. Load lifecycle metadata
+    // before removing the type, or Ocelot cannot discover IOnPreUpdate.
+    _ = type.Interfaces.Count;
+    foreach (var prop in type.Properties) { _ = prop.GetMethod; _ = prop.SetMethod; }
     src.Types.Remove(type);
     dst.Types.Add(type);
     bool Local(TypeReference t) => t.Scope?.Name == dst.Assembly.Name.Name;
     TypeReference Import(TypeReference t) => t == type ? type : Local(t)
         ? dst.GetType(t.FullName) ?? throw new TypeLoadException(t.FullName) : dst.ImportReference(t);
     type.BaseType = Import(type.BaseType);
+    foreach (var i in type.Interfaces) i.InterfaceType = Import(i.InterfaceType);
+    foreach (var p in type.Properties) p.PropertyType = Import(p.PropertyType);
     foreach (var field in type.Fields) field.FieldType = Import(field.FieldType);
     foreach (var fn in type.Methods)
     {
@@ -279,24 +287,37 @@ Pre(tick, I.Create(Ldarg_0),I.Create(Call,Method(a,"Automator","get_IsIllegalMod
 var stop = Method(a,"Automator","StopAutomation");
 Pre(stop,I.Create(Call,a.ImportReference(helper.Methods.Single(x=>x.Name=="Reset"))),I.Create(Ldc_I4_0),I.Create(Stsfld,a.ImportReference(mayReturn)),
     I.Create(Ldc_I4_0),I.Create(Ldc_I4_0),I.Create(Ldc_I4_0),I.Create(Ldc_I4_0),I.Create(Call,Event("Mode")));
-// Retain the mode switch across a timed exit so the normal Stop button
-// and /bocchi illegal off also cancel an in-progress trip to the village NPC.
-var sessionStart=tick.Body.Instructions.First();
-var wait=I.Create(Ret);
-var cleanup=I.Create(Ldarg_0);
-var resume=I.Create(Ldarg_0);
-var off=I.Create(Ldarg_0);
-var sideEffects=Method(a,"Automator","ApplyRunModeSideEffects");
-Pre(tick,
-    I.Create(Ldarg_0),I.Create(Call,Method(a,"Automator","get_IsIllegalMode")),
-    I.Create(Ldarg_0),I.Create(Ldfld,settings),I.Create(Callvirt,a.ImportReference(reenter)),
-    I.Create(Ldarg_0),I.Create(Call,Method(a,"Automator","get_SuspendedForShopping")),
-    I.Create(Call,Event("Session")),I.Create(Switch,new[]{sessionStart,wait,cleanup,resume,off}),wait,
-    cleanup,I.Create(Call,stop),I.Create(Ret),
-    resume,I.Create(Ldc_I4_1),I.Create(Call,sideEffects),I.Create(Ret),
-    off,I.Create(Call,Method(a,"Automator","Toggle")),I.Create(Ret));
-Pre(sideEffects,I.Create(Call,Event("CancelEntry")));
-Pre(Method(a,"Automator","OnStop"),I.Create(Call,Event("CancelEntry")));
+// One plugin-level IOnPreUpdate, ahead of all automation modes.
+// Reuse the host's existing singleton registration rather than a second clock
+// on the framework thread or a per-mode branch in Automator.Update.
+var session=Transfer(root,"IslandSession");
+var enabled=session.Methods.Single(x=>x.Name=="Enabled");
+enabled.Body.Instructions.Clear();
+foreach(var op in new[]{I.Create(Ldarg_0),I.Create(Callvirt,root.ImportReference(reenter)),I.Create(Ret)})
+    enabled.Body.Instructions.Add(op);
+var bootstrap=Method(root,"Plugin","Bootstrap");
+var registration=bootstrap.Body.Instructions.Single(i=>i.Operand is GenericInstanceMethod g &&
+    g.Name=="AddSingleton" && g.GenericArguments.Count==1 && g.GenericArguments[0].Name=="MobFarmerYieldService");
+if (registration.Previous.OpCode!=Ldarg_1 || registration.Next.OpCode!=Pop)
+    throw new InvalidDataException("Singleton registration layout");
+var addSession=new GenericInstanceMethod(((GenericInstanceMethod)registration.Operand).ElementMethod);
+addSession.GenericArguments.Add(session);
+After(bootstrap,registration.Next,I.Create(Ldarg_1),I.Create(Call,addSession),I.Create(Pop));
+
+// While the ticket owns the trip, no worker may stop on zone loss, take over
+// travel, fire a second interaction or resume a stale task from the old island.
+var held=helper.Fields.Single(f=>f.Name=="IslandHeld");
+void Gate(MethodDefinition worker)
+{
+    if(worker.ReturnType.MetadataType!=MetadataType.Void) throw new InvalidDataException(worker.Name);
+    Pre(worker,I.Create(Ldsfld,worker.Module.ImportReference(held)),
+        I.Create(Brfalse,worker.Body.Instructions.First()),I.Create(Ret));
+}
+foreach(var worker in new[]{tick,update,filler,Method(a,"PotsTreasureService","Update"),
+    Method(a,"HuntSelfDefenceService","Update"), Method(a,"TriageLatchService","Update"),
+    Method(root,"ShoppingService","Update"),Method(root,"MobFarmerYieldService","Update"),
+    Method(treasure,"TreasureHunterService","Update"),Method(treasure,"CarrotHunterService","Update")})
+    Gate(worker);
 
 // The validator formerly interrupted even a higher-ranked FATE for a pot
 // that the selector had already ruled out. Use the same preference here.
@@ -379,7 +400,7 @@ hold.Operand=Event("Defence");
 Pre(Method(a,"InCombatHandler","Exit"),I.Create(Call,Event("EndDefence")));
 
 // Inserted guards may exceed the one-byte branch range.
-foreach (var method in new[]{best,decide,revive,configCtor,ceFinder,tick,potCheck,filler,defence,ceWait})
+foreach (var method in new[]{best,decide,revive,configCtor,ceFinder,tick,potCheck,filler,defence,ceWait,bootstrap})
     foreach (var op in method.Body.Instructions)
         if (op.OpCode.OperandType==OperandType.ShortInlineBrTarget)
             op.OpCode=(OpCode)typeof(OpCodes).GetField(op.OpCode.Code.ToString()[..^2]).GetValue(null);
@@ -395,8 +416,8 @@ foreach (var language in new[]{"zh","en"})
     };
     json["fields"]["reenter_after_timeout"]=new System.Text.Json.Nodes.JsonObject {
         ["label"]=language=="zh" ? "计时结束后自动重新进岛" : "Re-enter after the island timer expires",
-        ["tooltip"]=language=="zh" ? "国服到期后，单人或队长找杰弗瑞重排，队员等待队长，只确认原岛区。重进后继续危命和紧急遭遇战。手动停止或提前离岛不重进。" :
-            "CN only. At timeout, solo players and leaders requeue via Jeffroy. Members wait for the leader and only accept the same island. Stopping or leaving early cancels re-entry."
+        ["tooltip"]=language=="zh" ? "全局设置，适用于刷怪、纯刷金币、跟队、活动、魔法罐、寻宝和收集。到期由单人或队长重排，队员只确认原岛区。进岛恢复原模式。手动停止或提前离岛不重进。" :
+            "All island modes (CN). Resume the original mode after re-entry. At timeout, solo players and leaders requeue via Jeffroy. Members wait for the leader and only accept the same island. Stopping or leaving early cancels re-entry."
     };
     Directory.CreateDirectory(Path.GetDirectoryName("staged/"+file));
     File.WriteAllText("staged/"+file,json.ToJsonString(new System.Text.Json.JsonSerializerOptions {
@@ -425,3 +446,5 @@ foreach (var language in new[]{"zh","en"})
 Save(c);
 Save(m);
 Save(a);
+Save(treasure);
+Save(root);

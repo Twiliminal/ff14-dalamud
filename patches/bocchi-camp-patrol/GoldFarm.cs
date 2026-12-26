@@ -329,7 +329,7 @@ public static partial class PartyAssist
                 CampPatrol.FarmRunning=true;
                 chains.CancelWhere(new Func<string,bool>(PullRoute));
                 combat.Disable();
-                game.PluginLog.Information("[GoldFarm] 0.5.0 · 自动选点");
+                game.PluginLog.Information("[GoldFarm] 0.5.1 · 自动选点");
             }
             if (now<nextFarm) return true;
             nextFarm=now+175;

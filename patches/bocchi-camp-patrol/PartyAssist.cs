@@ -19,7 +19,7 @@ using Ocelot.Services.PlayerState;
 // Keep IDs, positions and our own route task, never game object pointers across ticks.
 public static partial class PartyAssist
 {
-    public const string Version = "0.5.0";
+    public const string Version = "0.5.1";
     const string Module = "BossMod.Autorotation.MiscAI.AutoTarget";
     const string Clear = "BossMod.Presets.ClearTransientStrategy";
     static readonly MovementOptions Walk = new() {
