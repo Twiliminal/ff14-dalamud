@@ -452,7 +452,17 @@ public static class EventTests
         Set("nextEntry",0L);
         check(Tick()==1 && (int)Read("entryPhase")==1 && (int)Read("partySize")==3,
             "队伍资料初次恢复时不进单人入口");
-        int RoleStep(long t)=>(int)Call("PartyStep",t);
+        int RoleStep(long t,bool clear=true)
+        {
+            int action=(int)Call("PartyStep",t);
+            return action==7 ? (int)Call("SoloStep",t,clear) : action;
+        }
+        int SoloSamples(long start,int seconds)
+        {
+            int result=1;
+            for(int n=0;n<=seconds;n++) result=RoleStep(start+n*1000);
+            return result;
+        }
         int Pop(uint id,bool regular=true,bool ready=true,bool clear=false,long delta=0)
             =>(int)Call("MemberQueue",ready,clear,id,regular,stamp+delta);
         long lobby=Environment.TickCount64+5000;
@@ -483,8 +493,35 @@ public static class EventTests
         Deadline();Tick();roster=[];
         Call("CaptureParty",lobby);
         check((int)Read("partySize")==2 && RoleStep(lobby)==1 &&
-              RoleStep(lobby+120100)==4 && (int)Read("entryPhase")==0,"临近到期队伍解散不会改为单人进岛");
-        Deadline();Tick();
+              RoleStep(lobby+120100)==1 && (int)Read("partySize")==2,"回村读图未完成不会把队伍空窗当成解散");
+        Set("villageSeen",true);
+        check(SoloSamples(lobby,9)==1 && (int)Read("partySize")==2 &&
+            RoleStep(lobby+10000)==0 && (int)Read("partySize")==0 && (int)Read("entryPhase")==1,
+            "回村后原队长连续十秒单人时接手原岛入口");
+        roster=[456,123];leaderIndex=0;
+        Deadline();Tick();Set("villageSeen",true);
+        RoleStep(lobby);RoleStep(lobby+1200);roster=[];
+        check(SoloSamples(lobby+2000,8)==1 && RoleStep(lobby+11000,clear:false)==1 &&
+            SoloSamples(lobby+12000,9)==1 && (int)Read("partySize")==2,
+            "队员仍有排队或弹窗时暂停并重新计时");
+        roster=[456,123];
+        check(RoleStep(lobby+22000)==1 && RoleStep(lobby+23000)==6 && Pop(1018)==0,
+            "十秒内恢复原队伍仍等队长");
+        roster=[];Set("acceptedForParty",true);
+        long late=lobby+275000;
+        check(RoleStep(late,clear:false)==1 && SoloSamples(late+1000,9)==1 &&
+            RoleStep(late+11000)==0 && (int)Read("entryPhase")==1 &&
+            (long)Read("entryStarted")==late+11000 && !(bool)Read("acceptedForParty") &&
+            (ulong)Read("ticketCid")==123 && (uint)Read("lastIsland")==1252 && Pop(1018)==1,
+            "等待队长数分钟后散队，旧队列已清空，重置入口超时并单排南岛");
+        roster=[456,123];leaderIndex=1;
+        Deadline();Tick();Set("villageSeen",true);roster=[];
+        check(RoleStep(lobby)==1 && RoleStep(lobby+11000)==1 && (int)Read("partySize")==2,
+            "单次空队伍读数加长卡顿不能确认散队");
+        roster=[789,123];
+        check(RoleStep(lobby+12000)==1 && RoleStep(lobby+132100)==4 &&
+            (int)Read("entryPhase")==0,"换成陌生队伍不能代排也不能单排");
+        roster=[];Deadline();Tick();
         check(RoleStep(lobby)==0 && (int)Read("partySize")==0,"单人到期仍由自己报名");
         roster=[123,456];leaderIndex=0;
         check(RoleStep(lobby+100)==1,"单人到期后新加入的队伍不被代排");
@@ -630,6 +667,16 @@ public static class EventTests
             "刷怪队员等待队长，只确认南岛");
         farmOn=false;Pre();
         check(!Held() && (int)Read("entryPhase")==0 && farmRestarts==0,"重排时手动停止刷怪不重启");
+        ResetModes();farmOn=true;roster=[123,456];leaderIndex=1;Deadline();Pre();
+        Set("villageSeen",true);RoleStep(lobby);RoleStep(lobby+1400);roster=[];
+        check(SoloSamples(lobby+2000,10)==0 && Held() && (int)Read("partySize")==0,
+            "刷怪队员散队后仍保留全局会话并自动转单排");
+        Restored();
+        check(farmOn&&!Held()&&!autoOn&&farmRestarts==1,"单排重进后只恢复一次原刷怪模式");
+        ResetModes();farmOn=true;roster=[123,456];Deadline();Pre();Set("villageSeen",true);
+        roster=[];SoloSamples(lobby,8);farmOn=false;Pre();
+        check(!Held() && (long)Read("soloSince")==0 && (ulong)Read("ticketCid")==0,
+            "等待散队确认时手动停止立即清空单排计时");
         ResetModes();farmOn=true;Deadline();Pre();opt.SetValue(cfg,false);Pre();
         check(!Held()&&!farmOn&&farmRestarts==0,"关闭自动重进立即撤销本次任务");
         ResetModes();farmOn=true;opt.SetValue(cfg,false);Deadline();Pre();

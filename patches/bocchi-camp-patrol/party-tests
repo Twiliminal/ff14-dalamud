@@ -29,7 +29,7 @@ public static class PartyTests
         var dal = ctx.Assemblies.Single(a => a.GetName().Name == "Dalamud");
         var type = asm.GetType("BOCCHI.MobFarmer.Services.MobFarmerService", true);
         var party = asm.GetType("PartyAssist", true);
-        check((string)party.GetField("Version",all).GetRawConstantValue() == "0.5.1", "patch metadata survives transfer");
+        check((string)party.GetField("Version",all).GetRawConstantValue() == "0.5.2", "patch metadata survives transfer");
         object Mock(Type t, Func<MethodInfo,object[],object> f = null)
         {
             var o = DispatchProxy.Create(t, typeof(PartyDouble));

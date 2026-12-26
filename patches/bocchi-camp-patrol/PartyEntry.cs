@@ -8,7 +8,9 @@ using Dalamud.Game.ClientState.Conditions;
 // follower to Jeffroy. Do not retain game objects or write member IDs to disk.
 public static partial class EventGuide
 {
-    const int AwaitLeader=6;
+    const int AwaitLeader=6, VerifySolo=7;
+    const long SoloDelay=10000;
+    static long soloSince, lastSoloCheck;
     const int UnknownParty=-1, Solo=0, Leader=1, Member=2;
     static readonly ulong[] islandParty=new ulong[8];
     static readonly ulong[] currentParty=new ulong[8];
@@ -21,6 +23,7 @@ public static partial class EventGuide
     static void ResetParty()
     {
         partySize=UnknownParty;
+        soloSince=lastSoloCheck=0;
         observedLeader=0;
         samplePartyAt=groupSeen=stableAt=waitForParty=approachStartedAt=queueGone=0;
         acceptedForParty=false;
@@ -104,6 +107,12 @@ public static partial class EventGuide
     static int EntryRole(long now)
     {
         int size=ReadParty(out var leader,out var inside);
+        if (partySize>=2 && size==Solo)
+        {
+            observedLeader=0;
+            return VerifySolo;
+        }
+        soloSince=lastSoloCheck=0;
         if (partySize<0 || size!=partySize)
         {
             observedLeader=0;
@@ -121,11 +130,56 @@ public static partial class EventGuide
         return leader==ticketCid ? Leader : Member;
     }
 
+    // A missing list alone is inconclusive during loading. Require fresh
+    // samples in the village, a readable cross-world proxy and no active queue.
+    static unsafe bool SoloQueueClear()
+    {
+        if (game.PartyList.GroupManagerAddress==0 || game.Condition[ConditionFlag.InDutyQueue]) return false;
+        var proxy=InfoProxyCrossRealm.Instance();
+        if (proxy==null || proxy->IsInCrossRealmParty || proxy->IsInAllianceRaid) return false;
+        var finder=ContentsFinder.Instance();
+        return finder!=null && finder->QueueInfo.QueueState==ContentsFinderQueueState.None &&
+            Visible("ContentsFinderConfirm")==null;
+    }
+
+    static int SoloStep(long now,bool clear)
+    {
+        if (!clear || !villageSeen || partySize<2 || ticketCid==0)
+        {
+            soloSince=lastSoloCheck=0;
+            return 1;
+        }
+        if (soloSince==0 || now-lastSoloCheck>2000 || now<lastSoloCheck) soloSince=now;
+        lastSoloCheck=now;
+        if (now-soloSince<SoloDelay) return 1;
+        // Keep the original character, island and mode. A late disband after
+        // several minutes of waiting gets a fresh solo approach deadline.
+        bool ownDialog=entryPhase is Menu or Confirm;
+        ResetParty();
+        partySize=Solo;
+        entryStarted=approachStartedAt=now;
+        if (!ownDialog)
+        {
+            entryPhase=Approach;
+            npcId=0;
+            talks=walks=0;
+            issued=0;
+        }
+        game.PluginLog.Information("[IslandSession] 原队伍已解散，自动单排原岛区");
+        return 0;
+    }
+
     // Called every lobby tick before any approach, menu, or queue action.
     // No member ever uses the NPC, SelectString or SelectYesno.
     static int PartyStep(long now)
     {
         int role=EntryRole(now);
+        if (role==VerifySolo)
+        {
+            StopWalk();
+            waitForParty=0;
+            return VerifySolo;
+        }
         if (role==UnknownParty)
         {
             StopWalk();
@@ -134,7 +188,7 @@ public static partial class EventGuide
                 waitForParty=now;
                 if (partySize>0) game.PluginLog.Information("[EventGuide] 等待原队伍和队长信息就绪");
             }
-            return now-waitForParty>120000 ? EndEntry("原队伍未恢复，未改为单人报名") : 1;
+            return now-waitForParty>120000 ? EndEntry("队伍名单不符或信息未就绪，未替其他队伍报名") : 1;
         }
         waitForParty=0;
         if (role==Member)

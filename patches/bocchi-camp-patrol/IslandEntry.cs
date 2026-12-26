@@ -206,6 +206,7 @@ public static partial class EventGuide
                 game.Condition[ConditionFlag.WatchingCutscene] || game.Condition[ConditionFlag.OccupiedInCutSceneEvent])
                 return EndEntry("角色正忙");
             int action=PartyStep(now);
+            if (action==VerifySolo) action=SoloStep(now,SoloQueueClear());
             if (action==AwaitLeader) return FollowQueue(now);
             return action==0 ? Lobby(pc,now) : action;
         }

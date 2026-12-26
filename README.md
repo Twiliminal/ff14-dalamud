@@ -38,7 +38,7 @@ _backup/              旧版 dll 备份（不入库）
 | [XIVLauncherCN](macos/launcher/) | `1.1.2.6` | 国服 V3 差分更新、隐藏窗口渲染修复 |
 | [卫月](macos/) | `15.0.4.0` 补丁 | 更新通道、进入角色后加载插件。不可覆盖 15.0.4.2 |
 | [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 主线程卡死、国服读条和统计刷新修复 |
-| [BOCCHI 营地巡逻](patches/bocchi-camp-patrol/) | `0.5.1` | 南岛自动选点、跟队集火、CE 优先或纯刷金币。各模式共用到期重进，进岛后恢复原模式 |
+| [BOCCHI 营地巡逻](patches/bocchi-camp-patrol/) | `0.5.2` | 南岛自动选点、跟队集火、CE 优先或纯刷金币。各模式共用到期重进，散队自动单排，进岛恢复原模式 |
 | [QstPriority](patches/qst-priority/) | `1.0.1` | 国服 QST 15.756.3.6401 新接任务置顶和接续 |
 | Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
 | [AutoLevel](plugins/auto-level/) | `1.11.4` | 驯兽师满级接续青魔、跨图找适级 FATE、空档打怪、倒地返回与补装、陆行鸟和修理、CBT 与 BossMod 联动、采集生产和宇宙探索（原名 AutoCollect） |

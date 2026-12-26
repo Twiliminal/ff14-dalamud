@@ -416,8 +416,8 @@ foreach (var language in new[]{"zh","en"})
     };
     json["fields"]["reenter_after_timeout"]=new System.Text.Json.Nodes.JsonObject {
         ["label"]=language=="zh" ? "计时结束后自动重新进岛" : "Re-enter after the island timer expires",
-        ["tooltip"]=language=="zh" ? "全局设置，适用于刷怪、纯刷金币、跟队、活动、魔法罐、寻宝和收集。到期由单人或队长重排，队员只确认原岛区。进岛恢复原模式。手动停止或提前离岛不重进。" :
-            "All island modes (CN). Resume the original mode after re-entry. At timeout, solo players and leaders requeue via Jeffroy. Members wait for the leader and only accept the same island. Stopping or leaving early cancels re-entry."
+        ["tooltip"]=language=="zh" ? "全局设置，适用于刷怪、纯刷金币、跟队、活动、魔法罐、寻宝和收集。到期由单人或队长重排，队员只确认原岛区。散队后连续 10 秒确认单人就自动单排。进岛恢复原模式。手动停止或提前离岛不重进。" :
+            "All island modes (CN). Resume the original mode after re-entry. At timeout, solo players and leaders requeue via Jeffroy. Members wait for the leader. Requeue solo after 10 seconds alone if the party disbands. Stopping or leaving early cancels re-entry."
     };
     Directory.CreateDirectory(Path.GetDirectoryName("staged/"+file));
     File.WriteAllText("staged/"+file,json.ToJsonString(new System.Text.Json.JsonSerializerOptions {
