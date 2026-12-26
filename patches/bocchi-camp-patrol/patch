@@ -304,6 +304,19 @@ var addSession=new GenericInstanceMethod(((GenericInstanceMethod)registration.Op
 addSession.GenericArguments.Add(session);
 After(bootstrap,registration.Next,I.Create(Ldarg_1),I.Create(Call,addSession),I.Create(Pop));
 
+// An opt-in shared-map read can outlive the island that requested it.
+// Release the in-flight flag as usual, then ignore successful results for a
+// different instance before they can update the new island's retry or timer.
+var completed=Method(c,"PotCycleSyncService","ApplyCompletedWork");
+var fetch=completed.Body.Variables.Single(v=>v.VariableType.Name=="FetchOutcome");
+var cleared=completed.Body.Instructions.Single(i=>i.OpCode==Stfld && i.Operand is FieldReference f && f.Name=="fetchInFlight");
+var instance=completed.DeclaringType.Fields.Single(f=>f.Name=="instanceKey");
+var equalsKey=c.ImportReference(typeof(string).GetMethod("Equals",new[]{typeof(string),typeof(string)}));
+After(completed,cleared,
+    I.Create(Ldloc,fetch),I.Create(Callvirt,Method(c,"FetchOutcome","get_Success")),I.Create(Brfalse,cleared.Next),
+    I.Create(Ldloc,fetch),I.Create(Callvirt,Method(c,"FetchOutcome","get_InstanceKey")),
+    I.Create(Ldarg_0),I.Create(Ldfld,instance),I.Create(Call,equalsKey),I.Create(Brtrue,cleared.Next),I.Create(Ret));
+
 // While the ticket owns the trip, no worker may stop on zone loss, take over
 // travel, fire a second interaction or resume a stale task from the old island.
 var held=helper.Fields.Single(f=>f.Name=="IslandHeld");

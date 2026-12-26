@@ -26,7 +26,7 @@ using Ocelot.Services.PlayerState;
 // sees copied positions. Never retain a Dalamud object or pointer between frames.
 public static partial class EventGuide
 {
-    public const string Version = "0.5.3";
+    public const string Version = "0.5.4";
     static DalamudServices game;
     static IVNavmeshIpc mesh;
     static IMappingTheRealmIpc maps;

@@ -1,6 +1,7 @@
 extern alias BocchiUpstream;
 using BOCCHI.Automator.Services;
 using BOCCHI.Common.Config;
+using BOCCHI.Common.Data.Zones;
 using BOCCHI.Common.Services;
 using BOCCHI.MobFarmer.Services;
 using BOCCHI.Services.Shopping;
@@ -13,11 +14,40 @@ using ICarrotHunter = BocchiUpstream::BOCCHI.Treasure.Services.ICarrotHunter;
 // farmer (10) ticks. The island clock belongs to the run, not to its workers.
 public sealed class IslandSession(IAutomator auto, IMobFarmer farmer, IPotsTreasureMode pots,
     ITreasureHunter hunt, ICarrotHunter carrot, IShoppingService shop,
-    AutomatorConfig settings, DalamudServices services) : IOnPreUpdate, IOrderedHook, IOnStop
+    AutomatorConfig settings, DalamudServices services, IPotCycleTracker potCycle) : IOnPreUpdate, IOrderedHook, IOnStop
 {
     public int Order => int.MaxValue;
     AutomationMode owner;
     bool borrowedCe, withCarrots, paused, announced;
+
+    ushort potIsland;
+    ulong potPlayer;
+
+    // The base tracker keys cycles by territory, which is reused by every
+    // instance. Run before the mode checks, even on a manual or idle trip.
+    void UpdatePotIsland()
+    {
+        var client=services.ClientState;
+        var current=client.TerritoryType;
+        var loggedIn=client.IsLoggedIn;
+        if (current==0 && loggedIn) return; // transient island loading
+        ushort island=loggedIn && current is (1252 or 1346) ? (ushort)current : (ushort)0;
+        if (island==0 && potIsland==0) return;
+        ulong player=island!=0 && services.PlayerState.IsLoaded ? services.PlayerState.ContentId : 0;
+        if (island==potIsland && (player==0 || potPlayer==0 || player==potPlayer))
+        {
+            if (player!=0) potPlayer=player;
+            return;
+        }
+
+        if (potIsland!=0) potCycle.Invalidate(potIsland,"left island instance");
+        if (island!=0 && island!=potIsland)
+            potCycle.Invalidate(island,"entering island instance");
+        potIsland=island;
+        potPlayer=player;
+        if (island!=0)
+            services.PluginLog.Information($"[IslandSession] 进入岛区 {island}，等待本轮魔法罐数据");
+    }
 
     // Bound by the patcher to the existing, persisted global option.
     static bool Enabled(AutomatorConfig value) => false;
@@ -128,6 +158,7 @@ public sealed class IslandSession(IAutomator auto, IMobFarmer farmer, IPotsTreas
                 announced=true;
                 services.PluginLog.Information($"[IslandSession] {EventGuide.Version} · 全局自动重进={Enabled(settings)}");
             }
+            UpdatePotIsland();
             var mode=Current();
             if (owner!=AutomationMode.None && mode!=owner)
             {
