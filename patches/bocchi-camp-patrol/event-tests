@@ -366,9 +366,19 @@ public static class EventTests
         check(Text("确定要进入“蜃景幻界新月岛 南征之章”吗？\r\n※知见等级超过20级时，\n会自动将知见等级同步到20级。",true),"带同步等级说明的国服确认");
         check(!Text("进入“蜃景幻界新月岛 北征之章”") && !Text("进入“北征之章（两歧塔 超魔之塔）”",false,1346),"不进错岛或两歧塔");
         check(!Text("询问有关蜃景幻界新月岛") && !Text("确认知见等级和货币") && !Text("确定要进入“南征之章”吗？支付100金币",true),"拒绝其他选项和附加确认");
+        const string southAsk="确定要进入“蜃景幻界新月岛 南征之章”吗？\n※知见等级超过20级时，\n会自动将知见等级同步到20级。";
+        int PickYes(string header,string a="是",string b="否",int phase=3,uint island=1252)=>
+            (int)Call("ConfirmationChoice",phase,island,header,a,b);
+        check(PickYes(southAsk)==0 && PickYes(southAsk,"否","是")==1,"南岛知见同步提示只选是，支持选项换序");
+        check(PickYes(southAsk,island:1346)==-1 && PickYes("确定要进入“北征之章”吗？",island:1346)==0,"确认列表必须匹配原岛区");
+        check(PickYes(southAsk,phase:2)==-1 && PickYes(southAsk,phase:4)==-1,"选择入口之前和提交报名之后均不确认");
+        check(PickYes(southAsk,"是","是")==-1 && PickYes(southAsk,"接受","否")==-1 &&
+            PickYes(southAsk+"另付金币")==-1 && PickYes("确认传送吗？")==-1,"拒绝歧义、付费和其他确认列表");
         check((bool)Call("QueueMatches",4,1252u,1018u,true) && !(bool)Call("QueueMatches",4,1252u,1093u,true) &&
               !(bool)Call("QueueMatches",1,1252u,1018u,true) && !(bool)Call("QueueMatches",4,1252u,1018u,false),
               "仅接受自己报名且编号一致的进岛确认");
+        check(Vector3.Distance((Vector3)Call("VillageHint",1278u),new(-77.96f,5f,-15.4f))<0.1f &&
+            (Vector3)Call("VillageHint",1252u)==default,"幻境村入口在视野外可先靠近，其他区域不用此坐标");
         check((bool)Call("EntryNpc",1053611u) && (bool)Call("EntryNpc",1054159u) && !(bool)Call("EntryNpc",1053797u),
               "同名任务 NPC 不点击");
         Call("ResetProgress");

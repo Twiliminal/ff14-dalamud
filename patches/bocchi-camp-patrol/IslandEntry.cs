@@ -220,7 +220,7 @@ public static partial class EventGuide
 
     static string Compact(string value) => (value??"").Replace(" ","").Replace("　","").Replace("\r","")
         .Replace("\n","").Replace("\t","").Replace("“","").Replace("”","").Replace("「","").Replace("」","")
-        .Replace("《","").Replace("》","").Trim();
+        .Replace("\"","").Replace("＂","").Replace("《","").Replace("》","").Trim();
 
     // CN custom/009/CtsMkdEntrance_00929 rows 1 and 6–8. No substring match:
     // the hard-mode tower, questions about entry and unrelated prompts differ.
@@ -257,6 +257,35 @@ public static partial class EventGuide
             found=i;
         }
         return found;
+    }
+
+    // The CN entrance uses a second SelectString in some chapters. Only
+    // accept the exact two-choice question after our own island selection.
+    static int ConfirmationChoice(int phase,uint island,string header,string first,string second)
+    {
+        if (phase!=Confirm || !EntranceText(header,island,true)) return -1;
+        string a=Compact(first), b=Compact(second);
+        return a=="是" && b=="否" ? 0 : a=="否" && b=="是" ? 1 : -1;
+    }
+
+    static unsafe int ReadConfirmation(AtkUnitBase* menu,bool icons)
+    {
+        var popup=icons ? &((AddonSelectIconString*)menu)->PopupMenu.PopupMenu :
+                          &((AddonSelectString*)menu)->PopupMenu.PopupMenu;
+        if (popup->EntryCount!=2 || popup->EntryNames==null || popup->EntryNames[0].Value==null ||
+            popup->EntryNames[1].Value==null || menu->AtkValues==null || menu->AtkValuesCount>128) return -1;
+        string first=new Lumina.Text.ReadOnly.ReadOnlySeStringSpan(popup->EntryNames[0].AsSpan()).ExtractText();
+        string second=new Lumina.Text.ReadOnly.ReadOnlySeStringSpan(popup->EntryNames[1].AsSpan()).ExtractText();
+        for(int i=0;i<menu->AtkValuesCount;i++)
+        {
+            var item=menu->AtkValues[i];
+            if (item.Type is not (AtkValueType.String or AtkValueType.ManagedString or AtkValueType.ConstString)
+                || item.String.Value==null) continue;
+            string label=new Lumina.Text.ReadOnly.ReadOnlySeStringSpan(item.String.AsSpan()).ExtractText();
+            int index=ConfirmationChoice(entryPhase,lastIsland,label,first,second);
+            if (index>=0) return index;
+        }
+        return -1;
     }
 
     static bool QueueMatches(int phase,uint island,uint popped,bool regular) =>
@@ -314,7 +343,8 @@ public static partial class EventGuide
             return ReachEntrance(pc,now);
         }
         // Each menu is scoped to the interaction initiated by this session.
-        if (now-issued>18000) return EndEntry("未找到对应岛区选项，未操作其他窗口");
+        if (now-issued>18000) return EndEntry(entryPhase==Confirm ?
+            "未识别原岛区确认窗口，未重复报名" : "未找到对应岛区选项，未操作其他窗口");
         if (game.TargetManager.Target is {} target && target.GameObjectId!=npcId)
             return EndEntry("交互目标已改变");
         if (prompt!=null)
@@ -327,6 +357,19 @@ public static partial class EventGuide
             entryPhase=Registered;
             new AddonMaster.SelectYesno(yes).Yes();
             game.PluginLog.Information("[EventGuide] 已确认进入原岛区");
+            return 1;
+        }
+        if (entryPhase==Confirm && (plain!=null || icons!=null))
+        {
+            if (plain!=null && icons!=null) return 1;
+            var menu=plain!=null ? plain : icons;
+            int choice=ReadConfirmation(menu,plain==null);
+            if (choice<0) return 1;
+            issued=now;
+            entryPhase=Registered;
+            if (plain!=null) new AddonMaster.SelectString(menu).Entries[choice].Select();
+            else new AddonMaster.SelectIconString(menu).Entries[choice].Select();
+            game.PluginLog.Information("[EventGuide] 已选择原岛区确认列表中的“是”");
             return 1;
         }
         if (entryPhase==Menu && (plain!=null || icons!=null))
@@ -347,11 +390,14 @@ public static partial class EventGuide
         return 1;
     }
 
+    // CN quest 5313, Jeffroy (1053611), Phantom Village.
+    static Vector3 VillageHint(uint area) => area==1278 ? new(-77.958374f,5f,-15.396423f) : default;
+
     static unsafe int ReachEntrance(IPlayerCharacter pc,long now)
     {
         if (now-approachStartedAt>80000) return EndEntry("无法靠近杰弗瑞");
         IGameObject nearest=null;
-        float best=100f;
+        float best=float.PositiveInfinity;
         foreach(var obj in game.ObjectTable)
         {
             if (obj==null || obj.ObjectKind!=ObjectKind.EventNpc || !EntryNpc(obj.BaseId) ||
@@ -360,7 +406,11 @@ public static partial class EventGuide
             if (distance>=best) continue;
             best=distance; nearest=obj;
         }
-        if(nearest==null) return 1;
+        // The village entrance may be outside the object table after a delay.
+        // The known south-side location is only a route hint, never an NPC ID.
+        Vector3 goal=nearest?.Position ?? VillageHint(game.ClientState.TerritoryType);
+        if (!Valid(goal)) return 1;
+        best=Vector3.Distance(pc.Position,goal);
         if (best>3.2f)
         {
             if (maps.IsPathing() || mesh.IsRunning() || !mesh.IsNavmeshReady()) return 1;
@@ -368,7 +418,7 @@ public static partial class EventGuide
             {
                 if (++walks>3) return EndEntry("未能抵达入口");
                 villageStart=pc.Position;
-                villagePlan=mesh.Pathfind(villageStart,nearest.Position,false,1.7f);
+                villagePlan=mesh.Pathfind(villageStart,goal,false,1.7f);
                 return 1;
             }
             if(!villagePlan.IsCompleted) return 1;
@@ -376,7 +426,7 @@ public static partial class EventGuide
             villagePlan=null;
             if(plan.IsFaulted) _=plan.Exception;
             if(!plan.IsCompletedSuccessfully || plan.Result==null || plan.Result.Count==0 ||
-                Vector3.Distance(villageStart,pc.Position)>2 || Vector3.Distance(plan.Result[^1],nearest.Position)>3 ||
+                Vector3.Distance(villageStart,pc.Position)>2 || Vector3.Distance(plan.Result[^1],goal)>3 ||
                 Length(pc.Position,plan.Result)>best*2+12) return 1;
             approachEnd=plan.Result[^1];
             mesh.FollowPath(plan.Result,false);
@@ -385,7 +435,7 @@ public static partial class EventGuide
         StopWalk();
         if (mesh.IsRunning() || maps.IsPathing() || game.Condition[ConditionFlag.Casting]) return 1;
         var ts=TargetSystem.Instance();
-        if (ts==null || nearest.Address==0 || pc.Address==0) return 1;
+        if (ts==null || nearest==null || nearest.Address==0 || pc.Address==0) return 1;
         game.TargetManager.Target=nearest;
         npcId=nearest.GameObjectId;
         issued=now;
