@@ -96,7 +96,7 @@ public static class EventTests
         check((bool)Call("SetSegment",relay),"进入中转路段");
         Set("attempts",2);
         Set("changes",4);
-        Set("query",Task.FromResult(Points(relay)));
+        Set("query",Task.FromResult(new[]{relay}));
         check(!(bool)Call("SetSegment",relay+Vector3.UnitZ*0.4f) && (int)Read("attempts")==2 &&
             Read("query")!=null,"终点小幅偏移不重复请求寻路");
         check((bool)Call("SetSegment",ce38) && (int)Read("attempts")==0 && (int)Read("changes")==0 &&
@@ -180,11 +180,14 @@ public static class EventTests
             (m,_)=>m.Name=="get_IsAvailable"&&hasBoss));
         Set("job",Mock(args.Single(x=>x.ParameterType.Name=="IPlayer").ParameterType,
             (m,_)=>m.Name=="IsMelee"&&melee));
-        Set("maps",Mock(args.Single(x=>x.ParameterType.Name=="IMappingTheRealmIpc").ParameterType));
-        Set("mesh",Mock(args.Single(x=>x.ParameterType.Name=="IVNavmeshIpc").ParameterType,(m,a)=>{
-            if(m.Name=="IsNavmeshReady")return true;
-            if(m.Name=="Pathfind"){queries++;return Task.FromResult(Points((Vector3)a[1]));}
-            if(m.Name=="FollowPath")moves++;
+        Set("maps",Mock(args.Single(x=>x.ParameterType.Name=="IMappingTheRealmIpc").ParameterType,(m,a)=>{
+            if(m.Name=="IsMeshReady")return true;
+            if(m.Name=="CalculatePath"){queries++;return Task.FromResult(new[]{(Vector3)a[1]});}
+            return null;
+        }));
+        Set("follow",Mock(g.GetField("follow",all).FieldType,(m,a)=>{
+            if(m.Name=="get_HasFunction")return true;
+            if(m.Name=="InvokeFunc"){moves++;return Task.CompletedTask;}
             return null;
         }));
         void GuardTick()
@@ -212,7 +215,85 @@ public static class EventTests
         check((ulong)Read("attacker")==0 && Read("approach")==null && (long)Read("followUntil")==0,
             "结束反击时清空接近路线和目标记录");
         Set("active",false);Set("game",null);Set("zone",0u);
-        Set("mesh",null);Set("maps",null);Set("config",null);Set("job",null);Set("boss",null);
+        Set("follow",null);Set("maps",null);Set("config",null);Set("job",null);Set("boss",null);
+
+        // Real MTR 2 contract, no op sent to the running game.
+        {
+            var realmType=args.Single(x=>x.ParameterType.Name=="IMappingTheRealmIpc").ParameterType;
+            bool mine=false, travelling=false, moving=false;
+            int ownStops=0,plans=0,adds=0,removes=0;
+            var walkPending=new TaskCompletionSource<bool>();
+            Set("maps",Mock(realmType,(m,a)=>{
+                switch(m.Name){
+                    case "IsPathingForCaller":return mine;
+                    case "IsPathing":return travelling;
+                    case "IsMoving":return moving;
+                    case "Stop":ownStops++;break;
+                    case "CalculatePath":plans++;return Task.FromResult(new[]{(Vector3)a[1]});
+                }
+                return null;
+            }));
+            Set("zones",Mock(T("IZoneProvider"),(m,_)=>south));
+            Set("zone",1252u);
+            void Gate(string name,Func<object[],object> use) => Set(name,Mock(g.GetField(name,all).FieldType,
+                (m,a)=>m.Name=="get_HasFunction"?true:m.Name=="InvokeFunc"?use(a):null));
+            Gate("follow",a=>{moves++;return walkPending.Task;});
+            Task Walk(params Vector3[] points)=>(Task)Call("WalkGround",(object)points);
+            travelling=true;
+            check(Walk(at)==null && moves==0,"MTR 其他任务寻路期间不接管移动");
+            travelling=false;moving=true;
+            check(Walk(at)==null,"MTR 已经在移动时不抢路");
+            moving=false;
+            check(Walk()==null && Walk(Vector3.Zero)==null && Walk(new Vector3(float.NaN))==null,
+                "MTR 拒绝空路径、零点和异常点");
+            Set("combatWalk",Walk(at,One(3)));
+            Call("EndDefence");
+            check(moves==1 && ownStops==0,"近战追击失去路线归属后不取消别人的移动");
+            mine=true;
+            Set("villageWalk",Walk(One(20)));
+            Call("StopWalk");Call("StopWalk");
+            check(ownStops==1 && Read("villageWalk")==null,"回村靠近结束只停止自己的路线一次");
+
+            string valid="""{"Steps":[{"ToTerritoryId":1252,"To":[-356.99338,100.00662,-117.96507]}]}""";
+            check((Vector3)Call("FirstLeg",valid,ce38,1252u)==relay &&
+                (Vector3)Call("FirstLeg",valid,ce38,1346u)==ce38,"MTR 只认当前岛区的中转水晶");
+            check((Vector3)Call("FirstLeg","{}",ce38,1252u)==ce38 &&
+                (Vector3)Call("FirstLeg",valid.Replace("-356.99338","0"),ce38,1252u)==ce38,
+                "MTR 预览无效时保留活动目的地");
+            Gate("simulate",a=>Task.FromResult(valid));
+            check(Call("Corridor",at,ce38,20000L)==null && plans==1 &&
+                ((List<Vector3>)Call("Corridor",at,ce38,20300L))[^1]==relay,
+                "MTR 对前往水晶的实际路段做单次网格查询");
+            Call("Corridor",at,ce38,20500L);
+            check(plans==1,"短时复用网格结果，不逐帧寻路");
+            var areaRequest=new TaskCompletionSource<string>();
+            Gate("addArea",a=>{
+                if((uint)a[0]!=1252 || (byte)a[3]!=1 || (float)a[4]<=0) throw new Exception("unsafe avoidance");
+                adds++;return areaRequest.Task;
+            });
+            Gate("removeArea",a=>{ if((string)a[0]=="local")removes++;return Task.FromResult(true); });
+            Set("from",at);Set("anchor",One(60));
+            Call("BeginAvoidance",One(28),24f,30000L);
+            check(!(bool)Call("PollAvoidance",30005L) && plans==1 && adds==1,"等待 MTR 动态绕行区域生效，不抢跑");
+            areaRequest.SetResult("local");
+            check((bool)Call("PollAvoidance",30020L) && plans==2 &&
+                (bool)Call("KeepAvoidance",30035L),"本插件路线可带临时权重重算");
+            Call("ResetRoute");
+            check(removes==0,"重算期间保留临时权重");
+            Call("CleanTravel");Call("CleanTravel");
+            check(removes==1 && Read("areaId")==null,"退出模式后撤销该区域且不重复操作");
+            areaRequest=new TaskCompletionSource<string>();
+            Call("BeginAvoidance",One(25),16f,40000L);
+            Call("CleanTravel");
+            areaRequest.SetResult("local");
+            check(removes==2 && plans==2,"退出后迟到的绕行区域立即回收");
+            mine=false;
+            Call("BeginAvoidance",One(25),16f,50000L);
+            check(!(bool)Call("PollAvoidance",50005L) && plans==2 && removes==3,
+                "归属切换不重算其他插件路线");
+            foreach(string field in new[]{"addArea","removeArea","follow","simulate","maps","zones"}) Set(field,null);
+            Set("zone",0u);Set("replanAfter",0L);moves=0;
+        }
 
         var longRoute=Points(One(25),One(400),One(620,320),One(1500,650));
         var tail=Points();

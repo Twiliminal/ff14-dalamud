@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>0.5.4</Version>
+    <Version>0.6.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
@@ -13,6 +13,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="Camp.cs" />
     <Compile Include="EventGuide.cs" />
+    <Compile Include="RealmTravel.cs" />
     <Compile Include="TravelRecovery.cs" />
     <Compile Include="IslandEntry.cs" />
     <Compile Include="IslandSession.cs" />

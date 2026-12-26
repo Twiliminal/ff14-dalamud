@@ -12,18 +12,17 @@ using Ocelot;
 using Ocelot.Chain;
 using Ocelot.Ipc.BossMod;
 using Ocelot.Ipc.MappingTheRealm;
-using Ocelot.Ipc.VNavmesh;
 using Ocelot.Services.PlayerState;
 
 // Copied into BOCCHI.MobFarmer. Only the singleton farmer's framework update drives it.
 // Keep IDs, positions and our own route task, never game object pointers across ticks.
 public static partial class PartyAssist
 {
-    public const string Version = "0.5.4";
+    public const string Version = "0.6.0";
     const string Module = "BossMod.Autorotation.MiscAI.AutoTarget";
     const string Clear = "BossMod.Presets.ClearTransientStrategy";
     static readonly MovementOptions Walk = new() {
-        UseMount = false, UseFlight = false, UseAetherytes = false, UseAethernet = false, UseWarps = false
+        UseMount = false, StayInZone = true
     };
 
     static DalamudServices game;
@@ -31,17 +30,16 @@ public static partial class PartyAssist
     static IChainManager chains;
     static IFarmerCombatController combat;
     static IMappingTheRealmIpc maps;
-    static IVNavmeshIpc nav;
     static IBossModIpc boss;
     static IDalamudPluginInterface plugin;
-    static Dalamud.Plugin.Ipc.ICallGateSubscriber<bool> pendingMove;
+    static Dalamud.Plugin.Ipc.ICallGateSubscriber<bool> pendingMove, otherWalk;
 
     // Nav.PathfindInProgress also includes passive path queries. On CN it can
     // remain true for minutes with neither an active route nor a queued move.
     static bool AnotherTrip()
     {
-        if (maps.IsPathing() || nav.IsRunning()) return true;
-        if (pendingMove == null || !pendingMove.HasFunction) return nav.IsPathfinding();
+        if (maps.IsPathing() || maps.IsMoving() || otherWalk?.HasFunction==true && otherWalk.InvokeFunc()) return true;
+        if (pendingMove == null || !pendingMove.HasFunction) return false;
         return pendingMove.InvokeFunc();
     }
     static AutomatorConfig settings;
@@ -55,7 +53,7 @@ public static partial class PartyAssist
     public static bool Active;
 
     public static void Bind(DalamudServices services, IPlayer user, IChainManager manager,
-        IFarmerCombatController controller, IMappingTheRealmIpc mtr, IVNavmeshIpc mesh,
+        IFarmerCombatController controller, IMappingTheRealmIpc mtr,
         IBossModIpc bossMod, IDalamudPluginInterface pi, AutomatorConfig config, MobFarmerConfig options)
     {
         game = services;
@@ -63,9 +61,9 @@ public static partial class PartyAssist
         chains = manager;
         combat = controller;
         maps = mtr;
-        nav = mesh;
         boss = bossMod;
         plugin = pi;
+        otherWalk = pi.GetIpcSubscriber<bool>("vnavmesh.Path.IsRunning");
         pendingMove = pi.GetIpcSubscriber<bool>("vnavmesh.SimpleMove.PathfindInProgress");
         settings = config;
         farm = options;
@@ -146,7 +144,7 @@ public static partial class PartyAssist
         nextPin = now + 1500;
         var backend = settings.CombatAutorotation;
         string preset = backend == CombatAutorotation.BossMod ? "BOCCHI AR MOB" :
-            backend is CombatAutorotation.WrathCombo or CombatAutorotation.RotationSolverReborn ? "BOCCHI AI MOB" : null;
+            backend is CombatAutorotation.WrathCombo ? "BOCCHI AI MOB" : null;
         if (pinned != preset) Unpin();
         if (preset == null || !boss.IsAvailable) return;
         try
@@ -178,7 +176,7 @@ public static partial class PartyAssist
         route = null;
         destinationId = 0;
         if (own == null) return;
-        if (!own.IsCompleted) maps.Stop();
+        if (!own.IsCompleted && maps.IsPathingForCaller()) maps.Stop();
         else if (own.IsFaulted) Warn(own.Exception.GetBaseException().Message);
     }
 
@@ -224,7 +222,7 @@ public static partial class PartyAssist
         }
         if (now < nextRoute) return;
         nextRoute = now + 800;
-        if (!maps.IsAvailable || !nav.IsNavmeshReady()) { status = "等待寻路就绪"; return; }
+        if (!maps.IsAvailable || !maps.IsMeshReady()) { status = "等待寻路就绪"; return; }
         if (AnotherTrip()) { status = "等待其他导航结束"; return; }
         endpoint = dest;
         progressPoint = here;

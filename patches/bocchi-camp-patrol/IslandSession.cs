@@ -177,5 +177,9 @@ public sealed class IslandSession(IAutomator auto, IMobFarmer farmer, IPotsTreas
         }
     }
 
-    public void OnStop() => Release();
+    public void OnStop()
+    {
+        EventGuide.CleanTravel();
+        Release();
+    }
 }

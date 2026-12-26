@@ -28,8 +28,8 @@ public static partial class EventGuide
     static long predictedEnd, lastSeen, entryStarted, issued, nextEntry, lastTimerSample;
     static float lastLeft;
     static bool ticking, villageSeen;
-    static Vector3 approachEnd;
-    static Task<List<Vector3>> villagePlan;
+    static Task villageWalk;
+    static Task<Vector3[]> villagePlan;
     static Vector3 villageStart;
 
     static int ExpectedDuty(uint territory) => territory==South ? 1018 : territory==North ? 1093 : 0;
@@ -90,12 +90,7 @@ public static partial class EventGuide
     static void StopWalk()
     {
         villagePlan=null;
-        var end=approachEnd;
-        approachEnd=default;
-        if (!Valid(end) || !IsVillage(game?.ClientState.TerritoryType??0) ||
-            waypoints?.HasFunction!=true || mesh==null || !mesh.IsRunning()) return;
-        var pts=waypoints.InvokeFunc();
-        if (pts!=null && pts.Count>0 && Vector3.DistanceSquared(pts[^1],end)<0.16f) mesh.Stop();
+        StopWalkTask(ref villageWalk);
     }
 
     public static void CancelEntry()
@@ -195,7 +190,7 @@ public static partial class EventGuide
                 var director=framework==null ? null : framework->GetPublicContentDirector();
                 if (director==null || director->ContentTimeLeft<30) return 1;
                 if (!MatchesIsland(current,director->ContentFinderCondition)) return EndEntry("进入的任务不匹配");
-                if (!maps.IsAvailable || !mesh.IsNavmeshReady() || zones.GetZone().TerritoryType!=current) return 1;
+                if (!maps.IsAvailable || !maps.IsMeshReady() || zones.GetZone().TerritoryType!=current) return 1;
                 CancelEntry();
                 game.PluginLog.Information("[EventGuide] 已重新进入同一岛区，导航就绪");
                 return 3;
@@ -413,27 +408,27 @@ public static partial class EventGuide
         best=Vector3.Distance(pc.Position,goal);
         if (best>3.2f)
         {
-            if (maps.IsPathing() || mesh.IsRunning() || !mesh.IsNavmeshReady()) return 1;
+            if (villageWalk is { IsCompleted:false } || ExternalTrip() || maps.IsPathing() || maps.IsMoving() || !maps.IsMeshReady()) return 1;
+            StopWalkTask(ref villageWalk);
             if (villagePlan==null)
             {
                 if (++walks>3) return EndEntry("未能抵达入口");
                 villageStart=pc.Position;
-                villagePlan=mesh.Pathfind(villageStart,goal,false,1.7f);
+                villagePlan=maps.CalculatePath(villageStart,maps.GetNearestPointOnMesh(goal,1.7f,3f)??goal,CancellationToken.None);
                 return 1;
             }
             if(!villagePlan.IsCompleted) return 1;
             var plan=villagePlan;
             villagePlan=null;
             if(plan.IsFaulted) _=plan.Exception;
-            if(!plan.IsCompletedSuccessfully || plan.Result==null || plan.Result.Count==0 ||
+            if(!plan.IsCompletedSuccessfully || plan.Result==null || plan.Result.Length==0 ||
                 Vector3.Distance(villageStart,pc.Position)>2 || Vector3.Distance(plan.Result[^1],goal)>3 ||
-                Length(pc.Position,plan.Result)>best*2+12) return 1;
-            approachEnd=plan.Result[^1];
-            mesh.FollowPath(plan.Result,false);
+                Length(pc.Position,new List<Vector3>(plan.Result))>best*2+12) return 1;
+            villageWalk=WalkGround(plan.Result);
             return 1;
         }
         StopWalk();
-        if (mesh.IsRunning() || maps.IsPathing() || game.Condition[ConditionFlag.Casting]) return 1;
+        if (maps.IsMoving() || maps.IsPathing() || game.Condition[ConditionFlag.Casting]) return 1;
         var ts=TargetSystem.Instance();
         if (ts==null || nearest==null || nearest.Address==0 || pc.Address==0) return 1;
         game.TargetManager.Target=nearest;

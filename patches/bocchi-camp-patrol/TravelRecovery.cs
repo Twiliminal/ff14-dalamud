@@ -30,8 +30,8 @@ public static partial class EventGuide
                 !memory.TryRemember<GoalPathStepMemory>(out var route) || route.PauseWhenPlanCompletes ||
                 route.GetNextPathStep()?.PathStepData is not Pathfind leg ||
                 !game.Condition[ConditionFlag.InCombat] || game.ObjectTable.LocalPlayer is not { IsDead:false } pc ||
-                !maps.IsPathing() || !mesh.IsRunning()) return true;
-            return !ContinueToCe(true,pc.Position,leg.destination,leg.RetryRange??leg.range);
+                !maps.IsPathingForCaller() || !maps.IsMoving()) return true;
+            return !ContinueToCe(true,pc.Position,leg.destination,leg.PartialWithin??leg.range);
         }
         catch(Exception e) { Warn(e);return true; }
     }
@@ -179,23 +179,17 @@ public static partial class EventGuide
                 game.Condition[ConditionFlag.BetweenAreas] || game.Condition[ConditionFlag.BetweenAreas51] ||
                 game.Condition[ConditionFlag.InCombat] || game.Condition[ConditionFlag.Casting] ||
                 game.Condition[ConditionFlag.Mounting] || game.Condition[ConditionFlag.OccupiedInQuestEvent] ||
-                game.Condition[ConditionFlag.WatchingCutscene] || !mesh.IsNavmeshReady() ||
+                game.Condition[ConditionFlag.WatchingCutscene] || !maps.IsMeshReady() ||
                 !Valid(leg.destination) || Vector3.Distance(pc.Position,leg.destination)<=Math.Max(5f,leg.range+1f))
             {
                 monitoring=false;
                 return 0;
             }
-            bool walking=mesh.IsRunning();
-            if (walking)
+            bool walking=maps.IsMoving();
+            if ((walking || maps.IsPathing()) && !maps.IsPathingForCaller())
             {
-                var live=waypoints?.HasFunction==true ? waypoints.InvokeFunc() : null;
-                if (!maps.IsPathing() || live==null || live.Count==0 ||
-                    (!OwnEnd(live[^1],leg.destination,leg.RetryRange??leg.range) &&
-                     !ShardEnd(live[^1],zones.GetZone(),zone)))
-                {
-                    monitoring=false;
-                    return 0;
-                }
+                monitoring=false;
+                return 0;
             }
             int action=Measure(Key(goal.Goal),pc.Position,now,walking);
             if (action==0 || step==null || step.IsCompleted) return 0;

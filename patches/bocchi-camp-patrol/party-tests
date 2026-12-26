@@ -29,7 +29,7 @@ public static class PartyTests
         var dal = ctx.Assemblies.Single(a => a.GetName().Name == "Dalamud");
         var type = asm.GetType("BOCCHI.MobFarmer.Services.MobFarmerService", true);
         var party = asm.GetType("PartyAssist", true);
-        check((string)party.GetField("Version",all).GetRawConstantValue() == "0.5.4", "patch metadata survives transfer");
+        check((string)party.GetField("Version",all).GetRawConstantValue() == "0.6.0", "patch metadata survives transfer");
         object Mock(Type t, Func<MethodInfo,object[],object> f = null)
         {
             var o = DispatchProxy.Create(t, typeof(PartyDouble));
@@ -117,10 +117,11 @@ public static class PartyTests
                     if(m.Name == "Disable") combatActive = false;
                     if(m.Name == "Tick") ticks++;
                     return m.Name == "get_IsActive" ? enabled : null; });
-                case "IVNavmeshIpc": return Mock(t, (m,_) => m.Name switch {
-                    "IsNavmeshReady" => true, "IsPathfinding" => passive || queued, "IsRunning" => meshBusy, _ => false });
                 case "IMappingTheRealmIpc": return Mock(t, (m,a) => {
-                    if(m.Name == "get_IsAvailable") return true;
+                    if(m.Name is "get_IsAvailable" or "IsMeshReady") return true;
+                    if(m.Name == "IsPathingForCaller") return pathing && !otherPath;
+                    if(m.Name == "IsPathfinding") return passive;
+                    if(m.Name == "IsMoving") return meshBusy || pathing;
                     if(m.Name == "IsPathing") return otherPath || pathing;
                     if(m.Name == "PathToArea") {
                         walks++; pending = new(); pathing = true; startTarget = (int)((System.Numerics.Vector3)a[1]).X;

@@ -1,6 +1,6 @@
-# BOCCHI 营地巡逻 0.5.4
+# BOCCHI 营地巡逻 0.6.0
 
-适配 [BOCCHI 5.0.0.0](https://github.com/OhKannaDuh/BOCCHI/releases/tag/5.0.0.0) 和卫月 API 15。需要 [MappingTheRealm](https://puni.sh/directory/knightmore/mappingtherealm)、vnavmesh 和配置好的战斗插件。
+适配 [BOCCHI 5.1.0.1](https://github.com/OhKannaDuh/BOCCHI/releases/tag/5.1.0.1) 和卫月 API 15。导航使用 [MappingTheRealm 2.0.0.2](https://love.puni.sh/ment.json)，战斗可选 Wrath Combo 或 BossMod。其他插件仍需 vnavmesh 时可保留。
 
 ## CE 和 FATE
 
@@ -8,9 +8,9 @@
 
 - 在 `/bocchi config` 中开启「执行紧急遭遇战」「执行危命任务」「危命中途改去紧急遭遇」和「优先人多的活动，绕开高级怪」。关闭「返回后停止」。如需提前等罐，可开启「刷新前在魔法罐附近等待」。
 - 优先去能参加的 CE，空档做 FATE。同类活动附近至少有两名可见的其他玩家才会提高优先级。远处看不到人时沿用原规则，保留进度限制和排除名单。
-- 赶路时用 vnavmesh 尝试绕开高级怪和同级怪，包括前往传送水晶的路段。找不到绕路时继续前进，仍有引怪风险。被追到 CE 等待区外沿时，尽量沿原路靠近场内。
+- 赶路时检查活动和中转水晶的地面路线。遇到同级或高级野怪时，先通过 MappingTheRealm 临时提高危险区域的寻路成本，验证新路线后再按原目标重算。找不到绕路时继续前进，仍有引怪风险。被追到 CE 等待区外沿时，尽量沿原路靠近场内。
 - 导航中约 10 秒无位移或约 24 秒没有开始移动，保留目标重新寻路。原地两次重算仍未走动才换场。赶路倒地后，从复活时起暂避该目标 150 秒。
-- 在 BOCCHI 决定反击后，原目标阵亡时会优先锁定正在攻击自己的怪。使用 WrathCombo 或 RSR 且 BossMod 未加载时，近战可借助 vnavmesh 短距离接近。技能仍由原战斗插件处理。
+- 在 BOCCHI 决定反击后，原目标阵亡时会优先锁定正在攻击自己的怪。使用 Wrath Combo 且 BossMod 未加载时，近战可借助 MappingTheRealm 短距离接近。技能仍由原战斗插件处理。
 - 开启「接受复活」和「未被复活时返回营地」，把「返回前等待」设为 30 秒可缩短等待。在活动中倒下，从活动结束后计时。补丁保留已有等待设置。自动回营地在活动模式或南岛自动选点刷怪运行期间生效，接受复活在模式关闭后依然有效。两歧塔内两项都不执行。[知见 6 级起，未被复活就回营地会损失部分知见](https://na.finalfantasyxiv.com/lodestone/topics/detail/99b6bfb8ecac428c7d3bb37dcb84b52f1064320b/)。
 
 ## 连续进岛
@@ -52,8 +52,10 @@
 
 ## 构建与回滚
 
-1. 使用 .NET 10 SDK。把原版 5.0.0.0 解压为本目录的 `live`，或建立同名目录链接。把卫月的 `Mono.Cecil.dll` 复制到本目录。补丁会校验原版五个 DLL 的摘要，不可叠加构建。
+1. 使用 .NET 10 SDK。把原版 5.1.0.1 解压为本目录的 `live`，或建立同名目录链接。把卫月的 `Mono.Cecil.dll` 复制到本目录。补丁会校验原版五个 DLL 的摘要，不可叠加构建。
 2. 设置 `DalamudLibPath` 指向含 `Dalamud.dll` 的目录。默认使用 `~/.xlcore_cn/dalamud-local/15.0.4.0-character-entry`。Apple Silicon 另设 `X64_DOTNET` 指向 x64 版 dotnet。执行 `bash build.sh`。
-3. 测试通过后备份插件和配置。停用 BOCCHI，按原目录复制 `staged` 内的五个 DLL（BOCCHI 主程序、Common、Automator、MobFarmer、Treasure） 及 `Translations` 下活动和刷怪的中英文配置翻译，重新启用插件。已有配置可保留。回滚时停用插件并恢复备份。
+3. 备份两个插件及各自配置。停用 BOCCHI，再停用 MappingTheRealm。通过 [Puni.sh 主源](https://love.puni.sh/ment.json) 更新 MappingTheRealm，确认移动偏好。旧版插件源仅提供迁移版。
+4. 使用完整的 5.1.0.1 底包。将 `staged` 中的五个 DLL 和四个翻译文件按原目录覆盖到底包中。先启用 MappingTheRealm，再启用 BOCCHI。首次进图需要等待导航网格就绪。
+5. 回滚时按相同顺序停用，成套恢复插件及升级前的配置。BOCCHI 5.1 会将配置从第 27 版迁移到第 28 版。
 
-国服南部已实测倒地回营、恢复活动模式和连续反击。绕行只处理视野内的已知威胁，仍可能引怪或倒地。使用第三方自动化存在账号风险。
+南岛已验证新版热加载、路线预览和地面路径计算。绕行只能处理视野内的已知威胁，仍可能引怪或倒地。使用第三方自动化存在账号风险。

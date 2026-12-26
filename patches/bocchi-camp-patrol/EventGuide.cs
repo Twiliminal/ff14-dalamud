@@ -18,7 +18,6 @@ using Dalamud.Plugin.Ipc;
 using Ocelot;
 using Ocelot.Ipc.BossMod;
 using Ocelot.Ipc.MappingTheRealm;
-using Ocelot.Ipc.VNavmesh;
 using Ocelot.Services.Pathfinding;
 using Ocelot.Services.PlayerState;
 
@@ -26,21 +25,19 @@ using Ocelot.Services.PlayerState;
 // sees copied positions. Never retain a Dalamud object or pointer between frames.
 public static partial class EventGuide
 {
-    public const string Version = "0.5.4";
+    public const string Version = "0.6.0";
     static DalamudServices game;
-    static IVNavmeshIpc mesh;
     static IMappingTheRealmIpc maps;
     static IAutomatorMemory memory;
     static IZoneProvider zones;
     static IPlayer job;
     static IBossModIpc boss;
     static AutomatorConfig config;
-    static Task<List<Vector3>> approach;
+    static Task<Vector3[]> approach;
     static ulong attacker;
     static long nextTarget, nextApproach, approachStarted, followUntil;
     static Vector3 walkFrom, walkTo;
-    static ICallGateSubscriber<List<Vector3>> waypoints;
-    static ICallGateSubscriber<Vector3,Vector3,bool,Vector3,float,Task<List<Vector3>>> avoid;
+    static Task combatWalk;
     static bool active;
     static uint zone;
     static long nextSample, nextWarning, nextScan, nextInfo;
@@ -52,7 +49,7 @@ public static partial class EventGuide
     static readonly HashSet<uint> seen = new();
     static readonly Dictionary<int,long> excluded = new();
     static Task owner;
-    static Task<List<Vector3>> query;
+    static Task<Vector3[]> query;
     static long requested;
     static Vector3 from, end, obstacle, anchor, segmentEnd;
     static readonly List<Vector3> suffix = new();
@@ -64,11 +61,10 @@ public static partial class EventGuide
     const float Horizon = 68f;
 
     public static void Bind(DalamudServices services, IDalamudPluginInterface plugin,
-        IVNavmeshIpc vnav, IMappingTheRealmIpc mtr, IAutomatorMemory store, IZoneProvider islands,
+        IMappingTheRealmIpc mtr, IAutomatorMemory store, IZoneProvider islands,
         IPlayer user, IBossModIpc bossMod, AutomatorConfig settings)
     {
         game = services;
-        mesh = vnav;
         maps = mtr;
         memory = store;
         zones = islands;
@@ -77,8 +73,7 @@ public static partial class EventGuide
         config = settings;
         try
         {
-            waypoints = plugin.GetIpcSubscriber<List<Vector3>>("vnavmesh.Path.ListWaypoints");
-            avoid = plugin.GetIpcSubscriber<Vector3,Vector3,bool,Vector3,float,Task<List<Vector3>>>("vnavmesh.Nav.PathfindAvoid");
+            BindMovement(plugin);
         }
         catch (Exception e) { Warn(e); }
     }
@@ -100,8 +95,11 @@ public static partial class EventGuide
         // Filler navigation never calls Travel, but both the activity probe and
         // selector must still share exclusions while the filler is moving.
         bool run = enabled && normal && !shopping && current is 1252 or 1346;
+        if (expires!=0 && (!run || suspended || zone!=current || Environment.TickCount64>=expires))
+            ReleaseAvoidance();
         if (zone != current || active != run)
         {
+            replanAfter=0;
             zone = current;
             active = run;
             ResetRoute();
@@ -222,6 +220,7 @@ public static partial class EventGuide
 
     static void ResetRoute()
     {
+        ForgetCorridor();
         owner = null;
         query = null;
         segmentEnd = default;
@@ -482,14 +481,12 @@ public static partial class EventGuide
 
     static bool OurWalk()
     {
-        if (followUntil == 0 || waypoints == null || !waypoints.HasFunction) return false;
-        var path = waypoints.InvokeFunc();
-        return path != null && path.Count > 0 && Vector3.Distance(path[^1],walkTo)<0.6f;
+        return combatWalk is { IsCompleted:false } && maps.IsPathingForCaller();
     }
 
     public static void EndDefence()
     {
-        try { if (OurWalk()) mesh.Stop(); }
+        try { StopWalkTask(ref combatWalk); }
         catch (Exception e) { Warn(e); }
         approach = null;
         attacker = 0;
@@ -508,7 +505,7 @@ public static partial class EventGuide
     // a short, verified ground approach to the attacker for a melee job.
     static bool KeepApproach()
     {
-        if (!active || config.CombatAutorotation is not (CombatAutorotation.WrathCombo or CombatAutorotation.RotationSolverReborn) ||
+        if (!active || config.CombatAutorotation != CombatAutorotation.WrathCombo ||
             game.ClientState.TerritoryType!=zone || !game.Condition[ConditionFlag.InCombat] ||
             game.Condition[ConditionFlag.Mounted] || game.Condition[ConditionFlag.BetweenAreas] ||
             game.Condition[ConditionFlag.BetweenAreas51]) return false;
@@ -534,14 +531,14 @@ public static partial class EventGuide
             nextApproach = now+500;
             return false;
         }
-        if (boss.IsAvailable || !job.IsMelee() || maps.IsPathing() || !mesh.IsNavmeshReady()) return false;
+        if (boss.IsAvailable || ExternalTrip() || !job.IsMelee() || (maps.IsPathing() && !OurWalk()) || !maps.IsMeshReady()) return false;
         var here=me.Position;
         var at=enemy.Position;
         float reach=enemy.HitboxRadius;
         float distance=Vector3.Distance(here,at);
         if (distance-reach <= 2.8f || distance>23) { approach=null; return false; }
         if (followUntil != 0) return now<followUntil && Vector3.Distance(walkTo,at)-reach<3.5f && OurWalk();
-        if (mesh.IsRunning()) return false;
+        if (maps.IsMoving()) return false;
         if (approach!=null)
         {
             if (!approach.IsCompleted && now-approachStarted<1300) return false;
@@ -549,20 +546,21 @@ public static partial class EventGuide
             approach=null;
             if (ready.IsFaulted) _=ready.Exception;
             if (!ready.IsCompletedSuccessfully || now-approachStarted>1400 ||
-                !CanApproach(walkFrom,here,at,reach,ready.Result)) return false;
-            var plan=ready.Result;
+                ready.Result==null || !CanApproach(walkFrom,here,at,reach,new List<Vector3>(ready.Result))) return false;
+            var plan=new List<Vector3>(ready.Result);
             Scan(here,me.GameObjectId);
             if (Danger(here,plan,threats)>=0) return false;
             walkTo=plan[^1];
-            mesh.FollowPath(plan,false);
+            combatWalk=WalkGround(ready.Result);
+            if (combatWalk==null) return false;
             followUntil=now+4300;
             return true;
         }
-        if (now<nextApproach || mesh.IsPathfinding()) return false;
+        if (now<nextApproach || maps.IsPathfinding()) return false;
         walkFrom=here;
         approachStarted=now;
         nextApproach=now+2000;
-        approach=mesh.Pathfind(here,at+(here-at)*((reach+1.65f)/distance),false);
+        approach=maps.CalculatePath(here,at+(here-at)*((reach+1.65f)/distance),CancellationToken.None);
         return false;
     }
 
@@ -570,6 +568,7 @@ public static partial class EventGuide
     {
         try { if (KeepApproach()) return; }
         catch (Exception e) { Warn(e); approach=null; }
+        StopWalkTask(ref combatWalk);
         followUntil=0;
         original.Stop();
     }
@@ -579,7 +578,7 @@ public static partial class EventGuide
     {
         try
         {
-            if (!active || step == null || step.IsCompleted || waypoints == null || !waypoints.HasFunction)
+            if (!active || step == null || step.IsCompleted)
             {
                 if (owner != null) ResetRoute();
                 return false;
@@ -598,16 +597,17 @@ public static partial class EventGuide
                 path.PauseWhenPlanCompletes || memory.TryRemember<NavigationInterruptedMemory>(out _) ||
                 memory.TryRemember<CommittedFateMemory>(out _) ||
                 memory.TryRemember<CommittedCriticalEncounterMemory>(out _) ||
-                !maps.IsPathing() || !mesh.IsRunning() || !mesh.IsNavmeshReady()) return false;
+                !maps.IsPathingForCaller() || !maps.IsMoving() || !maps.IsMeshReady()) return false;
             var player = game.ObjectTable.LocalPlayer;
             if (player == null || player.IsDead || game.ClientState.TerritoryType!=zone ||
                 game.Condition[ConditionFlag.BetweenAreas] || game.Condition[ConditionFlag.BetweenAreas51] ||
                 game.Condition[ConditionFlag.InFlight]) return false;
             Vector3 me = player.Position;
             if (!Valid(me)) return false;
-            var current = waypoints.InvokeFunc();
+            if (!PollAvoidance(now)) return false;
+            var current = Corridor(me,leg.destination,now);
             if (current == null || current.Count == 0 || !Valid(leg.destination)) return false;
-            bool direct = OwnEnd(current[^1],leg.destination,leg.RetryRange ?? leg.range);
+            bool direct = OwnEnd(current[^1],leg.destination,leg.PartialWithin ?? leg.range);
             if (!direct && !ShardEnd(current[^1],zones?.GetZone(),zone)) return false;
             if (SetSegment(current[^1]) && !direct)
                 game.PluginLog.Information("[EventGuide] 检查前往传送水晶的中转路线");
@@ -619,6 +619,7 @@ public static partial class EventGuide
             int risk = RouteRisk(me,current,now);
             if (risk < 0)
             {
+                if (!replanning) ReleaseAvoidance();
                 attempts = 0;
                 query = null;
                 return false;
@@ -641,23 +642,22 @@ public static partial class EventGuide
                     nextScan = now+70;
                     return false;
                 }
-                Task<List<Vector3>> pending = query;
+                Task<Vector3[]> pending = query;
                 query = null;
                 if (pending.IsFaulted) _ = pending.Exception;
-                var candidate = pending.IsCompletedSuccessfully && now-requested<1400
-                    ? Join(pending.Result,current,anchor,suffix) : null;
+                var candidate = pending.IsCompletedSuccessfully && pending.Result!=null && now-requested<1400
+                    ? Join(new List<Vector3>(pending.Result),current,anchor,suffix) : null;
                 if (Accept(me,current,candidate,threats,from,end,obstacle) ||
                     (!peer && Better(me,current,candidate,threats,from,end,obstacle)))
                 {
-                    // Keep MTR in charge of arrival, mounts and cancellation. Only
-                    // change the currently owned ground leg, with the same endpoint.
+                    // Preserve the original destination. Ask MTR to plan again with
+                    // a short-lived soft cost only after verifying the new corridor.
                     var detour = candidate;
                     while (detour.Count>1 && Vector3.Distance(detour[0],from)<1.5f) detour.RemoveAt(0);
                     if ((Danger(me,detour,threats)<0 ||
                         (!peer && Better(me,current,detour,threats,from,end,obstacle))) &&
-                        !step.IsCompleted && maps.IsPathing())
+                        !step.IsCompleted && maps.IsPathingForCaller() && KeepAvoidance(now))
                     {
-                        mesh.FollowPath(detour,false);
                         lastBypass=me;
                         nextChange=now+1050;
                         ++changes;
@@ -666,11 +666,12 @@ public static partial class EventGuide
                         nextScan = now+600;
                         game.PluginLog.Information(peer ? "[EventGuide] 已绕开前方同级野怪" :
                             "[EventGuide] 已绕开前方高等级怪，继续赶往原活动");
-                        return false;
+                        return true;
                     }
                 }
+                ReleaseAvoidance();
             }
-            if (changes>=3 || attempts>=2 || Ground(me,mob)<21 || avoid == null || !avoid.HasFunction)
+            if (changes>=3 || attempts>=2 || Ground(me,mob)<21 || !CanAvoid(now))
                 return BlockedRoute(travelKey,peer,pursued,now);
             end = current[^1];
             obstacle = mob;
@@ -681,13 +682,14 @@ public static partial class EventGuide
             // Retry once at a tighter radius and independently check every route.
             anchor = Rejoin(from,current,suffix);
             if (!Valid(anchor)) return BlockedRoute(travelKey,peer,pursued,now);
-            query = avoid.InvokeFunc(from,anchor,false,obstacle,attempts==1?24f:16f);
+            BeginAvoidance(obstacle,attempts==1?24f:16f,now);
             nextScan = now+65;
             return false;
         }
         catch (Exception e)
         {
             Warn(e);
+            ReleaseAvoidance();
             query = null;
             nextScan = Environment.TickCount64 + 2000;
             return false;
