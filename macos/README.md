@@ -9,6 +9,7 @@
 | [XIVLauncherCN](launcher/Bridge/) | 1.1.2.6 | 连接国服 V3 差分更新，更新后重新检查客户端版本 |
 | [Mac V3 更新器](launcher/V3/) | 单跳差分 | APFS 暂存、校验和失败回滚 |
 | [登录器后台渲染](launcher/HiddenRenderGuard/) | 1.1.2.6 | 窗口隐藏后暂停绘制 |
+| [登录器日志隔离](launcher/OutputGuard/) | 1.0.0 | 避免日志窗口积压输出，阻塞 Wine 和游戏 |
 | [卫月更新通道](dalamud/UpdateTrack/) | XIVLauncherCN 1.1.2.6 | 修正公开 Canary 通道的版本选择 |
 | [卫月登录黑屏修复](dalamud/CharacterEntry/) | 15.0.4.0 | 进入角色后再加载已启用的插件 |
 
