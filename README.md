@@ -35,7 +35,7 @@ _backup/              旧版 dll 备份（不入库）
 
 | 组件 | 版本 | 说明 |
 |---|---|---|
-| [XIVLauncherCN](macos/launcher/) | `1.1.2.6` | 国服 V3 差分更新、隐藏窗口渲染修复、[日志隔离](macos/launcher/OutputGuard/) |
+| [XIVLauncherCN](macos/launcher/) | `1.1.2.6` | 国服 V3 差分更新、隐藏窗口渲染修复、[日志隔离](macos/launcher/OutputGuard/)、[扫码节能](macos/launcher/QrIdle/) |
 | [卫月](macos/) | `15.0.4.0` 补丁 | 更新通道、进入角色后加载插件。不可覆盖 15.0.4.2 |
 | [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 主线程卡死、国服读条和统计刷新修复 |
 | [BOCCHI 营地巡逻](patches/bocchi-camp-patrol/) | `0.6.1` | 适配 BOCCHI 5.1.0.1 和 MappingTheRealm 2.0.0.2。自动选点、跟队集火、CE 优先、纯金币、到期重进、魔法罐计时和北征寻宝脱困 |

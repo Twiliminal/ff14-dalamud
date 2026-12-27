@@ -10,6 +10,7 @@
 | [Mac V3 更新器](launcher/V3/) | 单跳差分 | APFS 暂存、校验和失败回滚 |
 | [登录器后台渲染](launcher/HiddenRenderGuard/) | 1.1.2.6 | 窗口隐藏后暂停绘制 |
 | [登录器日志隔离](launcher/OutputGuard/) | 1.0.0 | 避免日志窗口积压输出，阻塞 Wine 和游戏 |
+| [登录器扫码节能](launcher/QrIdle/) | 1.0.0 | 去掉扫码成功后仍在运行的取消检测循环 |
 | [卫月更新通道](dalamud/UpdateTrack/) | XIVLauncherCN 1.1.2.6 | 修正公开 Canary 通道的版本选择 |
 | [卫月登录黑屏修复](dalamud/CharacterEntry/) | 15.0.4.0 | 进入角色后再加载已启用的插件 |
 
