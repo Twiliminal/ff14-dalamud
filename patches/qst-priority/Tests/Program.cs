@@ -47,6 +47,16 @@ foreach (var method in new[] {runtime.GetMethod("Tick"), runtime.GetMethod("Rest
     TypeOf("Controller.QuestController").GetMethod("Update"), TypeOf("Windows.PriorityWindow").GetMethod("GetOrCreateBuiltInPresets",all)})
     RuntimeHelpers.PrepareMethod(method!.MethodHandle);
 Console.WriteLine("PASS JIT of both QST call sites and runtime methods");
+var host = TypeOf("QuestionablePlugin");
+var companion = Load("QuestionableCreditsGuard");
+var entry = companion.GetType("QuestionableCreditsGuard.HostEntry", true)!;
+Require(host.GetField("_creditsGuard", all)?.FieldType == typeof(IDisposable) &&
+    host.Assembly.GetReferencedAssemblies().Single(n => n.Name == companion.GetName().Name).Version == companion.GetName().Version,
+    "credits guard ABI");
+foreach (var method in new MethodBase[] { host.GetConstructors(all).Single(c => !c.IsStatic), host.GetMethod("DisposeAsync",all)!,
+    entry.GetMethod("Attach")!, entry.GetMethod("DetachAfter")! })
+    RuntimeHelpers.PrepareMethod(method.MethodHandle);
+Console.WriteLine("PASS credits host attach and async detach JIT");
 var preset = runtime.GetMethod("AddPreset")!;
 var presets = (IDictionary)Activator.CreateInstance(preset.GetParameters()[0].ParameterType)!;
 preset.Invoke(null,[presets]);

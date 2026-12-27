@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mono.Cecil" HintPath="$(DALAMUD_HOME)/Mono.Cecil.dll" />
+    <Reference Include="SharpDX" HintPath="$(PictoDir)/SharpDX.dll" />
+    <Reference Include="SharpDX.D3DCompiler" HintPath="$(PictoDir)/SharpDX.D3DCompiler.dll" />
+    <Reference Include="SharpDX.DXGI" HintPath="$(PictoDir)/SharpDX.DXGI.dll" />
+    <Reference Include="SharpDX.Direct3D11" HintPath="$(PictoDir)/SharpDX.Direct3D11.dll" />
+  </ItemGroup>
+</Project>

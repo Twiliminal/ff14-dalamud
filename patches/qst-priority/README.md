@@ -1,6 +1,8 @@
-# QstPriority 1.0.1
+# QstPriority 1.0.2
 
-适用于国服 Questionable 15.756.3.6401 的指定构建。补丁保留原有片尾保护入口。工具只接受校验值匹配的输入，不能套用到其他版本。
+适用于[国服 Questionable 15.756.3.6409](https://github.com/QianChangUwU/Questionable/releases/tag/v15.756.3.6409) 原版，也可处理已接入片尾保护的指定 6401 构建。请使用未加置顶补丁的输入。工具会核对文件摘要，不支持其他构建。
+
+附带的 QuestionableCreditsGuard 0.1.2 适配国服客户端 `2026.11.25.0000.0000`。片尾数据已释放时，保护组件只拦截对应字幕窗口的危险更新，保留原版字幕跳过与任务逻辑。遇到未确认的客户端，组件会停止注册并保留 QST 原有功能。
 
 ## 使用
 
@@ -11,20 +13,26 @@
 
 ## 构建
 
-使用 .NET 10。设置 `QstDir` 指向完整的未应用本补丁的插件目录，`DALAMUD_HOME` 指向本机卫月库目录。进入本目录运行以下命令。
+使用 .NET 10 SDK。`QstDir` 指向解压后的完整插件目录，`DALAMUD_HOME` 指向卫月库，`DOTNET_X64` 指向 x64 版 `dotnet`，`GAME_EXE` 指向上述版本的原版 `ffxiv_dx11.exe`。Apple 芯片可通过 Rosetta 运行 x64 测试。在本目录执行以下命令。
 
 ```bash
 export QstDir DALAMUD_HOME
 stage=$(mktemp -d)
-dotnet run -c Release --project Patcher -- "$QstDir/Questionable.dll" "$stage/ref"
-dotnet build -c Release Runtime/QstPriority.csproj -p:QstRef="$stage/ref" -p:QstDir="$QstDir" -o "$stage/out"
-dotnet run -c Release --project Patcher -- "$QstDir/Questionable.dll" "$stage/out" "$stage/out/QstPriority.dll"
-dotnet build -c Release Tests
-dotnet Tests/bin/Release/net10.0/Tests.dll "$stage/out" "$QstDir" "$DALAMUD_HOME"
+dotnet build -c Release Patcher -o "$stage/tool"
+dotnet "$stage/tool/Patcher.dll" "$QstDir/Questionable.dll" "$stage/ref"
+dotnet build -c Release CreditsGuard -o "$stage/out"
+dotnet build -c Release Runtime -p:QstRef="$stage/ref" -p:QstDir="$QstDir" -o "$stage/out"
+dotnet "$stage/tool/Patcher.dll" "$QstDir/Questionable.dll" "$stage/out" "$stage/out/QstPriority.dll"
+dotnet build -c Release Tests -o "$stage/test"
+"$DOTNET_X64" "$stage/test/Tests.dll" "$stage/out" "$QstDir" "$DALAMUD_HOME"
+dotnet run -c Release --project CreditsGuard/Tests
+dotnet run -c Release --project CreditsGuard/Tests/Native -- "$GAME_EXE"
 ```
 
-完整离线测试要用 x64 版 .NET 10 运行最后一行，Apple 芯片可通过 Rosetta 运行。测试不传目录时只跑独立的排序规则。
+最后一项只读取客户端文件并在测试缓冲区运行，不启动游戏。
 
 ## 安装和回退
 
-先保存当前任务预设，备份插件和配置。停用 QST 后，把 `out` 中的 `QstPriority.dll` 和 `Questionable.dll` 一起放回插件目录，再启用 QST。`ref` 目录只用于编译。回退时在停用状态下还原备份的 `Questionable.dll`，移出 `QstPriority.dll`。更新上游插件前要重新核对版本。
+备份插件、配置和 `Questionable/PathData`。任务停止后停用 QST。跨版本升级时先放入完整新版上游文件，保留已登记的插件路径、本机清单标识和启用状态，更新清单版本。再从 `out` 复制 `Questionable.dll`、`QstPriority.dll`、`QuestionableCreditsGuard.dll` 和 `QuestionableCreditsGuard.deps.json`。只登记主插件，`ref` 仅供编译。
+
+启用后等待路径包更新完成。确认日志显示 `QstPriority 1.0.2 active`、`QuestionableCreditsGuard 0.1.2 active` 和成功读入的任务数。回退时停用 QST，还原同一版本的完整插件与路径包。保留新接任务的队列，除非确有需要，不要用旧配置覆盖。

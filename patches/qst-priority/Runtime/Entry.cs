@@ -39,7 +39,7 @@ public static class Entry
                 Journal.Reset();
                 initialized = false;
                 handledNext = null;
-                ((ILogger)log).LogInformation("QstPriority 1.0.1 active");
+                ((ILogger)log).LogInformation("QstPriority 1.0.2 active");
             }
             if (condition[ConditionFlag.BetweenAreas] || condition[ConditionFlag.BetweenAreas51]) return;
             var qm = QuestManager.Instance();
