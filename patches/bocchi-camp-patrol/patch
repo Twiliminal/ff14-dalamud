@@ -151,7 +151,7 @@ void After(MethodDefinition method, I at, params I[] code)
     var il = method.Body.GetILProcessor();
     foreach (var op in code) { il.InsertAfter(at,op); at=op; }
 }
-void ExtendConstructor(MethodDefinition method, MethodDefinition bindServices)
+void ExtendConstructor(MethodDefinition method, MethodReference bindServices)
 {
     var last = method.Body.Instructions.Single(x=>x.OpCode==Ret);
     var writer = method.Body.GetILProcessor();
@@ -414,8 +414,66 @@ hold.OpCode=Call;
 hold.Operand=Event("Defence");
 Pre(Method(a,"InCombatHandler","Exit"),I.Create(Call,Event("EndDefence")));
 
+
+// The two treasure modes own separate trips. While the camp hop is pending,
+// their "continue walking" return values are opposite. Never report arrival.
+var transit=Transfer(c,"TreasureTransit");
+var transitBind=transit.Methods.Single(x=>x.Name=="Bind");
+ExtendConstructor(Method(a,"Automator",".ctor"),a.ImportReference(transitBind));
+// Let the existing event planner own destination and priority. Yield only
+// before starting a Pathfind task, and clean up its short walk on state exit.
+var updatedPlan=travel.Body.Instructions.Single(x=>x.Operand is MethodReference r &&
+    r.Name=="Update" && r.DeclaringType.Name=="GoalPathStepMemory");
+var keepGoing=updatedPlan.Next;
+After(travel,updatedPlan,I.Create(Ldarg_0),I.Create(Ldfld,routeTask),I.Create(Brtrue,keepGoing),
+    I.Create(Call,Event("CampGoal")),I.Create(Call,a.ImportReference(transit.Methods.Single(x=>x.Name=="EventHop"))),
+    I.Create(Brfalse,keepGoing),I.Create(Ret));
+Pre(Method(a,"PathfindingHandler","Exit"),
+    I.Create(Call,a.ImportReference(transit.Methods.Single(x=>x.Name=="EndEvent"))));
+var potWalk=Method(a,"FarmingPotChestsHandler","EnsurePathing");
+var normalWalk=Method(treasure,"TreasureHunterService","TryNavigateToward");
+void CampHook(MethodDefinition fn, string field, bool pot)
+{
+    var first=fn.Body.Instructions.First();
+    var trip=fn.DeclaringType.Fields.Single(x=>x.Name==field && x.FieldType.Name=="MappingTheRealmTrip");
+    if (pot) Pre(fn,I.Create(Ldarg_2),I.Create(Brfalse,first));
+    var m=fn.Module.ImportReference(transit.Methods.Single(x=>x.Name=="ViaCamp"));
+    var il=fn.Body.GetILProcessor();
+    foreach (var op in new[]{I.Create(Ldarg_0),I.Create(Ldfld,trip),I.Create(Ldarg_1),I.Create(Call,m),
+        I.Create(Brfalse,first),I.Create(pot?Ldc_I4_1:Ldc_I4_0),I.Create(Ret)}) il.InsertBefore(first,op);
+}
+CampHook(potWalk,"trip",true);
+// The ordinary coffer loop already handles unreachable nodes; bound a route
+// that stays pending forever without any horizontal progress.
+var padCheck=treasure.ImportReference(transit.Methods.Single(x=>x.Name=="NormalPad"));
+var originalPad=normalWalk.Body.Instructions.First();
+var skipPad=I.Create(Ldarg_0);
+var haveStep=I.Create(Ldfld,treasure.GetTypes().Single(x=>x.Name=="HuntPathfinderStep").Fields.Single(f=>f.Name=="NodeId"));
+var holdPad=I.Create(Ldc_I4_0);
+Pre(normalWalk,I.Create(Ldarg_0),I.Create(Ldfld,normalWalk.DeclaringType.Fields.Single(f=>f.Name=="travelLeg")),
+    I.Create(Ldarg_1),I.Create(Call,padCheck),I.Create(Switch,new[]{originalPad,holdPad,skipPad}),
+    I.Create(Br,originalPad),skipPad,I.Create(Ldarg_0),I.Create(Call,Method(treasure,"TreasureHunterService","GetCurrentStep")),
+    I.Create(Dup),I.Create(Brtrue,haveStep),I.Create(Pop),I.Create(Pop),I.Create(Br,holdPad),
+    haveStep,I.Create(Ldstr,"多次无法接近普通宝点，跳过本次检查"),I.Create(Ldc_I4_1),
+    I.Create(Call,Method(treasure,"TreasureHunterService","SkipPad")),holdPad,I.Create(Ret));
+CampHook(normalWalk,"travelLeg",false);
+
+var seek=Method(a,"FarmingPotChestsHandler","HandleSearchingCandidates");
+var seekTrip=seek.DeclaringType.Fields.Single(x=>x.Name=="trip");
+var walkCall=seek.Body.Instructions.Last(x=>x.Operand is MethodReference r && r.Name=="EnsurePathing");
+var beforeWalk=seek.Body.Instructions.TakeWhile(x=>x!=walkCall).Last(x=>x.Operand is MethodReference r && r.Name=="set_SettledAtUtc");
+var usual=beforeWalk.Next;
+var waitClue=I.Create(Ret);
+var probeClue=I.Create(Ldarg_0);
+var nextClue=I.Create(Ldarg_0);
+After(seek,beforeWalk,I.Create(Ldarg_1),I.Create(Ldarg_0),I.Create(Ldfld,seekTrip),I.Create(Call,Event("SearchProgress")),
+    I.Create(Switch,new[]{usual,waitClue,probeClue,usual,nextClue}),I.Create(Br,usual),
+    probeClue,I.Create(Ldarg_1),I.Create(Call,Method(a,"FarmingPotChestsHandler","TryUseElixir")),I.Create(Pop),waitClue,
+    nextClue,I.Create(Ldarg_1),I.Create(Call,Method(a,"FarmingPotChestsHandler","SkipCurrentCandidate")),I.Create(Ret));
+Pre(Method(a,"FarmingPotChestsHandler","Exit"),I.Create(Call,Event("ResetSearch")));
+
 // Inserted guards may exceed the one-byte branch range.
-foreach (var method in new[]{best,decide,revive,configCtor,ceFinder,tick,potCheck,filler,defence,ceWait,bootstrap})
+foreach (var method in new[]{best,decide,revive,configCtor,ceFinder,tick,potCheck,filler,defence,ceWait,bootstrap,travel,seek,potWalk,normalWalk})
     foreach (var op in method.Body.Instructions)
         if (op.OpCode.OperandType==OperandType.ShortInlineBrTarget)
             op.OpCode=(OpCode)typeof(OpCodes).GetField(op.OpCode.Code.ToString()[..^2]).GetValue(null);

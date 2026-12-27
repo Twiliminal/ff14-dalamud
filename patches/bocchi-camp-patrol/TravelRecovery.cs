@@ -158,6 +158,30 @@ public static partial class EventGuide
         return 2;
     }
 
+    // Only before a new walking step. Do not consume the destination or
+    // interrupt a Return, a manually paused plan, an engagement or a fight.
+    public static Vector3 CampGoal()
+    {
+        if (!active || zone!=1346) return default;
+        try
+        {
+            if (game.ClientState.TerritoryType!=zone || game.Condition[ConditionFlag.InCombat] ||
+                !memory.TryRemember<GoalMemory>(out var goal) || Key(goal.Goal)==0 ||
+                !memory.TryRemember<GoalPathStepMemory>(out var path) || path.RoutingFailed ||
+                path.PauseWhenPlanCompletes || path.GetNextPathStep()?.PathStepData is not Pathfind leg ||
+                memory.TryRemember<NavigationInterruptedMemory>(out _) ||
+                memory.TryRemember<ReturningStateMemory>(out _) ||
+                memory.TryRemember<SuspendTravelForActivityMemory>(out _) ||
+                memory.TryRemember<CommittedFateMemory>(out _) ||
+                memory.TryRemember<CommittedCriticalEncounterMemory>(out _) ||
+                memory.TryRemember<WaitingForCriticalEncounterMemory>(out _) ||
+                !Valid(leg.destination)) return default;
+            monitoring=false;
+            return leg.destination;
+        }
+        catch(Exception e) {Warn(e);return default;}
+    }
+
     public static int Progress(Task step)
     {
         if (!active) return 0;

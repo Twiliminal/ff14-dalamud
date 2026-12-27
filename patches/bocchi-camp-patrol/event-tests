@@ -18,6 +18,53 @@ public static class EventTests
             ((PartyDouble)proxy).Call=f;
             return proxy;
         }
+        // The two actual North Horn routes and the repeated ledge jumps.
+        {
+            var transit=T("TreasureTransit");
+            object Transit(string n,params object[] vals)=>transit.GetMethod(n,all).Invoke(null,vals);
+            var hub=new Vector3(880.002f,259.74f,880.059f);
+            var start=new Vector3(907.13f,259.99f,907.1f);
+            var west=new Vector3(-512,42,-389);
+            var middle=new Vector3(28.10f,4,-16.70f);
+            bool Camp(uint t,Vector3 from,Vector3 end)=>(bool)Transit("FromCamp",t,from,hub,end);
+            check(Camp(1346,start,west)&&Camp(1346,start,middle),"北征两次回营路线都先检查岛内传送");
+            check(!Camp(1252,start,west)&&!Camp(1346,start,hub)&&!Camp(1346,middle,west)&&
+                !Camp(1346,start,default)&&!Camp(1346,start,new Vector3(float.NaN)),"排除南岛、野外、营地内和无效目标");
+            check(Camp(1346,start,new Vector3(-78.05f,12,492.59f)) &&
+                Camp(1346,start,new Vector3(-89.23f,67.71f,865.27f)),"北征营地出发的魔许德拉和遗迹冰狼适用水晶中转");
+            check((Vector3)Call("CampGoal")==default && !(bool)Transit("EventHop",default(Vector3)),
+                "未开启活动导航时不接管、不发传送请求");
+            var nw=new Vector3(-388.573f,41.221f,-440.52f);
+            var mid=new Vector3(-13.364f,3.145f,-40.512f);
+            float Cost(uint id,Vector3 x,Vector3 y)=>(float)Transit("LandingCost",id,x,y);
+            check(Cost(5574,nw,west)<Cost(5575,mid,west)&&Cost(5574,nw,middle)>Cost(5575,mid,middle)
+               &&float.IsInfinity(Cost(5571,hub,middle)),"两个宝点分别选西北和中央水晶，排除营地自身");
+            object round=new();
+            var ledge=new Vector3(-117.15f,2.4f,-77.52f);
+            var pad=new Vector3(-113.49f,5.09f,-74.16f);
+            int ClueTick(long time,Vector3 here,Vector3 to,bool probe=true)=>
+                (int)Call("SearchStep",round,here,to,time,probe);
+            int outcome=0;
+            for (int i=0;i<=9;i++)outcome+=ClueTick(i*1000,ledge+Vector3.UnitY*(i%2)*1.4f,pad);
+            check(outcome==2,"原地连续跳跃九秒只重读一次魔法罐线索");
+            check(ClueTick(11500,ledge,pad)==1&&ClueTick(12000,ledge,west)==0,"等候提示时不发重复请求，新宝点立即继续");
+            bool walking=true;
+            for(int i=1;i<=10;i++)walking &= ClueTick(12000+i*3000,ledge+Vector3.UnitX*4*i,west)==0;
+            check(walking,"正常水平赶路保留原目标");
+            check(ClueTick(49000,ledge,pad)==0 && ClueTick(53000,ledge,pad)==0 &&
+                ClueTick(57000,ledge,pad)==0 && ClueTick(58000,ledge,pad,false)==3,"没有剩余提示时重试中心");
+            check(ClueTick(62500,ledge,pad)==0&&ClueTick(67000,ledge,pad)==3&&ClueTick(71500,ledge,pad)==0&&
+                ClueTick(76000,ledge,pad)==4,"同一台阶重复失败后继续其他候选点");
+            check(ClueTick(80000,ledge,pad)==0&&ClueTick(83500,ledge,pad)==0&&ClueTick(99000,ledge,pad)==0,
+                "暂停后不沿用卡住计时");
+            round=new object();
+            check(ClueTick(103000,ledge,pad)==0 && ClueTick(107000,ledge,pad)==0,"新一轮魔法罐独立计时");
+            Call("ResetSearch");
+            int Normal(int i)=>(int)Transit("CheckPad",round,ledge+Vector3.UnitY*(i%2),pad,(long)i*1000);
+            int retry=0,skip=0;
+            for(int i=0;i<=24;i++){int step=Normal(i); if(step==1)retry++; if(step==2)skip++;}
+            check(retry==1&&skip==1&&Normal(25)==0,"普通箱连续跳跃先重算一次，再跳过本轮检查");
+        }
         var cfg=New("AutomatorConfig");
         var toggle=cfg.GetType().GetProperty("EventGuideEnabled");
         check((bool)toggle.GetValue(cfg)&&toggle.GetCustomAttributes().Any(a=>a.GetType().Name=="CheckboxAttribute"),
@@ -154,6 +201,74 @@ public static class EventTests
             var proxy=Mock(property.PropertyType,fun);
             property.SetValue(services,proxy);
             return proxy;
+        }
+        // Feed the actual transfer handler a trip after an unlocked shard was selected.
+        // Mock only the IPC endpoints, no game calls or native unlock reads offline.
+        {
+            var t=T("TreasureTransit");
+            void Put(string k,object v)=>t.GetField(k,all).SetValue(null,v);
+            object trip=RuntimeHelpers.GetUninitializedObject(T("MappingTheRealmTrip"));
+            var pos=new Vector3(882.2f,258.5f,882.3f);
+            var dest=new Vector3(-512f,42f,-389f);
+            var avatar=Mock(pcType,(m,_)=>m.Name=="get_Position"?pos:null);
+            bool otherPath=false,moving=false,combat=false;
+            int transfers=0;
+            Service("ObjectTable",(m,_)=>m.Name=="get_LocalPlayer"?avatar:null);
+            Service("Condition",(m,v)=>m.Name=="get_Item"&&v[0].ToString()=="InCombat"&&combat);
+            Service("ClientState",(m,_)=>m.Name=="get_TerritoryType"?1346u:null);
+            Service("PluginLog",(m,_)=>null);
+            Put("game",services);
+            Put("zones",Mock(T("IZoneProvider"),(m,_)=>north));
+            Put("maps",Mock(t.GetField("maps",all).FieldType,(m,_)=>m.Name switch {
+                "get_IsAvailable" or "IsMeshReady"=>true, "IsPathing"=>otherPath, "IsMoving"=>moving, _=>null }));
+            Put("life",Mock(t.GetField("life",all).FieldType,(m,v)=>{
+                if(m.Name=="AethernetTeleportByPlaceNameId" && (uint)v[0]==5574){transfers++;return true;}
+                return m.Name switch {"get_IsAvailable"=>true,"GetActiveCustomAetheryte"=>69420405u,_=>null};
+            }));
+            void BeginHop(){
+                Put("owner",trip);Put("target",dest);Put("landing",5574u);Put("submitted",0L);
+                Put("lastTick",Environment.TickCount64);Put("started",Environment.TickCount64);
+            }
+            bool Hop()=>(bool)t.GetMethod("ViaCamp",all).Invoke(null,new[]{trip,(object)dest});
+            BeginHop();otherPath=true;
+            check(Hop()&&transfers==0,"保留其他插件正在执行的导航");
+            otherPath=false;moving=true;
+            check(Hop()&&transfers==0,"上一段移动未结束时不并发传送");
+            moving=false;
+            check(Hop()&&Hop()&&transfers==1,"靠近营地水晶只提交一次中转请求");
+            pos=new Vector3(-386,39,-438);
+            check(!Hop()&&transfers==1&&t.GetField("owner",all).GetValue(null)==null,"落地后原导航继续走向宝点");
+            pos=new Vector3(882.2f,258.5f,882.3f);
+            BeginHop();combat=true;
+            check(!Hop()&&transfers==1,"战斗中不尝试营地传送");
+            combat=false;BeginHop();Put("submitted",Environment.TickCount64-13000L);
+            check(!Hop()&&!Hop()&&transfers==1,"未落地时回退并抑制重复提交");
+            Put("fallbackUntil",0L);
+            // Exercise the injected decision against the actual farm and trip types.
+            var farmType=T("PotChestFarmMemory");
+            var searchFarm=farmType.GetMethod("CreateSmart").Invoke(null,new[]{New("FateId",(ushort)2073)});
+            var phase=farmType.GetProperty("Phase");
+            void Phase(string name)=>phase.SetValue(searchFarm,Enum.Parse(phase.PropertyType,name));
+            var queue=farmType.GetField("Candidates").GetValue(searchFarm);
+            var point=New("PotTreasureCandidate","ledge",new Vector3(-113.49f,5.09f,-74.16f),0);
+            queue.GetType().GetMethod("Enqueue").Invoke(queue,new[]{point});
+            pos=new Vector3(-117.15f,2.4f,-77.52f);
+            var initialGame=Read("game");var initialMaps=Read("maps");
+            Set("game",services);Set("maps",t.GetField("maps",all).GetValue(null));
+            int Advance()=>(int)Call("SearchProgress",searchFarm,trip);
+            Phase("SearchingCandidates");
+            check(Advance()==0 && ReferenceEquals(Read("search"),searchFarm),"北征实际宝点进入脱困计时");
+            Set("sinceMove",Environment.TickCount64-10000L);
+            check(Advance()==2 && Advance()==1 && (int)queue.GetType().GetProperty("Count").GetValue(queue)==1,
+                "魔法罐台阶卡住先请求提示，等待期间保留候选点");
+            combat=true;
+            check(Advance()==0 && Read("search")==null,"遇敌时重置探测，避免把战斗当作卡路");
+            combat=false;otherPath=true;
+            check(Advance()==0 && Read("search")==null,"其他插件接管导航时不发魔法罐指令");
+            otherPath=false;Phase("OpeningReveal");
+            check(Advance()==0 && Read("search")==null,"进入开箱阶段后不再干预寻宝");
+            Set("game",initialGame);Set("maps",initialMaps);Call("ResetSearch");
+            foreach(string k in new[]{"game","zones","maps","life"})Put(k,null);
         }
         object target=slain;
         int writes=0, queries=0, moves=0, warnings=0;
