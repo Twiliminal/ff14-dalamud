@@ -9,20 +9,21 @@ catch (Exception error) { Console.Error.WriteLine(error.Message); return 1; }
 static void Run(string[] args)
 {
     const string sha = "07da7389190e06c3490d10842a0da20baa1b7c767bc19a2427eda819dc958eb0";
+    const string v6410 = "050104115b1bfdbdb7bcdc70718eae750442ccdc343b937c393faaa6eb7367d6";
     const string v6409 = "7770233adaf319bf0fde1ab0510778b58f4ec25dee62151c7fe75b47295e39a8";
     const string helper = "QstPriority";
     if (args.Length is not (2 or 3)) throw new ArgumentException("Questionable.dll output-dir [QstPriority.dll]");
     var input = Path.GetFullPath(args[0]);
     var output = Path.GetFullPath(Path.Combine(args[1], "Questionable.dll"));
     var digest = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(input)));
-    if (output.Equals(input, StringComparison.OrdinalIgnoreCase) || digest is not (sha or v6409))
-        throw new InvalidDataException("Expected the verified CN 6401 guard build or original CN 6409 and a separate output directory.");
+    if (output.Equals(input, StringComparison.OrdinalIgnoreCase) || digest is not (sha or v6409 or v6410))
+        throw new InvalidDataException("Expected the verified CN 6401 guard build or original CN 6409/6410 and a separate output directory.");
     using var resolver = new DefaultAssemblyResolver();
     resolver.AddSearchDirectory(Path.GetDirectoryName(input)!);
     resolver.AddSearchDirectory(Environment.GetEnvironmentVariable("DALAMUD_HOME")!);
     using var asm = AssemblyDefinition.ReadAssembly(input, new ReaderParameters { AssemblyResolver = resolver });
     var m = asm.MainModule;
-    if (digest == v6409) Credits.Attach(m);
+    if (digest is v6409 or v6410) Credits.Attach(m);
     if (asm.Name.HasPublicKey || !m.AssemblyReferences.Any(a => a.Name == "QuestionableCreditsGuard"))
         throw new InvalidDataException("Unexpected assembly");
     var friend = new CustomAttribute(m.ImportReference(typeof(InternalsVisibleToAttribute).GetConstructor([typeof(string)])!));
@@ -55,5 +56,5 @@ static void Run(string[] args)
     Directory.CreateDirectory(Path.GetDirectoryName(output)!);
     asm.Write(output);
     using var check = AssemblyDefinition.ReadAssembly(output);
-    Console.WriteLine($"{check.Name} / {(args.Length == 2 ? "reference only" : "priority 1.0.2")} / {Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(output)))}");
+    Console.WriteLine($"{check.Name} / {(args.Length == 2 ? "reference only" : "priority 1.0.3")} / {Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(output)))}");
 }

@@ -5,14 +5,19 @@ using BOCCHI.Common.Data.Zones;
 using BOCCHI.Common.Services.Paths;
 using Dalamud.Game.ClientState.Conditions;
 using Ocelot;
-using Ocelot.Ipc.Lifestream;
+using Dalamud.Plugin;
+using Dalamud.Plugin.Ipc;
 using Ocelot.Ipc.MappingTheRealm;
 
 // Called by treasure and event handlers on the framework thread. North Horn's
 // raised camp is disconnected. Do not ask for a long walk before using its shard.
 public static class TreasureTransit
 {
-    static ILifestreamIpc life;
+    // Ocelot no longer provides ILifestreamIpc in BOCCHI 5.1.0.2.
+    // Subscribe via Dalamud and let MTR handle the trip if any provider is absent.
+    static ICallGateSubscriber<bool> lifeBusy;
+    static ICallGateSubscriber<uint> lifeActive;
+    static ICallGateSubscriber<uint,bool> lifeTransfer;
     static IMappingTheRealmIpc maps;
     static IZoneProvider zones;
     static DalamudServices game;
@@ -61,10 +66,17 @@ public static class TreasureTransit
     }
 
 
-    public static void Bind(ILifestreamIpc stream, IMappingTheRealmIpc nav, IZoneProvider islands, DalamudServices services,
+    static void BindLife(IDalamudPluginInterface plugin)
+    {
+        lifeBusy=plugin.GetIpcSubscriber<bool>("Lifestream.IsBusy");
+        lifeActive=plugin.GetIpcSubscriber<uint>("Lifestream.GetActiveCustomAetheryte");
+        lifeTransfer=plugin.GetIpcSubscriber<uint,bool>("Lifestream.AethernetTeleportByPlaceNameId");
+    }
+
+    public static void Bind(IDalamudPluginInterface plugin, IMappingTheRealmIpc nav, IZoneProvider islands, DalamudServices services,
         MappingTheRealmTrips trips)
     {
-        life=stream;
+        BindLife(plugin);
         maps=nav;
         zones=islands;
         game=services;
@@ -140,11 +152,12 @@ public static class TreasureTransit
                 return false;
             }
             if (submitted!=0 && ReferenceEquals(owner,trip)) {
-                if (now-submitted<12000 || (life.IsBusy() && now-submitted<20000)) return true;
+                if (now-submitted<12000 || (lifeBusy?.HasFunction==true && lifeBusy.InvokeFunc() && now-submitted<20000)) return true;
                 return Native(now,"传送未到达");
             }
-            if (!life.IsAvailable || !maps.IsAvailable) return false;
-            if (life.IsBusy() || me.IsCasting || c[ConditionFlag.OccupiedInQuestEvent] ||
+            if (lifeBusy?.HasFunction!=true || lifeActive?.HasFunction!=true ||
+                lifeTransfer?.HasFunction!=true || !maps.IsAvailable) return false;
+            if (lifeBusy.InvokeFunc() || me.IsCasting || c[ConditionFlag.OccupiedInQuestEvent] ||
                 c[ConditionFlag.WatchingCutscene] || c[ConditionFlag.OccupiedInCutSceneEvent] ||
                 !maps.IsMeshReady() || (maps.IsPathing() && !maps.IsPathingForCaller())) return true;
             if (!ReferenceEquals(owner,trip) || now-lastTick>5000 || Flat(target,goal)>3) {
@@ -161,7 +174,7 @@ public static class TreasureTransit
                 if (walking) trip.Cancel();
                 return Native(now,"前往营地水晶超时");
             }
-            if (Flat(here,camp.Position)>4.25f || life.GetActiveCustomAetheryte()==0) {
+            if (Flat(here,camp.Position)>4.25f || lifeActive.InvokeFunc()==0) {
                 if (walking && (trip.Failed || trip.Arrived)) {
                     if (trip.Failed || now-started>11000) return Native(now,"未识别营地水晶");
                     return true;
@@ -174,7 +187,7 @@ public static class TreasureTransit
             // Let the short walk and its local movement finish before starting a transfer.
             if (walking) {trip.Cancel(); walking=false;return true;}
             if (maps.IsMoving() || maps.IsPathing()) return true;
-            if (!life.AethernetTeleportByPlaceNameId(landing)) return Native(now,"岛内传送不可用");
+            if (!lifeTransfer.InvokeFunc(landing)) return Native(now,"岛内传送不可用");
             submitted=now;
             game.PluginLog.Information("[北征] 营地先传送至 "+landing+"，落地后继续原目标");
             return true;

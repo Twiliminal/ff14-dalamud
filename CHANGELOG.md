@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-12-28 · 卫月启动防卡 1.0.0 · BOCCHI 营地巡逻 0.6.2 · QstPriority 1.0.3
+
+- 角色登录后画面停在「正在更新导航网格」。两次线程采样均显示 PalacePal 注册钩子时查询 Wine 模块，Lifestream 在主线程等待同一把锁。[卫月补丁](macos/dalamud/HookLog/)只改两处日志的地址格式，保留 15.0.4.0 的进角色延迟加载。
+- 适配 [BOCCHI 5.1.0.2](https://github.com/OhKannaDuh/BOCCHI/releases/tag/5.1.0.2) 和 [Lifestream 2.6.1.10](https://github.com/NightmareXIV/Lifestream/releases/tag/2.6.1.10)。保留组队、到期重进、回营寻宝和魔法罐计时。传送改用卫月 IPC，倒地返回另核对国服提示。沿用上游导航等待和修理确认。
+- [国服 QST 15.756.3.6410](https://github.com/QianChangUwU/Questionable/releases/tag/v15.756.3.6410) 保留新任务置顶、接续及片尾保护。同步 [GatherBuddy Reborn](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/releases/tag/7.5.8.35) 和 [RSR](https://github.com/FFXIV-CombatReborn/RotationSolverReborn/releases/tag/7.5.8.35) 7.5.8.35，分别包含多导航选择和国服字体内存泄漏修复。保留原启用状态。
+- 已验证卫月补丁的 17,854 个方法差异、x64 编译、两万次地址格式化及原登录补丁回归。BOCCHI 通过 364 项检查，国服 QST 6409 和 6410 各通过 19 项。五个插件已部署，所查卫月及游戏库接口均可解析。配置与备份一致。
+- 未验证重启后的真实进图、切图、组队重进、寻宝、采集及战斗。卫月核心随游戏重启生效。
+
 ## 2026-12-28 · MappingTheRealm 2.0.0.5 · BossMod 国服 7.5.8.7
 
 - [Mac 补丁 1.0.0](patches/mac-nav-boss/)适配两个新版。保留首领窗口展开、无图形时跳过绘制、预编译描边及移动边界保护。未更改用户的施法移动和循环设置。

@@ -1,6 +1,6 @@
-# QstPriority 1.0.2
+# QstPriority 1.0.3
 
-适用于[国服 Questionable 15.756.3.6409](https://github.com/QianChangUwU/Questionable/releases/tag/v15.756.3.6409) 原版，也可处理已接入片尾保护的指定 6401 构建。请使用未加置顶补丁的输入。工具会核对文件摘要，不支持其他构建。
+适用于[国服 Questionable 15.756.3.6410](https://github.com/QianChangUwU/Questionable/releases/tag/v15.756.3.6410) 原版，兼容国服 6409，也可处理已接入片尾保护的指定 6401 构建。请使用未加置顶补丁的输入。工具会核对文件摘要，不支持其他构建。
 
 附带的 QuestionableCreditsGuard 0.1.2 适配国服客户端 `2026.11.25.0000.0000`。片尾数据已释放时，保护组件只拦截对应字幕窗口的危险更新，保留原版字幕跳过与任务逻辑。遇到未确认的客户端，组件会停止注册并保留 QST 原有功能。
 
@@ -35,4 +35,4 @@ dotnet run -c Release --project CreditsGuard/Tests/Native -- "$GAME_EXE"
 
 备份插件、配置和 `Questionable/PathData`。任务停止后停用 QST。跨版本升级时先放入完整新版上游文件，保留已登记的插件路径、本机清单标识和启用状态，更新清单版本。再从 `out` 复制 `Questionable.dll`、`QstPriority.dll`、`QuestionableCreditsGuard.dll` 和 `QuestionableCreditsGuard.deps.json`。只登记主插件，`ref` 仅供编译。
 
-启用后等待路径包更新完成。确认日志显示 `QstPriority 1.0.2 active`、`QuestionableCreditsGuard 0.1.2 active` 和成功读入的任务数。回退时停用 QST，还原同一版本的完整插件与路径包。保留新接任务的队列，除非确有需要，不要用旧配置覆盖。
+启用后等待路径包更新完成。确认日志显示 `QstPriority 1.0.3 active`、`QuestionableCreditsGuard 0.1.2 active` 和成功读入的任务数。回退时停用 QST，还原同一版本的完整插件与路径包。保留新接任务的队列，除非确有需要，不要用旧配置覆盖。

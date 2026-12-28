@@ -12,6 +12,10 @@ public static class RescueText
         return new Lumina.Text.ReadOnly.ReadOnlySeStringSpan(node->NodeText.AsSpan()).ExtractText();
     }
 
+    public static unsafe FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase* VerifyReturn(
+        FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase* addon) =>
+        Return(Read(addon)) ? addon : null;
+
     static string Normalize(string text) => (text ?? "").Replace("\r","").Replace("\n","")
         .Replace(" ","").Replace("　","").Replace("\t","").Trim();
 

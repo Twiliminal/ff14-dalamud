@@ -17,17 +17,17 @@ ModuleDefinition Original(string component, string sha)
 {
     var path = component=="" ? "live/BOCCHI.dll" : "live/BOCCHI." + component + ".dll";
     if (!Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).Equals(sha, StringComparison.OrdinalIgnoreCase))
-        throw new InvalidDataException("Expected pristine upstream 5.1.0.1: " + path);
+        throw new InvalidDataException("Expected pristine upstream 5.1.0.2: " + path);
     // Decode generic parameters and method metadata before adding accessors.
     // Reading these lazily after token renumbering loses later generic types.
     return ModuleDefinition.ReadModule(path, new ReaderParameters
         { AssemblyResolver = res, ReadingMode = ReadingMode.Immediate });
 }
-var root = Original("", "1412192ab98e4bd52f9a456f536666dc537082f25a7c406af07ba5f6769d6f05");
-var treasure = Original("Treasure", "c82fb459c3e6c7a664b1615d2bb2d12c455572a3cbedf38897604d9d0d6740f0");
-var c = Original("Common", "6258f054348781b5c91a3d24719998d34d5de59b476e546f3ae0cefa685d962a");
-var m = Original("MobFarmer", "fc6265e4d83d3e97c13001f0ee4870ffe84352b9a9da62d13358ec7e77aa8a68");
-var a = Original("Automator", "39d42ac3bddeef6dcb56d6245ac6a794e713241326826fd4557ef359fc1de7ba");
+var root = Original("", "61eadcaf4a685326f613a0606fb1cf184116eb83fb762126b4cc2df59d2764b7");
+var treasure = Original("Treasure", "87f588b41c35275b45aade0c3d520ef72c66559e59faee7e1dc3871f1ef10a66");
+var c = Original("Common", "58cd78b766f4c77e098cff5cc7bd5d8d4483dee0717fcd556fc8790f1a0c20a6");
+var m = Original("MobFarmer", "beb0c69257b9680187135eaadff69e5e7614b313e0700f674932dfdd72dc3272");
+var a = Original("Automator", "7833c9bc55666ce39e8259236ac9764f4512c8da5d8a055b0f59faea0fde1dc8");
 
 // Relocate a standalone helper. Resolve local interface calls against the receiving
 // module so that no reference to the patcher or a second copy of MobFarmer survives.
@@ -250,28 +250,16 @@ After(decide,wantsReturn,
 var mayReturn = new FieldDefinition("EventReturn", FieldAttributes.Public|FieldAttributes.Static,c.TypeSystem.Boolean);
 helper.Fields.Add(mayReturn);
 var revive = Method(c,"AutoRevive","Update");
-// Apply the CN variants only in AutoRevive. Other uses of ReturnYesNo (e.g.
-// ordinary travel) keep their own predicates and cannot accept a death prompt.
+// 5.1.0.2 filters both dialogs by the return agent, then identifies
+// raises by event kind. Keep its raise branch and validate the fallback
+// return text only. Never change the shared repair or invitation handler.
 var cn = Transfer(c,"RescueText");
-var readPrompt = cn.Methods.Single(x=>x.Name=="Read");
-var dialog = Method(c,"ReturnYesNo","ReadPrompt").DeclaringType;
-var row = dialog.Fields.Single(f=>f.Name=="returnTemplate");
-foreach (var test in new[]{"IsPartyInvite","IsReturnConfirmation"})
-{
-    bool reject = test=="IsPartyInvite";
-    var original = Method(c,"ReturnYesNo",test);
-    var wrapper = new MethodDefinition("Rescue"+test, MethodAttributes.Public|MethodAttributes.Static,c.TypeSystem.Boolean);
-    wrapper.Parameters.Add(new ParameterDefinition("prompt",ParameterAttributes.None,original.Parameters[0].ParameterType));
-    dialog.Methods.Add(wrapper);
-    var body = wrapper.Body.Instructions;
-    var yes = I.Create(Ldc_I4_1);
-    body.Add(I.Create(Ldarg_0)); body.Add(I.Create(Call,original)); body.Add(I.Create(Brtrue,yes));
-    body.Add(I.Create(Ldarg_0)); body.Add(I.Create(Call,readPrompt));
-    if (reject) body.Add(I.Create(Ldsfld,row));
-    body.Add(I.Create(Call,cn.Methods.Single(x=>x.Name==(reject?"Reject":"Return"))));
-    body.Add(I.Create(Ret)); body.Add(yes); body.Add(I.Create(Ret));
-    revive.Body.Instructions.Single(x=>x.Operand is MethodReference mr && mr.FullName==original.FullName).Operand=wrapper;
-}
+var prompts=revive.Body.Instructions.Where(i=>i.Operand is MethodReference
+    { Name:"From", DeclaringType.Name:"YesNoWindow" }).ToArray();
+if (prompts.Length!=2 || prompts[0].Previous.Operand is not FieldReference {Name:"RaiseQuestions"} ||
+    prompts[1].Previous.Operand is not MethodReference {Name:"Empty"})
+    throw new InvalidDataException("Revive prompt layout changed");
+After(revive,prompts[1],I.Create(Call,cn.Methods.Single(m=>m.Name=="VerifyReturn")));
 var checks = revive.Body.Instructions.Where(x=>x.Operand is MethodReference mr && mr.Name=="get_ReturnToBaseCampAfterDeath").ToArray();
 if (checks.Length!=2) throw new InvalidDataException("Revive config layout");
 foreach (var check in checks) After(revive,check,I.Create(Ldsfld,mayReturn),
