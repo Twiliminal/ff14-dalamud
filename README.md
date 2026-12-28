@@ -41,9 +41,9 @@ _backup/              旧版 dll 备份（不入库）
 | [卫月](macos/) | `15.0.4.0` 补丁 | 更新通道、进入角色后加载插件。仅用于对应版本 |
 | [卫月启动防卡](macos/dalamud/HookLog/) | `1.0.0` | 仅适用于 15.0.4.0 CharacterEntry。避免插件初始化时持锁扫描 Wine 模块 |
 | [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 主线程卡死、国服读条和统计刷新修复 |
-| [BOCCHI 营地巡逻](patches/bocchi-camp-patrol/) | `0.6.2` | 适配 BOCCHI 5.1.0.2 和 MappingTheRealm 2.0.0.5。自动选点、跟队集火、CE 优先、纯金币、到期重进、魔法罐计时和北征寻宝脱困 |
+| [BOCCHI 营地巡逻](patches/bocchi-camp-patrol/) | `0.6.2` | 适配 BOCCHI 5.1.0.2 和 MappingTheRealm 2.0.0.2、2.0.0.5。自动选点、跟队集火、CE 优先、纯金币、到期重进、魔法罐计时和北征寻宝脱困 |
 | [QstPriority](patches/qst-priority/) | `1.0.3` | 国服 QST 15.756.3.6410 新接任务置顶和接续，含片尾保护 0.1.2 |
-| [MappingTheRealm 与 BossMod](patches/mac-nav-boss/) | `1.0.0` | MappingTheRealm 2.0.0.5、国服 BossMod 7.5.8.7。保留首领窗口展开、空绘制优化和 Mac 描边 |
+| [MappingTheRealm 与 BossMod](patches/mac-nav-boss/) | `1.0.1` | 新月岛启动顺序和离线寻路检查，国服 BossMod 7.5.8.7 窗口和 Mac 描边修复 |
 | [Mac 国服插件兼容补丁](patches/mac-compat/) | `1.0.0` | 修复 BOCCHI 和 ICE 描边及 GlamourLog 副本来源筛选 |
 | Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
 | [AutoLevel](plugins/auto-level/) | `1.11.4` | 驯兽师满级接续青魔、跨图找适级 FATE、空档打怪、倒地返回与补装、陆行鸟和修理、CBT 与 BossMod 联动、采集生产和宇宙探索（原名 AutoCollect） |

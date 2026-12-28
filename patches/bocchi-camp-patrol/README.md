@@ -1,6 +1,6 @@
 # BOCCHI 营地巡逻 0.6.2
 
-适配 [BOCCHI 5.1.0.2](https://github.com/OhKannaDuh/BOCCHI/releases/tag/5.1.0.2) 和卫月 API 15。导航使用 [MappingTheRealm 2.0.0.5](../mac-nav-boss/)，战斗可选 Wrath Combo 或 BossMod。其他插件仍需 vnavmesh 时可保留。
+适配 [BOCCHI 5.1.0.2](https://github.com/OhKannaDuh/BOCCHI/releases/tag/5.1.0.2) 和卫月 API 15。导航兼容 [MappingTheRealm 2.0.0.2 和 2.0.0.5](../mac-nav-boss/)，战斗可选 Wrath Combo 或 BossMod。其他插件仍需 vnavmesh 时可保留。
 
 5.1.0.2 移除了旧的 Lifestream 封装。营地巡逻改用卫月 IPC 调用岛内传送，缺少接口时沿用 BOCCHI 自带寻路。复活邀请由原版识别，倒地返回另核对国服提示文字。导航占用时的等待和修理确认沿用新版逻辑。
 
@@ -62,7 +62,7 @@
 
 1. 使用 .NET 10 SDK。把原版 5.1.0.2 解压为本目录的 `live`，或建立同名目录链接。把卫月的 `Mono.Cecil.dll` 复制到本目录。补丁会校验原版五个 DLL 的摘要，不可叠加构建。
 2. 设置 `DalamudLibPath` 指向含 `Dalamud.dll` 的目录。默认使用 `~/.xlcore_cn/dalamud-local/15.0.4.0-character-entry`。Apple Silicon 另设 `X64_DOTNET` 指向 x64 版 dotnet。执行 `bash build.sh`。
-3. 备份两个插件及各自配置。停用 BOCCHI，再停用 MappingTheRealm。通过 [Puni.sh 主源](https://love.puni.sh/ment.json) 更新 MappingTheRealm，确认移动偏好。旧版插件源仅提供迁移版。
+3. 备份两个插件及各自配置。停用 BOCCHI，再停用 MappingTheRealm。Mac 国服登录新月岛时若卡在网格更新，请看[导航启动顺序](../mac-nav-boss/)，保留匹配的 2.0.0.2 和缓存。其他环境按需通过 [Puni.sh 主源](https://love.puni.sh/ment.json) 更新，确认移动偏好。
 4. 使用完整的 5.1.0.2 底包。将 `staged` 中的五个 DLL 和四个翻译文件按原目录覆盖到底包中。先启用 MappingTheRealm，再启用 BOCCHI。首次进图需要等待导航网格就绪。
 5. 回滚时按相同顺序停用，成套恢复插件及升级前的配置。BOCCHI 5.1 会将配置从第 27 版迁移到第 28 版。
 

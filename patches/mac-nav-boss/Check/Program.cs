@@ -81,8 +81,11 @@ return resolved > 0 && missing.Count == 0 ? 0 : 1;
 
 static void CheckNavigation(ModuleDefinition module)
 {
-    string[] required = ["IsReady", "IsPathing", "IsPathingForCaller", "IsMoving", "PathToArea", "Stop",
-        "SimulateRoute", "AddAvoidanceArea", "RemoveAvoidanceArea"];
+    // Ocelot in BOCCHI 5.1.0.2, plus readiness, simulation and avoidance in the custom overlay.
+    string[] required = ["GetMeshStatus", "IsPathing", "IsPathingForCaller", "IsMoving", "IsPathfinding",
+        "GetNearestPointOnMesh", "GetFloor", "CalculatePath", "PathTo", "PathToAllowPartial", "PathToArea",
+        "PathToInteractable", "GetMovementPolicy", "Stop", "StopAsync", "IsReady", "SimulateRoute",
+        "AddAvoidanceArea", "RemoveAvoidanceArea"];
     var providers = module.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody)
         .SelectMany(m => m.Body.Instructions)
         .Where(i => i.OpCode == OpCodes.Ldstr && i.Next?.Operand is MethodReference { Name: "GetIpcProvider" })

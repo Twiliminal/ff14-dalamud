@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 root=$(cd "$(dirname "$0")" && pwd -P)
 if [ "$#" -ne 3 ]; then
-    echo "Usage: $0 <new-output-directory> <CN-BossMod-7.5.8.7.zip> <MappingTheRealm-2.0.0.5.zip>" >&2
+    echo "Usage: $0 <new-output-directory> <CN-BossMod-7.5.8.7.zip> <MappingTheRealm-2.0.0.2-or-2.0.0.5.zip>" >&2
     exit 2
 fi
 : "${DALAMUD_HOME:?Set DALAMUD_HOME to the CN Dalamud API 15 directory}"
@@ -15,10 +15,17 @@ export DALAMUD_HOME DOTNET_X64
 verify_zip() {
     local digest
     digest=$(shasum -a 256 < "$1" | awk '{print $1}')
-    if [ "$digest" != "$2" ]; then echo "Wrong release archive: $1" >&2; exit 1; fi
+    local archive=$1 expected
+    shift
+    for expected in "$@"; do
+        if [ "$digest" = "$expected" ]; then return 0; fi
+    done
+    echo "Wrong release archive: $archive" >&2
+    exit 1
 }
 verify_zip "$2" 280ec9fe97bfadbaf6405ae5c286d1c98481cd48839fcaa4d750f93cb2654b41
-verify_zip "$3" e056379eccddc2c1f47b964c18198cc515bba73c27c22068ea03196659aaf9b9
+verify_zip "$3" 1cd1f1a63fde45d3d6f495a5a20a1f88d0e00c81358d9f3c91b522deb354bca7 \
+    e056379eccddc2c1f47b964c18198cc515bba73c27c22068ea03196659aaf9b9
 mkdir "$1"
 out=$(cd "$1" && pwd -P)
 work="$out/build"
