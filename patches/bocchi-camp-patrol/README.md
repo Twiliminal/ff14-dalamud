@@ -1,6 +1,6 @@
 # BOCCHI 营地巡逻 0.6.1
 
-适配 [BOCCHI 5.1.0.1](https://github.com/OhKannaDuh/BOCCHI/releases/tag/5.1.0.1) 和卫月 API 15。导航使用 [MappingTheRealm 2.0.0.2](https://love.puni.sh/ment.json)，战斗可选 Wrath Combo 或 BossMod。其他插件仍需 vnavmesh 时可保留。
+适配 [BOCCHI 5.1.0.1](https://github.com/OhKannaDuh/BOCCHI/releases/tag/5.1.0.1) 和卫月 API 15。导航使用 [MappingTheRealm 2.0.0.5](../mac-nav-boss/)，战斗可选 Wrath Combo 或 BossMod。其他插件仍需 vnavmesh 时可保留。
 
 ## CE 和 FATE
 

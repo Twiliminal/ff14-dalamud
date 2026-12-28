@@ -21,6 +21,7 @@ tools/
 patches/
   bocchi-camp-patrol/ 新月岛活动、自动选点与组队刷金币
   qst-priority/       QST 新接任务置顶、接续、调查员预设和片尾保护
+  mac-nav-boss/       MappingTheRealm 导航检查和国服 BossMod 补丁
   mac-compat/         BOCCHI、ICE 描边和 GlamourLog 来源筛选
   iinact-mobdata/     IINACT 主线程读取、国服读条与统计刷新补丁，含安装和回滚说明
   sonar/              Sonar 配置补丁脚本（大型 FATE 全服播报）
@@ -39,8 +40,9 @@ _backup/              旧版 dll 备份（不入库）
 | [XIVLauncherCN](macos/launcher/) | `1.1.2.6` | 国服 V3 差分更新、隐藏窗口渲染修复、[日志隔离](macos/launcher/OutputGuard/)、[扫码节能](macos/launcher/QrIdle/) |
 | [卫月](macos/) | `15.0.4.0` 补丁 | 更新通道、进入角色后加载插件。不可覆盖 15.0.4.2 |
 | [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 主线程卡死、国服读条和统计刷新修复 |
-| [BOCCHI 营地巡逻](patches/bocchi-camp-patrol/) | `0.6.1` | 适配 BOCCHI 5.1.0.1 和 MappingTheRealm 2.0.0.2。自动选点、跟队集火、CE 优先、纯金币、到期重进、魔法罐计时和北征寻宝脱困 |
+| [BOCCHI 营地巡逻](patches/bocchi-camp-patrol/) | `0.6.1` | 适配 BOCCHI 5.1.0.1 和 MappingTheRealm 2.0.0.5。自动选点、跟队集火、CE 优先、纯金币、到期重进、魔法罐计时和北征寻宝脱困 |
 | [QstPriority](patches/qst-priority/) | `1.0.2` | 国服 QST 15.756.3.6409 新接任务置顶和接续，含片尾保护 0.1.2 |
+| [MappingTheRealm 与 BossMod](patches/mac-nav-boss/) | `1.0.0` | MappingTheRealm 2.0.0.5、国服 BossMod 7.5.8.7。保留首领窗口展开、空绘制优化和 Mac 描边 |
 | [Mac 国服插件兼容补丁](patches/mac-compat/) | `1.0.0` | 修复 BOCCHI 和 ICE 描边及 GlamourLog 副本来源筛选 |
 | Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
 | [AutoLevel](plugins/auto-level/) | `1.11.4` | 驯兽师满级接续青魔、跨图找适级 FATE、空档打怪、倒地返回与补装、陆行鸟和修理、CBT 与 BossMod 联动、采集生产和宇宙探索（原名 AutoCollect） |
