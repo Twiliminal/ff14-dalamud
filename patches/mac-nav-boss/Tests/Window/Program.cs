@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Collections;
 using System.Reflection;
 using System.Runtime.Loader;
@@ -59,6 +60,25 @@ if (Snapshot(main)["Collapsed"] is not false || !Equals(Snapshot(main)["Collapse
     throw new Exception("Window startup state changed");
 if (WindowSystemProxy.WindowsList.Count != 2 || WindowSystemProxy.DrawCalls != 0 || Snapshot(control)["Collapsed"] != null)
     throw new Exception("Unexpected hints window state or window registration");
+// Compile the patched drawing method, without calling native ImGui outside the game.
+System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(main.GetType().GetMethod("Draw")!.MethodHandle);
+var fit = main.GetType().GetMethod("TryRestoreRadar", BindingFlags.Static | BindingFlags.NonPublic)!;
+var cases = new (Vector2 Input, float Scale, Vector2 Expected)[] {
+    (new(439, 32), 1, new(520, 660)),
+    (new(439, 32), 1.25f, new(650, 825)),
+    (new(720, 32), 1, new(720, 660)),
+    (new(32, 790), 1, new(520, 790)),
+    (new(439, 410), 1, new(439, 410)),
+    (new(96, 96), 1, new(96, 96)),
+    (new(800, 825), 1.25f, new(800, 825)),
+};
+foreach (var (input, scale, expected) in cases)
+{
+    object[] call = [input, scale];
+    if ((bool)fit.Invoke(null, call)! != (input != expected) || (Vector2)call[0] != expected ||
+        (bool)fit.Invoke(null, call)! || (Vector2)call[0] != expected)
+        throw new Exception($"Unexpected main radar recovery at {input}, scale {scale}");
+}
 var result = new
 {
     core_sha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(core))).ToLowerInvariant(),
@@ -67,6 +87,7 @@ var result = new
     hints = Snapshot(control),
     registered_windows = WindowSystemProxy.WindowsList.Count,
     draw_calls = WindowSystemProxy.DrawCalls,
+    radar_size_checks = cases.Length,
     native_imgui_draw_executed = false
 };
 ((IDisposable)main).Dispose();

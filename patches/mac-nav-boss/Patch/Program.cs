@@ -30,6 +30,7 @@ try
     var refs = Refs(module);
     var fields = Fields(module);
     var ctor = ExpandOnAppearance(module);
+    var (drawRadar, restore, prefixLength) = RepairTinyRadar(module);
     var(update, helper) = SkipEmptyDraw(module);
     // Cecil uses the file name to write the embedded debug information.
     var temp = Directory.CreateTempSubdirectory("nav-boss-");
@@ -41,7 +42,9 @@ try
     var a = Methods(after);
     if (!after.HasSymbols || !resources.SequenceEqual(Resources(after)) || !refs.SequenceEqual(Refs(after)) || !fields.SequenceEqual(Fields(after)))
         throw new InvalidDataException("Resources, assembly references, fields or symbols changed");
-    if (!a.Keys.Except(b.Keys).SequenceEqual([helper.FullName]) || b.Keys.Except(a.Keys).Any() || !b.Keys.Where(k => a[k] != b[k]).ToHashSet().SetEquals([ctor.FullName, update.FullName]))
+    if (!a.Keys.Except(b.Keys).ToHashSet().SetEquals([helper.FullName, restore.FullName]) ||
+        b.Keys.Except(a.Keys).Any() || !b.Keys.Where(k => a[k] != b[k]).ToHashSet()
+            .SetEquals([ctor.FullName, update.FullName, drawRadar.FullName]))
         throw new InvalidDataException("Unexpected method changes");
     // Remove the inserted instructions in the verification copy only.
     var reset = after.GetType("BossMod.BossModuleMainWindow").Methods.Single(m => m.FullName == ctor.FullName);
@@ -49,6 +52,16 @@ try
         reset.Body.GetILProcessor().Remove(reset.Body.Instructions.Last().Previous);
     if (Fingerprint(reset) != b[ctor.FullName])
         throw new InvalidDataException("Unexpected constructor changes");
+    var radar = reset.DeclaringType.Methods.Single(m => m.FullName == drawRadar.FullName);
+    var prefix = radar.Body.Instructions.Take(prefixLength).ToArray();
+    if (!prefix.Select(i => (i.Operand as MethodReference)?.Name).Where(n => n != null)
+        .SequenceEqual(["GetWindowSize", "get_GlobalScale", "TryRestoreRadar", "SetWindowSize"]) ||
+        prefix[5].OpCode != OpCodes.Brfalse || prefix[5].Operand != radar.Body.Instructions[prefixLength])
+        throw new InvalidOperationException("Unexpected radar restore gate");
+    foreach (var i in prefix) radar.Body.GetILProcessor().Remove(i);
+    radar.Body.Variables.RemoveAt(radar.Body.Variables.Count - 1);
+    if (Fingerprint(radar) != b[drawRadar.FullName])
+        throw new InvalidOperationException("Original radar drawing changed");
     var finalUpdate = after.GetType("BossMod.Camera").Methods.Single(m => m.Name == "Update");
     var newCall = finalUpdate.Body.Instructions.Single(i => i.Operand is MethodReference r && r.FullName == helper.FullName);
     var addedInstructions = new[]
@@ -66,7 +79,7 @@ try
     Directory.CreateDirectory(Path.GetDirectoryName(output)!);
     using (var file = File.Open(output, FileMode.CreateNew, FileAccess.Write))
         file.Write(result);
-    Console.WriteLine($"Verified {b.Count} methods, two local edits, one helper. MVID {after.Mvid}");
+    Console.WriteLine($"Verified {b.Count} methods, three local edits, two helpers. MVID {after.Mvid}");
     return 0;
 }
 catch (Exception e)
@@ -132,6 +145,78 @@ static MethodDefinition ExpandOnAppearance(ModuleDefinition module)
     })
         il.InsertBefore(last, instruction);
     return ctor;
+}
+
+// A non-collapsed 439x32 window has no room below the title bar. Only restore
+// unusable dimensions while a boss module is visible. Leave normal layouts alone.
+static (MethodDefinition, MethodDefinition, int) RepairTinyRadar(ModuleDefinition module)
+{
+    var window = module.GetType("BossMod.BossModuleMainWindow");
+    var draw = window.Methods.Single(m => m.Name == "Draw" && !m.HasParameters);
+    var original = draw.Body.Instructions.First();
+    var refs = module.GetMemberReferences().OfType<MethodReference>().ToArray();
+    var scale = refs.Single(m => m.DeclaringType.Name == "ImGuiHelpers" && m.Name == "get_GlobalScale");
+    var size = refs.Single(m => m.DeclaringType.Name == "ImGui" && m.Name == "GetWindowSize" && !m.HasParameters);
+    var vector = size.ReturnType;
+    var cond = module.GetTypeReferences().Single(t => t.FullName == "Dalamud.Bindings.ImGui.ImGuiCond");
+    var set = new MethodReference("SetWindowSize", module.TypeSystem.Void, size.DeclaringType);
+    set.Parameters.Add(new ParameterDefinition(vector));
+    set.Parameters.Add(new ParameterDefinition(cond));
+    if (set.Resolve() is not { IsStatic: true })
+        throw new InvalidOperationException("Missing ImGui.SetWindowSize(Vector2, ImGuiCond)");
+    var vecMethods = refs.Where(m => m.DeclaringType.FullName == "System.Numerics.Vector2").ToList();
+    var ctor = vecMethods.Single(m => m.Name == ".ctor" && m.Parameters.Count == 2);
+    var multiply = vecMethods.Single(m => m.Name == "op_Multiply" && m.Parameters[1].ParameterType.MetadataType == MetadataType.Single);
+    var max = vecMethods.Single(m => m.Name == "Max");
+    var fit = new MethodDefinition("TryRestoreRadar", MethodAttributes.Private | MethodAttributes.Static |
+        MethodAttributes.HideBySig, module.TypeSystem.Boolean);
+    window.Methods.Add(fit);
+    fit.Parameters.Add(new ParameterDefinition(new ByReferenceType(vector)));
+    fit.Parameters.Add(new ParameterDefinition(module.TypeSystem.Single));
+    var il = fit.Body.GetILProcessor();
+    var repair = Instruction.Create(OpCodes.Ldarg_0);
+    foreach (var axis in new[] { "X", "Y" })
+    {
+        il.Emit(OpCodes.Ldarg_0);
+        il.Emit(OpCodes.Ldfld, new FieldReference(axis, module.TypeSystem.Single, vector));
+        il.Emit(OpCodes.Ldc_R4, 96f);
+        il.Emit(OpCodes.Ldarg_1);
+        il.Emit(OpCodes.Mul);
+        il.Emit(OpCodes.Blt, repair);
+    }
+    il.Emit(OpCodes.Ldc_I4_0);
+    il.Emit(OpCodes.Ret);
+    il.Append(repair);
+    il.Emit(OpCodes.Ldarg_0);
+    il.Emit(OpCodes.Ldobj, vector);
+    // Standard arena with rotation margin is 490 logical pixels. Leave space for four hint lines.
+    il.Emit(OpCodes.Ldc_R4, 520f);
+    il.Emit(OpCodes.Ldc_R4, 660f);
+    il.Emit(OpCodes.Newobj, ctor);
+    il.Emit(OpCodes.Ldarg_1);
+    il.Emit(OpCodes.Call, multiply);
+    il.Emit(OpCodes.Call, max);
+    il.Emit(OpCodes.Stobj, vector);
+    il.Emit(OpCodes.Ldc_I4_1);
+    il.Emit(OpCodes.Ret);
+
+    var current = new VariableDefinition(vector);
+    draw.Body.Variables.Add(current);
+    var prefix = new[]
+    {
+        Instruction.Create(OpCodes.Call, size),
+        Instruction.Create(OpCodes.Stloc, current),
+        Instruction.Create(OpCodes.Ldloca, current),
+        Instruction.Create(OpCodes.Call, scale),
+        Instruction.Create(OpCodes.Call, fit),
+        Instruction.Create(OpCodes.Brfalse, original),
+        Instruction.Create(OpCodes.Ldloc, current),
+        Instruction.Create(OpCodes.Ldc_I4_0),
+        Instruction.Create(OpCodes.Call, set),
+    };
+    foreach (var instruction in prefix)
+        draw.Body.GetILProcessor().InsertBefore(original, instruction);
+    return (draw, fit, prefix.Length);
 }
 
 static (MethodDefinition, MethodDefinition) SkipEmptyDraw(ModuleDefinition module)

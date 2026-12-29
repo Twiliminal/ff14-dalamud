@@ -1,9 +1,15 @@
-# Mac 导航与 BossMod 1.0.1
+# Mac 导航与 BossMod 1.0.2
 
 导航启动顺序适用于国服卫月 15.0.4.0 CharacterEntry 串行加载版。BossMod 补丁单独适用于国服 7.5.8.5。两项可以分开使用。
 
 - 新月岛使用原版 [MappingTheRealm 2.0.0.2](https://github.com/PunishXIV/MappingTheRealm/releases/tag/2.0.0.2) 和同版缓存。构建脚本也接受 2.0.0.5，检查 19 个导航接口，不修改导航 DLL。
 - [BossMod 国服 7.5.8.7](https://github.com/44451516/ffxiv_bossmod/releases/tag/v7.5.8.7) 保留首领主窗口出现时展开、没有图形时跳过绘制、Mac 描边预编译。镜头矩阵和视口仍逐帧更新。沿用国服版的移动边界检查、技能循环及机制模块。
+
+## 雷达只剩标题栏
+
+当主雷达已展开，宽或高仍小于 96 个界面单位时，恢复到至少 520 × 660，随界面缩放。保留更大的边长和原位置。正常大小的雷达、提示窗和其他插件窗口不变。不会修改卫月布局文件。
+
+`/vbm` 打开「Boss Mod 设置」。自动走位可在「AI与自动化 → AI配置 → 启用AI」查看。此开关控制 VBM Multibox，`/vbmai off` 和 `/vbmai on` 可关、开。雷达在「雷达与模块 → BOSS模块与雷达 → 启用雷达」单独设置，勾选「显示测试雷达与提示窗口」可预览。其他预设或 AutoDuty 也可能启用自动移动。
 
 ## 进岛卡在更新导航网格
 
@@ -41,9 +47,11 @@ curl -fL https://github.com/PunishXIV/MappingTheRealm/releases/download/2.0.0.2/
 ./build.sh "$stage/update" "$stage/boss.zip" "$stage/mtr.zip"
 ```
 
-构建脚本校验两个原始压缩包的 SHA-256。BossMod 主程序只改动两个方法并增加一个绘制判断。工具会复核原始指令、资源和符号，运行窗口、绘制队列、泽莲尼娅和永远之暗的离线测试。全部通过才会在 `update/ready/BossMod/` 生成八个增量文件。构建过程不会写入游戏或已安装插件。
+构建脚本校验两个原始压缩包的 SHA-256。BossMod 主程序只改动雷达窗口的构造、绘制和相机更新三个方法，附加尺寸恢复与绘制队列检查。工具会复核原始指令、资源和符号，运行窗口、绘制队列、泽莲尼娅和永远之暗的离线测试。全部通过才会在 `update/ready/BossMod/` 生成八个增量文件。构建过程不会写入游戏或已安装插件。
 
 ## 安装与回退 BossMod
+
+已装本仓库 1.0.0 或 1.0.1 的国服 7.5.8.7 时，只替换构建好的 `BossMod.dll`，保留已转换的 `DefaultRotationPresets.json`。首次从 7.5.8.5 升级时按下面的流程操作。
 
 1. 备份 BossMod、配置和自定义预设。等脱战、停止移动后暂停正在使用导航的功能，记录原模式。
 2. 停用 BossMod，把 `ready/BossMod/` 下的八个文件覆盖到原先登记的国服 7.5.8.5 目录，再启用。保留原目录和用户配置。卫月中确认实际版本为 7.5.8.7。
