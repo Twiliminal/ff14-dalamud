@@ -53,6 +53,20 @@ class BootOrderTests(unittest.TestCase):
         for name, raw in self.snapshot().items():
             self.assertEqual(json.loads(raw), dict(json.loads(before[name]), Disabled=name == "BOCCHI"))
 
+    def test_navigation_206(self):
+        old = self.files["MappingTheRealm"]
+        new = old.parent.parent / "2.0.0.6" / old.name
+        new.parent.mkdir()
+        self.files["MappingTheRealm"] = new
+        new.write_bytes(old.read_bytes())
+        self.change("MappingTheRealm", AssemblyVersion="2.0.0.6")
+        self.check_rejected()  # Both supported versions are present.
+        old.unlink()
+        before = self.snapshot()
+        self.assertEqual(boot.configure(self.root, "apply")["MappingTheRealm"], -100)
+        self.assertEqual(json.loads(new.read_bytes()), dict(json.loads(before["MappingTheRealm"]), LoadPriority=-100))
+        self.assertEqual(boot.configure(self.root, "restore")["MappingTheRealm"], 0)
+
     def test_custom_priority(self):
         for name in self.files:
             with self.subTest(name=name):

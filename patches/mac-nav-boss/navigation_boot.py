@@ -86,6 +86,8 @@ def configure(root, action, updates=False):
     changes, result = [], {SONAR[0]: 0}
     ids = []
     for name, (version, target) in ORDER.items():
+        if name == "MappingTheRealm" and (root / "installedPlugins" / name / "2.0.0.6" / (name + ".json")).is_file():
+            version = "2.0.0.6"
         path, raw, m = load(root, name, version)
         if updates:
             ids.append(UUID(m["WorkingPluginId"]))

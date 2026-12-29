@@ -2,7 +2,8 @@
 
 导航启动顺序适用于国服卫月 15.0.4.0 CharacterEntry 串行加载版。BossMod 补丁单独适用于国服 7.5.8.5。两项可以分开使用。
 
-- 新月岛使用原版 [MappingTheRealm 2.0.0.2](https://github.com/PunishXIV/MappingTheRealm/releases/tag/2.0.0.2) 和同版缓存。构建脚本也接受 2.0.0.5，检查 19 个导航接口，不修改导航 DLL。
+- MappingTheRealm 2.0.0.6 请使用 [MTR Mac 导航](../mtr-mac/)。本目录的启动顺序与离线检查兼容该版本。
+- 旧版新月岛使用原版 [MappingTheRealm 2.0.0.2](https://github.com/PunishXIV/MappingTheRealm/releases/tag/2.0.0.2) 和同版缓存。构建脚本也接受 2.0.0.5，检查 19 个导航接口，不修改导航 DLL。
 - [BossMod 国服 7.5.8.7](https://github.com/44451516/ffxiv_bossmod/releases/tag/v7.5.8.7) 保留首领主窗口出现时展开、没有图形时跳过绘制、Mac 描边预编译。镜头矩阵和视口仍逐帧更新。沿用国服版的移动边界检查、技能循环及机制模块。
 
 ## 雷达只剩标题栏
@@ -16,7 +17,7 @@
 针对 Sonar 仍在建索引时导航已开始更新的情况，先让 Sonar 完成启动，再加载 MappingTheRealm 和 BOCCHI。只限制一个网格线程仍出现卡死，已撤回该设置。其他卫月加载器可能并行启动，不能仅凭清单顺序判断初始化已完成。
 
 1. 备份原插件目录及配置。若需从 2.0.0.5 回退，使用本机更新前的 2.0.0.2 和配套的 `pluginConfigs/MappingTheRealm/Navigation` 备份。保留原插件登记、移动偏好和之后新增的其他地图文件。避免在同一插件目录内并存两个版本。
-2. 在本目录执行 `python3 navigation_boot.py` 只查看优先级。目标版本为 SonarPlugin 15.758.0.0、MappingTheRealm 2.0.0.2 和 BOCCHI 5.1.0.2。默认数据目录是 `~/.xlcore_cn`，也可传 `--root`。
+2. 在本目录执行 `python3 navigation_boot.py` 只查看优先级。目标版本为 SonarPlugin 15.758.0.0、MappingTheRealm 2.0.0.2 或 2.0.0.6，以及 BOCCHI 5.1.0.2。默认数据目录是 `~/.xlcore_cn`，也可传 `--root`。
 3. 游戏未运行时执行 `python3 navigation_boot.py apply`，只设置后两者的 `LoadPriority` 为 −100 和 −110。Sonar 维持 0。下次启动生效。`python3 navigation_boot.py restore` 将两个优先级还原为 0。工具不会安装插件、替换缓存或变更开关。优先级已自定义、版本或启动阶段不匹配时会中止。
 4. 需要防止自动更新覆盖这组版本时，在 `apply` 后加 `--include-updates`。该选项按插件登记 ID 为导航和 BOCCHI 各加一项「不自动更新」，不改变全局策略。改动前请备份 `dalamudConfig.json`。只还原优先级可用 `restore`。若要清除两项例外、两者都改为继承全局设置，用 `restore --include-updates`。手动更新后需重新核对版本与优先级。
 5. 下次正常登录后，可核对 `dalamud.log` 中 SonarPlugin 加载完成、MappingTheRealm 加载、BOCCHI 加载的先后关系，以及当前地图的 `Mesh for territory` 记录。
@@ -27,7 +28,7 @@
 
 ```bash
 root="$HOME/.xlcore_cn"
-export MTR_HOME="$root/installedPlugins/MappingTheRealm/2.0.0.2"
+export MTR_HOME="$root/installedPlugins/MappingTheRealm/2.0.0.6"  # 按实际安装版本填写
 stage=$(mktemp -d)
 dotnet build Tests/Navigation -c Release --artifacts-path "$stage/obj" -o "$stage/bin"
 "$DOTNET_X64" "$stage/bin/Navigation.dll" "$root" "$DALAMUD_HOME"

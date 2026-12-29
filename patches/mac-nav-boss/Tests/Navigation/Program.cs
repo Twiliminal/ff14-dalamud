@@ -15,7 +15,11 @@ try
     var root = Path.GetFullPath(args[0]);
     var libraries = Path.GetFullPath(args[1]);
     var installed = Path.Combine(root, "installedPlugins");
-    var mtr = Path.Combine(installed, "MappingTheRealm", "2.0.0.2");
+    var mtr = Directory.EnumerateDirectories(Path.Combine(installed, "MappingTheRealm"))
+        .Single(d => File.Exists(Path.Combine(d, "MappingTheRealm.json")));
+    var version = Version.Parse(Path.GetFileName(mtr));
+    if (version != new Version(2, 0, 0, 2) && version != new Version(2, 0, 0, 6))
+        throw new InvalidDataException("Expected MTR 2.0.0.2 or 2.0.0.6.");
     AssemblyLoadContext.Default.Resolving += (ctx, name) =>
     {
         foreach (var dir in new[] { mtr, libraries })
@@ -26,7 +30,7 @@ try
         return null;
     };
     CheckOrder(installed, args.Length == 3);
-    CheckMesh(Path.Combine(root, "pluginConfigs", "MappingTheRealm", "Navigation", "meshcache"));
+    CheckMesh(Path.Combine(root, "pluginConfigs", "MappingTheRealm", "Navigation", "meshcache"), version);
     return 0;
 }
 catch (Exception e)
@@ -85,11 +89,11 @@ static void CheckOrder(string installed, bool checkUpdates)
     Console.WriteLine("MappingTheRealm / BOCCHI: NeverUpdate");
 }
 
-static void CheckMesh(string cache)
+static void CheckMesh(string cache, Version version)
 {
     var asm = Assembly.Load("MappingTheRealm");
-    if (asm.GetName().Version != new Version(2, 0, 0, 2))
-        throw new InvalidDataException("Expected MappingTheRealm 2.0.0.2.");
+    if (asm.GetName().Version != version)
+        throw new InvalidDataException("MTR folder / assembly version mismatch.");
     var tiles = asm.GetType("MappingTheRealm.Navigation.Terrain.GroundTiles", true)!;
     var reuse = asm.GetType("MappingTheRealm.Navigation.Terrain.TileReuse", true)!;
     var settings = tiles.GetField("Settings", All)!.GetValue(null)!;
