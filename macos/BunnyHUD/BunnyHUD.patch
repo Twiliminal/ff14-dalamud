@@ -1,10 +1,11 @@
 diff --git a/BunnyHUD/AppDelegate.swift b/BunnyHUD/AppDelegate.swift
-index 00980aa..1d8b4c2 100644
+index 00980aa..737388b 100644
 --- a/BunnyHUD/AppDelegate.swift
 +++ b/BunnyHUD/AppDelegate.swift
-@@ -9 +9 @@ import Cocoa
+@@ -9 +9,2 @@ import Cocoa
 -        // Insert code here to initialize your application
 +        HUDFollow.shared.start()
++        LocalVoice.shared.installMenu()
 diff --git a/BunnyHUD/Detail/OverlaySettingsController.swift b/BunnyHUD/Detail/OverlaySettingsController.swift
 index 574acb5..68c594b 100644
 --- a/BunnyHUD/Detail/OverlaySettingsController.swift
@@ -16,7 +17,7 @@ index 574acb5..68c594b 100644
 +            HUDFollow.shared.edited(overlayController?.view.window, frame: node?.pos)
 +        }
 diff --git a/BunnyHUD/WebViewController.swift b/BunnyHUD/WebViewController.swift
-index c7aefb5..b5b452e 100644
+index c7aefb5..e8231ef 100644
 --- a/BunnyHUD/WebViewController.swift
 +++ b/BunnyHUD/WebViewController.swift
 @@ -74,0 +75,4 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, N
@@ -24,7 +25,9 @@ index c7aefb5..b5b452e 100644
 +        HUDFollow.shared.edited(view.window)
 +    }
 +
-@@ -113,0 +118 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, N
+@@ -88,0 +93 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, N
++        LocalVoice.shared.attach(webView, to: url)
+@@ -113,0 +119 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, N
 +        HUDFollow.shared.changed()
-@@ -123,0 +129 @@ class WebDragView: WKWebView {
+@@ -123,0 +130 @@ class WebDragView: WKWebView {
 +            HUDFollow.shared.edited(window)

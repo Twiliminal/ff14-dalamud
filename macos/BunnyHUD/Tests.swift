@@ -46,6 +46,18 @@ import CoreGraphics
         precondition(OverlayRole(path: "https://overlayplugin.github.io/cactbot/ui/raidboss/raidboss.html") == .alerts)
         precondition(OverlayRole(path: "https://skyline.dsrkafuu.net/") == .dps)
         precondition(OverlayRole(path: "https://example.com/other") == nil)
+        let base = "https://overlayplugin.github.io/cactbot/ui/raidboss/raidboss.html"
+        let ws = "?OVERLAY_WS=ws://127.0.0.1:10501/ws"
+        let local = base + ws
+        precondition(LocalVoice.allowed(URL(string: local + "&forceTTS=1")))
+        precondition(LocalVoice.allowed(URL(string: base + "?OVERLAY_WS=ws://localhost:10501/ws")))
+        precondition(!LocalVoice.allowed(URL(string: base)))
+        precondition(!LocalVoice.allowed(URL(string: local + "&remote=1")))
+        precondition(!LocalVoice.allowed(URL(string: base + "?OVERLAY_WS=wss://example.com/ws")))
+        precondition(!LocalVoice.allowed(URL(string: local.replacingOccurrences(of: "github.io", with: "github.io.example.com"))))
+        precondition(!LocalVoice.allowed(URL(string: "https://skyline.dsrkafuu.net/" + ws)))
+        precondition(!LocalVoice.allowed(URL(string: local.replacingOccurrences(of: "https:", with: "http:"))))
+        print("语音来源检查通过")
         print("布局测试通过，检查了 \(count) 组区域和多屏坐标转换")
     }
 }
