@@ -1,0 +1,30 @@
+diff --git a/BunnyHUD/AppDelegate.swift b/BunnyHUD/AppDelegate.swift
+index 00980aa..1d8b4c2 100644
+--- a/BunnyHUD/AppDelegate.swift
++++ b/BunnyHUD/AppDelegate.swift
+@@ -9 +9 @@ import Cocoa
+-        // Insert code here to initialize your application
++        HUDFollow.shared.start()
+diff --git a/BunnyHUD/Detail/OverlaySettingsController.swift b/BunnyHUD/Detail/OverlaySettingsController.swift
+index 574acb5..68c594b 100644
+--- a/BunnyHUD/Detail/OverlaySettingsController.swift
++++ b/BunnyHUD/Detail/OverlaySettingsController.swift
+@@ -36,0 +37 @@ class OverlaySettingsController: NSViewController {
++        let previous = node?.pos
+@@ -37,0 +39,3 @@ class OverlaySettingsController: NSViewController {
++        if previous != node?.pos {
++            HUDFollow.shared.edited(overlayController?.view.window, frame: node?.pos)
++        }
+diff --git a/BunnyHUD/WebViewController.swift b/BunnyHUD/WebViewController.swift
+index c7aefb5..b5b452e 100644
+--- a/BunnyHUD/WebViewController.swift
++++ b/BunnyHUD/WebViewController.swift
+@@ -74,0 +75,4 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, N
++    func windowDidEndLiveResize(_ notification: Notification) {
++        HUDFollow.shared.edited(view.window)
++    }
++
+@@ -113,0 +118 @@ class WebViewController: NSViewController, WKUIDelegate, WKNavigationDelegate, N
++        HUDFollow.shared.changed()
+@@ -123,0 +129 @@ class WebDragView: WKWebView {
++            HUDFollow.shared.edited(window)

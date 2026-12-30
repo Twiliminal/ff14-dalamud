@@ -6,6 +6,7 @@
 
 | 组件 | 版本 | 功能 |
 |---|---|---|
+| [BunnyHUD](BunnyHUD/) | 1.0.0 | 机制提示和伤害统计随 FF14 窗口切屏，支持手动归位 |
 | [XIVLauncherCN](launcher/Bridge/) | 1.1.2.6 | 连接国服 V3 差分更新，更新后重新检查客户端版本 |
 | [Mac V3 更新器](launcher/V3/) | 单跳差分 | APFS 暂存、校验和失败回滚 |
 | [登录器后台渲染](launcher/HiddenRenderGuard/) | 1.1.2.6 | 窗口隐藏后暂停绘制 |
