@@ -26,6 +26,15 @@ import CoreGraphics
                                   origin: CGPoint(x: -2000, y: 5000), in: main)
         let originals = HUDLayout.frame(.dps, dps, in: current)
         precondition(originals.size == dps.size)
+        let old = HUDPlacement(size: CGSize(width: 800, height: 600))
+        precondition(HUDLayout.frame(.dps, old, in: current).width == 1060)
+        precondition(HUDLayout.frame(.dps, old, in: laptop).width == 1060)
+        precondition(HUDLayout.frame(.dps, old, in: left).width == 1060)
+        let dragged = HUDPlacement(size: old.size, origin: .zero, in: main)
+        precondition(HUDLayout.frame(.dps, dragged, in: main).size == old.size)
+        precondition(HUDLayout.frame(.dps, dps, in: laptop, interactive: true).height == dps.size.height)
+        precondition(HUDLayout.skylineZoom(1, width: 1060, custom: false) == 1)
+        precondition(HUDLayout.skylineZoom(1, width: 800, custom: true) == 1)
         var count = 0
         var sizes = [main, left, top, bottom, current, laptop, current]
         for i in 0...50 {
@@ -35,9 +44,12 @@ import CoreGraphics
         }
         for bounds in sizes {
             let stats = HUDLayout.frame(.dps, dps, in: bounds)
-            let text = HUDLayout.frame(.alerts, alerts, in: bounds, dpsLeft: stats.minX)
+            let text = HUDLayout.frame(.alerts, alerts, in: bounds, stats: stats)
             precondition(bounds.contains(stats) && bounds.contains(text))
             precondition(!stats.intersects(text))
+            let zoom = HUDLayout.skylineZoom(1, width: stats.width, custom: false)
+            precondition(stats.width / zoom >= 1059.9)
+            if bounds.width >= 1280 && bounds.height >= 800 { precondition(text.size == alerts.size) }
             precondition(bounds.contains(HUDLayout.frame(.alerts, custom, in: bounds)))
             precondition(text.width > 0 && stats.width > 0)
             count += 1

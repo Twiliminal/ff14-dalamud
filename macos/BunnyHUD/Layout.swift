@@ -12,7 +12,7 @@ enum OverlayRole {
     }
 
     var defaultSize: CGSize {
-        self == .alerts ? CGSize(width: 650, height: 480) : CGSize(width: 800, height: 600)
+        self == .alerts ? CGSize(width: 650, height: 480) : CGSize(width: 1060, height: 600)
     }
 }
 
@@ -43,25 +43,49 @@ enum HUDLayout {
         return r.insetBy(dx: inset, dy: inset)
     }
 
+    // Skyline uses fixed-width cards. Allow eight players and a separate LB card
+    // at 90% Skyline scale, including the previous automatic 800-point layout.
+    static func skylineZoom(_ zoom: CGFloat, width: CGFloat, custom: Bool) -> CGFloat {
+        custom ? zoom : min(zoom, width / OverlayRole.dps.defaultSize.width)
+    }
+
     static func frame(_ role: OverlayRole, _ pref: HUDPlacement, in area: CGRect,
-                      dpsLeft: CGFloat? = nil) -> CGRect {
+                      stats: CGRect? = nil, interactive: Bool = false) -> CGRect {
         let b = safeArea(area)
-        let custom = pref.fraction != nil
-        let widthLimit = role == .dps && !custom ? floor(b.width * 0.34) : b.width
-        let right = min(b.maxX, (dpsLeft ?? b.maxX + 12) - 12)
-        let defaultWidth = role == .alerts && !custom ? max(1, right - b.minX) : widthLimit
-        let w = min(defaultWidth, max(1, pref.size.width))
-        let h = min(b.height, max(1, pref.size.height))
+        let automatic = pref.fraction == nil
+        let autoStats = role == .dps && automatic
+        let wanted = autoStats ? max(role.defaultSize.width, pref.size.width) : pref.size.width
+        var w = min(b.width, max(1, wanted))
+        var h = min(b.height, max(1, pref.size.height))
+        let gap: CGFloat = 12
         let x, y: CGFloat
         if let f = pref.fraction {
             x = b.minX + f.x * (b.width - w)
             y = b.minY + f.y * (b.height - h)
         } else if role == .dps {
+            // On a laptop, keep the passive stats strip above the mechanic text.
+            // Allow the full settings panel when mouse interaction is enabled.
+            if !interactive && b.width - w - gap < OverlayRole.alerts.defaultSize.width {
+                h = min(h, 132, floor(b.height * 0.45))
+            }
             x = b.maxX - w
             y = b.maxY - h
         } else {
+            var right = b.maxX
+            var top = area.maxY - floor(area.height * 0.15)
+            if let stats {
+                if stats.minX - gap - b.minX >= w {
+                    right = stats.minX - gap
+                } else if stats.minY - gap > b.minY {
+                    top = min(top, stats.minY - gap)
+                    h = min(h, max(1, top - b.minY))
+                } else if stats.minX - gap > b.minX {
+                    right = stats.minX - gap
+                    w = min(w, right - b.minX)
+                }
+            }
             x = min(b.midX - w / 2, right - w)
-            y = area.maxY - floor(area.height * 0.15) - h
+            y = top - h
         }
         return CGRect(x: max(b.minX, min(x.rounded(), b.maxX - w)),
                       y: max(b.minY, min(y.rounded(), b.maxY - h)), width: w, height: h)

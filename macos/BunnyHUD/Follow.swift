@@ -108,13 +108,19 @@ final class HUDFollow: NSObject {
         guard !panels.isEmpty, let area = GameWindow.area() else { return }
         moving = true
         defer { moving = false }
-        var edge: CGFloat?
+        var stats: CGRect?
         for kind in [OverlayRole.dps, .alerts] {
             for p in panels where p.role == kind {
                 let pref = p.placement()
-                let r = HUDLayout.frame(kind, pref, in: area, dpsLeft: edge)
-                if kind == .dps && pref.fraction == nil { edge = min(edge ?? r.minX, r.minX) }
                 let w = p.window
+                let r = HUDLayout.frame(kind, pref, in: area, stats: stats, interactive: p.node.clickable == true)
+                if kind == .dps {
+                    if pref.fraction == nil { stats = stats?.union(r) ?? r }
+                    if let controller = w.contentViewController as? WebViewController {
+                        let zoom = HUDLayout.skylineZoom(p.node.zoom ?? 1, width: r.width, custom: pref.fraction != nil)
+                        if abs(controller.webView.pageZoom - zoom) > 0.001 { controller.webView.pageZoom = zoom }
+                    }
+                }
                 if !w.collectionBehavior.contains(.fullScreenAuxiliary) {
                     w.collectionBehavior.insert(.fullScreenAuxiliary)
                 }

@@ -22,7 +22,7 @@ cat "$here/Layout.swift" "$here/GameWindow.swift" "$here/Follow.swift" "$here/Vo
 xcodebuild -quiet -project "$src/BunnyHUD.xcodeproj" -scheme BunnyHUD -configuration Release \
     -derivedDataPath "$temp/Derived" -destination "platform=macOS,arch=$(uname -m)" \
     CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= CODE_SIGN_STYLE=Manual ONLY_ACTIVE_ARCH=YES \
-    CURRENT_PROJECT_VERSION=502 build
+    CURRENT_PROJECT_VERSION=503 build
 app="$temp/Derived/Build/Products/Release/BunnyHUD.app"
 codesign --verify --strict --deep "$app"
 ditto "$app" "$dest"
