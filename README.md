@@ -25,6 +25,7 @@ patches/
   mtr-mac/            MappingTheRealm 2.0.0.6 导航补丁
   mac-compat/         BOCCHI、ICE 描边和 GlamourLog 来源筛选
   iinact-mobdata/     IINACT 主线程读取、国服读条与统计刷新补丁，含安装和回滚说明
+  sonar-mac/          Sonar 15.758.0.0 启动补丁
   sonar/              Sonar 配置补丁脚本（大型 FATE 全服播报）
   visland-templates/  早期无人岛路线模板、生成脚本、完整改动快照补丁
   fate-watch-draft/   FATE 记录模块草稿（未合入插件）
@@ -44,6 +45,7 @@ _backup/              旧版 dll 备份（不入库）
 | [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 主线程卡死、国服读条和统计刷新修复 |
 | [BOCCHI 营地巡逻](patches/bocchi-camp-patrol/) | `0.6.2` | 适配 BOCCHI 5.1.0.2 和 MappingTheRealm 2.0.0.2、2.0.0.5、2.0.0.6。自动选点、跟队集火、CE 优先、纯金币、到期重进、魔法罐计时和北征寻宝脱困 |
 | [QstPriority](patches/qst-priority/) | `1.0.3` | 国服 QST 15.756.3.6410 新接任务置顶和接续，含片尾保护 0.1.2 |
+| [Sonar Mac](patches/sonar-mac/) | `1.0.0` | 缩短 Sonar 15.758.0.0 在 Wine 下首次建立搜索索引的等待 |
 | [MTR Mac 导航](patches/mtr-mac/) | `1.0.0` | 针对 2.0.0.6 的北岛落差寻路与副本 1345 建图修复 |
 | [MappingTheRealm 与 BossMod](patches/mac-nav-boss/) | `1.0.2` | 新月岛启动顺序和离线寻路检查，国服 BossMod 7.5.8.7 雷达窗口尺寸恢复和 Mac 描边修复 |
 | [Mac 国服插件兼容补丁](patches/mac-compat/) | `1.0.0` | 修复 BOCCHI 和 ICE 描边及 GlamourLog 副本来源筛选 |
