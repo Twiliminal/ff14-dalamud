@@ -13,5 +13,7 @@
     <Reference Include="HexaGen.Runtime" HintPath="$(DALAMUD_HOME)/HexaGen.Runtime.dll" />
     <Reference Include="Dalamud" HintPath="$(DALAMUD_HOME)/Dalamud.dll" />
     <Reference Include="BossMod" HintPath="$(BossDir)/BossMod.dll" />
+    <Reference Include="BossMod.Modules" HintPath="$(BossDir)/BossMod.Modules.dll" />
+    <Reference Include="Lumina" HintPath="$(DALAMUD_HOME)/Lumina.dll" />
   </ItemGroup>
 </Project>

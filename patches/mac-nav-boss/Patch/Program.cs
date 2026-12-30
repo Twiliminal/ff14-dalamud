@@ -32,6 +32,7 @@ try
     var ctor = ExpandOnAppearance(module);
     var (drawRadar, restore, prefixLength) = RepairTinyRadar(module);
     var radarMethods = RadarLayout.Install(module, drawRadar);
+    var radarCode = Methods(module).Where(k => radarMethods.Contains(k.Key)).ToArray();
     var (update, helper) = SkipEmptyDraw(module);
     // Cecil uses the file name to write the embedded debug information.
     var temp = Directory.CreateTempSubdirectory("nav-boss-");
@@ -61,9 +62,8 @@ try
         throw new InvalidOperationException("Unexpected radar restore gate");
     foreach (var i in prefix) radar.Body.GetILProcessor().Remove(i);
     radar.Body.Variables.RemoveAt(radar.Body.Variables.Count - 1);
-    var specialized = RadarLayout.UndoForVerification(after, radar);
-    var original = after.GetType("BossMod.BossModule").Methods.Single(m => m.Name == "Draw");
-    if (Fingerprint(specialized) != b[original.FullName] || Fingerprint(radar) != b[drawRadar.FullName])
+    RadarLayout.UndoForVerification(after, radar);
+    if (radarCode.Any(k => a[k.Key] != k.Value) || Fingerprint(radar) != b[drawRadar.FullName])
         throw new InvalidOperationException("Original radar drawing changed");
     var finalUpdate = after.GetType("BossMod.Camera").Methods.Single(m => m.Name == "Update");
     var newCall = finalUpdate.Body.Instructions.Single(i => i.Operand is MethodReference r && r.FullName == helper.FullName);
@@ -82,7 +82,7 @@ try
     Directory.CreateDirectory(Path.GetDirectoryName(output)!);
     using (var file = File.Open(output, FileMode.CreateNew, FileAccess.Write))
         file.Write(result);
-    Console.WriteLine($"Verified {b.Count} methods, three local edits, five helpers. MVID {after.Mvid}");
+    Console.WriteLine($"Verified {b.Count} methods, three local edits, six helpers. MVID {after.Mvid}");
     return 0;
 }
 catch (Exception e)

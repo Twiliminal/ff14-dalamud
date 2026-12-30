@@ -47,7 +47,7 @@ _backup/              旧版 dll 备份（不入库）
 | [QstPriority](patches/qst-priority/) | `1.0.3` | 国服 QST 15.756.3.6410 新接任务置顶和接续，含片尾保护 0.1.2 |
 | [Sonar Mac](patches/sonar-mac/) | `1.0.0` | 缩短 Sonar 15.758.0.0 在 Wine 下首次建立搜索索引的等待 |
 | [MTR Mac 导航](patches/mtr-mac/) | `1.0.0` | 针对 2.0.0.6 的北岛落差寻路与副本 1345 建图修复 |
-| [MappingTheRealm 与 BossMod](patches/mac-nav-boss/) | `1.0.3` | 新月岛启动顺序和离线寻路检查，国服 BossMod 7.5.8.7 圆盘居中、雷达尺寸恢复和 Mac 描边修复 |
+| [MappingTheRealm 与 BossMod](patches/mac-nav-boss/) | `1.0.4` | 新月岛启动顺序和离线寻路检查，国服 BossMod 7.5.8.7 圆盘贴顶、提示下移、雷达尺寸恢复和 Mac 描边修复 |
 | [Mac 国服插件兼容补丁](patches/mac-compat/) | `1.0.0` | 修复 BOCCHI 和 ICE 描边及 GlamourLog 副本来源筛选 |
 | Visland（无人岛） | `0.0.0.161` | 中文界面、全局 vnavmesh 寻路、内置 60 条无人岛路线、开拓向导（半自动推进前期流程） |
 | [AutoLevel](plugins/auto-level/) | `1.11.4` | 驯兽师满级接续青魔、跨图找适级 FATE、空档打怪、倒地返回与补装、陆行鸟和修理、CBT 与 BossMod 联动、采集生产和宇宙探索（原名 AutoCollect） |

@@ -86,33 +86,50 @@ foreach (var method in new[] { module.GetMethod("DrawMainRadar", BindingFlags.In
     module.GetMethod("BeginMainRadar", flags)!, layout })
     System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(method.MethodHandle);
 
-// Recover the actual screen center the same way MiniArena.Begin does. Use roomier,
-// smaller and displaced windows, with both rotation settings, including 429x532.
-var layouts = new (Vector2 Size, float HintBottom, float Scale, bool Compass, Vector2 Expected)[] {
-    (new(429, 532), 110, 1, false, new(214.5f, 266)),
-    (new(429, 532), 110, 1, true, new(214.5f, 280)),
-    (new(429, 532), 142, 1, false, new(214.5f, 294)),
-    (new(429, 532), 26, 1, false, new(214.5f, 266)),
-    (new(520, 660), 110, 1, true, new(260, 330)),
-    (new(650, 825), 138, 1.25f, false, new(325, 412.5f)),
-    (new(750, 700), 100, 1.5f, true, new(375, 355)),
-    (new(360, 395), 32, 1, false, new(180, 197.5f)),
+// Radius is the user's choice. Even if the bottom is cropped, the top edge
+// stays under the title and does not jump with hint count or rotation.
+var layouts = new (Vector2 Size, float Title, float Scale, bool Compass, bool Transparent, float Y)[] {
+    (new(334, 393), 22, 1, false, false, 175),
+    (new(334, 320), 22, 1, false, false, 175),
+    (new(429, 532), 22, 1, false, false, 175),
+    (new(429, 532), 22, 1, true, false, 194),
+    (new(429, 532), 22, 1, false, true, 153),
+    (new(650, 825), 28, 1.25f, false, false, 218.5f),
+    (new(750, 700), 36, 1.5f, true, false, 293),
+    (new(360, 395), 20, 1, true, true, 172),
 };
 int checks = 0;
-foreach (var (size, hintBottom, scale, compass, expected) in layouts)
+foreach (var (size, title, scale, compass, transparent, y) in layouts)
 foreach (var reserve in new[] { true, false })
 foreach (var window in new[] { new Vector2(15, 36), new Vector2(-1505, 720), Vector2.Zero })
 {
-    var cursor = window + new Vector2(8, hintBottom);
     var radius = 150 * scale;
     var margin = 20 * scale;
-    var origin = (Vector2)layout.Invoke(null, [window, size, cursor, radius, margin, reserve, compass])!;
+    var origin = (Vector2)layout.Invoke(null, [window, size, title, radius, margin, reserve, compass, transparent])!;
     var center = origin + new Vector2((reserve ? 245 : 170) * scale) - window;
-    var edge = radius + (compass ? margin : 0);
-    if (Vector2.Distance(center, expected) > 0.01f || center.X < edge || center.X + edge > size.X ||
-        center.Y - edge < hintBottom || center.Y + edge > size.Y)
+    if (Vector2.Distance(center, new(size.X / 2, y)) > 0.01f)
         throw new Exception($"Unexpected circle {center} for {size}, {window}, scale {scale}, rotation margin {reserve}");
     ++checks;
+}
+var footer = module.GetMethod("RadarFooterY", flags)!;
+var lines = new (float Height, int Rows, int Budget, bool Timers, bool EmptyGlobal, bool EmptyPlayer, float Expected)[] {
+    (393, 2, 4, true, true, false, 329), // one warning, timer and upcoming
+    (393, 2, 4, true, false, true, 329),
+    (393, 2, 4, true, true, true, 331),
+    (393, 2, 4, true, false, false, 309),
+    (532, 2, 4, true, false, false, 331),
+    (340, 2, 4, false, true, false, 316),
+    (340, 0, 4, false, false, false, 331),
+    (300, 3, 0, true, false, false, 196),
+    (393, 5, 4, true, false, false, 289),
+    (100, 6, 4, false, false, false, 24),
+};
+foreach (var (height, rows, budget, timers, global, personal, expected) in lines)
+{
+    var y = (float)footer.Invoke(null, [new Vector2(334, height), 22f, 150f, 20f, false, false, 20f,
+        rows, budget, timers, global, personal])!;
+    if (MathF.Abs(y - expected) > 0.01f)
+        throw new Exception($"Footer at {y}, expected {expected} for {height}, {rows} and {budget}");
 }
 var result = new
 {
@@ -124,6 +141,7 @@ var result = new
     draw_calls = WindowSystemProxy.DrawCalls,
     radar_size_checks = cases.Length,
     radar_center_checks = checks,
+    radar_footer_checks = lines.Length,
     native_imgui_draw_executed = false
 };
 ((IDisposable)main).Dispose();
