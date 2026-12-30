@@ -79,6 +79,41 @@ foreach (var (input, scale, expected) in cases)
         (bool)fit.Invoke(null, call)! || (Vector2)call[0] != expected)
         throw new Exception($"Unexpected main radar recovery at {input}, scale {scale}");
 }
+var module = asm.GetType("BossMod.BossModule")!;
+var flags = BindingFlags.Static | BindingFlags.NonPublic;
+var layout = module.GetMethod("CenterRadarOrigin", flags)!;
+foreach (var method in new[] { module.GetMethod("DrawMainRadar", BindingFlags.Instance | BindingFlags.NonPublic)!,
+    module.GetMethod("BeginMainRadar", flags)!, layout })
+    System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(method.MethodHandle);
+
+// Recover the actual screen center the same way MiniArena.Begin does. Use roomier,
+// smaller and displaced windows, with both rotation settings, including 429x532.
+var layouts = new (Vector2 Size, float HintBottom, float Scale, bool Compass, Vector2 Expected)[] {
+    (new(429, 532), 110, 1, false, new(214.5f, 266)),
+    (new(429, 532), 110, 1, true, new(214.5f, 280)),
+    (new(429, 532), 142, 1, false, new(214.5f, 294)),
+    (new(429, 532), 26, 1, false, new(214.5f, 266)),
+    (new(520, 660), 110, 1, true, new(260, 330)),
+    (new(650, 825), 138, 1.25f, false, new(325, 412.5f)),
+    (new(750, 700), 100, 1.5f, true, new(375, 355)),
+    (new(360, 395), 32, 1, false, new(180, 197.5f)),
+};
+int checks = 0;
+foreach (var (size, hintBottom, scale, compass, expected) in layouts)
+foreach (var reserve in new[] { true, false })
+foreach (var window in new[] { new Vector2(15, 36), new Vector2(-1505, 720), Vector2.Zero })
+{
+    var cursor = window + new Vector2(8, hintBottom);
+    var radius = 150 * scale;
+    var margin = 20 * scale;
+    var origin = (Vector2)layout.Invoke(null, [window, size, cursor, radius, margin, reserve, compass])!;
+    var center = origin + new Vector2((reserve ? 245 : 170) * scale) - window;
+    var edge = radius + (compass ? margin : 0);
+    if (Vector2.Distance(center, expected) > 0.01f || center.X < edge || center.X + edge > size.X ||
+        center.Y - edge < hintBottom || center.Y + edge > size.Y)
+        throw new Exception($"Unexpected circle {center} for {size}, {window}, scale {scale}, rotation margin {reserve}");
+    ++checks;
+}
 var result = new
 {
     core_sha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(core))).ToLowerInvariant(),
@@ -88,6 +123,7 @@ var result = new
     registered_windows = WindowSystemProxy.WindowsList.Count,
     draw_calls = WindowSystemProxy.DrawCalls,
     radar_size_checks = cases.Length,
+    radar_center_checks = checks,
     native_imgui_draw_executed = false
 };
 ((IDisposable)main).Dispose();

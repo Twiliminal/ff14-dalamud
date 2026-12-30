@@ -1,10 +1,14 @@
-# Mac 导航与 BossMod 1.0.2
+# Mac 导航与 BossMod 1.0.3
 
-导航启动顺序适用于国服卫月 15.0.4.0 CharacterEntry 串行加载版。BossMod 补丁单独适用于国服 7.5.8.5。两项可以分开使用。
+导航启动顺序适用于国服卫月 15.0.4.0 CharacterEntry 串行加载版。BossMod 补丁单独适用于国服 7.5.8.7。两项可以分开使用。
 
 - MappingTheRealm 2.0.0.6 请使用 [MTR Mac 导航](../mtr-mac/)。本目录的启动顺序与离线检查兼容该版本。
 - 旧版新月岛使用原版 [MappingTheRealm 2.0.0.2](https://github.com/PunishXIV/MappingTheRealm/releases/tag/2.0.0.2) 和同版缓存。构建脚本也接受 2.0.0.5，检查 19 个导航接口，不修改导航 DLL。
 - [BossMod 国服 7.5.8.7](https://github.com/44451516/ffxiv_bossmod/releases/tag/v7.5.8.7) 保留首领主窗口出现时展开、没有图形时跳过绘制、Mac 描边预编译。镜头矩阵和视口仍逐帧更新。沿用国服版的移动边界检查、技能循环及机制模块。
+
+## 主雷达圆盘居中
+
+圆形场地按主窗口的中心绘制，调整窗口大小或切换旋转留白时自动重算。圆盘会为上方提示和方位字母留出空间，文字较多时向下让位。沿用原缩放比例，窗口小于圆盘加提示区域时仍需拉大窗口或调低「雷达战斗区域缩放比例」。方形场地、回放和独立提示窗沿用原布局。
 
 ## 雷达只剩标题栏
 
@@ -48,11 +52,13 @@ curl -fL https://github.com/PunishXIV/MappingTheRealm/releases/download/2.0.0.2/
 ./build.sh "$stage/update" "$stage/boss.zip" "$stage/mtr.zip"
 ```
 
-构建脚本校验两个原始压缩包的 SHA-256。BossMod 主程序只改动雷达窗口的构造、绘制和相机更新三个方法，附加尺寸恢复与绘制队列检查。工具会复核原始指令、资源和符号，运行窗口、绘制队列、泽莲尼娅和永远之暗的离线测试。全部通过才会在 `update/ready/BossMod/` 生成八个增量文件。构建过程不会写入游戏或已安装插件。
+构建脚本校验两个原始压缩包的 SHA-256。BossMod 主程序只改动雷达窗口的构造、绘制和相机更新三个方法，附加圆盘居中、尺寸恢复与绘制队列检查。工具会复核原始指令、资源和符号，运行窗口、绘制队列、泽莲尼娅和永远之暗的离线测试。全部通过才会在 `update/ready/BossMod/` 生成八个增量文件。构建过程不会写入游戏或已安装插件。
+
+可选的 [原生雷达测试](Tests/Radar/) 在独立的 Windows x64 或 Wine 环境中运行。将 `BossDir` 指向 `update/build/BossMod`，构建 `Tests/Radar`，将卫月的 `cimgui.dll` 复制到测试输出目录。用 Windows x64 .NET 10 运行 `Radar.dll`，依次传入卫月、暂存 BossMod 的 Windows 路径。测试在内存中绘制 429 × 532 的窗口，检查圆形和方形场地的边框顶点，不连接游戏。
 
 ## 安装与回退 BossMod
 
-已装本仓库 1.0.0 或 1.0.1 的国服 7.5.8.7 时，只替换构建好的 `BossMod.dll`，保留已转换的 `DefaultRotationPresets.json`。首次从 7.5.8.5 升级时按下面的流程操作。
+已装本仓库 1.0.0 至 1.0.2 的国服 7.5.8.7 时，只替换构建好的 `BossMod.dll`，保留已转换的 `DefaultRotationPresets.json`。首次从 7.5.8.5 升级时按下面的流程操作。
 
 1. 备份 BossMod、配置和自定义预设。等脱战、停止移动后暂停正在使用导航的功能，记录原模式。
 2. 停用 BossMod，把 `ready/BossMod/` 下的八个文件覆盖到原先登记的国服 7.5.8.5 目录，再启用。保留原目录和用户配置。卫月中确认实际版本为 7.5.8.7。

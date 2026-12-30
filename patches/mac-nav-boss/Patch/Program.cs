@@ -31,7 +31,8 @@ try
     var fields = Fields(module);
     var ctor = ExpandOnAppearance(module);
     var (drawRadar, restore, prefixLength) = RepairTinyRadar(module);
-    var(update, helper) = SkipEmptyDraw(module);
+    var radarMethods = RadarLayout.Install(module, drawRadar);
+    var (update, helper) = SkipEmptyDraw(module);
     // Cecil uses the file name to write the embedded debug information.
     var temp = Directory.CreateTempSubdirectory("nav-boss-");
     using var scratch = new Scratch(temp);
@@ -42,7 +43,7 @@ try
     var a = Methods(after);
     if (!after.HasSymbols || !resources.SequenceEqual(Resources(after)) || !refs.SequenceEqual(Refs(after)) || !fields.SequenceEqual(Fields(after)))
         throw new InvalidDataException("Resources, assembly references, fields or symbols changed");
-    if (!a.Keys.Except(b.Keys).ToHashSet().SetEquals([helper.FullName, restore.FullName]) ||
+    if (!a.Keys.Except(b.Keys).ToHashSet().SetEquals([helper.FullName, restore.FullName, .. radarMethods]) ||
         b.Keys.Except(a.Keys).Any() || !b.Keys.Where(k => a[k] != b[k]).ToHashSet()
             .SetEquals([ctor.FullName, update.FullName, drawRadar.FullName]))
         throw new InvalidDataException("Unexpected method changes");
@@ -60,7 +61,9 @@ try
         throw new InvalidOperationException("Unexpected radar restore gate");
     foreach (var i in prefix) radar.Body.GetILProcessor().Remove(i);
     radar.Body.Variables.RemoveAt(radar.Body.Variables.Count - 1);
-    if (Fingerprint(radar) != b[drawRadar.FullName])
+    var specialized = RadarLayout.UndoForVerification(after, radar);
+    var original = after.GetType("BossMod.BossModule").Methods.Single(m => m.Name == "Draw");
+    if (Fingerprint(specialized) != b[original.FullName] || Fingerprint(radar) != b[drawRadar.FullName])
         throw new InvalidOperationException("Original radar drawing changed");
     var finalUpdate = after.GetType("BossMod.Camera").Methods.Single(m => m.Name == "Update");
     var newCall = finalUpdate.Body.Instructions.Single(i => i.Operand is MethodReference r && r.FullName == helper.FullName);
@@ -79,7 +82,7 @@ try
     Directory.CreateDirectory(Path.GetDirectoryName(output)!);
     using (var file = File.Open(output, FileMode.CreateNew, FileAccess.Write))
         file.Write(result);
-    Console.WriteLine($"Verified {b.Count} methods, three local edits, two helpers. MVID {after.Mvid}");
+    Console.WriteLine($"Verified {b.Count} methods, three local edits, five helpers. MVID {after.Mvid}");
     return 0;
 }
 catch (Exception e)
