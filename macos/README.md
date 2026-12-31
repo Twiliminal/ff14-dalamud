@@ -12,6 +12,7 @@
 | [登录器后台渲染](launcher/HiddenRenderGuard/) | 1.1.2.6 | 窗口隐藏后暂停绘制 |
 | [登录器日志隔离](launcher/OutputGuard/) | 1.0.0 | 避免日志窗口积压输出，阻塞 Wine 和游戏 |
 | [登录器扫码节能](launcher/QrIdle/) | 1.0.0 | 去掉扫码成功后仍在运行的取消检测循环 |
+| [Mac Wine](wine/FlushBarrier/) | 1.0.0 | 避免进程同步时卡在读取线程寄存器的调用中。编译终端可用[独立环境启动登录器](launcher/open-clean.sh) |
 | [卫月更新通道](dalamud/UpdateTrack/) | XIVLauncherCN 1.1.2.6 | 修正公开 Canary 通道的版本选择 |
 | [卫月登录黑屏修复](dalamud/CharacterEntry/) | 15.0.4.0 | 进入角色后再加载已启用的插件 |
 | [卫月启动防卡](dalamud/HookLog/) | 1.0.0 | 仅接续 15.0.4.0 CharacterEntry，移除两处调试日志中的模块扫描 |

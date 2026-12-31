@@ -7,7 +7,7 @@
 ## 目录
 
 ```
-macos/                国服登录器、卫月补丁与版本检查
+macos/                国服登录器、Wine、卫月补丁与版本检查
 plugins/
   visland-island/     无人岛自动化（awgil/ffxiv_visland 的改动分支）
     ├ MODIFICATIONS.md  相对上游的全部改动清单
@@ -40,6 +40,7 @@ _backup/              旧版 dll 备份（不入库）
 | 组件 | 版本 | 说明 |
 |---|---|---|
 | [XIVLauncherCN](macos/launcher/) | `1.1.2.6` | 国服 V3 差分更新、隐藏窗口渲染修复、[日志隔离](macos/launcher/OutputGuard/)、[扫码节能](macos/launcher/QrIdle/) |
+| [Mac Wine](macos/wine/FlushBarrier/) | `1.0.0` | 避免 Wine 10.0 在 Rosetta 下读取线程状态时卡死 |
 | [卫月](macos/) | `15.0.4.0` 补丁 | 更新通道、进入角色后加载插件。仅用于对应版本 |
 | [卫月启动防卡](macos/dalamud/HookLog/) | `1.0.0` | 仅适用于 15.0.4.0 CharacterEntry。避免插件初始化时持锁扫描 Wine 模块 |
 | [IINACT](patches/iinact-mobdata/) | `2.10.4.3` | [下载安装包](https://github.com/Twiliminal/ff14-dalamud/releases/download/iinact-v2.10.4.3-overlayfix1/IINACT-2.10.4.3-overlayfix1.zip) · 主线程卡死、国服读条和统计刷新修复 |
